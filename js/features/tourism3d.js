@@ -2001,5 +2001,8 @@
     return api;
   }
 
-  IJC.Tourism3D = { load, check, quality, create, walkable, canWalk, layoutFor, LAYOUTS, THREE_URL };
+  /** js/fields/*.js が作り込んだ地図を登録する。読み込めなかったときは、上の LAYOUTS の地図のまま動く */
+  function registerLayout(stageId, define) { LAYOUTS[stageId] = define({ COLORS, rng, makeKit }); }
+
+  IJC.Tourism3D = { load, check, quality, create, walkable, canWalk, layoutFor, registerLayout, LAYOUTS, THREE_URL };
 })();

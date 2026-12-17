@@ -53,7 +53,7 @@
           .concat(earned.map((b) => ({ ref: 'badge:' + b.id, label: IJC.Badges.name(b), icon: b.icon })));
 
         root.innerHTML = `
-          ${ui.head(t('profile.title'), '#/goals')}
+          ${ui.head(t('profile.title'), '#/me')}
           ${IJC.profileHtml({ big: true })}
 
           <div class="grid-2 section">
@@ -115,7 +115,7 @@
           filter === 'all' ? true : filter === 'got' ? !!st.badges[b.id] : !st.badges[b.id]);
         const got = Object.keys(st.badges).filter((id) => IJC.Badges.get(id)).length;
         root.innerHTML = `
-          ${ui.head(t('badges.all'), '#/goals')}
+          ${ui.head(t('badges.all'), '#/me')}
           <div class="card">
             <div class="row"><strong>${ui.esc(t('badges.count', { n: got, total: IJC.data.badges.length }))}</strong>
               <span class="spacer"></span><span class="small muted">${ui.esc(t('badges.coinNote', { n: IJC.Coins.RULES.badge }))}</span></div>

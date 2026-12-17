@@ -449,12 +449,20 @@ a.stage-row:hover { border-color: var(--muted); }
 .bubble .text { flex: 1; }
 .situation { color: var(--muted); font-size: .95rem; margin-bottom: 10px; }
 .choices { display: grid; gap: 10px; }
-@media (min-width: 640px) { .choices.two-col { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 640px) { .choices.two-col { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .choice {
   min-height: 56px; padding: 10px 16px; text-align: left; font: inherit; font-size: 1.08rem; font-weight: 700;
   border: 2px solid var(--line); border-radius: 12px; background: #fff; cursor: pointer; color: var(--ink);
   display: flex; align-items: center; gap: 10px;
 }
+/* ふりがな（ruby）と文字は 1 つの文章として折り返す。flex のままだと ruby ごとに列が分かれ、長い選択肢が画面からはみ出す。
+   1〜2 文字の選択肢（中央寄せ）と JLPT（番号と文の 2 列、role=radio）は flex のまま */
+.choices { grid-template-columns: minmax(0, 1fr); }
+.choices:not(.char-choices) > .choice:not([role="radio"]), .font-sample-choice { display: block; overflow-wrap: anywhere; }
+.choices:not(.char-choices) > .choice:not([role="radio"]) .mark:not(:empty), .font-sample-choice .mark { float: right; margin-left: 10px; }
+/* 回答後に「次へ」まで自動で送るとき、下部ナビの裏で止まらないように */
+.feedback [data-act="next"] { scroll-margin-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + var(--space-3)); }
+.choice .choice-text { min-width: 0; overflow-wrap: anywhere; }
 .choice:hover:not([disabled]) { border-color: var(--accent); background: var(--accent-soft); }
 .choice[disabled] { cursor: default; }
 .choice .mark { margin-left: auto; font-weight: 800; }
@@ -696,7 +704,7 @@ body[data-theme="fuji"] { --primary: #6a4c9c; --primary-dark: #4d3673; --primary
 .chip-jlpt { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
 
 /* 似ている文字を見分けやすく（大きな字・はっきりした字形） */
-.choices.char-choices { grid-template-columns: repeat(2, 1fr); }
+.choices.char-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .choices.char-choices .choice {
   justify-content: center; min-height: 84px; font-size: 2.3rem; font-weight: 700; line-height: 1.2;
   font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", Meiryo, sans-serif;
@@ -1067,4 +1075,77 @@ input[type="range"] { min-height: var(--tap-sm); }
 @media (min-width: 1024px) {
   body { padding-left: calc(var(--sidebar-w) + env(safe-area-inset-left)); }
   .topbar { width: calc(var(--sidebar-w) + env(safe-area-inset-left)); }
+}
+
+/* =========================================================
+   9. コイン通知の置き場所（C1-UX-011）
+   .toast-coin だけを、問題文・解説・選択肢・ボタンに重ならない空きへ動かす（位置は ui.placeCoinToasts が測って決める）。
+   通常の通知と #toast の位置は変えない。
+   ========================================================= */
+.toast-coin {
+  --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px); --safe-right: env(safe-area-inset-right, 0px);
+  text-align: center; overflow-wrap: anywhere;
+}
+.toast-coin.is-placed {
+  position: absolute; width: max-content; padding: 6px 14px; line-height: 1.35;
+  max-width: min(340px, calc(100vw - 16px - env(safe-area-inset-left) - env(safe-area-inset-right)));
+}
+/* 狭いすき間用：幅を詰めて折り返す。文字は 12px より小さくしない */
+.toast-coin.is-placed[data-fit="band"] { max-width: 236px; padding: 4px 10px; font-size: 12.5px; line-height: 1.25; }
+.toast-coin.is-placed[data-fit="compact"] { max-width: 118px; padding: 4px 8px; font-size: 12.5px; line-height: 1.25; }
+.toast-coin.is-placed[data-fit="narrow"] { max-width: 80px; padding: 3px 6px; font-size: 12px; line-height: 1.2; }
+
+/* =========================================================
+   10. 文字の大きさ（標準・大・特大）（C1-UX-010・013）
+   <html data-font="standard|large|xlarge">（js/app.js が settings.textSize から付ける）で rem の基準を 112.5%・125% にする。
+   本文（body）は px から同じ値の rem に置き換え、問題文・ふりがな（.55em）・選択肢・解説・文化の読み物が一緒に大きくなる。
+   ========================================================= */
+html[data-font="large"] { font-size: 112.5%; }
+html[data-font="xlarge"] { font-size: 125%; }
+body { font-size: 1.0625rem; }                 /* 17px（標準） */
+@media (max-width: 720px) { body { font-size: 1rem; } }   /* 16px（標準） */
+/* ふりがなが上の行に重ならないよう、大きい文字では行間を少し広げる */
+html:is([data-font="large"], [data-font="xlarge"]) .quiz-q, html:is([data-font="large"], [data-font="xlarge"]) .passage, html:is([data-font="large"], [data-font="xlarge"]) .bubble { line-height: 1.9; }
+/* 下部ナビ・横向き／タブレットのサイドバーは、文字を大きくしても標準の大きさのまま（5 項目が 320px に収まる） */
+@media (max-width: 1023px) {
+  html:is([data-font="large"], [data-font="xlarge"]) .nav a { font-size: 12.5px; }
+  html:is([data-font="large"], [data-font="xlarge"]) .nav-icon { font-size: 20px; }
+}
+/* スマートフォンのヘッダーのアプリ名も標準のまま（52px の帯に収め、コイン通知の空きを残す） */
+@media (max-width: 720px) {
+  html:is([data-font="large"], [data-font="xlarge"]) .brand { font-size: 16px; }
+}
+/* 特大では 2 列の選択肢を 1 列に（長い選択肢のはみ出しを防ぐ）。1〜2 文字の選択肢は 2 列のまま */
+html[data-font="xlarge"] .choices.two-col:not(.char-choices) { grid-template-columns: minmax(0, 1fr); }
+
+/* 長い訳のラベル（インドネシア語のガイドの「ロック中」など）は、はみ出さずに折り返す */
+.chip { max-width: 100%; }
+.chip-lock { white-space: normal; }
+/* 計画を作る：320px・特大でも日数と日付の欄が画面に収まるように */
+.plan-form fieldset { min-width: 0; }
+.plan-form .inline-field { flex-wrap: wrap; }
+.plan-form input { max-width: 100%; min-width: 0; }
+
+/* 設定：3 段階の切り替えと見本 */
+.setting-font { flex-wrap: wrap; }
+.setting-font .setting-text { flex: 1 1 100%; }
+.font-seg { flex: 1 1 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); }
+.font-seg .tab { justify-content: center; min-height: var(--tap); padding: 4px 6px; gap: 6px; text-align: center; line-height: 1.25; overflow-wrap: anywhere; }
+.font-seg-a { font-weight: 800; line-height: 1; }
+.font-seg-standard { font-size: 16px; } .font-seg-large { font-size: 19px; } .font-seg-xlarge { font-size: 22px; }
+.font-sample {
+  margin: var(--space-2) 0 var(--space-3); padding: var(--space-3) var(--space-4);
+  border: 1px dashed var(--line); border-radius: var(--radius-sm); background: var(--surface-2);
+}
+.font-sample-label { display: block; margin-bottom: var(--space-1); }
+.font-sample .quiz-q { margin-bottom: var(--space-2); }
+.font-sample-choice { cursor: default; pointer-events: none; border-color: var(--ok); background: var(--ok-soft); color: var(--ok); }
+.font-sample-note { margin: var(--space-2) 0 0; }
+/* 学習のステップ（4 つ）：長い語（英語の Explanation など）で 1 列だけ広がらないよう均等に。
+   大きい文字の狭い画面では 2×2 に並べる（各 44px 以上） */
+.stepper { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.stepper button { overflow-wrap: anywhere; padding-inline: 2px; }
+@media (max-width: 400px) {
+  html:is([data-font="large"], [data-font="xlarge"]) .stepper { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

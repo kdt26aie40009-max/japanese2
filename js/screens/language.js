@@ -15,7 +15,7 @@
       const current = st.settings.lang;
 
       root.innerHTML = `
-        ${first ? '' : ui.head(t('lang.title'), '#/settings')}
+        ${first ? '' : ui.head(t('lang.title'), '#/me')}
         <div class="card lang-intro ${first ? 'first' : ''}">
           ${first ? `<span class="brand-mark big" aria-hidden="true">日</span>
           <h1>It's Japanese culture</h1>` : ''}

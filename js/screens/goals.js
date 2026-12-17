@@ -27,7 +27,7 @@
         const favWords = st.words.filter((w) => w.fav);
 
         root.innerHTML = `
-          ${ui.head(t('goals.title'), '#/')}
+          ${ui.head(t('goals.title'), '#/me')}
           <div class="grid-2">
             <div class="card stack">
               <h2>🎯 ${ui.esc(t('goals.today'))}</h2>

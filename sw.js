@@ -4,7 +4,7 @@
  */
 // 同じオリジンで動く他のアプリや、別の設置場所のキャッシュは保持する。
 const PREFIX = 'ijc-cod2-play:' + self.registration.scope + ':v';
-const CACHE = PREFIX + '13';
+const CACHE = PREFIX + '14';
 const FILES = [
   './',
   './index.html',
@@ -60,6 +60,7 @@ const FILES = [
   './js/services/reminder.js',
   './js/features/quiz-engine.js',
   './js/features/tourism3d.js',
+  './js/fields/dotonbori.js',
   './js/screens/language.js',
   './js/screens/profile.js',
   './js/screens/home.js',

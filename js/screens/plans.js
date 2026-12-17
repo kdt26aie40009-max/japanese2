@@ -91,7 +91,7 @@
         const now = all.filter((p) => p.status === 'active' || p.status === 'achieved');
         const past = all.filter((p) => !(p.status === 'active' || p.status === 'achieved'));
         root.innerHTML = `
-          ${ui.head(t('plans.title'), '#/goals')}
+          ${ui.head(t('plans.title'), '#/me')}
           <div class="card stack">
             <p>${ui.esc(t('plans.lead'))}</p>
             <div class="row">

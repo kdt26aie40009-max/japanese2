@@ -50,7 +50,7 @@
         const list = tab === 'owned' ? Shop.items().filter((x) => Shop.owns(x.id))
           : tab === 'all' ? Shop.items() : Shop.items(tab);
         root.innerHTML = `
-          ${ui.head(t('shop.title'), '#/profile')}
+          ${ui.head(t('shop.title'), '#/me')}
           <div class="card row coin-bar">
             <span class="coin-big">🪙 ${IJC.Coins.balance()}</span>
             <span class="small muted grow">${ui.esc(t('shop.balanceNote', { e: IJC.Coins.earned(), p: IJC.Coins.purchased() }))}</span>

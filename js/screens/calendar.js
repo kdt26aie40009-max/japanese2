@@ -38,7 +38,7 @@
 
         const sel = log[selected];
         root.innerHTML = `
-          ${ui.head(t('calendar.title'), '#/goals')}
+          ${ui.head(t('calendar.title'), '#/me')}
           <div class="card">
             <div class="cal-head">
               <button type="button" class="icon-btn" data-move="-1" aria-label="${ui.esc(t('calendar.prev'))}">‹</button>
