@@ -4,7 +4,7 @@
  */
 // 同じオリジンで動く他のアプリや、別の設置場所のキャッシュは保持する。
 const PREFIX = 'ijc-cod2-play:' + self.registration.scope + ':v';
-const CACHE = PREFIX + '15';
+const CACHE = PREFIX + '16';
 const FILES = [
   './',
   './index.html',
@@ -110,7 +110,7 @@ self.addEventListener('activate', (e) => {
 });
 
 // Three.js は初回の 3D 起動で取得し、次回以降オフラインでも使えるようにする。
-const ASSETS = new Set([...FILES, './vendor/three/three.classic.js']
+const ASSETS = new Set([...FILES, './vendor/three/three.classic.js', './js/fields/fushimi-inari.model.js']
   .map((path) => new URL(path, self.registration.scope).href));
 
 // ネットワークを優先し、失敗時はこの版のキャッシュを使う。
