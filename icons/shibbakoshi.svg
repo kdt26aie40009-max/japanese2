@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 370" fill="none">
+<title>ｼｯﾊﾞｺｼ</title>
+<defs>
+ <radialGradient id="fur" cx=".43" cy=".24" r=".77"><stop stop-color="#ffcb7a"/><stop offset=".6" stop-color="#f5a451"/><stop offset=".9" stop-color="#e58338"/><stop offset="1" stop-color="#cb652f"/></radialGradient>
+ <radialGradient id="milk" cy=".28" r=".75"><stop stop-color="#fffef2"/><stop offset=".72" stop-color="#fff2d5"/><stop offset="1" stop-color="#f6d59f"/></radialGradient>
+ <linearGradient id="ear" x2="0" y2="1"><stop stop-color="#cb6042"/><stop offset="1" stop-color="#ffb48b"/></linearGradient>
+ <linearGradient id="bib" x2=".3" y2="1"><stop stop-color="#45b8b1"/><stop offset="1" stop-color="#11777d"/></linearGradient>
+ <radialGradient id="gold" cx=".32" cy=".24" r=".75"><stop stop-color="#fff4a9"/><stop offset=".52" stop-color="#ffcc48"/><stop offset="1" stop-color="#ed882c"/></radialGradient>
+ <radialGradient id="blush"><stop stop-color="#f77f67"/><stop offset="1" stop-color="#ffa479" stop-opacity=".1"/></radialGradient>
+ <filter id="cotton" x="0" y="0" width="100%" height="100%"><feTurbulence baseFrequency=".56" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+ <path id="shape" d="M65 143Q51 135 57 123L66 126C56 108 52 58 62 28Q67 10 85 14C112 16 140 40 151 52Q164 46 182 45L177 38Q192 37 201 43L208 34Q218 38 223 44L239 39L237 47Q253 47 265 53C284 33 311 15 332 14Q351 11 356 33C366 66 357 111 351 126L360 122Q365 135 352 147Q365 164 365 184L375 177Q378 198 369 211L377 209Q376 228 361 235L369 239Q365 254 344 261Q321 282 312 292Q294 328 247 332Q214 338 183 333Q130 331 108 296Q95 281 75 264Q56 259 49 246L56 243Q40 237 38 218L46 219Q36 202 41 187L49 191Q49 162 65 143Z"/>
+ <clipPath id="coat"><use href="#shape"/></clipPath>
+ <g id="foot"><path d="M105 293C80 314 95 350 135 351C171 354 183 328 163 303C150 284 122 280 105 293Z" fill="url(#milk)" stroke="#743e2a" stroke-width="6"/><path d="M119 347Q116 341 120 337M137 348Q133 341 137 336" stroke="#d1a47b" stroke-width="4"/></g>
+ <g id="details">
+  <path d="M84 106Q70 68 81 39Q105 42 134 70Q104 79 84 106" fill="url(#ear)" stroke="#9b512f" stroke-width="4"/>
+  <path d="M81 103L82 79L92 88L94 72L112 81" fill="#ffe2b0"/>
+  <path d="M107 147C107 131 125 118 141 121C156 125 155 138 144 141Q128 143 118 152Q107 155 107 147" fill="#fff0c2"/>
+  <ellipse cx="105" cy="219" rx="36" ry="20" fill="url(#blush)"/>
+  <path d="M92 220L98 212M104 221L110 213M116 221L122 213" stroke="#ef8875" stroke-width="4"/>
+ </g>
+ <g id="eye"><ellipse cx="139" cy="183" rx="14" ry="18" fill="#482b23"/><circle cx="135" cy="176" r="5" fill="white"/><circle cx="144" cy="190" r="2.8" fill="#b9804e"/></g>
+ <path id="closed" d="M122 186Q139 164 156 186" stroke="#502b23" stroke-width="9"/>
+</defs>
+<style>
+#happy:target ~ g .open,#soft:target ~ g .open,#soft:target ~ g .tongue{display:none}
+.smile,.calm{display:none}#happy:target ~ g .smile,#soft:target ~ g .calm{display:inline}
+.tail{transform-origin:326px 272px;animation:wag 2.7s ease-in-out infinite}
+.open{transform-origin:210px 183px;animation:blink 5.4s infinite}
+@keyframes wag{0%,52%,100%{transform:rotate(0)}65%,86%{transform:rotate(9deg)}75%{transform:rotate(-5deg)}}
+@keyframes blink{0%,43%,47%,100%{transform:scaleY(1)}45%{transform:scaleY(.08)}}
+@media(prefers-reduced-motion:reduce){.open,.tail{animation:none}}
+</style>
+<g id="happy"/><g id="soft"/>
+<g stroke-linejoin="round" stroke-linecap="round">
+ <g class="tail"><path d="M293 291Q327 283 326 247C322 195 386 196 400 232C420 287 375 336 306 319" fill="url(#fur)" stroke="#743e2a" stroke-width="7"/>
+ <path d="M335 251C314 206 379 191 396 232Q396 246 384 250L381 241Q371 261 355 257C370 237 347 222 335 251" fill="url(#milk)"/>
+ <path d="M353 279C387 257 374 226 355 235" stroke="#ab592b" stroke-width="5"/></g>
+ <use href="#shape" fill="url(#fur)" stroke="#743e2a" stroke-width="8"/>
+ <g clip-path="url(#coat)">
+  <path d="M34 203Q49 196 64 201L59 192Q83 189 96 203Q129 223 159 201Q183 179 210 181Q238 179 263 201Q292 224 325 201Q342 191 358 192L355 201Q376 194 387 208L350 312L257 384L94 343Z" fill="url(#milk)"/>
+  <path d="M123 100Q156 66 181 69M193 66L202 65" stroke="#ffdc93" opacity=".7" stroke-width="8"/>
+  <path d="M59 242Q89 261 149 261Q217 272 280 261Q335 254 361 234L357 307H56" fill="#c3773b" opacity=".15"/>
+  <path d="M77 252Q204 298 339 251L324 276Q282 285 223 318Q210 326 196 316Q143 285 92 277Z" fill="url(#bib)" stroke="#16595c" stroke-width="5"/>
+  <path d="M133 278L182 299M239 298L287 277" stroke="#a3e6d8" stroke-width="3.5" stroke-dasharray="6 8"/>
+  <path d="M89 276Q79 307 112 311Q143 314 142 287M282 288Q278 316 311 311Q342 306 331 274" fill="url(#milk)" stroke="#8e4f34" stroke-width="5"/>
+  <path d="M0 0H420V370H0Z" filter="url(#cotton)" opacity=".09" style="mix-blend-mode:multiply"/>
+ </g>
+ <use href="#foot"/><use href="#foot" transform="translate(420) scale(-1 1)"/>
+ <use href="#details"/><use href="#details" transform="translate(420) scale(-1 1)"/>
+ <g class="open"><use href="#eye"/><use href="#eye" transform="translate(420) scale(-1 1)"/></g>
+ <g class="smile"><use href="#closed"/><use href="#closed" transform="translate(420) scale(-1 1)"/></g>
+ <path class="calm" d="M122 180Q139 198 156 180M264 180Q281 198 298 180" stroke="#502b23" stroke-width="7"/>
+ <path class="tongue" d="M189 224C190 267 229 267 231 224L210 214Z" fill="#f58b88" stroke="#522b21" stroke-width="5"/>
+ <path d="M172 218Q190 239 210 215Q230 239 248 218M210 215V205" fill="#fff5de" stroke="#522b21" stroke-width="6"/>
+ <path d="M192 195C190 183 230 183 228 195C226 211 198 215 192 195" fill="#482b23"/>
+ <path d="M202 193L209 192" stroke="#bd8864" stroke-width="4"/>
+ <circle cx="210" cy="298" r="20" fill="url(#gold)" stroke="#734126" stroke-width="5"/>
+ <path d="M193 296H227M210 307V316" stroke="#966030" stroke-width="4"/><circle cx="210" cy="305" r="4" fill="#734126"/>
+</g></svg>

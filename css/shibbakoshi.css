@@ -1,0 +1,38 @@
+.sk-room {
+  box-sizing:border-box; width:min(100%,440px); margin:12px auto;
+  padding:clamp(10px,4vw,22px); border:3px solid #77452e; border-radius:36px;
+  background:#fff6dc; box-shadow:0 6px #c88d61,inset 0 0 0 5px #ffdda1;
+  font:600 16px/1.5 system-ui,sans-serif; color:#533422;
+}
+.sk-room header,.sk-room label {display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0}
+.sk-room h2 {font-size:clamp(17px,4vw,21px);margin:0;color:inherit}
+.sk-room small {background:#ffdc99;border-radius:20px;padding:3px 8px;font-size:12px}
+.sk-scene {border-radius:23px;overflow:hidden;border:3px solid #805439}
+.sk-scene svg {display:block;width:100%;height:auto}
+.sk-room .sk-talk {background:#fff;border-radius:15px;padding:10px 5px;text-align:center;margin:10px 0;color:inherit;font-size:15px}
+.sk-room label {font-size:14px}
+.sk-room label b {width:4ch;text-align:right;font-variant-numeric:tabular-nums}
+.sk-room progress {width:0;flex:1;height:16px;appearance:none;border:0;border-radius:10px;overflow:hidden;background:#e9dec8;--fill:#df7031}
+.sk-room .sk-mood {--fill:#208579}
+.sk-room progress::-webkit-progress-bar {background:#e9dec8}
+.sk-room progress::-webkit-progress-value {background:var(--fill)}
+.sk-room progress::-moz-progress-bar {background:var(--fill)}
+.sk-actions {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:16px 0}
+.sk-actions button {font:inherit;font-size:clamp(13px,3.6vw,16px);padding:8px 0;cursor:pointer;color:#533422;background:#fffdf6;border:2px solid #895333;border-radius:15px;box-shadow:0 3px #b57950;min-height:60px}
+.sk-actions button span {display:block;font-size:24px}
+.sk-actions button:focus-visible {outline:3px solid #066963;outline-offset:2px}
+.sk-actions button:active:enabled {transform:translateY(2px);box-shadow:none}
+.sk-actions button:disabled {opacity:.55;cursor:default}
+.sk-room footer {text-align:center;font-size:12px;line-height:1.7;color:#704c35}
+.sk-closed,.sk-sleep .sk-awake {display:none}
+.sk-sleep .sk-closed {display:block}
+.sk-sleep .sk-scene {filter:brightness(.83) saturate(.7)}
+@media(max-width:330px){.sk-actions{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:no-preference){
+  .sk-pup {transform-origin:170px 184px;animation:sk-breathe 3s ease-in-out infinite}
+  .sk-sleep .sk-pup {animation-duration:5s}
+  @keyframes sk-breathe {50%{transform:scale(1.012,.97)}}
+}
+
+
+.sk-room .sk-talk{color:#533422}

@@ -95,6 +95,7 @@
           draw();
         }));
         const body = root.querySelector('.stage-body');
+        body.insertAdjacentHTML('beforebegin', IJC.Shiba.line(step===0?9:step===1?10:step===2?11:12,'happy'));
         if (name === 'intro') drawIntro(body);
         if (name === 'examples') drawExamples(body);
         if (name === 'practice') drawPractice(body);

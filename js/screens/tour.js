@@ -393,7 +393,8 @@
         return;
       }
       if (!T.isUnlocked(stageId)) {
-        root.innerHTML = `${ui.head(spot.title, '#/tour')}<div class="card empty">${ui.esc(t('tour.locked'))}
+        root.innerHTML = `${ui.head(spot.title, '#/tour')}
+        ${IJC.Shiba.line(15)}<div class="card empty">${ui.esc(t('tour.locked'))}
           ${stage.price === null ? `<p class="small">${ui.esc(t('tour.priceTbdNote'))}</p>` : ''}
           <p><a class="btn btn-primary" href="#/tour">🔓 ${ui.esc(priceLabel(stage))}</a></p></div>`;
         if (stage.price === 0) {
@@ -446,6 +447,7 @@
       // ---- 画面の骨組み ----
       root.innerHTML = `
         ${ui.head(spot.title, '#/tour')}
+        ${IJC.Shiba.line(15)}
         ${spot.summary ? `<p>${jaText(spot.summary)}</p>` : ''}
         ${infoHtml(spot)}
         <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:12px" data-progress></div>

@@ -137,6 +137,7 @@
           ${q.explain ? `<p>${ui.ruby(q.explain)}</p>` : ''}
         </div>
         <button type="button" class="btn btn-primary btn-block" data-act="next">${ui.esc(last ? t('quiz.finish') : t('quiz.next'))} →</button>`;
+      if(IJC.Shiba) fb.insertAdjacentHTML('afterbegin',IJC.Shiba.line(ok?13:14,'happy'));
       const next = fb.querySelector('[data-act="next"]');
       next.addEventListener('click', () => {
         index++;

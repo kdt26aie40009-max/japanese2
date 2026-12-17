@@ -170,11 +170,13 @@
     IJC.Router.add('/net-culture/:id', 'netCultureDetail', netCultureRedirect);
     const updateNav = IJC.Router.updateNav;
     IJC.Router.updateNav = (active) => updateNav(NAV_GROUP[active] || active);
-    // はじめて使うときは、まず言語を選ぶ
-    if (!IJC.Store.state.settings.lang && IJC.Router.current() !== '/language') {
-      history.replaceState(null, '', '#/language');
-    }
+    // 起動のたびタイトルを表示する。以降の通常遷移には干渉しない。
+    history.replaceState(null, '', '#/title');
     IJC.Plans.evaluate();
+    IJC.Router.add('/shibbakoshi','shibbakoshi');
+    IJC.Router.add('/title','title');
+    const homeRender=IJC.screens.home.render;
+    IJC.screens.home.render=function(root,params){const done=homeRender.call(this,root,params);return IJC.Shiba.home(root)||done;};
     IJC.Router.start();
     registerServiceWorker();
     IJC.services.reminder.checkOnStart();

@@ -1,0 +1,69 @@
+.sk-title-page .topbar{display:none}
+body.sk-title-page{padding:0;margin:0;background:#c8e7de}
+.sk-title-page #app,.sk-title-page #app .screen-title{width:100%;max-width:none;padding:0;margin:0;animation:none}
+.sk-world{--ink:#18394b;isolation:isolate;position:relative;display:grid;place-items:center;min-height:max(610px,100svh);overflow:hidden;color:var(--ink);background:#fbecc5 url(../icons/shiba-hills.svg) center/100% 100% no-repeat;font-family:"Arial Rounded MT Bold","Yu Gothic UI","Meiryo",sans-serif}
+.sk-world *{box-sizing:border-box}
+.sk-world .sk-lang{position:absolute;z-index:3;right:max(22px,env(safe-area-inset-right));top:max(22px,env(safe-area-inset-top));border-radius:28px;display:flex;align-items:center;background:#fff9eade;border:2px solid #fffef5;box-shadow:0 4px 0 #37566e28,0 6px 22px #37486716;padding:0 16px;color:var(--ink)}
+.sk-lang svg{width:21px;pointer-events:none}
+.sk-world select{color:inherit;cursor:pointer;appearance:none;min-height:44px;width:auto;min-width:120px;max-width:65vw;background:none;border:0;line-height:1.25;font-family:inherit;font-size:16px;font-weight:700;padding:8px 38px 8px 48px;margin:0 -16px 0 -37px;border-radius:inherit;box-shadow:none}
+.sk-lang::after{content:"";width:7px;height:7px;border-bottom:2px solid;border-right:2px solid;transform:translateY(-2px) rotate(45deg);pointer-events:none}
+.sk-center{width:min(96vw,790px);text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:74px 0 32px;position:relative;z-index:1}
+.sk-logo{display:flex;align-items:center;flex-direction:column;margin:0!important;font-family:"Arial Rounded MT Bold","Trebuchet MS",sans-serif;font-weight:1000;letter-spacing:-.055em;line-height:.91;font-size:clamp(60px,min(10vw,11.6svh),116px);transform:rotate(-4deg);color:#1a4050;filter:drop-shadow(0 5px #d19a5a) drop-shadow(0 7px 0 #ae774929)}
+.sk-logo span{display:block;paint-order:stroke fill;-webkit-text-stroke:.145em #fff9e8;text-shadow:0 .027em currentColor}
+.sk-logo span:last-child{color:#e65237;font-size:1.12em;position:relative}
+.sk-logo span:last-child::after{content:"日";font:bold .255em/1.2 "Yu Mincho",serif;position:absolute;right:-1.55em;bottom:.15em;background:#d54632;border:.09em solid white;border-radius:.17em;color:white;-webkit-text-stroke:0;transform:rotate(9deg);padding:.06em}
+.sk-sub{margin:clamp(16px,3svh,27px) 0 0;font-weight:800;font-size:clamp(14px,2.2svh,20px);letter-spacing:.08em;color:#284a4c;text-shadow:0 1px 4px white}
+.sk-pup,.sk-face{display:block;background:none;border:none;box-shadow:none;padding:0;cursor:pointer;position:relative;border-radius:50%;isolation:isolate}
+.sk-pup{width:clamp(243px,min(84vw,42svh),415px);margin:1.4svh 0 .8svh;transition:transform .2s}
+.sk-pup::before{content:"";position:absolute;inset:84% 7% 0;border-radius:100%;background:#774a3245;filter:blur(3px);z-index:-1}
+.sk-pup img,.sk-face img{width:100%;height:auto;display:block;animation:sk-bob 3.6s ease-in-out infinite;transform-origin:50% 94%}
+.sk-pup:hover,.sk-face:hover{transform:rotate(-4deg) scale(1.04)}
+.sk-pup:active,.sk-face:active{transform:scale(.96)}
+.sk-pup::after{content:"✦";position:absolute;top:13%;right:0;font:900 2.4rem/1 sans-serif;color:#ffbb36;-webkit-text-stroke:2px white;filter:drop-shadow(0 3px #cf7624);transform:rotate(12deg)}
+.sk-pup output{position:absolute;left:50%;top:8%;transform:translate(-50%,-50%);font-weight:bold;color:#603920;padding:8px 15px;background:#fff9e6;box-shadow:0 4px 0 #b6644373;border-radius:25px;max-width:92vw;width:max-content}
+.sk-pup output:empty{display:none}
+.sk-world .sk-start{cursor:pointer;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:19px;background:linear-gradient(#ff7952,#e23e2c);color:white;font:1000 clamp(24px,3.8svh,36px)/1 "Trebuchet MS",sans-serif;letter-spacing:.12em;border:4px solid #fff7de;padding:.48em 1.85em;border-radius:60px;text-shadow:0 2px #a52f24;box-shadow:0 6px 0 #9e3827,0 13px 14px #65360e40,inset 0 3px #ffac80;transition:transform .14s}
+.sk-start::before{content:"";border: .33em solid transparent;border-left:.53em solid white;border-right:0;filter:drop-shadow(0 2px #b13f28)}
+.sk-start:hover{transform:translateY(-3px);filter:brightness(1.06)}
+.sk-start:active{transform:translateY(4px)}
+.sk-caption{font-size:14px;font-weight:800;margin:18px 0 0;color:#613824;letter-spacing:.08em}
+.sk-petal{position:absolute;width:17px;height:10px;border-radius:100% 5% 100% 10%;background:#ff9e9b;box-shadow:inset 5px 3px #ffcab9;animation:sk-drift 7s ease-in-out infinite alternate;pointer-events:none}
+.sk-banner{position:relative;display:flex;align-items:center;gap:16px;margin:14px 0 18px;padding:14px 20px;background:linear-gradient(120deg,#fff5d9,#fff9ed);border:2px solid #efdbb6;border-radius:22px;color:#563b2a;overflow:hidden}
+.sk-banner::before{content:"";position:absolute;width:220px;height:220px;left:-70px;bottom:-100px;border-radius:50%;background:#f6dfab}
+.sk-banner .sk-face{width:clamp(86px,18vw,138px);flex-shrink:0}
+.sk-banner .sk-copy{position:relative;min-width:0}
+.sk-banner.sk-growing .sk-face{filter:saturate(1.12)}
+.sk-banner strong{font-size:1.12em;color:#945224}
+.sk-banner p{margin:3px 0 8px;line-height:1.52;font-weight:600;overflow-wrap:anywhere}
+.sk-links{display:flex;flex-wrap:wrap;gap:8px}
+.sk-links a,.sk-links button{cursor:pointer;font:inherit;font-size:.86em;font-weight:750;color:#155e60;background:white;border:1px solid #b5d5c9;text-decoration:none;border-radius:20px;padding:6px 13px}
+.sk-links a:hover,.sk-links button:hover{background:#e0f5e9}
+.sk-line{display:flex;align-items:center;gap:10px;color:var(--text,inherit);line-height:1.48;margin:8px 0 14px;overflow-wrap:anywhere;font-weight:600}
+.sk-line img{flex:0 0 auto;width:54px;height:48px;object-fit:contain}
+.sk-line span{border-radius:18px 18px 18px 3px;background:#fff4da;color:#603923;padding:8px 14px}
+.sk-3d{border:0;padding:14px 16px 22px;border-radius:28px;background:#fff6e3;color:#603923;text-align:center;max-width:min(92vw,420px);box-shadow:0 20px 60px #16344a33}
+.sk-3d::backdrop{background:#11263885}
+.sk-3d canvas{width:100%;aspect-ratio:1;touch-action:none;cursor:grab}
+.sk-3d button{border:0;background:#185961;color:white;border-radius:22px;padding:9px 22px;font-size:1.1rem;font-weight:800;cursor:pointer}
+@keyframes sk-bob{50%{transform:translateY(-1.8%) scale(1.01,1.018)}}
+@keyframes sk-drift{from{transform:translate(-8px,-10px) rotate(30deg)}to{transform:translate(24px,40px) rotate(248deg)}}
+@media(max-width:720px){
+ .sk-world{background-size:142% 100%}
+ .sk-world .sk-lang{right:14px;top:14px;padding:0 13px}
+ .sk-logo{font-size:clamp(49px,min(15.2vw,10.8svh),79px)}
+ .sk-center{padding:76px 0 30px}
+ .sk-pup{margin:3svh 0 1.6svh}
+ .sk-banner{gap:10px;padding:12px 9px}
+ .sk-banner::before{left:-125px}
+ .sk-links a,.sk-links button{padding:6px 10px}
+}
+@media(max-width:470px){.sk-world{background-size:128% 100%}.sk-pup{width:min(75vw,39svh)}}
+@media(max-height:610px) and (orientation:landscape){
+ .sk-world{min-height:max(350px,100svh)}
+ .sk-center{display:grid;grid-template-columns:46% 54%;justify-items:center;align-content:center;padding:54px 0 18px}
+ .sk-logo{font-size:min(7vw,13svh)}
+ .sk-pup{grid-row:1/5;width:min(42vw,64svh);grid-column:1}
+ .sk-start,.sk-logo,.sk-sub,.sk-caption{grid-column:2}
+ .sk-sub{margin:13px 0}.sk-caption{margin-top:12px}.sk-world .sk-start{font-size:20px}
+}
+@media(prefers-reduced-motion:reduce){.sk-world *,.sk-face img{animation:none!important;transition:none!important}}
