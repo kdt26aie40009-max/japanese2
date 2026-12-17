@@ -1572,6 +1572,95 @@
       }
     };
     layout.build(T, scene, ctx);
+
+    // A lightweight Shibbakoshi guide and two walkers are shared by every 3D destination.
+    const petShape = new T.SphereGeometry(1, 12, 8);
+    const earShape = new T.ConeGeometry(0.22, 0.5, 5);
+    const tailShape = new T.TorusGeometry(0.19, 0.08, 6, 14, 5.4);
+    const shiba = new T.Group();
+    const furMat = ctx.mat(0xed9542), creamMat = ctx.mat(0xffefd1), darkMat = ctx.mat(0x45261c);
+    const pinkMat = ctx.mat(0xf18b82), scarfMat = ctx.mat(0x168f89);
+    function oval(parent, material, x, y, z, sx, sy, sz) {
+      const mesh = new T.Mesh(petShape, material);
+      mesh.position.set(x, y, z); mesh.scale.set(sx, sy, sz); parent.add(mesh); return mesh;
+    }
+    oval(shiba, furMat, 0, 0.48, 0, 0.56, 0.48, 0.5);
+    oval(shiba, furMat, 0, 1.04, 0.05, 0.43, 0.39, 0.38);
+    oval(shiba, creamMat, 0, 0.4, 0.43, 0.37, 0.26, 0.17);
+    oval(shiba, creamMat, 0, 0.88, 0.36, 0.32, 0.2, 0.11);
+    oval(shiba, creamMat, 0, 0.68, 0.43, 0.2, 0.12, 0.09);
+    oval(shiba, darkMat, 0, 0.79, 0.52, 0.07, 0.05, 0.04);
+    for (const side of [-1, 1]) {
+      const ear = new T.Mesh(earShape, furMat); ear.position.set(side * 0.29, 1.43, 0.02); ear.rotation.z = -side * 0.24; shiba.add(ear);
+      oval(shiba, darkMat, side * 0.17, 1.04, 0.402, 0.045, 0.065, 0.035);
+      oval(shiba, creamMat, side * 0.158, 1.065, 0.43, 0.012, 0.016, 0.01);
+      oval(shiba, pinkMat, side * 0.29, 0.83, 0.37, 0.065, 0.035, 0.025);
+      oval(shiba, creamMat, side * 0.32, 0.13, 0.18, 0.13, 0.17, 0.13);
+      oval(shiba, creamMat, side * 0.32, 0.13, -0.2, 0.13, 0.17, 0.13);
+    }
+    const scarf = new T.Mesh(new T.TorusGeometry(0.37, 0.09, 6, 18), scarfMat); scarf.position.y = 0.72; scarf.rotation.x = Math.PI / 2; shiba.add(scarf);
+    const tail = new T.Mesh(tailShape, furMat); tail.position.set(0.5, 0.72, -0.35); tail.rotation.set(0.5, 0, -1.2); shiba.add(tail);
+    scene.add(shiba);
+    shiba.position.set(layout.spawn.x + Math.sin(layout.spawn.yaw) * 2.65, 0, layout.spawn.z + Math.cos(layout.spawn.yaw) * 2.65);
+    shiba.rotation.y = Math.PI + layout.spawn.yaw;
+
+    const bubbleCanvas = document.createElement('canvas'); bubbleCanvas.width = 512; bubbleCanvas.height = 116;
+    const bubbleCtx = bubbleCanvas.getContext('2d');
+    const bubbleTexture = new T.CanvasTexture(bubbleCanvas);
+    bubbleTexture.colorSpace = T.SRGBColorSpace;
+    const bubbleMaterial = new T.SpriteMaterial({ map: bubbleTexture, transparent: true, depthTest: false });
+    materials.set('shiba-bubble', bubbleMaterial);
+    const bubble = new T.Sprite(bubbleMaterial); bubble.scale.set(3.3, 0.75, 1); scene.add(bubble);
+    let bubbleLabel = '';
+    function setBubble(text) {
+      if (!text || text === bubbleLabel) return;
+      bubbleLabel = text;
+      bubbleCtx.clearRect(0, 0, 512, 116);
+      bubbleCtx.fillStyle = '#fff9e8'; bubbleCtx.strokeStyle = '#75472d'; bubbleCtx.lineWidth = 5;
+      bubbleCtx.beginPath(); if (bubbleCtx.roundRect) bubbleCtx.roundRect(5, 5, 502, 100, 28); else bubbleCtx.rect(5, 5, 502, 100); bubbleCtx.fill(); bubbleCtx.stroke();
+      bubbleCtx.fillStyle = '#493222'; bubbleCtx.font = 'bold 27px sans-serif'; bubbleCtx.textAlign = 'center'; bubbleCtx.textBaseline = 'middle';
+      bubbleCtx.fillText(text, 256, 56, 462); bubbleTexture.needsUpdate = true;
+    }
+    setBubble(window.IJC.Shiba?.say(20) || 'いっしょに行こう！');
+
+    const walkerGeo = new T.SphereGeometry(1, 8, 6);
+    const walkerSkin = ctx.mat(0xf0c99d);
+    const walkers = [
+      { kind: 'person', color: ctx.mat(0x548c88), seed: 91 },
+      { kind: 'shop', color: ctx.mat(0xb75b4a), seed: 137 }
+    ].map((cfg, i) => {
+      const group = new T.Group();
+      const body = new T.Mesh(walkerGeo, cfg.color); body.position.y = 0.72; body.scale.set(0.28, 0.48, 0.22); group.add(body);
+      const head = new T.Mesh(walkerGeo, walkerSkin); head.position.y = 1.36; head.scale.set(0.2, 0.22, 0.2); group.add(head);
+      const hair = new T.Mesh(walkerGeo, ctx.mat(i ? 0x392a25 : 0x252c34)); hair.position.set(0, 1.49, -0.025); hair.scale.set(0.205, 0.1, 0.2); group.add(hair);
+      group.position.set(layout.spawn.x + (i ? 2 : -2), 0, layout.spawn.z - 1);
+      scene.add(group);
+      return { ...cfg, group, body, x: group.position.x, z: group.position.z, target: null, wait: 1 + i * 1.2, random: rng(cfg.seed) };
+    });
+    let npcNear = null;
+    function chooseWalkerTarget(actor) {
+      for (let n = 0; n < 18; n++) {
+        const x = layout.spawn.x + (actor.random() - 0.5) * 8;
+        const z = layout.spawn.z - 1 + (actor.random() - 0.5) * 8;
+        if (canWalk(layout, x, z)) return { x, z };
+      }
+      return { x: layout.spawn.x, z: layout.spawn.z };
+    }
+    function updateWalkers(dt, now) {
+      for (const actor of walkers) {
+        if (actor.wait > 0) { actor.wait -= dt; continue; }
+        if (!actor.target) actor.target = chooseWalkerTarget(actor);
+        const dx = actor.target.x - actor.x, dz = actor.target.z - actor.z, distance = Math.hypot(dx, dz);
+        if (distance < 0.16) { actor.target = null; actor.wait = 1.2 + actor.random() * 2.4; continue; }
+        const step = Math.min(distance, dt * 0.62);
+        actor.x += dx / distance * step; actor.z += dz / distance * step;
+        actor.group.position.set(actor.x, 0, actor.z); actor.group.rotation.y = Math.atan2(dx, dz);
+        actor.body.position.y = 0.72 + (reduceMotion ? 0 : Math.abs(Math.sin(now / 120)) * 0.035);
+      }
+      let best = null, distance = 2.5;
+      walkers.forEach(actor => { const d = Math.hypot(actor.x - pos.x, actor.z - pos.z); if (d < distance) { distance = d; best = actor.kind; } });
+      if (best !== npcNear) { npcNear = best; opts.onNpcNear?.(npcNear); }
+    }
     // 遠くの景色（富士山など）：カメラについて動く。描く距離の 8 割の所に置き、大きさを合わせる（見かけの大きさは同じ）
     const backdrop = layout.backdrop ? ctx.add(layout.backdrop(T, ctx)) : null;
     const fitBackdrop = () => backdrop && backdrop.scale.setScalar((camera.far * 0.8) / 100);
@@ -1816,6 +1905,15 @@
     function update(dt, now) {
       const moving = !paused && move(dt);
       camera.position.set(pos.x, EYE, pos.z);
+      const followX = pos.x + Math.sin(yaw) * 2.65, followZ = pos.z + Math.cos(yaw) * 2.65;
+      const followMix = Math.min(1, dt * 5.5);
+      shiba.position.x += (followX - shiba.position.x) * followMix;
+      shiba.position.z += (followZ - shiba.position.z) * followMix;
+      shiba.rotation.y = Math.PI + yaw;
+      shiba.position.y = reduceMotion ? 0 : Math.abs(Math.sin(now / 300)) * 0.035;
+      tail.rotation.z = -1.2 + (reduceMotion ? 0 : Math.sin(now / 260) * 0.18);
+      bubble.position.set(shiba.position.x, shiba.position.y + 2.12, shiba.position.z);
+      updateWalkers(dt, now);
       camera.rotation.set(pitch, yaw, 0);
       if (backdrop) backdrop.position.set(pos.x, 0, pos.z);
       for (const id of markerIds) {
@@ -1825,6 +1923,10 @@
       }
       const n = nearest();
       if (n !== near) {
+        if (n) {
+          const point = (opts.checkpoints || []).find(cp => cp.id === n);
+          setBubble(point ? point.label : (window.IJC.Shiba?.say(20) || 'いっしょに行こう！'));
+        } else setBubble(window.IJC.Shiba?.say(15) || '矢印キーかスティックで歩けるよ');
         near = n;
         if (opts.onNear) opts.onNear(near);
         if (near && !arrived.has(near)) {
@@ -1930,6 +2032,7 @@
       },
 
       near: () => near,
+      nearNPC: () => npcNear,
 
       /** 地点までの距離（m）と向き（turn：正面 0、右が正のラジアン）。目的地の案内に使う */
       guide(id) {

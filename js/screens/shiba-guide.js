@@ -33,10 +33,7 @@
     title:()=> 'Japanese Culture',
     render(root){
       document.body.classList.add('sk-title-page');
-      const current=Store.state.settings.lang || 'ja';
       root.innerHTML=`<div class="sk-world">
-        <label class="sk-lang"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8"><circle r="10" cx="12" cy="12"/><ellipse rx="4.6" ry="10" cx="12" cy="12"/><path d="M2 12h20"/></svg>
-        <select aria-label="${say(16,current)}">${IJC.data.languages.map(l=>`<option value="${l.code}" lang="${l.html}" ${l.code===current?'selected':''}>${ui.esc(l.name)}</option>`).join('')}</select></label>
         ${[[15,19],[34,21],[79,13],[90,30],[23,54],[76,52],[50,76],[30,85],[85,83]].map(([x,y],i)=>`<i class="sk-petal" style="left:${x}%;top:${y}%;animation-delay:-${i*1.8}s"></i>`).join('')}
         <div class="sk-center"><h1 class="sk-logo" lang="en"><span>Japanese</span> <span>Culture</span></h1>
         <p class="sk-sub"></p>
@@ -44,23 +41,13 @@
         <button type="button" class="sk-start" lang="en">START</button>
         <p class="sk-caption">ｼｯﾊﾞｺｼ　·　Shibbakoshi</p>
         </div></div>`;
-      const select=root.querySelector('select'), start=root.querySelector('.sk-start');
-      select.onchange=()=>{
-        root.querySelector('.sk-sub').textContent=say(0,select.value);
-        root.querySelector('.sk-pup').setAttribute('aria-label','ｼｯﾊﾞｺｼ · '+say(1,select.value));
-        select.setAttribute('aria-label',say(16,select.value));
-        root.querySelector('output').textContent='';
-      };
-      select.onchange();
-      const cleanup=react(root,[2,7,3],()=>select.value,()=> '');
+      const start=root.querySelector('.sk-start');
+      root.querySelector('.sk-sub').textContent=say(0);
+      root.querySelector('.sk-pup').setAttribute('aria-label','ｼｯﾊﾞｺｼ · '+say(1));
+      const cleanup=react(root,[2,7,3],()=>IJC.i18n.lang,()=> '');
       start.onclick=()=>{
-        const settings=Store.state.settings;
-        if(settings.lang!==select.value) {
-          if(Store.deferWhileOpening(()=>{if(root.isConnected)start.click();}))return;
-          if(!Store.saveChanges({settings:{...settings,lang:select.value}}))return;
-          IJC.applySettings();
-        }
-        Router.go('/');
+        IJC.titleFlow=true;
+        Router.go('/language');
       };
       return ()=>{cleanup();document.body.classList.remove('sk-title-page');};
     }
@@ -91,4 +78,5 @@
     return cleanup;
   };
   IJC.Shiba={home,line};
+  IJC.Shiba.say=say;
 })();

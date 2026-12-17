@@ -97,6 +97,35 @@
             ['🍙','♥','⚽','☀'][i]);
         };
       });
+      const scene = room.querySelector('.sk-scene');
+      let stroke = null, happyTimer = 0;
+      scene.addEventListener('pointerdown', (e) => {
+        if (state.asleep || (e.pointerType === 'mouse' && e.button !== 0)) return;
+        stroke = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false, at: performance.now() };
+        try { scene.setPointerCapture(e.pointerId); } catch {}
+      });
+      scene.addEventListener('pointermove', (e) => {
+        if (!stroke || stroke.id !== e.pointerId) return;
+        if (Math.hypot(e.clientX - stroke.x, e.clientY - stroke.y) > 5 && performance.now() - stroke.at > 180) {
+          stroke.moved = true;
+          scene.classList.add('sk-stroking');
+        }
+      });
+      const finishStroke = (e) => {
+        if (!stroke || stroke.id !== e.pointerId) return;
+        const didPet = stroke.moved && performance.now() - stroke.at > 180;
+        stroke = null;
+        scene.classList.remove('sk-stroking');
+        if (!didPet) return;
+        state = { ...state, mood: Math.min(100, state.mood + 10) };
+        try { localStorage.setItem(key, JSON.stringify(state)); local = true; } catch { local = false; }
+        draw(IJC.Shiba?.say(7) || 'なでてくれてうれしいコシ！', '♥');
+        room.classList.add('sk-petting');
+        clearTimeout(happyTimer);
+        happyTimer = setTimeout(() => room.classList.remove('sk-petting'), 1800);
+      };
+      scene.addEventListener('pointerup', finishStroke);
+      scene.addEventListener('pointercancel', finishStroke);
       draw('今日は何して遊ぶワン？');
     }
   };

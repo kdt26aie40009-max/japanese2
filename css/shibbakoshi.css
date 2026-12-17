@@ -1,5 +1,5 @@
 .sk-room {
-  box-sizing:border-box; width:min(100%,440px); margin:12px auto;
+  box-sizing:border-box; width:min(100%,760px); margin:12px auto;
   padding:clamp(10px,4vw,22px); border:3px solid #77452e; border-radius:36px;
   background:#fff6dc; box-shadow:0 6px #c88d61,inset 0 0 0 5px #ffdda1;
   font:600 16px/1.5 system-ui,sans-serif; color:#533422;
@@ -8,6 +8,10 @@
 .sk-room h2 {font-size:clamp(17px,4vw,21px);margin:0;color:inherit}
 .sk-room small {background:#ffdc99;border-radius:20px;padding:3px 8px;font-size:12px}
 .sk-scene {border-radius:23px;overflow:hidden;border:3px solid #805439}
+.sk-scene {touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.sk-room.sk-petting .sk-scene {animation:sk-happy .38s ease-in-out 3}
+.sk-scene.sk-stroking {cursor:grabbing}
+@keyframes sk-happy {50%{transform:scale(1.012) rotate(-.35deg)}}
 .sk-scene svg {display:block;width:100%;height:auto}
 .sk-room .sk-talk {background:#fff;border-radius:15px;padding:10px 5px;text-align:center;margin:10px 0;color:inherit;font-size:15px}
 .sk-room label {font-size:14px}

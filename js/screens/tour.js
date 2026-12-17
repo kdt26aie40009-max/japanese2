@@ -86,7 +86,18 @@
     'tour.priceTbd': ['料金未定（準備中）', 'Price not set yet (coming soon)', '价格未定（准备中）', '요금 미정(준비 중)', 'Chưa có giá (đang chuẩn bị)', 'मूल्य तय भएको छैन (तयारी हुँदैछ)', 'Harga belum ditentukan (segera hadir)'],
     'tour.priceTbdNote': ['開放の料金がまだ決まっていないため、今は開放できません。', 'The unlock price is not decided yet, so this place cannot be unlocked now.', '解锁价格尚未确定，目前无法解锁。', '여는 요금이 아직 정해지지 않아 지금은 열 수 없습니다.', 'Giá mở khóa chưa được quyết định nên hiện chưa thể mở.', 'खोल्ने मूल्य तय नभएकाले अहिले खोल्न सकिँदैन।', 'Harga untuk membuka belum ditentukan, jadi belum bisa dibuka sekarang.'],
     'tour.free': ['無料で開放', 'Unlock for free', '免费解锁', '무료로 열기', 'Mở miễn phí', 'निःशुल्क खोल्नुहोस्', 'Buka gratis'],
-    'coin.reason.tourism': ['3D 観光ステージの開放', 'Unlocked a 3D tour stage', '解锁 3D 观光关卡', '3D 관광 스테이지 열기', 'Mở màn du lịch 3D', '3D भ्रमण चरण खोलियो', 'Membuka tahap wisata 3D']
+    'coin.reason.tourism': ['3D 観光ステージの開放', 'Unlocked a 3D tour stage', '解锁 3D 观光关卡', '3D 관광 스테이지 열기', 'Mở màn du lịch 3D', '3D भ्रमण चरण खोलियो', 'Membuka tahap wisata 3D'],
+    'tour.talk.person': ['近くの人と話す', 'Talk to a passerby', '和附近的人交谈', '근처 사람과 대화', 'Nói chuyện với người qua đường', 'नजिकको व्यक्तिसँग कुरा गर्नुहोस्', 'Bicara dengan orang sekitar'],
+    'tour.talk.shop': ['お店の人と話す', 'Talk to the shopkeeper', '和店员交谈', '가게 직원과 대화', 'Nói chuyện với người bán hàng', 'पसलका व्यक्तिसँग कुरा गर्नुहोस्', 'Bicara dengan penjaga toko'],
+    'tour.dialogue.title': ['日本語で会話', 'Japanese conversation', '日语会话', '일본어 회화', 'Hội thoại tiếng Nhật', 'जापानी संवाद', 'Percakapan bahasa Jepang'],
+    'tour.dialogue.prompt': ['返事を日本語で選んでみましょう。', 'Choose a reply in Japanese.', '试着用日语选择回答。', '일본어로 대답을 골라 보세요.', 'Hãy chọn câu trả lời bằng tiếng Nhật.', 'जापानीमा जवाफ छान्नुहोस्।', 'Pilih balasan dalam bahasa Jepang.'],
+    'tour.dialogue.good': ['いいですね！自然な返事です。', 'Nice! That is a natural reply.', '很好！这是自然的回答。', '좋아요! 자연스러운 대답이에요.', 'Hay lắm! Câu trả lời tự nhiên.', 'राम्रो! यो स्वाभाविक जवाफ हो।', 'Bagus! Jawaban yang alami.'],
+    'tour.dialogue.try': ['別の返事も考えてみましょう。', 'Try another reply.', '再想想别的回答吧。', '다른 대답도 생각해 보세요.', 'Hãy thử câu trả lời khác.', 'अर्को जवाफ सोच्नुहोस्।', 'Coba jawaban lain.'],
+    'tour.dialogue.close': ['閉じる', 'Close', '关闭', '닫기', 'Đóng', 'बन्द गर्नुहोस्', 'Tutup'],
+    'tour.topic.greeting': ['あいさつ', 'Greetings', '问候', '인사', 'Chào hỏi', 'अभिवादन', 'Salam'],
+    'tour.topic.smalltalk': ['雑談', 'Small talk', '闲聊', '잡담', 'Trò chuyện', 'सामान्य कुराकानी', 'Obrolan ringan'],
+    'tour.topic.directions': ['道案内', 'Directions', '问路', '길 안내', 'Chỉ đường', 'बाटो सोध्ने', 'Petunjuk arah'],
+    'tour.topic.shopping': ['買い物', 'Shopping', '购物', '쇼핑', 'Mua sắm', 'किनमेल', 'Belanja']
   };
   const LANGS = ['ja', 'en', 'zh', 'ko', 'vi', 'ne', 'id'];
   LANGS.forEach((lang, i) => {
@@ -94,6 +105,40 @@
     Object.keys(TEXT).forEach((k) => (table[k] = TEXT[k][i]));
     IJC.i18n.add(lang, table);
   });
+
+  const PRACTICE = [
+    { key: 'greeting', question: 'こんにちは！日本旅行は初めてですか？', answer: 'はい、初めてです。', choices: ['はい、初めてです。', 'この道をまっすぐです。', 'これを一つください。'], correct: 0 },
+    { key: 'smalltalk', question: '今日はいい天気ですね。', answer: 'そうですね。気持ちいいですね。', choices: ['そうですね。気持ちいいですね。', '駅はどこですか？', 'お会計をお願いします。'], correct: 0 },
+    { key: 'directions', question: '駅へはどう行けばいいですか？', answer: 'この道をまっすぐです。', choices: ['この道をまっすぐです。', '今日は初めてです。', 'これをください。'], correct: 0 },
+    { key: 'shopping', question: 'いらっしゃいませ。何をお探しですか？', answer: 'この商品を一つください。', choices: ['この商品を一つください。', 'この道をまっすぐです。', '今日はいい天気ですね。'], correct: 0 }
+  ];
+  function openPractice(kind) {
+    const ui = IJC.ui;
+    const dialog = document.createElement('dialog');
+    dialog.className = 'tour-dialogue';
+    let active = kind === 'shop' ? 3 : 0;
+    function draw() {
+      const topic = PRACTICE[active];
+      dialog.innerHTML = `<h2>${ui.esc(t('tour.dialogue.title'))}</h2>
+        <p class="muted">${ui.esc(t('tour.dialogue.prompt'))}</p>
+        <div class="tour-dialogue-topics">${PRACTICE.map((x, i) => `<button type="button" class="btn btn-small ${i === active ? 'btn-primary' : 'btn-secondary'}" data-topic="${i}">${ui.esc(t('tour.topic.' + x.key))}</button>`).join('')}</div>
+        <p class="tour-dialogue-question"><strong>${ui.esc(kind === 'shop' ? t('tour.talk.shop') : t('tour.talk.person'))}</strong><br>${ui.ruby(topic.question)}</p>
+        <div class="tour-dialogue-answers">${topic.choices.map((choice, i) => `<button type="button" class="btn btn-secondary" data-answer="${i}">${ui.ruby(choice)}</button>`).join('')}</div>
+        <p class="tour-dialogue-feedback" aria-live="polite"></p>
+        <button type="button" class="btn btn-primary" data-close>${ui.esc(t('tour.dialogue.close'))}</button>`;
+      dialog.querySelectorAll('[data-topic]').forEach(b => b.addEventListener('click', () => { active = Number(b.dataset.topic); draw(); }));
+      dialog.querySelectorAll('[data-answer]').forEach(b => b.addEventListener('click', () => {
+        const good = Number(b.dataset.answer) === topic.correct;
+        dialog.querySelector('.tour-dialogue-feedback').innerHTML = `${ui.esc(t(good ? 'tour.dialogue.good' : 'tour.dialogue.try'))}${good ? '' : '<br>' + ui.ruby(topic.answer)}`;
+      }));
+      dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
+    }
+    draw();
+    dialog.addEventListener('close', () => dialog.remove(), { once: true });
+    document.body.append(dialog);
+    dialog.showModal();
+    return dialog;
+  }
 
   // ---------- この画面だけで使う見た目（共有の css/style.css は変更しない） ----------
   const CSS = `
@@ -111,6 +156,15 @@
 .tour-start li{margin:4px 0}
 .tour-hud{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:8px;align-items:flex-start;pointer-events:none}
 .tour-hud>*{pointer-events:auto}
+.tour-dialogue{width:min(94vw,620px);max-height:min(88svh,720px);overflow:auto;border:2px solid #795038;border-radius:22px;background:#fff8e7;color:#403022;padding:18px;box-shadow:0 14px 44px #172a3855}
+.tour-dialogue::backdrop{background:#11263899}
+.tour-dialogue h2{margin:0 0 6px;font-size:1.2rem}
+.tour-dialogue-topics,.tour-dialogue-answers{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tour-dialogue-question{border-radius:16px;background:#fff;padding:12px;line-height:1.8}
+.tour-dialogue-answers{display:grid;grid-template-columns:1fr;}
+.tour-dialogue-feedback{min-height:1.5em;font-weight:700;color:#18735e}
+.tour-npc-talk{position:absolute;left:12px;bottom:18px;z-index:2;max-width:min(44%,280px);white-space:normal;line-height:1.2}
+.tour-npc-talk[hidden]{display:none!important}
 .tour-help{background:rgba(0,0,0,.55);color:#fff;padding:6px 10px;border-radius:8px;font-size:.82rem;line-height:1.4;max-width:70%}
 .tour-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700}
 .tour-near{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.25)}
@@ -417,6 +471,7 @@
       let disposed = false;
       let panel = null;
       let lastFocus = null;
+      let practiceDialog = null;
 
       const cpName = (id) => {
         const cp = spot.checkpoints.find((c) => c.id === id);
@@ -580,6 +635,7 @@
               lowPower: T.lowPower(),
               onArrive: visit,
               onNear: showNear,
+              onNpcNear: showNpc,
               onInteract: (id) => openPanel(id),
               onLost: () => {
                 if (!disposed) start2d('lost');
@@ -602,9 +658,17 @@
               ${view.requestFullscreen ? `<button type="button" class="btn btn-secondary btn-small" data-act="full">⛶ ${ui.esc(t('tour.fullscreen'))}</button>` : ''}
               <button type="button" class="btn btn-secondary btn-small" data-act="exit">✕ ${ui.esc(t('tour.exit3d'))}</button>
             </div>
+            <button type="button" class="btn btn-primary btn-small tour-npc-talk" data-talk-npc hidden></button>
             <button type="button" class="btn btn-primary tour-near" data-near hidden></button>
             <button type="button" class="tour-guide" data-guide></button>`);
           view.appendChild(hud);
+          const npcButton = view.querySelector('[data-talk-npc]');
+          npcButton.addEventListener('click', () => {
+            ctrl?.setPaused(true);
+            practiceDialog = openPractice(npcButton.dataset.kind);
+            practiceDialog.addEventListener('close', () => { practiceDialog = null; ctrl?.setPaused(false); }, { once: true });
+          });
+          showNpc(ctrl?.nearNPC());
           view.querySelector('[data-guide]').addEventListener('click', () => {
             const id = nextPoint();
             if (id && ctrl) ctrl.goTo(id);
@@ -649,6 +713,14 @@
         if (id) b.textContent = '🔍 ' + t('tour.open', { name: ui.plain(cpName(id)) });
       }
 
+      function showNpc(kind) {
+        const button = view.querySelector('[data-talk-npc]');
+        if (!button) return;
+        button.hidden = !kind;
+        button.dataset.kind = kind || '';
+        button.textContent = kind ? '💬 ' + t(kind === 'shop' ? 'tour.talk.shop' : 'tour.talk.person') : '';
+      }
+
       /** 次に行く地点（順番どおりで、まだスタンプのない、3D に目印のある地点） */
       function nextPoint() {
         const cp = spot.checkpoints.find((c) => !T.hasStamp(stageId, c.id) && hasPoint(c.id));
@@ -671,6 +743,8 @@
       function stop3d() {
         clearInterval(guideTimer);
         guideTimer = 0;
+        practiceDialog?.close();
+        practiceDialog = null;
         if (document.fullscreenElement === view) document.exitFullscreen().catch(() => {});
         if (ctrl) ctrl.dispose();
         ctrl = null;

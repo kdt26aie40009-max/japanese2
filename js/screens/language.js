@@ -11,11 +11,12 @@
     render(root) {
       const ui = IJC.ui;
       const st = IJC.Store.state;
-      const first = !st.settings.lang;
-      const current = st.settings.lang;
+      const titleFlow = IJC.titleFlow === true;
+      const first = titleFlow || !st.settings.lang;
+      const current = st.settings.lang || 'ja';
 
       root.innerHTML = `
-        ${first ? '' : ui.head(t('lang.title'), '#/me')}
+        ${first ? '' : ui.head(t('lang.title'), '#/settings')}
         <div class="card lang-intro ${first ? 'first' : ''}">
           ${first ? `<span class="brand-mark big" aria-hidden="true">日</span>
           <h1>It's Japanese culture</h1>` : ''}
@@ -29,15 +30,26 @@
               ${l.code !== 'ja' ? `<span class="lang-sub" lang="ja">${ui.esc(l.ja)}</span>` : ''}
               ${l.code === current ? '<span class="lang-check" aria-hidden="true">✓</span>' : ''}
             </button>`).join('')}
-        </div>`;
+        </div>
+        ${titleFlow ? `<div class="section row"><button type="button" class="btn btn-primary" data-lang-continue>${ui.esc(t('common.start'))}</button></div>` : ''}`;
 
       root.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => {
         st.settings.lang = b.dataset.lang;
         IJC.Store.save();
         IJC.applySettings();
         ui.toast('✓ ' + t('lang.changed'));
-        IJC.Router.go(first ? '/' : '/settings');
+        if (titleFlow) IJC.Router.refresh();
+        else IJC.Router.go(first ? '/' : '/settings');
       }));
+      root.querySelector('[data-lang-continue]')?.addEventListener('click', () => {
+        if (!st.settings.lang) {
+          st.settings.lang = current;
+          IJC.Store.save();
+          IJC.applySettings();
+        }
+        IJC.titleFlow = false;
+        IJC.Router.go('/');
+      });
     }
   };
 })();
