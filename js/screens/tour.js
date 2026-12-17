@@ -1,0 +1,931 @@
+/**
+ * 3D 日本観光の画面。
+ * - #/tour            ステージ一覧（日本の有名な観光地。アニメの聖地は準備中で、まだ実装しない）
+ * - #/tour/:stageId   ステージ：観光地の情報・マナー → 3D で歩く／2D で見る → 立ち寄り地点・ミッション・単語・出典
+ *                      ほかの観光地へ切り替えられる（3D で歩いていたら、切り替えた先でも 3D で始まる）
+ * 観光地は data/tourism.js（Claude 2）の spots から作る。3D の地図は js/features/tourism3d.js の layoutFor()。
+ * ステージは観光地ごとの料金（学習で獲得したコインだけ）で開放する。料金未定の観光地は開放できない。
+ * 料金・開放・スタンプは js/core/tourism-progress.js。
+ * 3D は js/features/tourism3d.js。3D が使えない・読み込めないときは 2D で同じ内容を学べる。
+ * ミッション・スタンプではコイン・称号・学習記録を増やさない（報酬はユーザー判断待ち）。
+ */
+(function () {
+  'use strict';
+
+  const t = (k, v) => IJC.t(k, v);
+  const LOAD_TIMEOUT = 20000; // 3D（three.js）の読み込みを待つ時間（ミリ秒）
+
+  // ---------- 文言（7 言語）。共有の i18n/*.js へ移すまでの間、ここで登録する ----------
+  const TEXT = {
+    'tour.title': ['3D 日本観光', '3D Japan tour', '3D 日本观光', '3D 일본 관광', 'Du lịch Nhật Bản 3D', '3D जापान भ्रमण', 'Wisata Jepang 3D'],
+    'tour.lead': ['日本の観光地を 3D で歩きながら、日本語と文化を学びます。', 'Walk around famous places in Japan in 3D and learn Japanese and culture.', '在3D中漫步日本景点，学习日语和文化。', '일본의 관광지를 3D로 걸으며 일본어와 문화를 배웁니다.', 'Dạo quanh các địa điểm du lịch Nhật Bản bằng 3D và học tiếng Nhật cùng văn hóa.', '3D मा जापानका पर्यटकीय स्थलमा घुम्दै जापानी भाषा र संस्कृति सिक्नुहोस्।', 'Jelajahi tempat wisata Jepang dalam 3D sambil belajar bahasa dan budaya Jepang.'],
+    'tour.cat.famous': ['日本の有名な観光地', 'Famous places in Japan', '日本著名景点', '일본의 유명 관광지', 'Địa điểm nổi tiếng của Nhật Bản', 'जापानका प्रसिद्ध पर्यटकीय स्थल', 'Tempat wisata terkenal di Jepang'],
+    'tour.cat.anime': ['アニメの聖地', 'Anime pilgrimage spots', '动漫圣地', '애니메이션 성지', 'Địa điểm hành hương anime', 'एनिमे तीर्थस्थल', 'Lokasi ziarah anime'],
+    'tour.soon': ['準備中', 'Coming later', '准备中', '준비 중', 'Đang chuẩn bị', 'तयारी हुँदैछ', 'Segera hadir'],
+    'tour.price': ['{n} コインで開放', 'Unlock for {n} coins', '{n} 金币解锁', '{n}코인으로 열기', 'Mở khóa với {n} xu', '{n} सिक्कामा खोल्नुहोस्', 'Buka dengan {n} koin'],
+    'tour.unlocked': ['開放済み', 'Unlocked', '已解锁', '열림', 'Đã mở', 'खोलिएको', 'Terbuka'],
+    'tour.coins': ['学習で集めたコイン：{n} 枚', 'Coins earned by studying: {n}', '学习获得的金币：{n} 枚', '학습으로 모은 코인: {n}개', 'Xu kiếm được khi học: {n}', 'अध्ययनबाट कमाएका सिक्का: {n}', 'Koin dari belajar: {n}'],
+    'tour.need': ['あと {n} コインで開放できます。', '{n} more coins to unlock.', '还差 {n} 金币即可解锁。', '{n}코인 더 모으면 열 수 있습니다.', 'Cần thêm {n} xu để mở khóa.', 'खोल्न अझै {n} सिक्का चाहिन्छ।', 'Butuh {n} koin lagi untuk membuka.'],
+    'tour.unlockAsk': ['{n} コインを使って「{name}」を開放しますか？', 'Use {n} coins to unlock "{name}"?', '使用 {n} 金币解锁“{name}”吗？', '{n}코인을 사용해 "{name}"을(를) 여시겠습니까?', 'Dùng {n} xu để mở "{name}"?', '{n} सिक्का प्रयोग गरेर "{name}" खोल्ने?', 'Gunakan {n} koin untuk membuka "{name}"?'],
+    'tour.unlockNote': ['使うのは学習で集めたコインだけです。一度開放すると、ずっと遊べます。', 'Only coins earned by studying are used. Once unlocked, you can visit any time.', '只使用学习获得的金币。解锁后可以一直游玩。', '학습으로 모은 코인만 사용합니다. 한 번 열면 계속 즐길 수 있습니다.', 'Chỉ dùng xu kiếm được khi học. Sau khi mở, bạn có thể vào bất cứ lúc nào.', 'अध्ययनबाट कमाएका सिक्का मात्र प्रयोग हुन्छ। एकपटक खोलेपछि जहिले पनि घुम्न सकिन्छ।', 'Hanya koin dari belajar yang dipakai. Setelah terbuka, kamu bisa berkunjung kapan saja.'],
+    'tour.after': ['開放したあとの残り：{n} 枚', 'Left after unlocking: {n}', '解锁后剩余：{n} 枚', '연 뒤 남는 코인: {n}개', 'Còn lại sau khi mở: {n}', 'खोलेपछि बाँकी: {n}', 'Sisa setelah membuka: {n}'],
+    'tour.unlockDo': ['開放する', 'Unlock', '解锁', '열기', 'Mở khóa', 'खोल्नुहोस्', 'Buka'],
+    'tour.cancel': ['やめる', 'Cancel', '取消', '취소', 'Hủy', 'रद्द गर्नुहोस्', 'Batal'],
+    'tour.unlockedToast': ['「{name}」を開放しました！', 'Unlocked "{name}"!', '已解锁“{name}”！', '"{name}"을(를) 열었습니다!', 'Đã mở "{name}"!', '"{name}" खोलियो!', '"{name}" terbuka!'],
+    'tour.enter': ['入る', 'Enter', '进入', '들어가기', 'Vào', 'भित्र जानुहोस्', 'Masuk'],
+    'tour.noData': ['観光地の教材データが読み込まれていません。', 'The tourism learning data is not loaded.', '未加载观光教材数据。', '관광지 교재 데이터를 불러오지 못했습니다.', 'Chưa tải dữ liệu học tập về địa điểm.', 'पर्यटन सिकाइ डाटा लोड भएको छैन।', 'Data pembelajaran wisata belum dimuat.'],
+    'tour.locked': ['このステージはまだ開放されていません。', 'This stage is not unlocked yet.', '此关卡尚未解锁。', '이 스테이지는 아직 열리지 않았습니다.', 'Màn này chưa được mở.', 'यो चरण अझै खोलिएको छैन।', 'Tahap ini belum terbuka.'],
+    'tour.manners': ['出発する前に：観光のマナー', 'Before you go: visitor manners', '出发前：观光礼仪', '출발 전에: 관광 매너', 'Trước khi đi: phép lịch sự khi tham quan', 'जानुअघि: घुम्दाको शिष्टाचार', 'Sebelum berangkat: etika berwisata'],
+    'tour.start3d': ['3D で歩く', 'Walk in 3D', '3D 漫步', '3D로 걷기', 'Đi bộ trong 3D', '3D मा हिँड्नुहोस्', 'Jalan dalam 3D'],
+    'tour.start2d': ['2D で見る', 'View in 2D', '2D 浏览', '2D로 보기', 'Xem dạng 2D', '2D मा हेर्नुहोस्', 'Lihat dalam 2D'],
+    'tour.loading': ['3D を読み込んでいます…', 'Loading 3D…', '正在加载 3D…', '3D를 불러오는 중…', 'Đang tải 3D…', '3D लोड हुँदैछ…', 'Memuat 3D…'],
+    'tour.fb.webgl': ['この端末では 3D を表示できないため、2D で表示しています。', '3D is not available on this device, so the 2D view is shown.', '此设备无法显示 3D，因此以 2D 显示。', '이 기기에서는 3D를 표시할 수 없어 2D로 표시합니다.', 'Thiết bị này không hiển thị được 3D nên đang hiển thị dạng 2D.', 'यो उपकरणमा 3D देखाउन नसकिने भएकाले 2D मा देखाइएको छ।', 'Perangkat ini tidak mendukung 3D, jadi ditampilkan dalam 2D.'],
+    'tour.fb.load': ['3D を読み込めなかったため、2D で表示しています。', '3D could not be loaded, so the 2D view is shown.', '无法加载 3D，因此以 2D 显示。', '3D를 불러오지 못해 2D로 표시합니다.', 'Không tải được 3D nên đang hiển thị dạng 2D.', '3D लोड हुन नसकेकाले 2D मा देखाइएको छ।', '3D tidak dapat dimuat, jadi ditampilkan dalam 2D.'],
+    'tour.help.pc': ['移動：W A S D／矢印キー　見回す：ドラッグ　調べる：E', 'Move: W A S D / arrow keys   Look: drag   Examine: E', '移动：W A S D／方向键　环顾：拖动　查看：E', '이동: W A S D/방향키  둘러보기: 드래그  살펴보기: E', 'Di chuyển: W A S D / phím mũi tên  Nhìn: kéo  Xem: E', 'हिँड्न: W A S D / एरो कुञ्जी  हेर्न: तान्नुहोस्  जाँच्न: E', 'Gerak: W A S D / tombol panah  Lihat: seret  Periksa: E'],
+    'tour.help.touch': ['移動：左下のスティック　見回す：画面をドラッグ', 'Move: stick at bottom left   Look: drag the screen', '移动：左下摇杆　环顾：拖动画面', '이동: 왼쪽 아래 스틱  둘러보기: 화면 드래그', 'Di chuyển: cần ở góc dưới trái  Nhìn: kéo màn hình', 'हिँड्न: तल बायाँको स्टिक  हेर्न: स्क्रिन तान्नुहोस्', 'Gerak: stik di kiri bawah  Lihat: seret layar'],
+    'tour.open': ['{name} を調べる', 'Examine {name}', '查看{name}', '{name} 살펴보기', 'Xem {name}', '{name} हेर्नुहोस्', 'Periksa {name}'],
+    'tour.exit3d': ['3D を終わる', 'Exit 3D', '退出 3D', '3D 종료', 'Thoát 3D', '3D बन्द गर्नुहोस्', 'Keluar 3D'],
+    'tour.points': ['立ち寄り地点とスタンプ', 'Stops and stamps', '停留点与印章', '들르는 곳과 스탬프', 'Điểm dừng và con dấu', 'रोकिने ठाउँ र छाप', 'Tempat singgah dan stempel'],
+    'tour.examine': ['調べる', 'Examine', '查看', '살펴보기', 'Xem', 'हेर्नुहोस्', 'Periksa'],
+    'tour.goTo': ['ここへ行く', 'Go here', '前往此处', '여기로 가기', 'Đến đây', 'यहाँ जानुहोस्', 'Pergi ke sini'],
+    'tour.stamps': ['スタンプ {n}/{total}', 'Stamps {n}/{total}', '印章 {n}/{total}', '스탬프 {n}/{total}', 'Con dấu {n}/{total}', 'छाप {n}/{total}', 'Stempel {n}/{total}'],
+    'tour.missions': ['ミッション {n}/{total}', 'Missions {n}/{total}', '任务 {n}/{total}', '미션 {n}/{total}', 'Nhiệm vụ {n}/{total}', 'मिसन {n}/{total}', 'Misi {n}/{total}'],
+    'tour.stampGot': ['スタンプ「{name}」を押しました', 'Got the "{name}" stamp', '盖上了“{name}”印章', '"{name}" 스탬프를 찍었습니다', 'Đã đóng dấu "{name}"', '"{name}" छाप लगाइयो', 'Dapat stempel "{name}"'],
+    'tour.mission': ['ミッション', 'Mission', '任务', '미션', 'Nhiệm vụ', 'मिसन', 'Misi'],
+    'tour.missionDone': ['ミッション達成！', 'Mission complete!', '任务完成！', '미션 달성!', 'Hoàn thành nhiệm vụ!', 'मिसन पूरा!', 'Misi selesai!'],
+    'tour.cleared': ['「{name}」のミッションをすべて達成しました！', 'You completed all missions at "{name}"!', '完成了“{name}”的全部任务！', '"{name}"의 미션을 모두 달성했습니다!', 'Bạn đã hoàn thành mọi nhiệm vụ ở "{name}"!', '"{name}" का सबै मिसन पूरा भए!', 'Semua misi di "{name}" selesai!'],
+    'tour.done': ['達成', 'Done', '已完成', '달성', 'Xong', 'पूरा', 'Selesai'],
+    'tour.visit': ['この場所に行くと達成します。', 'Completed when you visit this place.', '到达此处即完成。', '이 장소에 가면 달성됩니다.', 'Hoàn thành khi bạn đến nơi này.', 'यो ठाउँमा पुगेपछि पूरा हुन्छ।', 'Selesai saat kamu mengunjungi tempat ini.'],
+    'tour.culture': ['文化の解説', 'Culture notes', '文化解说', '문화 해설', 'Giới thiệu văn hóa', 'सांस्कृतिक जानकारी', 'Penjelasan budaya'],
+    'tour.vocab': ['この観光地の単語', 'Words for this place', '这个景点的单词', '이 관광지의 단어', 'Từ vựng về địa điểm này', 'यस ठाउँका शब्दहरू', 'Kosakata tempat ini'],
+    'tour.close': ['閉じる', 'Close', '关闭', '닫기', 'Đóng', 'बन्द गर्नुहोस्', 'Tutup'],
+    'tour.sources': ['出典・確認日', 'Sources and check dates', '出处与确认日期', '출처・확인일', 'Nguồn và ngày kiểm tra', 'स्रोत र जाँच मिति', 'Sumber dan tanggal pemeriksaan'],
+    'tour.checked': ['確認日：{d}', 'Checked: {d}', '确认日期：{d}', '확인일: {d}', 'Ngày kiểm tra: {d}', 'जाँच मिति: {d}', 'Diperiksa: {d}'],
+    'tour.draft': ['この教材はレビュー中です。内容が変わることがあります。', 'This material is under review and may change.', '本教材正在审核中，内容可能会变更。', '이 교재는 검토 중이며 내용이 바뀔 수 있습니다.', 'Tài liệu này đang được xem xét và có thể thay đổi.', 'यो सामग्री समीक्षामा छ र परिवर्तन हुन सक्छ।', 'Materi ini sedang ditinjau dan dapat berubah.'],
+    'tour.noGps': ['現在地は使いません。実際に行かなくても学べます。', 'Your location is not used. You can learn without going there.', '不使用您的位置。无需实地前往也能学习。', '현재 위치는 사용하지 않습니다. 실제로 가지 않아도 배울 수 있습니다.', 'Không dùng vị trí của bạn. Bạn có thể học mà không cần đến đó.', 'तपाईंको स्थान प्रयोग गरिँदैन। त्यहाँ नगई पनि सिक्न सकिन्छ।', 'Lokasimu tidak digunakan. Kamu bisa belajar tanpa pergi ke sana.'],
+    'tour.notice3d': ['3D の建物は学習用の簡単な形で、実際の配置や大きさとはちがいます。', 'Buildings in 3D are simplified for learning and differ from the real layout and size.', '3D 中的建筑是学习用的简化造型，与实际布局和大小不同。', '3D 건물은 학습용으로 단순화한 모양이며 실제 배치나 크기와 다릅니다.', 'Công trình trong 3D được làm đơn giản để học, khác với bố cục và kích thước thật.', '3D का भवनहरू सिकाइका लागि सरल बनाइएका हुन्, वास्तविक बनावट र आकारभन्दा फरक छन्।', 'Bangunan dalam 3D dibuat sederhana untuk belajar dan berbeda dari tata letak serta ukuran aslinya.'],
+    'tour.earn': ['学習してコインを集める', 'Study to earn coins', '学习赚取金币', '학습해서 코인 모으기', 'Học để kiếm xu', 'अध्ययन गरेर सिक्का कमाउनुहोस्', 'Belajar untuk mengumpulkan koin'],
+    'tour.unlockedNote': ['開放済み・何度でも入れます（コインは使いません）', 'Unlocked: enter as often as you like (no coins used)', '已解锁：可随时进入（不消耗金币）', '열림: 몇 번이든 들어갈 수 있습니다(코인을 쓰지 않음)', 'Đã mở: vào bao nhiêu lần cũng được (không tốn xu)', 'खोलिएको: जति पटक पनि जान सकिन्छ (सिक्का लाग्दैन)', 'Terbuka: masuk sesering yang kamu mau (tanpa koin)'],
+    'tour.light': ['軽量表示', 'Light mode', '轻量显示', '가벼운 표시', 'Chế độ nhẹ', 'हल्का मोड', 'Mode ringan'],
+    'tour.lightHint': ['動きが重いときは「軽量表示」にしてください。', 'If it feels slow, turn on Light mode.', '如果运行较慢，请打开“轻量显示”。', '느리면 "가벼운 표시"를 켜세요.', 'Nếu thấy chậm, hãy bật Chế độ nhẹ.', 'ढिलो भएमा हल्का मोड खोल्नुहोस्।', 'Jika terasa lambat, nyalakan Mode ringan.'],
+    'tour.fullscreen': ['全画面', 'Full screen', '全屏', '전체 화면', 'Toàn màn hình', 'पूरा स्क्रिन', 'Layar penuh'],
+    'tour.only2d': ['この観光地は 2D で学べます（3D は準備中）。', 'This place is available in 2D (3D is coming later).', '此景点可用 2D 学习（3D 准备中）。', '이 관광지는 2D로 배울 수 있습니다(3D는 준비 중).', 'Địa điểm này học được ở dạng 2D (3D đang chuẩn bị).', 'यो ठाउँ 2D मा सिक्न सकिन्छ (3D तयारी हुँदैछ)।', 'Tempat ini tersedia dalam 2D (3D segera hadir).'],
+    'tour.info.area': ['場所', 'Area', '地点', '장소', 'Khu vực', 'ठाउँ', 'Lokasi'],
+    'tour.info.level': ['日本語の目安', 'Japanese level', '日语程度', '일본어 수준', 'Trình độ tiếng Nhật', 'जापानी भाषाको स्तर', 'Level bahasa Jepang'],
+    'tour.info.difficulty': ['難しさ', 'Difficulty', '难度', '난이도', 'Độ khó', 'कठिनाइ', 'Tingkat kesulitan'],
+    'tour.info.count': ['地点 {a}・ミッション {b}・単語 {c}', '{a} stops · {b} missions · {c} words', '{a} 个地点・{b} 个任务・{c} 个单词', '장소 {a}・미션 {b}・단어 {c}', '{a} điểm dừng · {b} nhiệm vụ · {c} từ', '{a} ठाउँ · {b} मिसन · {c} शब्द', '{a} tempat · {b} misi · {c} kata'],
+    'tour.map.hand': ['3D：この観光地の地図で歩けます', '3D: walk on a map made for this place', '3D：可在本景点专用地图中漫步', '3D: 이 관광지 전용 지도에서 걸을 수 있습니다', '3D: đi bộ trên bản đồ dành riêng cho nơi này', '3D: यस ठाउँका लागि बनाइएको नक्सामा हिँड्न सकिन्छ', '3D: berjalan di peta khusus tempat ini'],
+    'tour.map.auto': ['3D：仮の配置で歩けます（建物は共通の形）', '3D: temporary layout (shared building shapes)', '3D：临时布局（建筑为通用造型）', '3D: 임시 배치(건물은 공통 모양)', '3D: bố cục tạm thời (công trình dùng hình chung)', '3D: अस्थायी बनावट (भवनको साझा आकार)', '3D: tata letak sementara (bentuk bangunan umum)'],
+    'tour.map.none': ['2D だけ（3D は準備中）', '2D only (3D is coming later)', '仅 2D（3D 准备中）', '2D만(3D는 준비 중)', 'Chỉ 2D (3D đang chuẩn bị)', '2D मात्र (3D तयारी हुँदैछ)', 'Hanya 2D (3D segera hadir)'],
+    'tour.other': ['ほかの観光地', 'Other places', '其他景点', '다른 관광지', 'Địa điểm khác', 'अन्य ठाउँहरू', 'Tempat lain'],
+    'tour.next': ['次：{name}', 'Next: {name}', '下一个：{name}', '다음: {name}', 'Tiếp theo: {name}', 'अर्को: {name}', 'Berikutnya: {name}'],
+    'tour.allVisited': ['すべての地点に行きました', 'You visited every stop', '已到达所有地点', '모든 장소에 갔습니다', 'Bạn đã đến mọi điểm dừng', 'तपाईं सबै ठाउँमा पुग्नुभयो', 'Semua tempat sudah dikunjungi'],
+    'tour.retry': ['もう一度 3D を試す', 'Try 3D again', '再试一次 3D', '3D 다시 시도', 'Thử lại 3D', '3D फेरि प्रयास गर्नुहोस्', 'Coba 3D lagi'],
+    'tour.fb.lost': ['3D の表示が止まったため、2D で表示しています。', '3D stopped working, so the 2D view is shown.', '3D 显示已停止，因此以 2D 显示。', '3D 표시가 멈춰 2D로 표시합니다.', '3D đã ngừng hoạt động nên đang hiển thị dạng 2D.', '3D रोकिएकाले 2D मा देखाइएको छ।', '3D berhenti bekerja, jadi ditampilkan dalam 2D.'],
+    'tour.loadingTip': ['読み込みの間に、マナーを確認しましょう。', 'While it loads, check the manners.', '加载期间，请确认礼仪。', '불러오는 동안 매너를 확인하세요.', 'Trong lúc tải, hãy xem phép lịch sự.', 'लोड हुँदा शिष्टाचार हेर्नुहोस्।', 'Sambil memuat, periksa etikanya.'],
+    'tour.priceTbd': ['料金未定（準備中）', 'Price not set yet (coming soon)', '价格未定（准备中）', '요금 미정(준비 중)', 'Chưa có giá (đang chuẩn bị)', 'मूल्य तय भएको छैन (तयारी हुँदैछ)', 'Harga belum ditentukan (segera hadir)'],
+    'tour.priceTbdNote': ['開放の料金がまだ決まっていないため、今は開放できません。', 'The unlock price is not decided yet, so this place cannot be unlocked now.', '解锁价格尚未确定，目前无法解锁。', '여는 요금이 아직 정해지지 않아 지금은 열 수 없습니다.', 'Giá mở khóa chưa được quyết định nên hiện chưa thể mở.', 'खोल्ने मूल्य तय नभएकाले अहिले खोल्न सकिँदैन।', 'Harga untuk membuka belum ditentukan, jadi belum bisa dibuka sekarang.'],
+    'tour.free': ['無料で開放', 'Unlock for free', '免费解锁', '무료로 열기', 'Mở miễn phí', 'निःशुल्क खोल्नुहोस्', 'Buka gratis'],
+    'coin.reason.tourism': ['3D 観光ステージの開放', 'Unlocked a 3D tour stage', '解锁 3D 观光关卡', '3D 관광 스테이지 열기', 'Mở màn du lịch 3D', '3D भ्रमण चरण खोलियो', 'Membuka tahap wisata 3D']
+  };
+  const LANGS = ['ja', 'en', 'zh', 'ko', 'vi', 'ne', 'id'];
+  LANGS.forEach((lang, i) => {
+    const table = {};
+    Object.keys(TEXT).forEach((k) => (table[k] = TEXT[k][i]));
+    IJC.i18n.add(lang, table);
+  });
+
+  // ---------- この画面だけで使う見た目（共有の css/style.css は変更しない） ----------
+  const CSS = `
+.tour-view{position:relative;border-radius:var(--radius);overflow:hidden;background:linear-gradient(#cfe3f2,#e8efe0);border:1px solid var(--line)}
+.tour-view{scroll-margin-top:76px}
+.tour-view.is-3d{height:min(68vh,560px)}
+@media (max-width:720px){.tour-view.is-3d{height:calc(100vh - 170px);height:calc(100svh - var(--header-h,52px) - var(--nav-h,64px) - env(safe-area-inset-bottom,0px) - 48px);min-height:320px}}
+.tour-view:fullscreen{height:100%!important;border-radius:0;border:0}
+.tour-hud .btn[aria-pressed="true"]{background:var(--primary);color:#fff}
+.tour-near[hidden],.tour-view [hidden]{display:none!important}
+.tour-canvas{display:block;width:100%;height:100%;outline:none;touch-action:none;cursor:grab}
+.tour-canvas:active{cursor:grabbing}
+.tour-start{padding:20px}
+.tour-start ol{margin:8px 0 16px;padding-left:1.4em}
+.tour-start li{margin:4px 0}
+.tour-hud{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:8px;align-items:flex-start;pointer-events:none}
+.tour-hud>*{pointer-events:auto}
+.tour-help{background:rgba(0,0,0,.55);color:#fff;padding:6px 10px;border-radius:8px;font-size:.82rem;line-height:1.4;max-width:70%}
+.tour-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700}
+.tour-near{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.tour-stick{position:absolute;left:18px;bottom:18px;width:112px;height:112px;border-radius:50%;background:rgba(255,255,255,.3);border:2px solid rgba(255,255,255,.8);touch-action:none;display:none}
+.tour-stick-knob{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.tour-hud .btn{flex:none;white-space:nowrap;min-height:40px}
+@media (max-width:720px){.tour-hud{flex-wrap:wrap;justify-content:flex-end}.tour-help{flex-basis:100%;max-width:none}.tour-hud .spacer{display:none}}
+@media (min-width:721px){.tour-view:fullscreen .tour-panel{left:50%}}
+@media (pointer:coarse){.tour-stick{display:block}.tour-near{bottom:146px}}
+.tour-route{display:grid;gap:10px}
+.tour-point{display:flex;gap:12px;align-items:center}
+.tour-point .grow{flex:1;min-width:0}
+.tour-point .grow p{margin:2px 0 0}
+.tour-stamp{flex:none;width:52px;height:52px;border-radius:50%;border:2px dashed var(--line);display:flex;align-items:center;justify-content:center;font-size:1.25rem;font-weight:800;color:var(--muted);background:var(--surface)}
+.tour-stamp.is-on{border:3px double #c8342a;color:#c8342a;transform:rotate(-8deg);background:#fff7f4}
+.tour-actions{display:flex;gap:8px;flex-wrap:wrap}
+.tour-chip{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--surface-2);font-size:.82rem;font-weight:700}
+.tour-chip.ok{background:var(--ok-soft);color:var(--ok)}
+.tour-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.38);z-index:60}
+.tour-panel{position:fixed;left:0;right:0;bottom:0;max-height:86vh;overflow:auto;background:var(--surface);color:var(--ink);border-radius:18px 18px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px));z-index:61;box-shadow:0 -8px 30px rgba(0,0,0,.2)}
+@media (min-width:721px){.tour-panel{left:50%;right:auto;bottom:auto;top:50%;transform:translate(-50%,-50%);width:min(580px,92vw);border-radius:18px}}
+.tour-panel h2{margin:0 0 6px}
+.tour-panel .tour-mission{border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px;margin-top:12px}
+.tour-vocab{display:grid;gap:8px}
+.tour-vocab .row{gap:8px;flex-wrap:wrap}
+.tour-sources li{margin:4px 0;word-break:break-word}
+`;
+
+  /**
+   * 観光地の情報・切り替え・目的地の案内（css/style.css にまだない部分）。統合後に Claude 1 が css/style.css へ移す。
+   * 共有の CSS より後に入るので、同じ強さのセレクタはこちらが勝つ。
+   */
+  const CSS_EXTRA = `
+    .screen-tour .card.tour-unlock-target { outline: 3px solid currentColor; outline-offset: 3px; }
+.tour-info{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 16px;margin-bottom:12px}
+.tour-info dt{font-size:.78rem;color:var(--muted);margin:0}
+.tour-info dd{margin:2px 0 0;font-weight:700}
+.tour-switch{display:flex;gap:8px;flex-wrap:wrap}
+.tour-switch a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;font-weight:700;font-size:.9rem}
+.tour-switch a.is-locked{opacity:.7}
+.tour-guide{position:absolute;right:10px;bottom:18px;max-width:calc(100% - 150px);min-height:40px;display:flex;align-items:center;gap:8px;padding:6px 12px;border:0;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font:inherit;font-size:.86rem;font-weight:700;line-height:1.3;text-align:left;white-space:nowrap;cursor:pointer}
+.tour-guide>span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.tour-guide-dist{flex:none;font-variant-numeric:tabular-nums}
+.tour-guide[disabled]{cursor:default}
+.tour-guide-arrow{flex:none;display:inline-block;width:22px;height:22px;line-height:22px;text-align:center;border-radius:50%;background:#f2b134;color:#2b2b2b;font-size:.8rem}
+.tour-view .tour-near{bottom:72px}
+@media (pointer:coarse){.tour-view .tour-near{bottom:146px}}
+.tour-view.is-touch .tour-stick{display:block}
+.tour-view.is-touch .tour-near{bottom:146px}
+.tour-loading{flex-direction:column;gap:10px;padding:16px;text-align:center;overflow:auto}
+.tour-loading ol{margin:0;padding-left:1.4em;text-align:left;font-weight:400;max-width:560px}
+.tour-cards-actions{display:flex;gap:8px;flex-wrap:wrap}
+.tour-cards-actions>*{flex:1 1 140px}
+`;
+
+  /** 共有の css/style.css に .tour-* が入ったら（Claude 1 のトークン --header-h があれば）基本の CSS は入れない */
+  function injectCss() {
+    if (!document.getElementById('tour-style-extra')) {
+      const x = document.createElement('style');
+      x.id = 'tour-style-extra';
+      x.textContent = CSS_EXTRA;
+      document.head.appendChild(x);
+    }
+    if (document.getElementById('tour-style')) return;
+    if (getComputedStyle(document.documentElement).getPropertyValue('--header-h').trim()) return;
+    const s = document.createElement('style');
+    s.id = 'tour-style';
+    s.textContent = CSS;
+    // 基本の CSS は追加分より前に置く（追加分が後から上書きできるように）
+    document.head.insertBefore(s, document.getElementById('tour-style-extra'));
+  }
+
+  /** 開放の料金の表示：未定・無料・{n} コイン */
+  function priceLabel(st) {
+    if (st.price === null) return t('tour.priceTbd');
+    if (st.price === 0) return t('tour.free');
+    return t('tour.price', { n: st.price.toLocaleString() });
+  }
+
+  /** 一覧・切り替えから「3D で歩く」を選んだステージ（その画面を開いたら、すぐ 3D を始める） */
+  let want3d = null;
+  let freeTarget = null;
+
+  /** 3D の地図（専用・仮・なし）。教材の地点 ID から決める */
+  function layoutOf(spot) {
+    if (!IJC.Tourism3D || !spot) return null;
+    return IJC.Tourism3D.layoutFor(spot.id, spot.checkpoints.map((c) => c.id));
+  }
+
+  /** 観光地の情報（場所・日本語の目安・難しさ・数・3D の種類） */
+  function infoHtml(spot) {
+    const ui = IJC.ui;
+    const layout = layoutOf(spot);
+    const d = Math.max(0, Math.min(3, Number(spot.difficulty) || 0));
+    const stars = d ? '★'.repeat(d) + '☆'.repeat(3 - d) : '';
+    const map = layout ? (layout.auto ? 'tour.map.auto' : 'tour.map.hand') : 'tour.map.none';
+    return `<dl class="tour-info" data-info>
+      ${spot.area ? `<div><dt>${ui.esc(t('tour.info.area'))}</dt><dd>${jaText(spot.area)}</dd></div>` : ''}
+      ${spot.jlpt ? `<div><dt>${ui.esc(t('tour.info.level'))}</dt><dd>JLPT ${ui.esc(spot.jlpt)}</dd></div>` : ''}
+      ${stars ? `<div><dt>${ui.esc(t('tour.info.difficulty'))}</dt><dd aria-label="${d}/3">${stars}</dd></div>` : ''}
+      <div><dt>3D</dt><dd data-map="${layout ? (layout.auto ? 'auto' : 'hand') : 'none'}">${ui.esc(t(map))}</dd></div>
+      <div style="grid-column:1/-1"><dd class="small">${ui.esc(t('tour.info.count', { a: spot.checkpoints.length, b: (spot.missions || []).length, c: (spot.vocab || []).length }))}</dd></div>
+    </dl>`;
+  }
+
+  /** 日本語の文（ふりがな付き）＋意味 */
+  function jaText(field) {
+    const ui = IJC.ui;
+    if (field == null) return '';
+    if (typeof field === 'string') return ui.ruby(field);
+    const m = ui.meaning(field);
+    // 訳は日本語の下の行に出す（設定で訳を消せるよう class="meaning" を付ける）
+    return `${ui.ruby(field.ja || '')}${m ? `<span class="meaning en" style="display:block">${ui.esc(m)}</span>` : ''}`;
+  }
+
+  /** 地点のスタンプ（名前の最初の文字を丸で囲む。オリジナルの簡単な意匠） */
+  function stampHtml(name, on) {
+    const ch = IJC.ui.plain(name).charAt(0);
+    return `<span class="tour-stamp${on ? ' is-on' : ''}" aria-hidden="true">${IJC.ui.esc(on ? ch : '・')}</span>`;
+  }
+
+  // ---------- ステージ一覧 ----------
+  IJC.screens.tour = {
+    nav: 'culture',
+    title: () => t('tour.title'),
+
+    render(root) {
+      injectCss();
+      const ui = IJC.ui;
+      const T = IJC.Tourism;
+      let asking = null; // 開放の確認を出しているステージ
+
+      function card(st) {
+        const spot = T.spot(st.id);
+        const name = spot ? spot.title : st.id;
+        const unlocked = T.isUnlocked(st.id);
+        const head = `
+          <div class="row" style="gap:12px;align-items:flex-start">
+            <span class="tile-icon" aria-hidden="true">${ui.esc(spot ? spot.icon : '⛩️')}</span>
+            <span style="flex:1;min-width:0">
+              <strong>${ui.ruby(name)}</strong>
+              ${spot ? `<span class="small en" style="display:block">${ui.esc(ui.meaning(spot.subtitle))}</span>
+                <span class="small muted" style="display:block">${ui.ruby(spot.area.ja || '')}</span>` : ''}
+            </span>
+            <span class="tour-chip${unlocked ? ' ok' : ''}">${ui.esc(unlocked ? t('tour.unlocked') : priceLabel(st))}</span>
+          </div>`;
+        if (!spot) return `<div class="card">${head}<p class="muted small">${ui.esc(t('tour.noData'))}</p></div>`;
+        if (unlocked) {
+          const p = T.progress(st.id);
+          return `<div class="card stack">${head}
+            ${spot.summary ? `<p style="margin:0">${jaText(spot.summary)}</p>` : ''}
+            <div class="row" style="gap:8px;flex-wrap:wrap">
+              <span class="tour-chip">${ui.esc(t('tour.stamps', { n: p.stamps, total: p.stampTotal }))}</span>
+              <span class="tour-chip${p.done ? ' ok' : ''}">${ui.esc(t('tour.missions', { n: p.missions, total: p.missionTotal }))}</span>
+            </div>
+            <p class="small muted" style="margin:0" data-unlocked-note>✓ ${ui.esc(t('tour.unlockedNote'))}</p>
+            <div class="tour-cards-actions">
+              ${layoutOf(spot) ? `<a class="btn btn-primary" href="#/tour/${encodeURIComponent(st.id)}" data-go3d="${ui.esc(st.id)}">🧭 ${ui.esc(t('tour.start3d'))}</a>` : ''}
+              <a class="btn ${layoutOf(spot) ? 'btn-secondary' : 'btn-primary'}" href="#/tour/${encodeURIComponent(st.id)}" data-enter="${ui.esc(st.id)}">${ui.esc(t('tour.enter'))} →</a>
+            </div>
+          </div>`;
+        }
+        if (st.price === null) {
+          // 料金未定：開放できない（勝手な金額で開放しない）
+          return `<div class="card stack" data-price-tbd="${ui.esc(st.id)}">${head}
+            ${spot.summary ? `<p style="margin:0">${jaText(spot.summary)}</p>` : ''}
+            <p class="small muted" style="margin:0">${ui.esc(t('tour.priceTbdNote'))}</p>
+            <button type="button" class="btn btn-secondary btn-block" data-unlock="${ui.esc(st.id)}" disabled>🔒 ${ui.esc(t('tour.priceTbd'))}</button>
+          </div>`;
+        }
+        const short = T.shortfall(st.id);
+        const have = IJC.Coins.earned();
+        const ask = asking === st.id && !short
+          ? `<div class="notice notice-info stack" style="display:block" data-ask>
+              <p style="margin:0"><strong>${ui.esc(t('tour.unlockAsk', { n: st.price.toLocaleString(), name: ui.plain(name) }))}</strong></p>
+              <p class="small" style="margin:6px 0 0">${ui.esc(t('tour.after', { n: (have - st.price).toLocaleString() }))}</p>
+              <p class="small muted" style="margin:6px 0 0">${ui.esc(t('tour.unlockNote'))}</p>
+              <div class="tour-actions" style="margin-top:10px">
+                <button type="button" class="btn btn-primary" data-confirm="${ui.esc(st.id)}">${ui.esc(t('tour.unlockDo'))}</button>
+                <button type="button" class="btn btn-secondary" data-cancel>${ui.esc(t('tour.cancel'))}</button>
+              </div>
+            </div>`
+          : '';
+        return `<div class="card stack">${head}
+          ${spot.summary ? `<p style="margin:0">${jaText(spot.summary)}</p>` : ''}
+          ${short ? `<div class="row" style="gap:8px;flex-wrap:wrap">
+              <p class="small muted" style="margin:0;flex:1">${ui.esc(t('tour.need', { n: short.toLocaleString() }))}</p>
+              <a class="btn btn-secondary btn-small" href="#/learn" data-earn>📘 ${ui.esc(t('tour.earn'))}</a>
+            </div>` : ''}
+          ${ask || `<button type="button" class="btn btn-primary btn-block" data-unlock="${ui.esc(st.id)}" ${short ? 'disabled' : ''}>🔓 ${ui.esc(priceLabel(st))}</button>`}
+        </div>`;
+      }
+
+      function draw() {
+        root.innerHTML = `
+          ${ui.head(t('tour.title'), '#/explore')}
+          <p class="muted">${ui.esc(t('tour.lead'))}</p>
+          <p class="small"><strong>🪙 ${ui.esc(t('tour.coins', { n: IJC.Coins.earned().toLocaleString() }))}</strong></p>
+          <div class="section">
+            <h2>${ui.esc(t('tour.cat.famous'))}</h2>
+            <div class="stack">${T.stages('famous').length ? T.stages('famous').map(card).join('') : `<div class="card muted" data-nodata>${ui.esc(t('tour.noData'))}</div>`}</div>
+          </div>
+          <div class="section">
+            <h2>${ui.esc(t('tour.cat.anime'))}</h2>
+            <div class="card muted" style="opacity:.7">${ui.esc(t('tour.soon'))}</div>
+          </div>`;
+        root.querySelectorAll('[data-unlock]').forEach((b) => b.addEventListener('click', () => {
+          const st = T.stage(b.dataset.unlock);
+          if (st && st.price === 0) {
+            // 無料：コインを使わないので確認なしで開放する
+            b.disabled = true;
+            const result = T.unlock(st.id);
+            if (result.ok) ui.toast('🔓 ' + t('tour.unlockedToast', { name: ui.plain(T.spot(st.id).title) }), 3000);
+            draw();
+            return;
+          }
+          asking = b.dataset.unlock;
+          draw();
+          const yes = root.querySelector('[data-confirm]');
+          if (yes) yes.focus();
+        }));
+        root.querySelectorAll('[data-go3d]').forEach((a) => a.addEventListener('click', () => {
+          want3d = a.dataset.go3d;
+        }));
+        root.querySelectorAll('[data-cancel]').forEach((b) => b.addEventListener('click', () => {
+          asking = null;
+          draw();
+        }));
+        root.querySelectorAll('[data-confirm]').forEach((b) => b.addEventListener('click', () => {
+          b.disabled = true; // 二重に押しても 1 回だけ
+          const id = b.dataset.confirm;
+          const r = T.unlock(id);
+          asking = null;
+          if (r.ok) {
+            const spot = T.spot(id);
+            ui.toast('🔓 ' + t('tour.unlockedToast', { name: ui.plain(spot ? spot.title : id) }), 3000);
+          }
+          draw();
+        }));
+      }
+
+      draw();
+      // Router が先頭に戻してから、今回の無料リンクの対象だけを案内する。
+      const target = freeTarget;
+      freeTarget = null;
+      if (target && T.stage(target)?.price === 0) {
+        const button = Array.from(root.querySelectorAll('[data-unlock]'))
+          .find(b => b.dataset.unlock === target && !b.disabled);
+        if (button) {
+          button.closest('.card').classList.add('tour-unlock-target');
+          requestAnimationFrame(() => {
+            if (!button.isConnected) return;
+            button.focus({ preventScroll: true });
+            button.scrollIntoView({ block: 'center' });
+          });
+        }
+      }
+    }
+  };
+
+  // ---------- ステージ ----------
+  IJC.screens.tourStage = {
+    nav: 'culture',
+    title: (p) => {
+      const spot = IJC.Tourism.spot(p.stageId);
+      return spot ? spot.title : t('tour.title');
+    },
+
+    render(root, params) {
+      injectCss();
+      const ui = IJC.ui;
+      const T = IJC.Tourism;
+      const stageId = params.stageId;
+      const auto3d = want3d === stageId; // 一覧・切り替えから「3D で歩く」で来たか
+      want3d = null;
+      const stage = T.stage(stageId);
+      const spot = T.spot(stageId);
+      if (!stage || !spot) {
+        root.innerHTML = `${ui.head(t('tour.title'), '#/tour')}<div class="card empty">${ui.esc(t(stage ? 'tour.noData' : 'common.notFound'))}</div>`;
+        return;
+      }
+      if (!T.isUnlocked(stageId)) {
+        root.innerHTML = `${ui.head(spot.title, '#/tour')}<div class="card empty">${ui.esc(t('tour.locked'))}
+          ${stage.price === null ? `<p class="small">${ui.esc(t('tour.priceTbdNote'))}</p>` : ''}
+          <p><a class="btn btn-primary" href="#/tour">🔓 ${ui.esc(priceLabel(stage))}</a></p></div>`;
+        if (stage.price === 0) {
+          let requested = false;
+          root.querySelector('.empty a.btn-primary').addEventListener('click', e => {
+            requested = !e.defaultPrevented && !e.ctrlKey && !e.shiftKey && !e.metaKey && !e.altKey;
+          });
+          return () => {
+            if (requested && location.hash === '#/tour') freeTarget = stageId;
+          };
+        }
+        return;
+      }
+
+      const coarse = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+      let mode = 'start';      // 'start' | 'loading' | '3d' | '2d'
+      let fallback = '';       // 2D になった理由
+      let ctrl = null;         // 3D の操作
+      let near = null;
+      let disposed = false;
+      let panel = null;
+      let lastFocus = null;
+
+      const cpName = (id) => {
+        const cp = spot.checkpoints.find((c) => c.id === id);
+        return cp ? cp.name : id;
+      };
+
+      // ---- 進み具合 ----
+      function visit(id) {
+        // スタンプだけ保存できたときは、再訪で未保存の訪問ミッションを再試行する。
+        if (!T.hasStamp(stageId, id)) {
+          if (!T.stamp(stageId, id)) return false;
+          ui.toast('🏮 ' + t('tour.stampGot', { name: ui.plain(cpName(id)) }), 2600);
+          if (ctrl) ctrl.setStamped(id);
+        }
+        const visits = T.missionsAt(stageId, id).filter((m) => m.type === 'visit');
+        visits.forEach((m) => complete(m.id));
+        drawProgress();
+        return visits.every((m) => T.isMissionDone(stageId, m.id));
+      }
+
+      function complete(missionId) {
+        if (!T.completeMission(stageId, missionId)) return;
+        ui.toast('🎉 ' + t('tour.missionDone'), 2600);
+        if (T.progress(stageId).done) ui.toast((spot.icon || '🎉') + ' ' + t('tour.cleared', { name: ui.plain(spot.title) }), 4000);
+        drawProgress();
+      }
+
+      // ---- 画面の骨組み ----
+      root.innerHTML = `
+        ${ui.head(spot.title, '#/tour')}
+        ${spot.summary ? `<p>${jaText(spot.summary)}</p>` : ''}
+        ${infoHtml(spot)}
+        <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:12px" data-progress></div>
+        <p class="small muted" style="margin:0 0 12px">✓ ${ui.esc(t('tour.unlockedNote'))}</p>
+        <div class="tour-view" data-view></div>
+        <p class="small muted" style="margin:8px 0 0">${ui.esc(t('tour.noGps'))}</p>
+        ${spot.status === 'draft' ? `<div class="notice notice-info section"><span aria-hidden="true">📝</span><span>${ui.esc(t('tour.draft'))}</span></div>` : ''}
+        <div class="section">
+          <h2>${ui.esc(t('tour.points'))}</h2>
+          <div class="tour-route" data-route></div>
+        </div>
+        <div class="section" data-culture></div>
+        <div class="section" data-vocab></div>
+        <div class="section" data-sources></div>
+        <div class="section" data-switch></div>`;
+      const view = root.querySelector('[data-view]');
+      // 3D の地図（専用・仮）がある観光地か（ない観光地は 2D だけで学ぶ）
+      const layout = layoutOf(spot);
+      const has3d = !!layout;
+      const hasPoint = (id) => !!(layout && layout.points[id]);
+      let guideTimer = 0;
+
+      function drawProgress() {
+        if (disposed) return;
+        const p = T.progress(stageId);
+        root.querySelector('[data-progress]').innerHTML = `
+          <span class="tour-chip">${ui.esc(t('tour.stamps', { n: p.stamps, total: p.stampTotal }))}</span>
+          <span class="tour-chip${p.done ? ' ok' : ''}">${ui.esc(t('tour.missions', { n: p.missions, total: p.missionTotal }))}</span>`;
+        drawRoute();
+      }
+
+      function drawRoute() {
+        const box = root.querySelector('[data-route]');
+        box.innerHTML = spot.checkpoints.map((cp, i) => {
+          const on = T.hasStamp(stageId, cp.id);
+          const ms = T.missionsAt(stageId, cp.id);
+          const done = ms.filter((m) => T.isMissionDone(stageId, m.id)).length;
+          return `<div class="card tour-point" data-cp="${ui.esc(cp.id)}">
+            ${stampHtml(cp.name, on)}
+            <div class="grow">
+              <strong>${i + 1}. ${ui.ruby(cp.name)}</strong>
+              ${ms.length ? ` <span class="tour-chip${done === ms.length ? ' ok' : ''}">${ui.esc(t('tour.mission'))} ${done}/${ms.length}</span>` : ''}
+              <p class="small">${jaText(cp.note)}</p>
+            </div>
+            <div class="tour-actions">
+              <button type="button" class="btn btn-secondary btn-small" data-examine="${ui.esc(cp.id)}">${ui.esc(t('tour.examine'))}</button>
+              ${mode === '3d' && hasPoint(cp.id) ? `<button type="button" class="btn btn-secondary btn-small" data-goto="${ui.esc(cp.id)}">${ui.esc(t('tour.goTo'))}</button>` : ''}
+            </div>
+          </div>`;
+        }).join('');
+        box.querySelectorAll('[data-examine]').forEach((b) => b.addEventListener('click', () => {
+          const id = b.dataset.examine;
+          // 3D で歩いていないときは、調べた地点を「訪れた」ことにする（2D でも全部学べるように）
+          if (mode !== '3d' || !hasPoint(id)) visit(id);
+          openPanel(id, b);
+        }));
+        box.querySelectorAll('[data-goto]').forEach((b) => b.addEventListener('click', () => {
+          if (!ctrl) return;
+          ctrl.goTo(b.dataset.goto);
+          view.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }));
+      }
+
+      // ---- 3D／2D の表示 ----
+      function drawStart() {
+        view.classList.remove('is-3d');
+        view.innerHTML = `
+          <div class="tour-start">
+            <h2>🙏 ${ui.esc(t('tour.manners'))}</h2>
+            <ol>${(spot.manners || []).map((m) => `<li>${jaText(m.text)}</li>`).join('')}</ol>
+            ${fallback ? `<div class="notice notice-info"><span aria-hidden="true">ℹ️</span><span>${ui.esc(t('tour.fb.' + fallback))}</span></div>` : ''}
+            ${has3d ? '' : `<p class="small">${ui.esc(t('tour.only2d'))}</p>`}
+            <div class="tour-actions" style="margin-top:12px">
+              ${fallback || !has3d ? '' : `<button type="button" class="btn btn-primary" data-act="3d">🧭 ${ui.esc(t('tour.start3d'))}</button>`}
+              <button type="button" class="btn ${fallback || !has3d ? 'btn-primary' : 'btn-secondary'}" data-act="2d">🗺️ ${ui.esc(t('tour.start2d'))}</button>
+              ${has3d && (fallback === 'load' || fallback === 'lost') ? `<button type="button" class="btn btn-secondary" data-act="retry">🔄 ${ui.esc(t('tour.retry'))}</button>` : ''}
+            </div>
+            ${has3d ? `<p class="small muted" style="margin:12px 0 0">${ui.esc(t('tour.notice3d'))}</p>` : ''}
+          </div>`;
+        const b3 = view.querySelector('[data-act="3d"]');
+        if (b3) b3.addEventListener('click', start3d);
+        const br = view.querySelector('[data-act="retry"]');
+        if (br) br.addEventListener('click', () => {
+          fallback = '';
+          start3d();
+        });
+        view.querySelector('[data-act="2d"]').addEventListener('click', () => start2d(''));
+      }
+
+      function start2d(reason) {
+        stop3d();
+        mode = '2d';
+        fallback = reason || fallback;
+        drawStart();
+        drawRoute();
+        root.querySelector('[data-route]').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function start3d() {
+        if (!has3d) return start2d('');
+        const ok = IJC.Tourism3D.check();
+        if (!ok.ok) {
+          fallback = ok.reason === 'off' ? '' : 'webgl';
+          start2d(fallback);
+          return;
+        }
+        mode = 'loading';
+        view.classList.add('is-3d');
+        view.innerHTML = `<div class="tour-loading">
+            <strong role="status">${ui.esc(t('tour.loading'))}</strong>
+            ${(spot.manners || []).length ? `<span class="small">${ui.esc(t('tour.loadingTip'))}</span>
+              <ol class="small">${spot.manners.map((m) => `<li>${ui.ruby(m.text.ja || '')}</li>`).join('')}</ol>` : ''}
+            <button type="button" class="btn btn-secondary btn-small" data-act="2d">🗺️ ${ui.esc(t('tour.start2d'))}</button>
+          </div>`;
+        view.querySelector('[data-act="2d"]').addEventListener('click', () => start2d(''));
+        // 通信が遅い・止まったときは 2D にする（あとで「もう一度 3D を試す」でやり直せる）
+        const timer = setTimeout(() => {
+          if (!disposed && mode === 'loading') start2d('load');
+        }, LOAD_TIMEOUT);
+        IJC.Tourism3D.load().then(() => {
+          clearTimeout(timer);
+          if (disposed || mode !== 'loading') return;
+          view.innerHTML = '';
+          try {
+            ctrl = IJC.Tourism3D.create(view, {
+              stageId,
+              layout,
+              ariaLabel: ui.plain(spot.title) + ' 3D',
+              checkpoints: spot.checkpoints.map((cp) => ({ id: cp.id, label: ui.plain(cp.name), stamped: T.hasStamp(stageId, cp.id) })),
+              lowPower: T.lowPower(),
+              onArrive: visit,
+              onNear: showNear,
+              onInteract: (id) => openPanel(id),
+              onLost: () => {
+                if (!disposed) start2d('lost');
+              }
+            });
+          } catch (e) {
+            console.warn('[tour] 3D failed', e);
+            ctrl = null;
+            start2d('webgl');
+            return;
+          }
+          mode = '3d';
+          // タッチの端末：スティックを出し、「調べる」をスティックの上に置く（(pointer: coarse) と同じ配置）
+          view.classList.toggle('is-touch', coarse);
+          const hud = ui.html(`
+            <div class="tour-hud">
+              <div class="tour-help">${ui.esc(t(coarse ? 'tour.help.touch' : 'tour.help.pc'))}</div>
+              <span class="spacer"></span>
+              <button type="button" class="btn btn-secondary btn-small" data-act="light" aria-pressed="${T.lowPower()}" title="${ui.esc(t('tour.lightHint'))}">🪶 ${ui.esc(t('tour.light'))}</button>
+              ${view.requestFullscreen ? `<button type="button" class="btn btn-secondary btn-small" data-act="full">⛶ ${ui.esc(t('tour.fullscreen'))}</button>` : ''}
+              <button type="button" class="btn btn-secondary btn-small" data-act="exit">✕ ${ui.esc(t('tour.exit3d'))}</button>
+            </div>
+            <button type="button" class="btn btn-primary tour-near" data-near hidden></button>
+            <button type="button" class="tour-guide" data-guide></button>`);
+          view.appendChild(hud);
+          view.querySelector('[data-guide]').addEventListener('click', () => {
+            const id = nextPoint();
+            if (id && ctrl) ctrl.goTo(id);
+          });
+          updateGuide();
+          guideTimer = setInterval(updateGuide, 250);
+          view.querySelector('[data-act="exit"]').addEventListener('click', () => {
+            stop3d();
+            mode = 'start';
+            drawStart();
+            drawRoute();
+          });
+          view.querySelector('[data-near]').addEventListener('click', () => near && openPanel(near));
+          view.querySelector('[data-act="light"]').addEventListener('click', (e) => {
+            const v = !T.lowPower();
+            T.setLowPower(v);
+            if (ctrl) ctrl.setLowPower(v);
+            e.currentTarget.setAttribute('aria-pressed', String(v));
+          });
+          const full = view.querySelector('[data-act="full"]');
+          if (full) full.addEventListener('click', () => {
+            if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+            else view.requestFullscreen().catch(() => {});
+          });
+          drawRoute();
+          // ヘッダーとスマートフォンの下のナビに隠れないよう、3D の枠を画面に合わせる
+          view.scrollIntoView({ block: 'start' });
+          const cv = view.querySelector('.tour-canvas');
+          if (cv) cv.focus({ preventScroll: true });
+        }).catch((e) => {
+          clearTimeout(timer);
+          console.warn('[tour] 3D load failed', e);
+          if (!disposed && mode === 'loading') start2d('load');
+        });
+      }
+
+      function showNear(id) {
+        near = id;
+        const b = view.querySelector('[data-near]');
+        if (!b) return;
+        b.hidden = !id;
+        if (id) b.textContent = '🔍 ' + t('tour.open', { name: ui.plain(cpName(id)) });
+      }
+
+      /** 次に行く地点（順番どおりで、まだスタンプのない、3D に目印のある地点） */
+      function nextPoint() {
+        const cp = spot.checkpoints.find((c) => !T.hasStamp(stageId, c.id) && hasPoint(c.id));
+        return cp ? cp.id : null;
+      }
+
+      /** 目的地の案内（向きの矢印と距離）。3D の間だけ 0.25 秒ごとに書き直す */
+      function updateGuide() {
+        const b = view.querySelector('[data-guide]');
+        if (!b || !ctrl) return;
+        const id = nextPoint();
+        const g = id && ctrl.guide(id);
+        b.disabled = !g;
+        b.dataset.target = id || '';
+        b.innerHTML = g
+          ? `<span class="tour-guide-arrow" aria-hidden="true" style="transform:rotate(${Math.round((g.turn * 180) / Math.PI)}deg)">▲</span><span class="tour-guide-dist">${Math.round(g.dist)} m</span><span>${ui.esc(t('tour.next', { name: ui.plain(cpName(id)) }))}</span>`
+          : `<span class="tour-guide-arrow" aria-hidden="true">✓</span><span>${ui.esc(t('tour.allVisited'))}</span>`;
+      }
+
+      function stop3d() {
+        clearInterval(guideTimer);
+        guideTimer = 0;
+        if (document.fullscreenElement === view) document.exitFullscreen().catch(() => {});
+        if (ctrl) ctrl.dispose();
+        ctrl = null;
+        near = null;
+        view.classList.remove('is-3d', 'is-touch');
+      }
+
+      // ---- 地点のパネル（解説・ミッション） ----
+      function closePanel() {
+        if (!panel) return;
+        panel.forEach((el) => el.remove());
+        panel = null;
+        document.removeEventListener('keydown', onPanelKey, true);
+        if (ctrl) ctrl.setPaused(false);
+        if (lastFocus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
+        else {
+          const cv = view.querySelector('.tour-canvas');
+          if (cv) cv.focus({ preventScroll: true });
+        }
+      }
+
+      function onPanelKey(e) {
+        if (!panel) return;
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closePanel();
+          return;
+        }
+        // Tab キーのフォーカスをパネルの中だけで回す
+        if (e.key === 'Tab') {
+          const items = Array.from(panel[1].querySelectorAll('button:not([disabled]), a[href], summary, [tabindex="0"]'));
+          if (!items.length) return;
+          const first = items[0];
+          const last = items[items.length - 1];
+          const inside = panel[1].contains(document.activeElement);
+          if (e.shiftKey && (document.activeElement === first || !inside)) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && (document.activeElement === last || !inside)) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      }
+
+      function openPanel(id, from) {
+        const cp = spot.checkpoints.find((c) => c.id === id);
+        if (!cp || disposed) return;
+        closePanel();
+        lastFocus = from || document.activeElement;
+        if (ctrl) ctrl.setPaused(true);
+        const back = document.createElement('div');
+        back.className = 'tour-backdrop';
+        back.addEventListener('click', closePanel);
+        const box = document.createElement('div');
+        box.className = 'tour-panel';
+        box.setAttribute('role', 'dialog');
+        box.setAttribute('aria-modal', 'true');
+        box.setAttribute('aria-label', ui.plain(cp.name));
+        // 全画面の 3D の中でもパネルが見えるよう、全画面の要素の中に出す
+        (document.fullscreenElement || document.body).append(back, box);
+        panel = [back, box];
+        document.addEventListener('keydown', onPanelKey, true);
+        drawPanel(cp, box);
+      }
+
+      function drawPanel(cp, box) {
+        const on = T.hasStamp(stageId, cp.id);
+        const ms = T.missionsAt(stageId, cp.id);
+        box.innerHTML = `
+          <div class="row" style="gap:12px;align-items:center">
+            ${stampHtml(cp.name, on)}
+            <h2 style="flex:1">${ui.ruby(cp.name)}</h2>
+            <button type="button" class="icon-btn" data-close aria-label="${ui.esc(t('tour.close'))}">✕</button>
+          </div>
+          <p>${jaText(cp.note)} ${ui.speakBtn(ui.kana(cp.note.ja || ''))}</p>
+          ${ms.map((m) => `
+            <div class="tour-mission" data-mission="${ui.esc(m.id)}">
+              <div class="row" style="gap:8px">
+                <strong>🎯 ${ui.esc(t('tour.mission'))} ${m.order}：${ui.ruby(m.title)}</strong>
+                ${T.isMissionDone(stageId, m.id) ? `<span class="tour-chip ok">✓ ${ui.esc(t('tour.done'))}</span>` : ''}
+              </div>
+              <p class="small" style="margin:6px 0">${jaText(m.goal)}</p>
+              <div data-body>${m.type === 'visit'
+                ? `<p class="small muted">${ui.esc(t('tour.visit'))}</p>`
+                : `<button type="button" class="btn btn-primary btn-small" data-run="${ui.esc(m.id)}">${ui.esc(t('common.start'))}</button>`}</div>
+            </div>`).join('')}
+          <div style="margin-top:16px"><button type="button" class="btn btn-secondary btn-block" data-close>${ui.esc(t('tour.close'))}</button></div>`;
+        box.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', closePanel));
+        box.querySelectorAll('[data-run]').forEach((b) => b.addEventListener('click', () => {
+          const m = ms.find((x) => x.id === b.dataset.run);
+          runMission(m, box.querySelector(`[data-mission="${m.id}"] [data-body]`), () => drawPanel(cp, box));
+        }));
+        const first = box.querySelector('[data-run], [data-close]');
+        if (first) first.focus({ preventScroll: true });
+      }
+
+      /** ミッションを実行する（会話・クイズ・解説） */
+      function runMission(m, body, redraw) {
+        const finish = () => {
+          complete(m.id);
+          redraw();
+        };
+        if (m.type === 'conversation') {
+          const conv = (spot.conversations || []).find((c) => c.id === m.ref);
+          if (conv) return runConversation(conv, body, finish);
+        } else if (m.type === 'quiz') {
+          const q = (spot.quiz || []).find((x) => x.id === m.ref);
+          if (q) return runQuiz(q, body, finish);
+        } else if (m.type === 'culture') {
+          const c = (spot.culture || []).find((x) => x.id === m.ref);
+          if (c) return runCulture(c, body, finish);
+        }
+        body.innerHTML = `<p class="small muted">${ui.esc(t('common.notFound'))}</p>`;
+        return null;
+      }
+
+      function runConversation(conv, body, done) {
+        let i = 0;
+        function step() {
+          const s = conv.steps[i];
+          const opts = ui.shuffle(s.choices);
+          body.innerHTML = `
+            <div class="small muted">${ui.esc(t('quiz.count', { n: i + 1, total: conv.steps.length }))}</div>
+            ${s.situation ? `<p class="situation">📍 ${ui.ruby(s.situation)}</p>` : ''}
+            ${s.line ? `<div class="bubble"><span class="bubble-who">${ui.ruby(s.speaker || conv.partner)}</span><span class="text">${ui.ruby(s.line)}${ui.meaning(s) ? `<span class="en" style="display:block">${ui.esc(ui.meaning(s))}</span>` : ''}</span>${ui.speakBtn(ui.kana(s.line))}</div>` : ''}
+            <p class="quiz-q">${ui.esc(t('talk.yourReply'))}</p>
+            <div class="choices">${opts.map((c, k) => `<button type="button" class="choice" data-k="${k}">${ui.ruby(c.text)}<span class="mark" aria-hidden="true"></span></button>`).join('')}</div>
+            <div class="feedback" aria-live="polite"></div>`;
+          body.querySelectorAll('.choice').forEach((b) => b.addEventListener('click', () => {
+            const c = opts[Number(b.dataset.k)];
+            const fb = body.querySelector('.feedback');
+            if (c.ok) {
+              body.querySelectorAll('.choice').forEach((x) => (x.disabled = true));
+              b.classList.add('is-correct');
+              b.querySelector('.mark').textContent = '✓';
+              IJC.services.speech.speak(ui.kana(c.text));
+              const last = i === conv.steps.length - 1;
+              fb.innerHTML = `<div class="fb fb-ok"><strong>✓ ${ui.esc(t('talk.good'))}</strong>${c.hint ? `<p>${ui.ruby(c.hint)}</p>` : ''}</div>
+                <button type="button" class="btn btn-primary btn-block" data-next>${ui.esc(last ? t('tour.done') : t('quiz.next'))} →</button>`;
+              const nx = fb.querySelector('[data-next]');
+              nx.addEventListener('click', () => {
+                i++;
+                if (i < conv.steps.length) step();
+                else done();
+              });
+              nx.focus({ preventScroll: true });
+            } else {
+              b.disabled = true;
+              b.classList.add('is-wrong');
+              b.querySelector('.mark').textContent = '✗';
+              fb.innerHTML = `<div class="fb fb-ng"><strong>✗ ${ui.esc(t('talk.tryAgain'))}</strong>${c.hint ? `<p>${ui.ruby(c.hint)}</p>` : ''}</div>`;
+            }
+          }));
+        }
+        step();
+      }
+
+      function runQuiz(q, body, done) {
+        const order = ui.shuffle(q.choices.map((_, k) => k));
+        body.innerHTML = `
+          <p class="quiz-q">${ui.ruby(q.q)}</p>
+          <div class="choices">${order.map(k => `<button type="button" class="choice" data-k="${k}">${ui.ruby(q.choices[k])}<span class="mark" aria-hidden="true"></span></button>`).join('')}</div>
+          <div class="feedback" aria-live="polite"></div>`;
+        body.querySelectorAll('.choice').forEach((b) => b.addEventListener('click', () => {
+          const k = Number(b.dataset.k);
+          const fb = body.querySelector('.feedback');
+          if (k === q.answer) {
+            body.querySelectorAll('.choice').forEach((x) => (x.disabled = true));
+            b.classList.add('is-correct');
+            b.querySelector('.mark').textContent = '✓';
+            fb.innerHTML = `<div class="fb fb-ok"><strong>✓ ${ui.esc(t('quiz.correct'))}</strong><p>${jaText(q.explain)}</p></div>
+              <button type="button" class="btn btn-primary btn-block" data-next>${ui.esc(t('tour.done'))} →</button>`;
+            const nx = fb.querySelector('[data-next]');
+            nx.addEventListener('click', done);
+            nx.focus({ preventScroll: true });
+          } else {
+            b.disabled = true;
+            b.classList.add('is-wrong');
+            b.querySelector('.mark').textContent = '✗';
+            fb.innerHTML = `<div class="fb fb-ng"><strong>✗ ${ui.esc(t('quiz.wrong'))}</strong><p>${ui.esc(t('talk.tryAgain'))}</p></div>`;
+          }
+        }));
+      }
+
+      function runCulture(c, body, done) {
+        body.innerHTML = `
+          <h3 style="margin:8px 0 4px">${ui.ruby(c.title)}</h3>
+          <p>${jaText(c.text)} ${ui.speakBtn(ui.kana(c.text.ja || ''))}</p>
+          <button type="button" class="btn btn-primary btn-block" data-next>✓ ${ui.esc(t('culture.read'))}</button>`;
+        const nx = body.querySelector('[data-next]');
+        nx.addEventListener('click', done);
+        nx.focus({ preventScroll: true });
+      }
+
+      // ---- 文化の解説・単語・出典 ----
+      function drawExtras() {
+        const srcById = new Map((IJC.data.tourism.sources || []).map((s) => [s.id, s]));
+        root.querySelector('[data-culture]').innerHTML = `
+          <h2>${ui.esc(t('tour.culture'))}</h2>
+          <div class="stack">${(spot.culture || []).map((c) => `
+            <details class="card"><summary><strong>${ui.ruby(c.title)}</strong></summary>
+              <p>${jaText(c.text)} ${ui.speakBtn(ui.kana(c.text.ja || ''))}</p>
+            </details>`).join('')}</div>`;
+        root.querySelector('[data-vocab]').innerHTML = `
+          <h2>${ui.esc(t('tour.vocab'))}</h2>
+          <div class="tour-vocab">${(spot.vocab || []).map((v) => `
+            <div class="card row">
+              <span style="flex:1;min-width:0"><strong>${ui.ruby(v.jp)}</strong>
+                ${v.jlpt && v.jlpt !== '-' ? `<span class="tour-chip">${ui.esc(v.jlpt)}</span>` : ''}
+                ${ui.meaningHtml(v.meaning, 'span')}</span>
+              ${ui.speakBtn(ui.kana(v.jp))}
+              ${ui.addWordBtn(ui.plain(v.jp), ui.kana(v.jp), ui.meaning(v.meaning))}
+            </div>`).join('')}</div>`;
+        const used = new Set();
+        [spot.checkpoints, spot.culture, spot.manners].forEach((list) => (list || []).forEach((x) => (x.sources || []).forEach((s) => used.add(s))));
+        const srcs = Array.from(used).map((id) => srcById.get(id)).filter(Boolean);
+        root.querySelector('[data-sources]').innerHTML = srcs.length ? `
+          <h2>${ui.esc(t('tour.sources'))}</h2>
+          <ul class="small tour-sources">${srcs.map((s) => `
+            <li>${/^https:\/\//.test(s.url) ? `<a href="${ui.esc(s.url)}" target="_blank" rel="noopener noreferrer">${ui.esc(s.title)}</a>` : ui.esc(s.title)}
+              （${ui.esc(t('tour.checked', { d: s.checkedAt }))}）${s.note && /要再確認/.test(s.note) ? ' ⚠️' : ''}</li>`).join('')}</ul>` : '';
+      }
+
+      // ---- ほかの観光地への切り替え ----
+      function drawSwitch() {
+        const others = T.stages().filter((st) => st.id !== stageId);
+        const box = root.querySelector('[data-switch]');
+        if (!others.length) {
+          box.remove();
+          return;
+        }
+        box.innerHTML = `<h2>${ui.esc(t('tour.other'))}</h2>
+          <nav class="tour-switch" aria-label="${ui.esc(t('tour.other'))}">${others.map((st) => {
+            const sp = T.spot(st.id);
+            const open = T.isUnlocked(st.id);
+            return `<a href="#/tour/${encodeURIComponent(st.id)}" data-switch-to="${ui.esc(st.id)}" class="${open ? '' : 'is-locked'}">
+              <span aria-hidden="true">${ui.esc(sp.icon || '📍')}</span>${ui.ruby(sp.title)}${open ? '' : ` <span aria-hidden="true">🔒</span><span class="sr-only">（${ui.esc(priceLabel(st))}）</span>`}</a>`;
+          }).join('')}</nav>`;
+        box.querySelectorAll('[data-switch-to]').forEach((a) => a.addEventListener('click', () => {
+          // 3D で歩いていたら、切り替えた先でも 3D で始める
+          want3d = (mode === '3d' || mode === 'loading') ? a.dataset.switchTo : null;
+        }));
+      }
+
+      drawStart();
+      drawProgress();
+      drawExtras();
+      drawSwitch();
+      if (auto3d && has3d) start3d();
+
+      // 画面を離れるとき：3D・パネル・イベントを片付ける
+      return () => {
+        disposed = true;
+        closePanel();
+        stop3d();
+      };
+    }
+  };
+})();

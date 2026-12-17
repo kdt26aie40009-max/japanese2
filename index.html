@@ -9,13 +9,14 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
+<link rel='stylesheet' href='css/play.css'>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="#/" aria-label="ホーム">
+      <a class="brand" href="#/play" aria-label="試遊メニュー">
         <span class="brand-mark" aria-hidden="true">日</span>
-        <span>It's Japanese culture</span>
+        <span>試遊メニュー</span>
       </a>
       <nav class="nav" id="nav" aria-label="メインメニュー"></nav>
     </div>
@@ -52,14 +53,16 @@
   <script src="data/kana.js"></script>
   <script src="data/culture.js"></script>
   <script src="data/conversations.js"></script>
+  <script src="data/topics.js"></script>
+  <script src="data/tourism.js"></script>
   <script src="data/easy-dictionary.js"></script>
   <script src="data/badges.js"></script>
   <script src="data/features.js"></script>
   <script src="data/shop.js"></script>
   <script src="data/challenges.js"></script>
-  <script src="data/jlpt.js"></script>
 
   <!-- 3. コア -->
+  <script>window.IJC_STORAGE_KEY='ijc-cod2-play-v1';</script>
   <script src="js/core/store.js"></script>
   <script src="js/core/ui.js"></script>
   <script src="js/core/content.js"></script>
@@ -69,6 +72,7 @@
   <script src="js/core/plans.js"></script>
   <script src="js/core/shop.js"></script>
   <script src="js/core/router.js"></script>
+  <script src="js/core/tourism-progress.js"></script>
 
   <!-- 4. サービス（将来 AI・サーバーに差し替える部分） -->
   <script src="js/services/speech.js"></script>
@@ -79,6 +83,7 @@
 
   <!-- 5. 機能部品 -->
   <script src="js/features/quiz-engine.js"></script>
+  <script src="js/features/tourism3d.js"></script>
 
   <!-- 6. 画面 -->
   <script src="js/screens/language.js"></script>
@@ -92,16 +97,21 @@
   <script src="js/screens/review.js"></script>
   <script src="js/screens/words.js"></script>
   <script src="js/screens/talk.js"></script>
+  <script src="js/screens/topics.js"></script>
   <script src="js/screens/easy.js"></script>
   <script src="js/screens/culture.js"></script>
+  <script src="js/screens/explore.js"></script>
+  <script src="js/screens/tourism.js"></script>
+  <script src="js/screens/tour.js"></script>
+  <script src="js/screens/mypage.js"></script>
   <script src="js/screens/calendar.js"></script>
   <script src="js/screens/goals.js"></script>
   <script src="js/screens/plans.js"></script>
   <script src="js/screens/shop.js"></script>
-  <script src="js/screens/jlpt.js"></script>
   <script src="js/screens/settings.js"></script>
 
   <!-- 7. 起動 -->
+  <script src='js/play.js'></script>
   <script src="js/app.js"></script>
 </body>
 </html>

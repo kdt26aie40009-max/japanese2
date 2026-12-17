@@ -1,0 +1,133 @@
+/**
+ * オフライン用の Service Worker（http/https で開いたときだけ動く）。
+ * ファイルを追加・変更したら CACHE の番号を上げ、FILES にも追加すること。
+ */
+// 同じオリジンで動く他のアプリや、別の設置場所のキャッシュは保持する。
+const PREFIX = 'ijc-cod2-play:' + self.registration.scope + ':v';
+const CACHE = PREFIX + '13';
+const FILES = [
+  './',
+  './index.html',
+  './css/play.css',
+  './js/play.js',
+  './manifest.webmanifest',
+  './icons/icon.svg',
+  './css/style.css',
+  './js/core/registry.js',
+  './js/core/i18n.js',
+  './data/languages.js',
+  './i18n/ja.js',
+  './i18n/en.js',
+  './i18n/zh.js',
+  './i18n/ko.js',
+  './i18n/vi.js',
+  './i18n/ne.js',
+  './i18n/id.js',
+  './data/levels/level1.js',
+  './data/levels/level2.js',
+  './data/levels/level3.js',
+  './data/levels/level4.js',
+  './data/levels/level5.js',
+  './data/levels/level6.js',
+  './data/levels/level7.js',
+  './data/levels/level8.js',
+  './data/levels/level9.js',
+  './data/levels/level10.js',
+  './data/kana.js',
+  './data/culture.js',
+  './data/conversations.js',
+  './data/topics.js',
+  './data/tourism.js',
+  './data/easy-dictionary.js',
+  './data/badges.js',
+  './data/features.js',
+  './data/shop.js',
+  './data/challenges.js',
+  './js/core/store.js',
+  './js/core/ui.js',
+  './js/core/content.js',
+  './js/core/badges.js',
+  './js/core/coins.js',
+  './js/core/progress.js',
+  './js/core/plans.js',
+  './js/core/shop.js',
+  './js/core/router.js',
+  './js/core/tourism-progress.js',
+  './js/services/speech.js',
+  './js/services/ai.js',
+  './js/services/easy-japanese.js',
+  './js/services/conversation.js',
+  './js/services/reminder.js',
+  './js/features/quiz-engine.js',
+  './js/features/tourism3d.js',
+  './js/screens/language.js',
+  './js/screens/profile.js',
+  './js/screens/home.js',
+  './js/screens/learn.js',
+  './js/screens/levels.js',
+  './js/screens/stage.js',
+  './js/screens/quiz.js',
+  './js/screens/result.js',
+  './js/screens/review.js',
+  './js/screens/words.js',
+  './js/screens/talk.js',
+  './js/screens/topics.js',
+  './js/screens/easy.js',
+  './js/screens/culture.js',
+  './js/screens/explore.js',
+  './js/screens/tourism.js',
+  './js/screens/tour.js',
+  './js/screens/mypage.js',
+  './js/screens/calendar.js',
+  './js/screens/goals.js',
+  './js/screens/plans.js',
+  './js/screens/shop.js',
+  './js/screens/settings.js',
+  './js/app.js'
+];
+
+self.addEventListener('install', (e) => {
+  // Keep local controls out of the offline document.
+  const assets = FILES.map(file => file === './' || file === './index.html'
+    ? new Request(file, {headers: {'X-IJC-Precache':'1'}}) : file);
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(assets)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', (e) => {
+  e.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith(PREFIX) && /^\d+$/.test(k.slice(PREFIX.length)) && k !== CACHE).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
+// Three.js は初回の 3D 起動で取得し、次回以降オフラインでも使えるようにする。
+const ASSETS = new Set([...FILES, './vendor/three/three.classic.js']
+  .map((path) => new URL(path, self.registration.scope).href));
+
+// ネットワークを優先し、失敗時はこの版のキャッシュを使う。
+self.addEventListener('fetch', (e) => {
+  const request = e.request;
+  if (request.method !== 'GET' || !ASSETS.has(request.url.split('#')[0])) return;
+  // この時点でキャッシュを開き、更新後に旧版のキャッシュ名を作り直さない。
+  const currentCache = caches.open(CACHE);
+  e.respondWith((async () => {
+    const cache = await currentCache;
+    try {
+      const response = await fetch(request);
+      if (response.ok && !response.redirected && !response.headers.has('X-IJC-Local')) {
+        // キャッシュへの書き込み失敗でオンライン応答を失わない。
+        await cache.put(request, response.clone()).catch(() => {});
+      }
+      return response;
+    } catch (error) {
+      const cached = await cache.match(request);
+      if (cached) return cached;
+      if (request.mode === 'navigate') {
+        const index = await cache.match('./index.html');
+        if (index) return index;
+      }
+      throw error;
+    }
+  })());
+});

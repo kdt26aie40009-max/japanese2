@@ -1,0 +1,43 @@
+/** 言語選択画面（はじめて使うとき・設定から） */
+(function () {
+  'use strict';
+
+  const t = (k, v) => IJC.t(k, v);
+
+  IJC.screens.language = {
+    nav: 'settings',
+    title: () => t('lang.title'),
+
+    render(root) {
+      const ui = IJC.ui;
+      const st = IJC.Store.state;
+      const first = !st.settings.lang;
+      const current = st.settings.lang;
+
+      root.innerHTML = `
+        ${first ? '' : ui.head(t('lang.title'), '#/settings')}
+        <div class="card lang-intro ${first ? 'first' : ''}">
+          ${first ? `<span class="brand-mark big" aria-hidden="true">日</span>
+          <h1>It's Japanese culture</h1>` : ''}
+          <p class="lang-ask">🌏 Choose your language<br><span lang="ja">表示する言語を選んでください</span></p>
+          <p class="small muted">${ui.esc(t('lang.note'))}</p>
+        </div>
+        <div class="lang-grid section" role="list">
+          ${IJC.data.languages.map((l) => `
+            <button type="button" class="lang-btn" role="listitem" data-lang="${l.code}" lang="${l.html}" aria-pressed="${l.code === current}">
+              <span class="lang-name">${ui.esc(l.name)}</span>
+              ${l.code !== 'ja' ? `<span class="lang-sub" lang="ja">${ui.esc(l.ja)}</span>` : ''}
+              ${l.code === current ? '<span class="lang-check" aria-hidden="true">✓</span>' : ''}
+            </button>`).join('')}
+        </div>`;
+
+      root.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => {
+        st.settings.lang = b.dataset.lang;
+        IJC.Store.save();
+        IJC.applySettings();
+        ui.toast('✓ ' + t('lang.changed'));
+        IJC.Router.go(first ? '/' : '/settings');
+      }));
+    }
+  };
+})();
