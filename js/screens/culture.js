@@ -42,6 +42,9 @@
             ${data.categories.map((c) => `<button type="button" class="tab" data-f="${c.id}" aria-pressed="${filter === c.id}">${c.icon} ${ui.esc(catName(c))}</button>`).join('')}
             <button type="button" class="tab" data-f="fav" aria-pressed="${filter === 'fav'}">★ ${ui.esc(t('common.favorite'))}</button>
           </div>
+          ${IJC.netCultureEnabled && IJC.netCultureEnabled() ? `
+          <a class="card nc-entry" href="#/net-culture"><span class="nc-cat-icon" aria-hidden="true">🌐</span>
+            <span class="nc-cat-text">${ui.esc(t('netCulture.title'))}<span class="small muted">${ui.esc(t('netCulture.entry'))}</span></span></a>` : ''}
           ${items.length ? `<div class="grid">${items.map((x) => {
             const cat = data.categories.find((c) => c.id === x.category);
             return `

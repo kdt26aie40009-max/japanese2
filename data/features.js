@@ -10,6 +10,7 @@ IJC.registerData('features', [
   { id: 'words', enabled: true },
   { id: 'easy-dictionary', enabled: true },
   { id: 'culture', enabled: true },
+  { id: 'net-culture', enabled: true },
   { id: 'tourism', enabled: true },
   { id: 'town-3d', enabled: true },
   { id: 'record', enabled: true },

@@ -1,0 +1,51 @@
+﻿/* =========================================================
+   11. 番外編「日本のネット文化」（C1-UX-014）
+   ========================================================= */
+.nc-cats { display: grid; gap: var(--space-2); grid-template-columns: repeat(auto-fill, minmax(min(10rem, 100%), 1fr)); }
+.nc-cat, .nc-entry { display: flex; align-items: center; gap: var(--space-3); text-align: left; color: var(--ink); text-decoration: none; }
+.nc-cat {
+  min-width: 0; min-height: 64px; padding: var(--space-2) var(--space-3); font: inherit; font-weight: 700; cursor: pointer;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm);
+}
+.nc-entry { margin-bottom: var(--space-4); font-weight: 700; }
+.nc-cat:hover, .nc-entry:hover, .nc-card:hover { border-color: var(--muted); }
+.nc-cat-icon { flex: none; width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; font-size: 22px; background: var(--art, var(--primary-soft)); }
+.nc-cat-text { min-width: 0; line-height: 1.5; overflow-wrap: anywhere; }
+.nc-cat-text > .small { display: block; font-weight: 400; }
+.nc-group > h2 { scroll-margin-top: calc(var(--header-h) + env(safe-area-inset-top) + var(--space-3)); line-height: 1.6; }
+.nc-group > h2:focus:not(:focus-visible) { outline: none; }
+.nc-list { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); }
+.nc-list > .card { margin-top: 0; }
+.nc-card { display: flex; flex-direction: column; gap: 4px; min-width: 0; min-height: 64px; color: var(--ink); text-decoration: none; overflow-wrap: anywhere; scroll-margin-block: calc(var(--header-h) + var(--space-4)) calc(var(--nav-h) + var(--space-4)); }
+.nc-card-title { font-size: 1.1rem; font-weight: 700; line-height: 1.7; }
+.screen-netCulture .chip, .screen-netCultureDetail .chip { white-space: normal; max-width: 100%; }
+.chip-draft { color: #7a5200; border-color: var(--warn); background: var(--warn-soft); }
+.nc-meta { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-3); }
+.screen-netCultureDetail .card { overflow-wrap: anywhere; }
+.screen-netCultureDetail .screen-head h1 { min-width: 0; overflow-wrap: anywhere; line-height: 1.6; }
+.nc-text, .nc-ex { line-height: 2; }
+.nc-ex { display: block; font-weight: 700; }
+.nc-examples li { flex-wrap: nowrap; }
+.nc-examples .grow { min-width: 0; }
+.nc-examples .meaning { display: block; }
+.nc-reading .icon-btn { margin-left: var(--space-2); }
+.nc-note { border-left: 6px solid var(--warn); background: var(--warn-soft); }
+.nc-sources { list-style: none; padding: 0; margin: 0; }
+.nc-sources li + li { border-top: 1px dashed var(--line); }
+.nc-sources a { display: flex; align-items: center; min-height: 44px; }
+.nc-sources li { padding: 4px 0; }
+.nc-host { display: block; }
+.nc-foot .btn { flex: 1 1 auto; max-width: 100%; height: auto; padding-block: 8px; white-space: normal; }
+
+/* Keep numbers, kana and ruby in one inline formatting context. */
+.nc-card .nc-period {
+  display: block;
+  flex: 0 0 auto;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: normal;
+  line-break: strict;
+  line-height: 1.85;
+  border-radius: 12px;
+}
+.nc-period ruby { white-space: nowrap; }

@@ -24,7 +24,7 @@
     return !!(f && f.enabled);
   }
 
-  // 未審査の教材は配布対象から除外する。登録データに不備があれば入口も閉じる。
+  // 記事の形式、各言語の訳、出典を検証する。
   IJC.netCultureEnabled = function () {
     const articles = IJC.data.netCulture;
     const flag = IJC.data.features?.find(f => f.id === 'net-culture');
@@ -42,11 +42,13 @@
           !Number.isInteger(a.period?.from) || (a.period.to !== null &&
           (!Number.isInteger(a.period.to) || a.period.to < a.period.from))) return false;
       ids.add(a.id);
-      if (!text(a.reviewedOn) || !/^\d{4}-\d{2}-\d{2}$/.test(a.reviewedOn)) return false;
-      const date = new Date(a.reviewedOn + 'T00:00:00Z');
-      return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === a.reviewedOn &&
-        ['source', 'text', 'translation'].every(key => a.review?.[key] === true) &&
-        Array.isArray(a.sources) && a.sources.length > 0 &&
+      // 確認中の記事も掲載し、確認記録がある場合は日付を検証する。
+      if (a.reviewedOn != null) {
+        if (!text(a.reviewedOn) || !/^\d{4}-\d{2}-\d{2}$/.test(a.reviewedOn)) return false;
+        const date = new Date(a.reviewedOn + 'T00:00:00Z');
+        if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== a.reviewedOn) return false;
+      }
+      return Array.isArray(a.sources) && a.sources.length > 0 &&
         a.sources.every(s => text(s?.title) && text(s.url) && /^https:\/\/[^\s]+$/.test(s.url));
     });
   };

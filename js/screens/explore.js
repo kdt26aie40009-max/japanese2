@@ -78,6 +78,8 @@
       },
       preview: () => ((IJC.data.culture && IJC.data.culture.categories) || []).map((c) => c.icon).join(' ')
     },
+    { feature: 'net-culture', href: '#/net-culture', icon: '🌐',
+      label: 'netCulture.title', sub: () => t('netCulture.entry') },
     // 観光ガイド（js/screens/tourism.js）。data/tourism.js の観光地の数を出す
     {
       feature: 'tourism', href: '#/guide', icon: '🗺️',
@@ -91,6 +93,7 @@
   ];
 
   function featureState(id) {
+    if (id === 'net-culture' && !IJC.netCultureEnabled?.()) return 'off';
     const f = (IJC.data.features || []).find((x) => x.id === id);
     return f ? (f.enabled ? 'on' : 'soon') : 'none';
   }
@@ -111,7 +114,7 @@
           <a class="card tile hub-tile" href="${a.href}">
             <span class="tile-icon" aria-hidden="true">${a.icon}</span>
             <span class="grow">
-              <strong>${ui.esc(t('feature.' + a.feature))}</strong>
+              <strong>${ui.esc(t(a.label || 'feature.' + a.feature))}</strong>
               ${a.sub ? `<span class="small block">${ui.esc(a.sub())}</span>` : ''}
               ${a.preview ? `<span class="hub-preview" aria-hidden="true">${ui.esc(a.preview())}</span>` : ''}
             </span>
