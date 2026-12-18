@@ -18,6 +18,14 @@ No sign-up. Your progress is stored only in your browser.
 
 Open the trial, press **START**, choose a language and confirm. The trial menu on the home screen is in Japanese.
 
+## Welcome gift / 初回プレゼント
+
+STARTから言語を確定すると、**5,000コイン**を現在の残高に加算します。すでに遊んでいる方も、更新後に初めて言語を確定したときに受け取れます。プレゼントはセーブデータごとに1回限りです。再起動や言語変更では増えません。
+
+プレゼントは3D散策にも使えます。たとえば、浅草（1,500枚）と富士山（3,500枚）を合わせて開放できます。
+
+Confirm your language after START to receive **5,000 coins** once per save, including existing saves. You can spend them on 3D walks. Restarting or changing languages does not grant another gift.
+
 ## Lessons and culture / 日本語と文化
 
 - **10レベル・96ステージ・904問**。練習313問と確認テスト591問の合計です。説明と例を読んで練習し、確認テストで80%以上正解すると次のステージが開きます。
@@ -29,7 +37,7 @@ The course includes 904 questions across 96 stages and 10 levels. Seven interfac
 
 ## Travel / 観光ガイドと3D散策
 
-全6地点の観光ガイドを無料で読めます。3D散策は、行きたい地点を選んで学習で獲得したコインで開放します。コインを使うのは初回の開放時だけです。**開放済みの地点には何度でも無料で再入場できます。**
+全6地点の観光ガイドを無料で読めます。3D散策は、初回プレゼントや学習で獲得したコインで開放します。コインを使うのは初回の開放時だけです。**開放済みの地点には何度でも無料で再入場できます。**
 
 | 地点 | 初回の開放に必要なコイン |
 | --- | ---: |
@@ -42,7 +50,7 @@ The course includes 904 questions across 96 stages and 10 levels. Seven interfac
 
 開放した地点で「3D」を選び、矢印キーや画面のスティックで歩きます。ドラッグで周囲を見渡し、立ち寄り地点を巡ったり、Blenderで制作したモデルを使うNPCに近づいて会話したりできます。
 
-All six guides are free. Unlock each 3D walk once with coins earned through study. Return visits are free.
+All six guides are free. Unlock each 3D walk once with your welcome gift or study rewards. Return visits are free.
 
 ## Shibbakoshi / ｼｯﾊﾞｺｼの育成と散策
 

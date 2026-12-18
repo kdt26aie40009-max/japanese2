@@ -402,6 +402,7 @@ IJC.i18n.add('zh', {
   'coin.reason.planRefund': '学习计划（未达成）返还',
   'coin.reason.shop': '商店“{name}”',
   'coin.reason.migrate': '以前获得的徽章',
+  'coin.reason.demoGift': '首次体验奖励',
   'coin.reason.other': '其他',
 
   // プロフィール

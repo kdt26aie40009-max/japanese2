@@ -402,6 +402,7 @@ IJC.i18n.add('en', {
   'coin.reason.planRefund': 'Returned (study plan not completed)',
   'coin.reason.shop': 'Shop: "{name}"',
   'coin.reason.migrate': 'For your earlier badges',
+  'coin.reason.demoGift': 'Welcome gift',
   'coin.reason.other': 'Other',
 
   // プロフィール

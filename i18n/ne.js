@@ -402,6 +402,7 @@ IJC.i18n.add('ne', {
   'coin.reason.planRefund': 'सिकाइ योजना (पूरा नभएको) बाट फिर्ता',
   'coin.reason.shop': 'पसल "{name}"',
   'coin.reason.migrate': 'पहिलेका ब्याजहरूको',
+  'coin.reason.demoGift': 'स्वागत उपहार',
   'coin.reason.other': 'अन्य',
 
   // プロフィール

@@ -402,6 +402,7 @@ IJC.i18n.add('vi', {
   'coin.reason.planRefund': 'Hoàn lại (kế hoạch chưa đạt)',
   'coin.reason.shop': 'Cửa hàng "{name}"',
   'coin.reason.migrate': 'Từ các huy hiệu trước đây',
+  'coin.reason.demoGift': 'Quà chào mừng',
   'coin.reason.other': 'Khác',
 
   // プロフィール

@@ -4,6 +4,21 @@
 
   const t = (k, v) => IJC.t(k, v);
 
+  function grantDemoGift() {
+    const { Store, Coins } = IJC;
+    if (Store.deferWhileOpening(grantDemoGift)) return;
+    if (Store.state.demoGiftClaimed || IJC.tempDev) return;
+
+    // Commit the balance, history and receipt together, including for older saves.
+    const amount = 5000;
+    const reason = { type: 'demoGift' };
+    const draft = Coins.draft();
+    Coins.applyAdd(draft, amount, reason);
+    if (Store.saveChanges({ ...draft, demoGiftClaimed: true })) {
+      IJC.ui.toast(`🪙 +${amount.toLocaleString(IJC.i18n.lang)}　${Coins.reasonText(reason)}`, 4000, 'coin');
+    }
+  }
+
   IJC.screens.language = {
     nav: 'settings',
     title: () => t('lang.title'),
@@ -47,6 +62,7 @@
           IJC.Store.save();
           IJC.applySettings();
         }
+        grantDemoGift();
         IJC.titleFlow = false;
         IJC.Router.go('/');
       });

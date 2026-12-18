@@ -406,6 +406,7 @@ IJC.i18n.add('ja', {
   'coin.reason.planRefund': '学習計画（未達成）で返却',
   'coin.reason.shop': 'ショップ「{name}」',
   'coin.reason.migrate': 'これまでのバッジの分',
+  'coin.reason.demoGift': '初回プレゼント',
   'coin.reason.other': 'その他',
 
   // プロフィール

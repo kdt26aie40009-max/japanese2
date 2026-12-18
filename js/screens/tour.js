@@ -4,7 +4,7 @@
  * - #/tour/:stageId   ステージ：観光地の情報・マナー → 3D で歩く／2D で見る → 立ち寄り地点・ミッション・単語・出典
  *                      ほかの観光地へ切り替えられる（3D で歩いていたら、切り替えた先でも 3D で始まる）
  * 観光地は data/tourism.js（Claude 2）の spots から作る。3D の地図は js/features/tourism3d.js の layoutFor()。
- * ステージは観光地ごとの料金（学習で獲得したコインだけ）で開放する。料金未定の観光地は開放できない。
+ * ステージは観光地ごとの料金（初回プレゼント・学習報酬）で開放する。料金未定の観光地は開放できない。
  * 料金・開放・スタンプは js/core/tourism-progress.js。
  * 3D は js/features/tourism3d.js。3D が使えない・読み込めないときは 2D で同じ内容を学べる。
  * ミッション・スタンプではコイン・称号・学習記録を増やさない（報酬はユーザー判断待ち）。
@@ -24,10 +24,10 @@
     'tour.soon': ['準備中', 'Coming later', '准备中', '준비 중', 'Đang chuẩn bị', 'तयारी हुँदैछ', 'Segera hadir'],
     'tour.price': ['{n} コインで開放', 'Unlock for {n} coins', '{n} 金币解锁', '{n}코인으로 열기', 'Mở khóa với {n} xu', '{n} सिक्कामा खोल्नुहोस्', 'Buka dengan {n} koin'],
     'tour.unlocked': ['開放済み', 'Unlocked', '已解锁', '열림', 'Đã mở', 'खोलिएको', 'Terbuka'],
-    'tour.coins': ['学習で集めたコイン：{n} 枚', 'Coins earned by studying: {n}', '学习获得的金币：{n} 枚', '학습으로 모은 코인: {n}개', 'Xu kiếm được khi học: {n}', 'अध्ययनबाट कमाएका सिक्का: {n}', 'Koin dari belajar: {n}'],
+    'tour.coins': ['使えるコイン：{n} 枚', 'Available coins: {n}', '可用金币：{n} 枚', '사용 가능한 코인: {n}개', 'Xu có thể dùng: {n}', 'उपलब्ध सिक्का: {n}', 'Koin tersedia: {n}'],
     'tour.need': ['あと {n} コインで開放できます。', '{n} more coins to unlock.', '还差 {n} 金币即可解锁。', '{n}코인 더 모으면 열 수 있습니다.', 'Cần thêm {n} xu để mở khóa.', 'खोल्न अझै {n} सिक्का चाहिन्छ।', 'Butuh {n} koin lagi untuk membuka.'],
     'tour.unlockAsk': ['{n} コインを使って「{name}」を開放しますか？', 'Use {n} coins to unlock "{name}"?', '使用 {n} 金币解锁“{name}”吗？', '{n}코인을 사용해 "{name}"을(를) 여시겠습니까?', 'Dùng {n} xu để mở "{name}"?', '{n} सिक्का प्रयोग गरेर "{name}" खोल्ने?', 'Gunakan {n} koin untuk membuka "{name}"?'],
-    'tour.unlockNote': ['使うのは学習で集めたコインだけです。一度開放すると、ずっと遊べます。', 'Only coins earned by studying are used. Once unlocked, you can visit any time.', '只使用学习获得的金币。解锁后可以一直游玩。', '학습으로 모은 코인만 사용합니다. 한 번 열면 계속 즐길 수 있습니다.', 'Chỉ dùng xu kiếm được khi học. Sau khi mở, bạn có thể vào bất cứ lúc nào.', 'अध्ययनबाट कमाएका सिक्का मात्र प्रयोग हुन्छ। एकपटक खोलेपछि जहिले पनि घुम्न सकिन्छ।', 'Hanya koin dari belajar yang dipakai. Setelah terbuka, kamu bisa berkunjung kapan saja.'],
+    'tour.unlockNote': ['初回プレゼントや学習で得たコインが使えます。再入場は無料です。', 'Use your welcome gift or study rewards. Return visits are free.', '可使用首次体验奖励或学习获得的金币。再次进入免费。', '첫 방문 선물이나 학습 보상으로 받은 코인을 사용할 수 있어요. 재입장은 무료예요.', 'Dùng xu từ quà chào mừng hoặc phần thưởng học tập. Vào lại miễn phí.', 'स्वागत उपहार वा अध्ययनबाट पाएका सिक्का प्रयोग गर्न सक्नुहुन्छ। फेरि प्रवेश गर्दा शुल्क लाग्दैन।', 'Gunakan koin hadiah selamat datang atau hasil belajar. Masuk kembali gratis.'],
     'tour.after': ['開放したあとの残り：{n} 枚', 'Left after unlocking: {n}', '解锁后剩余：{n} 枚', '연 뒤 남는 코인: {n}개', 'Còn lại sau khi mở: {n}', 'खोलेपछि बाँकी: {n}', 'Sisa setelah membuka: {n}'],
     'tour.unlockDo': ['開放する', 'Unlock', '解锁', '열기', 'Mở khóa', 'खोल्नुहोस्', 'Buka'],
     'tour.cancel': ['やめる', 'Cancel', '取消', '취소', 'Hủy', 'रद्द गर्नुहोस्', 'Batal'],

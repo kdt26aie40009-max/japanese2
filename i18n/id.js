@@ -402,6 +402,7 @@ IJC.i18n.add('id', {
   'coin.reason.planRefund': 'Dikembalikan (rencana tidak tercapai)',
   'coin.reason.shop': 'Toko "{name}"',
   'coin.reason.migrate': 'Dari lencana sebelumnya',
+  'coin.reason.demoGift': 'Hadiah selamat datang',
   'coin.reason.other': 'Lainnya',
 
   // プロフィール

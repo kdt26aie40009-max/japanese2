@@ -402,6 +402,7 @@ IJC.i18n.add('ko', {
   'coin.reason.planRefund': '학습 계획 (미달성) 반환',
   'coin.reason.shop': '숍 "{name}"',
   'coin.reason.migrate': '이전 배지 보상',
+  'coin.reason.demoGift': '첫 방문 선물',
   'coin.reason.other': '기타',
 
   // プロフィール

@@ -35,6 +35,7 @@
       history: [],          // 新しい順
       // コイン：学習で獲得した分と、購入した分（将来の課金）を分けて持つ
       coins: { earned: 0, purchased: 0 },
+      demoGiftClaimed: false,
       coinLog: [],          // 新しい順 { ts, date, amount, kind: 'earned'|'purchased', reason }
       plans: [],            // 学習計画（js/core/plans.js）
       shop: {
