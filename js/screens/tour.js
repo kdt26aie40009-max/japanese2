@@ -68,6 +68,7 @@
     'tour.unlockedNote': ['開放済み・何度でも入れます（コインは使いません）', 'Unlocked: enter as often as you like (no coins used)', '已解锁：可随时进入（不消耗金币）', '열림: 몇 번이든 들어갈 수 있습니다(코인을 쓰지 않음)', 'Đã mở: vào bao nhiêu lần cũng được (không tốn xu)', 'खोलिएको: जति पटक पनि जान सकिन्छ (सिक्का लाग्दैन)', 'Terbuka: masuk sesering yang kamu mau (tanpa koin)'],
     'tour.light': ['軽量表示', 'Light mode', '轻量显示', '가벼운 표시', 'Chế độ nhẹ', 'हल्का मोड', 'Mode ringan'],
     'tour.lightHint': ['動きが重いときは「軽量表示」にしてください。', 'If it feels slow, turn on Light mode.', '如果运行较慢，请打开“轻量显示”。', '느리면 "가벼운 표시"를 켜세요.', 'Nếu thấy chậm, hãy bật Chế độ nhẹ.', 'ढिलो भएमा हल्का मोड खोल्नुहोस्।', 'Jika terasa lambat, nyalakan Mode ringan.'],
+    'tour.restore': ['全画面解除', 'Exit full screen', '退出全屏', '전체 화면 종료', 'Thoát toàn màn hình', 'पूरा स्क्रिनबाट बाहिरिनुहोस्', 'Keluar layar penuh'],
     'tour.fullscreen': ['全画面', 'Full screen', '全屏', '전체 화면', 'Toàn màn hình', 'पूरा स्क्रिन', 'Layar penuh'],
     'tour.only2d': ['この観光地は 2D で学べます（3D は準備中）。', 'This place is available in 2D (3D is coming later).', '此景点可用 2D 学习（3D 准备中）。', '이 관광지는 2D로 배울 수 있습니다(3D는 준비 중).', 'Địa điểm này học được ở dạng 2D (3D đang chuẩn bị).', 'यो ठाउँ 2D मा सिक्न सकिन्छ (3D तयारी हुँदैछ)।', 'Tempat ini tersedia dalam 2D (3D segera hadir).'],
     'tour.info.area': ['場所', 'Area', '地点', '장소', 'Khu vực', 'ठाउँ', 'Lokasi'],
@@ -156,17 +157,6 @@
 .tour-start li{margin:4px 0}
 .tour-hud{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:8px;align-items:flex-start;pointer-events:none}
 .tour-hud>*{pointer-events:auto}
-.tour-dialogue{width:min(94vw,620px);max-height:min(88svh,720px);overflow:auto;border:2px solid #795038;border-radius:22px;background:#fff8e7;color:#403022;padding:18px;box-shadow:0 14px 44px #172a3855}
-.tour-dialogue::backdrop{background:#11263899}
-.tour-dialogue h2{margin:0 0 6px;font-size:1.2rem}
-.tour-dialogue-topics,.tour-dialogue-answers{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.tour-dialogue-question{border-radius:16px;background:#fff;padding:12px;line-height:1.8}
-.tour-dialogue-answers{display:grid;grid-template-columns:1fr;}
-.tour-dialogue-feedback{min-height:1.5em;font-weight:700;color:#18735e}
-.tour-npc-talk{position:absolute;left:10px;top:22%;z-index:2;max-width:min(44%,280px);white-space:normal;line-height:1.2}
-.tour-speech{position:absolute;transform:translate(-50%,-100%);box-sizing:border-box;max-width:min(52%,250px);left:clamp(27%,var(--anchor),73%);width:max-content;background:#fff9e8;color:#493222;border:2px solid #75472d;border-radius:16px;padding:6px 10px;font-size:clamp(12px,1.6vw,15px);line-height:1.3;font-weight:bold;text-align:center;overflow-wrap:anywhere;pointer-events:none}
-.tour-speech::after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);border:7px solid transparent;border-top-color:#75472d}
-.tour-npc-talk[hidden]{display:none!important}
 .tour-help{background:rgba(0,0,0,.55);color:#fff;padding:6px 10px;border-radius:8px;font-size:.82rem;line-height:1.4;max-width:70%}
 .tour-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700}
 .tour-near{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.25)}
@@ -200,6 +190,49 @@
    * 共有の CSS より後に入るので、同じ強さのセレクタはこちらが勝つ。
    */
   const CSS_EXTRA = `
+.tour-dialogue{width:min(94vw,620px);max-height:min(88svh,720px);overflow:auto;border:2px solid #795038;border-radius:22px;background:#fff8e7;color:#403022;padding:18px;box-shadow:0 14px 44px #172a3855}
+.tour-dialogue::backdrop{background:#11263899}
+.tour-dialogue h2{margin:0 0 6px;font-size:1.2rem}
+.tour-dialogue-topics,.tour-dialogue-answers{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tour-dialogue-question{border-radius:16px;background:#fff;padding:12px;line-height:1.8}
+.tour-dialogue-answers{display:grid;grid-template-columns:1fr;}
+.tour-dialogue-feedback{min-height:1.5em;font-weight:700;color:#18735e}
+.tour-npc-talk{position:absolute;left:10px;top:22%;z-index:2;max-width:min(44%,280px);white-space:normal;line-height:1.2}
+.tour-speech{position:absolute;transform:translate(-50%,-100%);box-sizing:border-box;max-width:min(52%,250px);left:clamp(27%,var(--anchor),73%);width:max-content;background:#fff9e8;color:#493222;border:2px solid #75472d;border-radius:16px;padding:6px 10px;font-size:clamp(12px,1.6vw,15px);line-height:1.3;font-weight:bold;text-align:center;overflow-wrap:anywhere;pointer-events:none}
+.tour-speech::after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);border:7px solid transparent;border-top-color:#75472d}
+.tour-npc-talk[hidden]{display:none!important}
+
+html.tour-expanded,html.tour-expanded body{overflow:hidden;overscroll-behavior:none}
+html.tour-expanded .topbar{visibility:hidden}
+.tour-view.is-3d.is-expanded{
+  position:fixed;inset:0;z-index:45;margin:0;width:100%;max-width:none;
+  height:100vh!important;height:100dvh!important;min-height:0;max-height:none;border:0;border-radius:0;
+  --tl:env(safe-area-inset-left,0px);--tr:env(safe-area-inset-right,0px);
+  --tt:env(safe-area-inset-top,0px);--tb:env(safe-area-inset-bottom,0px)
+}
+.tour-view.is-expanded .tour-hud{top:calc(8px + var(--tt));left:calc(8px + var(--tl));right:calc(8px + var(--tr));z-index:4}
+.tour-view.is-expanded .tour-stick{left:calc(12px + var(--tl));bottom:calc(12px + var(--tb))}
+.tour-view.is-expanded .tour-guide{right:calc(10px + var(--tr));bottom:calc(12px + var(--tb));max-width:calc(100% - 150px - var(--tl) - var(--tr))}
+.tour-view.is-expanded .tour-npc-talk{left:calc(10px + var(--tl));top:max(22%,calc(62px + var(--tt)))}
+.tour-view.is-expanded .tour-panel{max-height:82dvh}
+@media (pointer:coarse),(max-width:720px){
+  .tour-view .tour-hud{justify-content:flex-end;gap:6px;flex-wrap:nowrap}
+  .tour-view .tour-hud .spacer,.tour-view .tour-hud .compact-label,.tour-view.is-expanded .tour-help{display:none}
+  .tour-view .tour-hud .btn{min-height:44px;min-width:44px;padding:0 10px}
+  .tour-view .tour-hud [data-act=full]{max-width:calc(100% - 100px);white-space:normal;line-height:1.2}
+  .tour-view:not(.is-expanded) .tour-help{position:absolute;right:0;top:50px;max-width:49%;pointer-events:none}
+  .tour-view .tour-npc-talk{max-width:45%;top:max(22%,62px)}
+  .tour-view.is-expanded .tour-near{bottom:calc(142px + var(--tb));max-width:90%;white-space:normal}
+  .tour-view.is-expanded .tour-guide{min-height:44px}
+}
+@media (orientation:landscape) and (max-height:540px){
+  .tour-view.is-expanded .tour-near{left:auto;transform:none;right:calc(10px + var(--tr));bottom:calc(66px + var(--tb));max-width:43%}
+  .tour-view.is-expanded .tour-npc-talk{top:calc(10px + var(--tt));max-width:34%}
+  .tour-view.is-expanded .tour-hud{left:38%}
+  .tour-view.is-expanded .tour-guide{max-width:48%}
+  html.tour-expanded .tour-panel{left:50%;right:auto;top:50%;bottom:auto;transform:translate(-50%,-50%);width:80vw;max-height:86dvh}
+}
+
     .screen-tour .card.tour-unlock-target { outline: 3px solid currentColor; outline-offset: 3px; }
 .tour-info{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 16px;margin-bottom:12px}
 .tour-info dt{font-size:.78rem;color:var(--muted);margin:0}
@@ -428,6 +461,57 @@
   };
 
   // ---------- ステージ ----------
+
+  // Keep the renderer and pointer handlers alive in both fullscreen modes.
+  function bindFullscreen(view, button) {
+    let active = true;
+    function display(expanded) {
+      const restoring = !expanded && active && view.classList.contains('is-expanded');
+      view.classList.toggle('is-expanded', expanded);
+      document.documentElement.classList.toggle('tour-expanded', expanded);
+      button.setAttribute('aria-pressed', String(expanded));
+      button.textContent = (expanded ? '↙ ' : '⛶ ') + t(expanded ? 'tour.restore' : 'tour.fullscreen');
+      // Rotation can move the inline view above the visible part of the page.
+      if (restoring) requestAnimationFrame(() => {
+        if (active && !view.classList.contains('is-expanded')) view.scrollIntoView({ block: 'start' });
+      });
+    }
+    function sync() {
+      display(document.fullscreenElement === view);
+    }
+    function leave() {
+      if (document.fullscreenElement === view) document.exitFullscreen().catch(sync);
+      else display(false);
+    }
+    async function toggle() {
+      if (view.classList.contains('is-expanded')) return leave();
+      if (view.requestFullscreen && document.fullscreenEnabled !== false) {
+        try {
+          await view.requestFullscreen();
+          return;
+        } catch {
+          // Embedded browsers can expose the API but reject the request.
+        }
+      }
+      if (active) display(true);
+    }
+    function escape(event) {
+      if (event.key === 'Escape' && !document.fullscreenElement &&
+          view.classList.contains('is-expanded') && !document.querySelector('.tour-dialogue[open],.tour-panel')) leave();
+    }
+    button.addEventListener('click', toggle);
+    document.addEventListener('fullscreenchange', sync);
+    document.addEventListener('keydown', escape);
+    return () => {
+      active = false;
+      document.removeEventListener('fullscreenchange', sync);
+      document.removeEventListener('keydown', escape);
+      button.removeEventListener('click', toggle);
+      if (document.fullscreenElement === view) document.exitFullscreen().catch(() => {});
+      display(false);
+    };
+  }
+
   IJC.screens.tourStage = {
     nav: 'culture',
     title: (p) => {
@@ -468,6 +552,7 @@
       const coarse = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
       let mode = 'start';      // 'start' | 'loading' | '3d' | '2d'
       let fallback = '';       // 2D になった理由
+      let unbindFullscreen = null;
       let ctrl = null;         // 3D の操作
       let near = null;
       let disposed = false;
@@ -663,9 +748,9 @@
             <div class="tour-hud">
               <div class="tour-help">${ui.esc(t(coarse ? 'tour.help.touch' : 'tour.help.pc'))}</div>
               <span class="spacer"></span>
-              <button type="button" class="btn btn-secondary btn-small" data-act="light" aria-pressed="${T.lowPower()}" title="${ui.esc(t('tour.lightHint'))}">🪶 ${ui.esc(t('tour.light'))}</button>
-              ${view.requestFullscreen ? `<button type="button" class="btn btn-secondary btn-small" data-act="full">⛶ ${ui.esc(t('tour.fullscreen'))}</button>` : ''}
-              <button type="button" class="btn btn-secondary btn-small" data-act="exit">✕ ${ui.esc(t('tour.exit3d'))}</button>
+              <button type="button" class="btn btn-secondary btn-small" data-act="light" aria-label="${ui.esc(t('tour.light'))}" aria-pressed="${T.lowPower()}" title="${ui.esc(t('tour.lightHint'))}">🪶<span class="compact-label"> ${ui.esc(t('tour.light'))}</span></button>
+              <button type="button" class="btn btn-secondary btn-small" data-act="full" aria-pressed="false">⛶ ${ui.esc(t('tour.fullscreen'))}</button>
+              <button type="button" class="btn btn-secondary btn-small" data-act="exit" aria-label="${ui.esc(t('tour.exit3d'))}">✕<span class="compact-label"> ${ui.esc(t('tour.exit3d'))}</span></button>
             </div>
             <button type="button" class="btn btn-primary btn-small tour-npc-talk" data-talk-npc hidden></button>
             <button type="button" class="btn btn-primary tour-near" data-near hidden></button>
@@ -698,11 +783,7 @@
             if (ctrl) ctrl.setLowPower(v);
             e.currentTarget.setAttribute('aria-pressed', String(v));
           });
-          const full = view.querySelector('[data-act="full"]');
-          if (full) full.addEventListener('click', () => {
-            if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
-            else view.requestFullscreen().catch(() => {});
-          });
+          unbindFullscreen = bindFullscreen(view, view.querySelector('[data-act="full"]'));
           drawRoute();
           // ヘッダーとスマートフォンの下のナビに隠れないよう、3D の枠を画面に合わせる
           view.scrollIntoView({ block: 'start' });
@@ -755,7 +836,8 @@
         guideTimer = 0;
         practiceDialog?.close();
         practiceDialog = null;
-        if (document.fullscreenElement === view) document.exitFullscreen().catch(() => {});
+        unbindFullscreen?.();
+        unbindFullscreen = null;
         if (ctrl) ctrl.dispose();
         ctrl = null;
         near = null;

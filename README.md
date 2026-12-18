@@ -50,7 +50,9 @@ The course includes 904 questions across 96 stages and 10 levels. Seven interfac
 
 開放した地点で「3D」を選び、矢印キーや画面のスティックで歩きます。ドラッグで周囲を見渡し、立ち寄り地点を巡ったり、Blenderで制作したモデルを使うNPCに近づいて会話したりできます。
 
-All six guides are free. Unlock each 3D walk once with your welcome gift or study rewards. Return visits are free.
+**スマホで全画面にする**　6地点とも、3D散策中に右上の「⛶ 全画面」をタップします。縦向き・横向きのまま切り替えられます。「全画面解除」で元の表示に戻り、「✕」で3D散策を終了します。iPhoneなどで標準の全画面表示が使えない場合は、ブラウザーの表示領域いっぱいに広がります。アドレスバーなどが残ることがあります。
+
+All six guides are free. Unlock each 3D walk once with your welcome gift or study rewards. Return visits are free. On mobile, tap **Full screen** in portrait or landscape. Tap **Exit full screen** to return. If native full screen is unavailable, the walk fills the browser viewport.
 
 ## Shibbakoshi / ｼｯﾊﾞｺｼの育成と散策
 
