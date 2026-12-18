@@ -6,6 +6,7 @@
   let state = { food: 60, mood: 65, asleep: false, foodAt: Date.now() };
   let local = true;
   function save() {
+    if (IJC.tempDev) { local = false; return; }
     try { localStorage.setItem(key, JSON.stringify(state)); local = true; }
     catch { local = false; }
   }

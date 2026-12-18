@@ -253,6 +253,12 @@
   });
 
   function persist(next, operation, changes) {
+    // Temporary developer session. Keep the same in-memory update semantics.
+    if (IJC.tempDev) {
+      if (changes) Object.assign(state, changes);
+      else state = next;
+      return true;
+    }
     if (!readable) return refuse(operation, 'unreadable');
     if (!validPlanHistory(next)) return refuse(operation, 'unreadable');
     if (access === 'uncoordinated') {

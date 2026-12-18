@@ -4,7 +4,7 @@
  */
 // 同じオリジンで動く他のアプリや、別の設置場所のキャッシュは保持する。
 const PREFIX = 'ijc-cod2-play:' + self.registration.scope + ':v';
-const CACHE = PREFIX + '24';
+const CACHE = PREFIX + '25';
 const FILES = [
   './',
   './index.html',
@@ -17,6 +17,7 @@ const FILES = [
   './js/screens/shibbakoshi.js',
   './js/screens/shiba-guide.js',
   './js/play.js',
+  './js/temp-dev.js',
   './manifest.webmanifest',
   './icons/icon.svg',
   './css/style.css',
