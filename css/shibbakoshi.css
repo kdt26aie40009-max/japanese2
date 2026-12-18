@@ -24,8 +24,10 @@
 .sk-actions button:active:enabled {transform:translateY(2px);box-shadow:none}
 .sk-actions button:disabled {opacity:.55;cursor:default}
 .sk-room footer {text-align:center;font-size:12px;line-height:1.7;color:#704c35}
-.sk-closed,.sk-sleep .sk-awake {display:none}
-.sk-sleep .sk-closed {display:block}
+.sk-closed,.sk-sleep .sk-awake,.sk-stroking .sk-awake {display:none}
+.sk-sleep .sk-closed,.sk-stroking .sk-closed {display:block}
+.sk-stroking .sk-scene {cursor:grabbing}
+.sk-actions strong {overflow-wrap:anywhere}
 .sk-sleep .sk-scene {filter:brightness(.83) saturate(.7)}
 @media(max-width:330px){.sk-actions{grid-template-columns:repeat(2,1fr)}}
 @media(prefers-reduced-motion:no-preference){
@@ -43,8 +45,8 @@
 .sk-offer [data-care="0"] span {opacity:.25}
 .sk-ready .sk-drag-food {filter:drop-shadow(0 0 7px #ffbe27)}
 .sk-ready .sk-scene {border-color:#248069}
-.sk-joy,.sk-fetch,.sk-bite,.sk-jaw,.sk-room:is(.sk-petting,.sk-eating) .sk-awake {display:none}
-.sk-room:is(.sk-petting,.sk-eating) .sk-joy,
+.sk-joy,.sk-fetch,.sk-bite,.sk-jaw,.sk-room.sk-petting .sk-awake {display:none}
+.sk-room.sk-petting .sk-joy,
 .sk-room:is(.sk-eating,.sk-playing,.sk-petting,.sk-ready) .sk-jaw,
 .sk-playing .sk-fetch,.sk-eating .sk-bite {display:block}
 .sk-bite {transform:translate(170px,139px)}
@@ -64,7 +66,9 @@
 }
 @media(prefers-reduced-motion:no-preference){
   .sk-room:is(.sk-petting,.sk-playing,.sk-eating) .sk-tail {transform-origin:224px 158px;animation:sk-wag .26s ease-in-out infinite alternate}
-  .sk-petting .sk-dog {animation:sk-nuzzle .55s ease-in-out infinite alternate}
+  .sk-stroking .sk-dog {animation:sk-nuzzle .55s ease-in-out infinite alternate}
+  .sk-petting .sk-dog {animation:sk-delight .4s ease-out 2}
+  @keyframes sk-delight {50%{transform:translateY(-10px) scale(1.02)}}
   .sk-petting .sk-fx {animation:sk-heart .8s ease-out infinite}
   .sk-eating .sk-jaw {transform-origin:170px 131px;animation:sk-chew .32s ease-in-out infinite}
   .sk-eating .sk-bite {animation:sk-eat 1.45s ease-in-out forwards}

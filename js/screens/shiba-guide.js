@@ -60,7 +60,7 @@
     block.className='sk-banner';
     block.innerHTML=`<div class="sk-care-host"></div>
       <div class="sk-copy"><strong>ｼｯﾊﾞｺｼ</strong><p aria-live="polite">${say(greeting)}</p>
-      <div class="sk-links"><button data-model type="button">3D</button><a href="#/shibbakoshi">ｼｯﾊﾞｺｼのおへや</a><a href="#/title">Japanese Culture</a></div></div>`;
+      <div class="sk-links"><button data-model type="button">3D</button><a href="#/shibbakoshi">${ui.esc(IJC.screens.shibbakoshi.title())}</a><a href="#/title">Japanese Culture</a></div></div>`;
     root.querySelector('.home-top').after(block);
     const cleanup=pet(block.querySelector('.sk-care-host'), {compact:true});
     block.querySelector('[data-model]').onclick=()=>IJC.ShibaModel.open(say);

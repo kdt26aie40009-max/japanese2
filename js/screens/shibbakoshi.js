@@ -1,16 +1,55 @@
-/** Animation state stays local to the view. Only care actions write pet data. */
+/** Only the pet's own save is used. Hunger never affects mood or rewards. */
 (() => {
   'use strict';
   const key = 'ijc-shibbakoshi-trial-v1';
-  const initial = { food: 60, mood: 65, asleep: false };
-  let state = initial;
+  const step = 6 * 60 * 60 * 1000 / 100;
+  let state = { food: 60, mood: 65, asleep: false, foodAt: Date.now() };
   let local = true;
-  try {
-    const saved = JSON.parse(localStorage.getItem(key));
-    if (saved && [saved.food, saved.mood].every(n => Number.isInteger(n) && n >= 0 && n <= 100)
-        && typeof saved.asleep === 'boolean')
-      state = {food:saved.food, mood:saved.mood, asleep:saved.asleep};
-  } catch { local = false; }
+  function save() {
+    try { localStorage.setItem(key, JSON.stringify(state)); local = true; }
+    catch { local = false; }
+  }
+  function restore() {
+    if (!local) return;
+    try {
+      const raw = localStorage.getItem(key);
+      if (raw === null) { save(); return; }
+      const saved = JSON.parse(raw);
+      if (!saved || ![saved.food,saved.mood].every(n => Number.isInteger(n) && n >= 0 && n <= 100)
+          || typeof saved.asleep !== 'boolean') { local = false; return; }
+      state = saved;
+      // Legacy saves have no reference time. Never charge for unknown elapsed time.
+      if (!Number.isSafeInteger(state.foodAt) || state.foodAt < 0 || state.foodAt > Date.now()) {
+        state.foodAt = Date.now();
+        save();
+      }
+    } catch { local = false; }
+  }
+  function decay() {
+    const ticks = Math.floor((Date.now() - state.foodAt) / step);
+    if (ticks <= 0) return;
+    state.food = Math.max(0, state.food - ticks);
+    state.foodAt += ticks * step;
+  }
+
+  // Static labels only. Keep the standalone room usable without the app shell.
+  const words = {
+    ja: ['ｼｯﾊﾞｺｼのおへや','おためし','満腹度','ごきげん度','ご飯','なでる','遊ぶ','寝かせる','起こす',
+      '頭を長押ししてなでよう。ご飯は口もとへ！','もうおなかいっぱいだワン！','もぐもぐ…','おいしかったワン！','もっとなでてほしいコシ♪','ボールを追いかけるワン！','ボールを持ってきたワン！','おはようコシ！','すやすや… おやすみコシ。','もう少し口もとに近づけてね','お世話は無料。満腹度は約6時間で100から0になります。空腹のペナルティはありません。','この端末に保存','保存できないため、この画面の利用中のみ記録'],
+    en: ['Shibbakoshi’s room','Preview','Fullness','Mood','Feed','Pet','Play','Sleep','Wake',
+      'Hold and stroke my head. Drag food to my mouth!','I’m full already!','Munch, munch…','Yum!','More pats, please!','I’ll get the ball!','I brought it back!','Good morning!','Zzz… Good night.','Move it closer to my mouth.','Care is free. Fullness drops from 100 to 0 in about 6 hours. No hunger penalty.','Saved on this device','Saving unavailable. Session only.'],
+    zh: ['Shibbakoshi 的房间','体验','饱腹度','心情','喂饭','抚摸','玩耍','睡觉','叫醒',
+      '长按头部并滑动来抚摸我。把饭拖到嘴边！','我已经吃饱啦！','嚼呀嚼…','真好吃！','再摸摸我吧！','我去追球！','球捡回来啦！','早安！','呼呼…晚安。','请再靠近嘴边一点。','照顾免费。饱腹度约6小时从100降到0，饥饿没有惩罚。','已保存到本机','无法保存，仅本次有效'],
+    ko: ['시바코시의 방','체험','포만감','기분','밥 주기','쓰다듬기','놀기','재우기','깨우기',
+      '머리를 꾹 누르고 쓰다듬어 줘요. 밥은 입으로 끌어 주세요!','이미 배불러요!','냠냠…','맛있었어요!','더 쓰다듬어 주세요!','공을 쫓아갈게요!','공을 가져왔어요!','좋은 아침!','쿨쿨… 잘 자요.','입에 더 가까이 가져와 주세요.','돌보기는 무료예요. 포만감은 약 6시간에 100에서 0으로 줄고 배고파도 불이익은 없어요.','이 기기에 저장됨','저장할 수 없어 이번에만 기록해요.'],
+    vi: ['Phòng của Shibbakoshi','Dùng thử','Độ no','Tâm trạng','Cho ăn','Vuốt ve','Chơi','Ngủ','Đánh thức',
+      'Nhấn giữ và vuốt đầu mình. Kéo cơm đến miệng nhé!','Mình no rồi!','Nhăm nhăm…','Ngon quá!','Vuốt nữa đi!','Mình đuổi bóng nhé!','Mình mang bóng về rồi!','Chào buổi sáng!','Khò khò… Ngủ ngon.','Đưa lại gần miệng hơn nhé.','Chăm sóc miễn phí. Độ no giảm từ 100 xuống 0 sau khoảng 6 giờ. Không bị phạt khi đói.','Đã lưu trên thiết bị','Không thể lưu, chỉ ghi trong phiên này.'],
+    ne: ['शिब्बाकोशीको कोठा','परीक्षण','पेट भराइ','मुड','खुवाऊ','सुमसुम्याऊ','खेल','सुताऊ','ब्युँझाऊ',
+      'टाउको थिचिराखेर सुमसुम्याऊ। खाना मुखसम्म तान!','मेरो पेट भरिसक्यो!','चपाउँदै छु…','मिठो भयो!','अझै सुमसुम्याऊ!','बलको पछि जान्छु!','बल ल्याएँ!','शुभ प्रभात!','घुर्र… शुभ रात्री।','मुखको अलि नजिक ल्याऊ।','हेरचाह निःशुल्क छ। करिब ६ घण्टामा पेट भराइ १०० बाट ० हुन्छ। भोक लाग्दा सजाय छैन।','यही उपकरणमा सुरक्षित','सुरक्षित गर्न सकिएन। यो सत्रका लागि मात्र।'],
+    id: ['Kamar Shibbakoshi','Uji coba','Kenyang','Suasana hati','Beri makan','Elus','Main','Tidur','Bangunkan',
+      'Tekan lama dan usap kepalaku. Seret makanan ke mulutku!','Aku sudah kenyang!','Nyam nyam…','Enak sekali!','Elus lagi, ya!','Aku kejar bolanya!','Bolanya kubawa kembali!','Selamat pagi!','Zzz… Selamat malam.','Dekatkan lagi ke mulutku.','Perawatan gratis. Tingkat kenyang turun dari 100 ke 0 dalam sekitar 6 jam. Tidak ada hukuman saat lapar.','Tersimpan di perangkat ini','Tidak dapat menyimpan. Hanya untuk sesi ini.']
+  };
+  const labels = () => words[IJC.i18n?.lang || 'ja'] || words.en;
 
   const art = `<svg viewBox="0 0 340 224" role="img" aria-label="丸い柴犬のｼｯﾊﾞｺｼ">
     <rect width="340" height="224" fill="#ffebc8"/>
@@ -71,31 +110,34 @@
   </svg>`;
 
   IJC.screens.shibbakoshi = {
-    nav: 'home', title: () => 'ｼｯﾊﾞｺｼのおへや',
+    nav: 'home', title: () => labels()[0],
     render(root, options = {}) {
+      restore();
+      decay();
+      const [title,preview,food,mood,feed,pet,play,sleep,wake,tip,full,chewing,yum,happy,
+        chase,returned,morning,night,closer,help,saved,unsaved] = labels();
       const compact = options?.compact === true;
       root.innerHTML = `<section class="sk-room${compact?' sk-compact':''}">
-        <header><h2>ｼｯﾊﾞｺｼのおへや</h2><small>おためし</small></header>
+        <header><h2>${title}</h2><small>${preview}</small></header>
         <div class="sk-scene">${art}</div>
         <p class="sk-talk" role="status" aria-live="polite"></p>
         <div class="sk-drag-food" aria-hidden="true">🍙</div>
-        ${[['food','満腹度'],['mood','ごきげん度']].map(([id,label]) =>
+        ${[['food',food],['mood',mood]].map(([id,label]) =>
           `<label>${label}<progress class="sk-${id}" max="100"></progress><b></b></label>`).join('')}
-        <div class="sk-actions">${['ご飯','なでる','遊ぶ','寝かせる'].map((name,i) =>
+        <div class="sk-actions">${[feed,pet,play,sleep].map((name,i) =>
           `<button type="button" data-care="${i}"><span aria-hidden="true">${['🍙','🖐️','⚽','🌙'][i]}</span><strong>${name}</strong></button>`).join('')}</div>
-        <footer>お世話は無料。お休みしても数値は下がりません。<br><span></span></footer>
+        <footer>${help}<br><span></span></footer>
       </section>`;
       const room = root.querySelector('.sk-room');
       const buttons = room.querySelectorAll('button');
       const scene = room.querySelector('.sk-scene');
       const svg = scene.querySelector('svg');
       const ghost = room.querySelector('.sk-drag-food');
-      const tip = 'ご飯を口もとまでドラッグしてね';
-      if (IJC.Shiba?.say) buttons[1].querySelector('strong').textContent = IJC.Shiba.say(17);
+      svg.setAttribute('aria-label',title);
       let gesture, timer, disposed = false;
       function reset() {
         clearTimeout(timer);
-        room.classList.remove('sk-eating','sk-petting','sk-playing','sk-offer','sk-ready');
+        room.classList.remove('sk-stroking','sk-eating','sk-petting','sk-playing','sk-offer','sk-ready');
         room.querySelector('.sk-fx').textContent = state.asleep ? 'Zzz' : '';
       }
       function animate(i) {
@@ -105,53 +147,67 @@
         room.classList.add(['sk-eating','sk-petting','sk-playing'][i]);
         timer = setTimeout(() => {
           reset();
-          draw(i === 2 ? 'ボールを持ってきたワン！' : tip);
+          if (i === 0) {
+            draw(yum,'♥');
+            animate(1);
+          } else draw(i === 2 ? returned : tip);
         }, [1800,1600,3200][i]);
       }
-      function draw(message, effect = '') {
-        room.classList.toggle('sk-sleep', state.asleep);
-        room.querySelector('.sk-fx').textContent = state.asleep ? 'Zzz' : effect;
-        room.querySelector('.sk-talk').textContent = state.asleep ? 'すやすや… おやすみコシ。' : message;
+      function meters() {
         for (const id of ['food','mood']) {
           const bar = room.querySelector('.sk-' + id);
           bar.value = state[id];
           bar.nextElementSibling.textContent = state[id] + '%';
         }
+      }
+      function draw(message, effect = '') {
+        room.classList.toggle('sk-sleep', state.asleep);
+        room.querySelector('.sk-fx').textContent = state.asleep ? 'Zzz' : effect;
+        room.querySelector('.sk-talk').textContent = state.asleep ? night : message;
+        meters();
         buttons.forEach((b,i) => { b.disabled = i < 3 && state.asleep; });
-        buttons[3].querySelector('strong').textContent = state.asleep ? '起こす' : '寝かせる';
+        buttons[3].querySelector('strong').textContent = state.asleep ? wake : sleep;
         buttons[3].querySelector('span').textContent = state.asleep ? '☀️' : '🌙';
-        room.querySelector('footer span').textContent = local ? 'この端末に保存・数値は仮設定' : '保存できないため、この画面の利用中のみ記録';
+        room.querySelector('footer span').textContent = local ? saved : unsaved;
       }
       buttons.forEach((button,i) => {
         button.onclick = e => {
           if (disposed || gesture || (state.asleep && i !== 3)) return;
           if (i === 0 && e?.detail && suppressClick) return;
+          if (i === 1 && e?.detail) { draw(tip); return; }
           reset();
-          const full = state.food === 100;
+          decay();
+          if (i === 0 && state.food === 100) { draw(full); return; }
           state = {
+            ...state,
+            foodAt: i === 0 ? Date.now() : state.foodAt,
             food: Math.min(100, state.food + (i === 0 ? 20 : 0)),
             mood: Math.min(100, state.mood + [0,10,15,0][i]),
             asleep: i === 3 && !state.asleep
           };
-          try { localStorage.setItem(key, JSON.stringify(state)); local = true; }
-          catch { local = false; }
-          draw([full ? 'おなかいっぱいだワン！' : 'おにぎり、おいしいワン！',
-            IJC.Shiba?.say(7) || 'もっとなでてほしいコシ♪','ボールを追いかけるワン！','おはようコシ！'][i],
+          save();
+          if (i === 0) refresh();
+          draw([chewing, IJC.Shiba?.say(7) || happy,chase,morning][i],
             ['♪','♥','','☀'][i]);
           animate(i);
         };
       });
       let suppressClick = false;
+      function insideHead(e) {
+        const p = new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+        return Math.hypot((p.x-170)/78,(p.y-86)/48) <= 1;
+      }
       function move(e) {
         const g = gesture;
         if (!g || e.pointerId !== g.id) return;
         if (!g.moved && Math.hypot(e.clientX-g.x,e.clientY-g.y) < 6) return;
-        g.moved = true;
         if (!g.food) {
-          room.classList.add('sk-petting');
-          room.querySelector('.sk-fx').textContent = '♥';
+          if (e.type !== 'pointermove' || e.timeStamp-g.start < 180 || !insideHead(e)) return;
+          g.moved = true;
+          room.classList.add('sk-stroking');
           return;
         }
+        g.moved = true;
         suppressClick = true;
         const point = new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
         g.hit = Math.hypot(point.x-170,point.y-136) <= 36;
@@ -170,25 +226,44 @@
         if (e.type !== 'pointerup') {
           if (g.food) suppressClick = true;
           draw(tip);
-        } else if (!g.food) buttons[1].onclick();
+        } else if (!g.food) {
+          if (g.moved) buttons[1].onclick();
+          else draw(tip);
+        }
         else if (g.hit) buttons[0].onclick();
-        else draw(g.moved ? 'もう少し口もとに近づけてね' : tip);
+        else draw(g.moved ? closer : tip);
       }
       for (const target of [buttons[0], scene]) {
         target.addEventListener('pointerdown', e => {
           if (disposed || gesture || state.asleep || !e.isPrimary || e.button !== 0) return;
-          if (target === scene && !e.target.closest('.sk-dog')) return;
+          if (target === scene && (!insideHead(e) || room.classList.contains('sk-playing'))) return;
           target.setPointerCapture(e.pointerId);
           reset();
           suppressClick = false;
-          gesture = {id:e.pointerId,x:e.clientX,y:e.clientY,food:target===buttons[0]};
+          gesture = {id:e.pointerId,x:e.clientX,y:e.clientY,start:e.timeStamp,food:target===buttons[0]};
         });
         target.addEventListener('pointermove', move);
         for (const name of ['pointerup','pointercancel','lostpointercapture'])
           target.addEventListener(name,end);
       }
       draw(tip);
-      return () => { disposed = true; gesture = null; reset(); };
+      let clock;
+      function refresh() {
+        clearTimeout(clock);
+        if (disposed || document.hidden) return;
+        decay();
+        meters();
+        if (state.food) clock = setTimeout(refresh, Math.max(1,state.foodAt+step-Date.now()));
+      }
+      document.addEventListener('visibilitychange',refresh);
+      refresh();
+      return () => {
+        disposed = true;
+        gesture = null;
+        reset();
+        clearTimeout(clock);
+        document.removeEventListener('visibilitychange',refresh);
+      };
     }
   };
 })();
