@@ -107,10 +107,10 @@
   });
 
   const PRACTICE = [
-    { key: 'greeting', question: 'こんにちは！日本旅行は初めてですか？', answer: 'はい、初めてです。', choices: ['はい、初めてです。', 'この道をまっすぐです。', 'これを一つください。'], correct: 0 },
-    { key: 'smalltalk', question: '今日はいい天気ですね。', answer: 'そうですね。気持ちいいですね。', choices: ['そうですね。気持ちいいですね。', '駅はどこですか？', 'お会計をお願いします。'], correct: 0 },
-    { key: 'directions', question: '駅へはどう行けばいいですか？', answer: 'この道をまっすぐです。', choices: ['この道をまっすぐです。', '今日は初めてです。', 'これをください。'], correct: 0 },
-    { key: 'shopping', question: 'いらっしゃいませ。何をお探しですか？', answer: 'この商品を一つください。', choices: ['この商品を一つください。', 'この道をまっすぐです。', '今日はいい天気ですね。'], correct: 0 }
+    { key: 'greeting', reply: 'ようこそ！旅行を楽しんでくださいね。', question: 'こんにちは！日本旅行は初めてですか？', answer: 'はい、初めてです。', choices: ['はい、初めてです。', 'この道をまっすぐです。', 'これを一つください。'], correct: 0 },
+    { key: 'smalltalk', reply: 'ええ、散歩にぴったりですね。', question: '今日はいい天気ですね。', answer: 'そうですね。気持ちいいですね。', choices: ['そうですね。気持ちいいですね。', '駅はどこですか？', 'お会計をお願いします。'], correct: 0 },
+    { key: 'directions', reply: 'ありがとうございます。助かりました！', question: '駅へはどう行けばいいですか？', answer: 'この道をまっすぐです。', choices: ['この道をまっすぐです。', '今日は初めてです。', 'これをください。'], correct: 0 },
+    { key: 'shopping', reply: 'はい、一つですね。ありがとうございます。', question: 'いらっしゃいませ。何をお探しですか？', answer: 'この商品を一つください。', choices: ['この商品を一つください。', 'この道をまっすぐです。', '今日はいい天気ですね。'], correct: 0 }
   ];
   function openPractice(kind) {
     const ui = IJC.ui;
@@ -122,14 +122,14 @@
       dialog.innerHTML = `<h2>${ui.esc(t('tour.dialogue.title'))}</h2>
         <p class="muted">${ui.esc(t('tour.dialogue.prompt'))}</p>
         <div class="tour-dialogue-topics">${PRACTICE.map((x, i) => `<button type="button" class="btn btn-small ${i === active ? 'btn-primary' : 'btn-secondary'}" data-topic="${i}">${ui.esc(t('tour.topic.' + x.key))}</button>`).join('')}</div>
-        <p class="tour-dialogue-question"><strong>${ui.esc(kind === 'shop' ? t('tour.talk.shop') : t('tour.talk.person'))}</strong><br>${ui.ruby(topic.question)}</p>
-        <div class="tour-dialogue-answers">${topic.choices.map((choice, i) => `<button type="button" class="btn btn-secondary" data-answer="${i}">${ui.ruby(choice)}</button>`).join('')}</div>
+        <p class="tour-dialogue-question"><strong>${ui.esc(topic.key === 'shopping' ? t('tour.talk.shop') : t('tour.talk.person'))}</strong><br>${ui.ruby(topic.question)}</p>
+        <div class="tour-dialogue-answers">${topic.choices.map((_, i) => (i + active + 1) % topic.choices.length).map(i => `<button type="button" class="btn btn-secondary" data-answer="${i}">${ui.ruby(topic.choices[i])}</button>`).join('')}</div>
         <p class="tour-dialogue-feedback" aria-live="polite"></p>
         <button type="button" class="btn btn-primary" data-close>${ui.esc(t('tour.dialogue.close'))}</button>`;
       dialog.querySelectorAll('[data-topic]').forEach(b => b.addEventListener('click', () => { active = Number(b.dataset.topic); draw(); }));
       dialog.querySelectorAll('[data-answer]').forEach(b => b.addEventListener('click', () => {
         const good = Number(b.dataset.answer) === topic.correct;
-        dialog.querySelector('.tour-dialogue-feedback').innerHTML = `${ui.esc(t(good ? 'tour.dialogue.good' : 'tour.dialogue.try'))}${good ? '' : '<br>' + ui.ruby(topic.answer)}`;
+        dialog.querySelector('.tour-dialogue-feedback').innerHTML = `${ui.esc(t(good ? 'tour.dialogue.good' : 'tour.dialogue.try'))}<br>${ui.ruby(good ? topic.reply : topic.answer)}`;
       }));
       dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
     }
@@ -163,7 +163,9 @@
 .tour-dialogue-question{border-radius:16px;background:#fff;padding:12px;line-height:1.8}
 .tour-dialogue-answers{display:grid;grid-template-columns:1fr;}
 .tour-dialogue-feedback{min-height:1.5em;font-weight:700;color:#18735e}
-.tour-npc-talk{position:absolute;left:12px;bottom:18px;z-index:2;max-width:min(44%,280px);white-space:normal;line-height:1.2}
+.tour-npc-talk{position:absolute;left:10px;top:22%;z-index:2;max-width:min(44%,280px);white-space:normal;line-height:1.2}
+.tour-speech{position:absolute;transform:translate(-50%,-100%);max-width:min(52%,250px);width:max-content;background:#fff9e8;color:#493222;border:2px solid #75472d;border-radius:16px;padding:6px 10px;font-size:clamp(12px,1.6vw,15px);line-height:1.3;font-weight:bold;text-align:center;overflow-wrap:anywhere;pointer-events:none}
+.tour-speech::after{content:"";position:absolute;top:100%;left:50%;border:7px solid transparent;border-top-color:#75472d}
 .tour-npc-talk[hidden]{display:none!important}
 .tour-help{background:rgba(0,0,0,.55);color:#fff;padding:6px 10px;border-radius:8px;font-size:.82rem;line-height:1.4;max-width:70%}
 .tour-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700}
@@ -636,6 +638,13 @@
               onArrive: visit,
               onNear: showNear,
               onNpcNear: showNpc,
+              onTalk: () => view.querySelector('[data-talk-npc]')?.click(),
+              guidance: (id) => {
+                const cp = spot.checkpoints.find(c => c.id === id);
+                if (cp) return ui.plain(IJC.i18n.pickUi(cp.note));
+                const next = nextPoint();
+                return next ? t('tour.next', { name: ui.plain(cpName(next)) }) : t('tour.allVisited');
+              },
               onInteract: (id) => openPanel(id),
               onLost: () => {
                 if (!disposed) start2d('lost');
@@ -664,6 +673,7 @@
           view.appendChild(hud);
           const npcButton = view.querySelector('[data-talk-npc]');
           npcButton.addEventListener('click', () => {
+            if (practiceDialog || npcButton.hidden) return;
             ctrl?.setPaused(true);
             practiceDialog = openPractice(npcButton.dataset.kind);
             practiceDialog.addEventListener('close', () => { practiceDialog = null; ctrl?.setPaused(false); }, { once: true });
