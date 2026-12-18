@@ -249,6 +249,9 @@ IJC.i18n.add('en', {
   'badge.got': 'Badge earned',
 
   // 設定
+  'settings.petName': 'Companion name',
+  'settings.petHint': 'Rename your companion for free anytime. Save a blank name to restore しばこし.',
+  'settings.saveName': 'Save name',
   'settings.title': 'Settings & accessibility',
   'settings.display': 'Display',
   'settings.furigana': 'Furigana (reading aid)',

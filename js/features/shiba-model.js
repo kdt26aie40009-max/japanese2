@@ -47,8 +47,10 @@
     const view=document.createElement('dialog');
     dialog=view;
     view.className='sk-3d';
-    view.innerHTML='<strong>ｼｯﾊﾞｺｼ · 3D</strong><div><img src="icons/shibbakoshi.svg" width="280" alt="ｼｯﾊﾞｺｼ"></div><p role="status">…</p><button type="button"></button>';
+    view.innerHTML='<strong></strong><div><img src="icons/shibbakoshi.svg" width="280" alt=""></div><p role="status">…</p><button type="button"></button>';
     const status=view.querySelector('p'), button=view.querySelector('button');
+    view.querySelector('strong').textContent=IJC.Shiba.name+' · 3D';
+    view.querySelector('img').alt=IJC.Shiba.name;
     button.textContent=say(18);
     button.onclick=close;
     document.body.append(view);

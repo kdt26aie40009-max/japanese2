@@ -249,6 +249,9 @@ IJC.i18n.add('vi', {
   'badge.got': 'Nhận huy hiệu',
 
   // 設定
+  'settings.petName': 'Tên bạn đồng hành',
+  'settings.petHint': 'Bạn có thể đổi tên miễn phí bất cứ lúc nào. Để trống rồi lưu để dùng lại tên しばこし.',
+  'settings.saveName': 'Lưu tên',
   'settings.title': 'Cài đặt & dễ sử dụng',
   'settings.display': 'Hiển thị',
   'settings.furigana': 'Furigana (chữ nhỏ ghi cách đọc)',

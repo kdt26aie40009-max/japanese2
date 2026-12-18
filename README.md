@@ -54,11 +54,13 @@ The course includes 904 questions across 96 stages and 10 levels. Seven interfac
 
 All six guides are free. Unlock each 3D walk once with your welcome gift or study rewards. Return visits are free. On mobile, tap **Full screen** in portrait or landscape. Tap **Exit full screen** to return. If native full screen is unavailable, the walk fills the browser viewport.
 
-## Shibbakoshi / ｼｯﾊﾞｺｼの育成と散策
+## Shibakoshi / しばこしの育成と散策
 
-ホームでｼｯﾊﾞｺｼの頭を長押ししてなでたり、ご飯を口元へ運んだり、ボール遊びや寝かしつけをしたりできます。お世話は無料です。満腹度は約6時間で100から0になりますが、空腹によるペナルティはありません。3D散策ではｼｯﾊﾞｺｼがプレイヤーの後をついて歩きます。
+初期名は「しばこし」です。**設定 → 相棒の名前 → 名前を保存** で、いつでも無料で変更できます。空欄で保存すると初期名に戻ります。名前はブラウザーに保存され、表示言語を変えてもホーム、お世話、セリフ、3D散策で同じ名前を使います。名前を変えても育成記録は残ります。
 
-Feed, pet and play fetch with Shibbakoshi at home. Your companion follows you on 3D walks.
+ホームでしばこしの頭を長押ししてなでたり、ご飯を口元へ運んだり、ボール遊びや寝かしつけをしたりできます。お世話は無料です。満腹度は約6時間で100から0になりますが、空腹によるペナルティはありません。全6地点の3D散策でプレイヤーの後ろをゆっくり歩き、距離が開くと徐々に速くなります。
+
+Feed, pet and play fetch with Shibakoshi at home. Rename your companion for free in Settings. The name stays the same across languages. Your companion follows at a relaxed pace and speeds up gradually when far behind.
 
 ## Known issues / 既知の問題
 

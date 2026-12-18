@@ -67,3 +67,5 @@ body.sk-title-page{padding:0;margin:0;background:#c8e7de}
  .sk-sub{margin:13px 0}.sk-caption{margin-top:12px}.sk-world .sk-start{font-size:20px}
 }
 @media(prefers-reduced-motion:reduce){.sk-world *,.sk-face img{animation:none!important;transition:none!important}}
+
+.sk-caption,.sk-copy,.sk-talk,.sk-line,.sk-room h2,.sk-3d strong{overflow-wrap:anywhere}

@@ -249,6 +249,9 @@ IJC.i18n.add('zh', {
   'badge.got': '获得徽章',
 
   // 設定
+  'settings.petName': '伙伴名字',
+  'settings.petHint': '随时可以免费改名。留空保存可恢复为“しばこし”。',
+  'settings.saveName': '保存名字',
   'settings.title': '设置・易用性',
   'settings.display': '显示',
   'settings.furigana': '注音假名（振假名）',

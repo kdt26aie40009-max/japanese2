@@ -249,6 +249,9 @@ IJC.i18n.add('ko', {
   'badge.got': '배지 획득',
 
   // 設定
+  'settings.petName': '친구 이름',
+  'settings.petHint': '언제든지 무료로 바꿀 수 있어요. 빈칸으로 저장하면 しばこし로 돌아가요.',
+  'settings.saveName': '이름 저장',
   'settings.title': '설정・사용 편의',
   'settings.display': '표시',
   'settings.furigana': '후리가나 (읽는 법 표시)',

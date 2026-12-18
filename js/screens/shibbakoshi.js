@@ -35,24 +35,27 @@
 
   // Static labels only. Keep the standalone room usable without the app shell.
   const words = {
-    ja: ['ｼｯﾊﾞｺｼのおへや','おためし','満腹度','ごきげん度','ご飯','なでる','遊ぶ','寝かせる','起こす',
+    ja: ['{name}のおへや','おためし','満腹度','ごきげん度','ご飯','なでる','遊ぶ','寝かせる','起こす',
       '頭を長押ししてなでよう。ご飯は口もとへ！','もうおなかいっぱいだワン！','もぐもぐ…','おいしかったワン！','もっとなでてほしいコシ♪','ボールを追いかけるワン！','ボールを持ってきたワン！','おはようコシ！','すやすや… おやすみコシ。','もう少し口もとに近づけてね','お世話は無料。満腹度は約6時間で100から0になります。空腹のペナルティはありません。','この端末に保存','保存できないため、この画面の利用中のみ記録'],
-    en: ['Shibbakoshi’s room','Preview','Fullness','Mood','Feed','Pet','Play','Sleep','Wake',
+    en: ['{name}’s room','Preview','Fullness','Mood','Feed','Pet','Play','Sleep','Wake',
       'Hold and stroke my head. Drag food to my mouth!','I’m full already!','Munch, munch…','Yum!','More pats, please!','I’ll get the ball!','I brought it back!','Good morning!','Zzz… Good night.','Move it closer to my mouth.','Care is free. Fullness drops from 100 to 0 in about 6 hours. No hunger penalty.','Saved on this device','Saving unavailable. Session only.'],
-    zh: ['Shibbakoshi 的房间','体验','饱腹度','心情','喂饭','抚摸','玩耍','睡觉','叫醒',
+    zh: ['{name} 的房间','体验','饱腹度','心情','喂饭','抚摸','玩耍','睡觉','叫醒',
       '长按头部并滑动来抚摸我。把饭拖到嘴边！','我已经吃饱啦！','嚼呀嚼…','真好吃！','再摸摸我吧！','我去追球！','球捡回来啦！','早安！','呼呼…晚安。','请再靠近嘴边一点。','照顾免费。饱腹度约6小时从100降到0，饥饿没有惩罚。','已保存到本机','无法保存，仅本次有效'],
-    ko: ['시바코시의 방','체험','포만감','기분','밥 주기','쓰다듬기','놀기','재우기','깨우기',
+    ko: ['{name}의 방','체험','포만감','기분','밥 주기','쓰다듬기','놀기','재우기','깨우기',
       '머리를 꾹 누르고 쓰다듬어 줘요. 밥은 입으로 끌어 주세요!','이미 배불러요!','냠냠…','맛있었어요!','더 쓰다듬어 주세요!','공을 쫓아갈게요!','공을 가져왔어요!','좋은 아침!','쿨쿨… 잘 자요.','입에 더 가까이 가져와 주세요.','돌보기는 무료예요. 포만감은 약 6시간에 100에서 0으로 줄고 배고파도 불이익은 없어요.','이 기기에 저장됨','저장할 수 없어 이번에만 기록해요.'],
-    vi: ['Phòng của Shibbakoshi','Dùng thử','Độ no','Tâm trạng','Cho ăn','Vuốt ve','Chơi','Ngủ','Đánh thức',
+    vi: ['Phòng của {name}','Dùng thử','Độ no','Tâm trạng','Cho ăn','Vuốt ve','Chơi','Ngủ','Đánh thức',
       'Nhấn giữ và vuốt đầu mình. Kéo cơm đến miệng nhé!','Mình no rồi!','Nhăm nhăm…','Ngon quá!','Vuốt nữa đi!','Mình đuổi bóng nhé!','Mình mang bóng về rồi!','Chào buổi sáng!','Khò khò… Ngủ ngon.','Đưa lại gần miệng hơn nhé.','Chăm sóc miễn phí. Độ no giảm từ 100 xuống 0 sau khoảng 6 giờ. Không bị phạt khi đói.','Đã lưu trên thiết bị','Không thể lưu, chỉ ghi trong phiên này.'],
-    ne: ['शिब्बाकोशीको कोठा','परीक्षण','पेट भराइ','मुड','खुवाऊ','सुमसुम्याऊ','खेल','सुताऊ','ब्युँझाऊ',
+    ne: ['{name}को कोठा','परीक्षण','पेट भराइ','मुड','खुवाऊ','सुमसुम्याऊ','खेल','सुताऊ','ब्युँझाऊ',
       'टाउको थिचिराखेर सुमसुम्याऊ। खाना मुखसम्म तान!','मेरो पेट भरिसक्यो!','चपाउँदै छु…','मिठो भयो!','अझै सुमसुम्याऊ!','बलको पछि जान्छु!','बल ल्याएँ!','शुभ प्रभात!','घुर्र… शुभ रात्री।','मुखको अलि नजिक ल्याऊ।','हेरचाह निःशुल्क छ। करिब ६ घण्टामा पेट भराइ १०० बाट ० हुन्छ। भोक लाग्दा सजाय छैन।','यही उपकरणमा सुरक्षित','सुरक्षित गर्न सकिएन। यो सत्रका लागि मात्र।'],
-    id: ['Kamar Shibbakoshi','Uji coba','Kenyang','Suasana hati','Beri makan','Elus','Main','Tidur','Bangunkan',
+    id: ['Kamar {name}','Uji coba','Kenyang','Suasana hati','Beri makan','Elus','Main','Tidur','Bangunkan',
       'Tekan lama dan usap kepalaku. Seret makanan ke mulutku!','Aku sudah kenyang!','Nyam nyam…','Enak sekali!','Elus lagi, ya!','Aku kejar bolanya!','Bolanya kubawa kembali!','Selamat pagi!','Zzz… Selamat malam.','Dekatkan lagi ke mulutku.','Perawatan gratis. Tingkat kenyang turun dari 100 ke 0 dalam sekitar 6 jam. Tidak ada hukuman saat lapar.','Tersimpan di perangkat ini','Tidak dapat menyimpan. Hanya untuk sesi ini.']
   };
-  const labels = () => words[IJC.i18n?.lang || 'ja'] || words.en;
+  function labels() {
+    const [title, ...rest] = words[IJC.i18n?.lang || 'ja'] || words.en;
+    return [title.replace('{name}', () => IJC.Shiba?.name || 'しばこし'), ...rest];
+  }
 
-  const art = `<svg viewBox="0 0 340 224" role="img" aria-label="丸い柴犬のｼｯﾊﾞｺｼ">
+  const art = `<svg viewBox="0 0 340 224" role="img">
     <rect width="340" height="224" fill="#ffebc8"/>
     <path d="M0 158H340V224H0Z" fill="#eab583"/>
     <path d="M0 161H340M0 190H340M45 161L20 224M295 161L320 224" stroke="#d6996b" stroke-width="2"/>
@@ -119,7 +122,7 @@
         chase,returned,morning,night,closer,help,saved,unsaved] = labels();
       const compact = options?.compact === true;
       root.innerHTML = `<section class="sk-room${compact?' sk-compact':''}">
-        <header><h2>${title}</h2><small>${preview}</small></header>
+        <header><h2></h2><small>${preview}</small></header>
         <div class="sk-scene">${art}</div>
         <p class="sk-talk" role="status" aria-live="polite"></p>
         <div class="sk-drag-food" aria-hidden="true">🍙</div>
@@ -134,6 +137,7 @@
       const scene = room.querySelector('.sk-scene');
       const svg = scene.querySelector('svg');
       const ghost = room.querySelector('.sk-drag-food');
+      room.querySelector('h2').textContent = title;
       svg.setAttribute('aria-label',title);
       let gesture, timer, disposed = false;
       function reset() {
@@ -164,7 +168,8 @@
       function draw(message, effect = '') {
         room.classList.toggle('sk-sleep', state.asleep);
         room.querySelector('.sk-fx').textContent = state.asleep ? 'Zzz' : effect;
-        room.querySelector('.sk-talk').textContent = state.asleep ? night : message;
+        const text = state.asleep ? night : message;
+        room.querySelector('.sk-talk').textContent = IJC.Shiba?.speech?.(text) ?? text;
         meters();
         buttons.forEach((b,i) => { b.disabled = i < 3 && state.asleep; });
         buttons[3].querySelector('strong').textContent = state.asleep ? wake : sleep;

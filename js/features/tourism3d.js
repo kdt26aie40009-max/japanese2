@@ -1579,72 +1579,77 @@
     });
     shiba.scale.setScalar(0.32);
     scene.add(shiba);
-    let stride = 0, chasing = false, running = false;
+    // 65% of the old walking pace. Blend into a trot only when left behind.
+    const followWalk = WALK * 1.05 * 0.65;
+    const followMax = RUN * 1.15;
+    let stride = 0, chasing = false, followSpeed = 0;
     const trail = [];
-    const target = new T.Vector3();
+    let pathLength = 0;
     const bubble = document.createElement('div');
     bubble.className = 'tour-speech';
     container.appendChild(bubble);
     const headPoint = new T.Vector3();
-    function placeGuide(dx, dz, dt) {
+    function placeGuide(dx, dz, dt, relocate) {
       const p = shiba.position;
       const moved = Math.hypot(dx, dz);
-      // Only spawn and checkpoint jumps use the camera's initial heading.
-      if (!dt || moved) {
-        const fx = dt ? dx / moved : -Math.sin(yaw);
-        const fz = dt ? dz / moved : -Math.cos(yaw);
-        target.set(pos.x, 0, pos.z);
-        // Shorten the diagonal offset at walls and narrow turns.
+      if (relocate) {
+        // Only spawn and explicit checkpoint jumps reposition the companion.
+        trail.length = 0;
+        followSpeed = 0;
+        chasing = false;
+        p.x = pos.x;
+        p.z = pos.z;
+        const fx = -Math.sin(yaw), fz = -Math.cos(yaw);
         for (let i = 1; i <= 10; i++) {
           const x = pos.x - (1.65 * fx + 0.95 * fz) * i / 10;
           const z = pos.z - (1.65 * fz - 0.95 * fx) * i / 10;
           if (!canWalk(layout, x, z)) break;
-          target.set(x, 0, z);
+          p.x = x;
+          p.z = z;
         }
-        if (!dt) {
-          p.copy(target);
-          shiba.rotation.y = Math.atan2(pos.x - p.x, pos.z - p.z);
-          chasing = running = false;
-          trail.length = 0;
-        }
-        const last = trail[trail.length - 1];
-        if (!last || Math.hypot(pos.x - last.x, pos.z - last.z) >= 0.25) {
-          trail.push({ x: pos.x, z: pos.z });
-        }
+        shiba.rotation.y = Math.atan2(pos.x - p.x, pos.z - p.z);
+        pathLength = Math.hypot(pos.x - p.x, pos.z - p.z);
+        trail.push({ x: pos.x, z: pos.z });
+      } else if (moved) {
+        // Trace the player's actual turns instead of aiming through walls.
+        trail.push({ x: pos.x, z: pos.z });
+        pathLength += moved;
       }
 
-      const gap = Math.hypot(target.x - p.x, target.z - p.z);
-      // Separate start and stop distances prevent shuffling at rest.
-      chasing = gap > (chasing ? 0.12 : 0.75);
-      running = chasing && gap > (running ? 0.85 : 1.9);
+      const gap = Math.max(0, pathLength - 1.8);
+      chasing = gap > (chasing ? 0.04 : 0.55);
+      // Measure the distance along the walkable route, including bends.
+      const lag = Math.max(0, Math.min(1, (pathLength - 3.5) / 3.5));
+      const pace = followWalk + (followMax - followWalk) * lag * lag * (3 - 2 * lag);
+      const desired = chasing ? Math.min(pace, Math.sqrt(2 * 5 * gap)) : 0;
+      followSpeed += Math.max(-5 * dt, Math.min(3.6 * dt, desired - followSpeed));
       let travel = 0;
-      if (chasing && dt) {
-        // Take a shortcut only across walkable ground. Otherwise retrace the player.
-        const clear = (point) => {
-          const x = point.x - p.x, z = point.z - p.z;
-          const count = Math.ceil(Math.hypot(x, z) / 0.18);
-          for (let i = 1; i <= count; i++) {
-            if (!canWalk(layout, p.x + x * i / count, p.z + z * i / count)) return false;
-          }
-          return true;
-        };
-        let goal = target;
-        while (trail.length > 1 && clear(trail[1])) trail.shift();
-        if (!clear(target)) goal = trail[0];
-        if (goal && (goal === target || clear(goal))) {
-          const x = goal.x - p.x, z = goal.z - p.z;
-          const distance = Math.hypot(x, z);
-          travel = Math.min(distance, (running ? RUN * 1.3 : WALK * 1.05) * dt);
-          if (travel) {
-            p.x += x * travel / distance;
-            p.z += z * travel / distance;
-            shiba.rotation.y = Math.atan2(x, z);
-          }
+      const budget = Math.min(gap, followSpeed * dt);
+      const startX = p.x, startZ = p.z;
+      while (trail.length && travel < budget) {
+        const point = trail[0];
+        const x = point.x - p.x, z = point.z - p.z;
+        const distance = Math.hypot(x, z);
+        const step = Math.min(distance, budget - travel);
+        if (distance <= step) {
+          p.x = point.x;
+          p.z = point.z;
+          trail.shift();
+        } else {
+          p.x += x * step / distance;
+          p.z += z * step / distance;
         }
+        travel += step;
       }
-      stride += travel * (running ? 5 : 7);
+      pathLength -= travel;
+      if (travel) {
+        const turn = Math.atan2(p.x - startX, p.z - startZ) - shiba.rotation.y;
+        shiba.rotation.y += Math.atan2(Math.sin(turn), Math.cos(turn)) * (1 - Math.exp(-10 * dt));
+      }
+      const trot = Math.max(0, (followSpeed - followWalk) / (followMax - followWalk));
+      stride += travel * (7 - 2 * trot);
       const step = travel && !reduceMotion ? Math.sin(stride) : 0;
-      p.y = 0.5 + Math.abs(step) * (running ? 0.085 : 0.055);
+      p.y = 0.5 + Math.abs(step) * (0.055 + 0.03 * trot);
       feet[0].position.z = 0.56 + step * 0.22;
       feet[1].position.z = 0.56 - step * 0.22;
       camera.updateMatrixWorld();
@@ -1943,14 +1948,14 @@
       return best;
     }
 
-    function update(dt, now) {
+    function update(dt, now, relocate = false) {
       npcKit.update(dt);
       const x = pos.x, z = pos.z;
       const moving = !paused && move(dt);
       camera.position.set(pos.x, EYE, pos.z);
       updateWalkers(dt, now);
       camera.rotation.set(pitch, yaw, 0);
-      placeGuide(pos.x - x, pos.z - z, dt);
+      placeGuide(pos.x - x, pos.z - z, dt, relocate);
       if (backdrop) backdrop.position.set(pos.x, 0, pos.z);
       for (const id of markerIds) {
         const m = markers[id];
@@ -1959,7 +1964,8 @@
       }
       const n = nearest();
       if (n !== near || !bubble.textContent) {
-        bubble.textContent = opts.guidance?.(n) || IJC.Shiba?.say(20) || 'いっしょに行こう！';
+        const message = opts.guidance?.(n) || IJC.Shiba?.say(20) || 'いっしょに行こう！';
+        bubble.textContent = IJC.Shiba?.speech?.(message) ?? message;
         near = n;
         if (opts.onNear) opts.onNear(near);
         if (near && !arrived.has(near)) {
@@ -2012,7 +2018,7 @@
     }
 
     resize();
-    update(0, 0);
+    update(0, 0, true);
     renderer.render(scene, camera);
     wake();
 
@@ -2050,7 +2056,7 @@
           if (placed) break;
         }
         pitch = -0.1;
-        update(0, performance.now());
+        update(0, performance.now(), true);
         renderer.render(scene, camera);
         wake();
       },

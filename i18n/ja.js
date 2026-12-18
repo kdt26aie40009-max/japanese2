@@ -253,6 +253,9 @@ IJC.i18n.add('ja', {
   'badge.got': 'バッジ獲得',
 
   // 設定
+  'settings.petName': '相棒の名前',
+  'settings.petHint': 'いつでも無料で変更できます。空欄で保存すると「しばこし」に戻ります。',
+  'settings.saveName': '名前を保存',
   'settings.title': '設定・使いやすさ',
   'settings.display': '表示',
   'settings.furigana': 'ふりがな',

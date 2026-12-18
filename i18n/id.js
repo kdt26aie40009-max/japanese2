@@ -249,6 +249,9 @@ IJC.i18n.add('id', {
   'badge.got': 'Dapat lencana',
 
   // 設定
+  'settings.petName': 'Nama teman',
+  'settings.petHint': 'Ganti nama kapan saja secara gratis. Kosongkan lalu simpan untuk kembali ke しばこし.',
+  'settings.saveName': 'Simpan nama',
   'settings.title': 'Pengaturan & kemudahan',
   'settings.display': 'Tampilan',
   'settings.furigana': 'Furigana (bantuan cara baca)',

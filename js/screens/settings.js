@@ -98,6 +98,17 @@
           </div>
 
           <div class="card section">
+            <form data-pet-form class="stack">
+              <label class="field"><span>🐾 ${ui.esc(t('settings.petName'))}</span>
+                <input type="text" name="petName" maxlength="24" autocomplete="off" aria-describedby="pet-hint"
+                  value="${ui.esc(IJC.Shiba?.name || 'しばこし')}">
+              </label>
+              <p class="small muted" id="pet-hint">${ui.esc(t('settings.petHint'))}</p>
+              <button type="submit" class="btn btn-primary">${ui.esc(t('settings.saveName'))}</button>
+            </form>
+          </div>
+
+          <div class="card section">
             <h2>🔊 ${ui.esc(t('settings.speech'))}</h2>
             ${speech.supported ? `
               <div class="setting">
@@ -154,6 +165,15 @@
             <ul class="small muted">${IJC.data.features.filter((f) => !f.enabled).map((f) => `<li>${ui.esc(t('feature.' + f.id))}</li>`).join('')}</ul>
           </div>`;
 
+        root.querySelector('[data-pet-form]').addEventListener('submit', event => {
+          event.preventDefault();
+          const input = event.currentTarget.elements.petName;
+          const name = input.value.trim();
+          if (saveSetting('shibaName', name)) {
+            input.value = IJC.Shiba?.name || name || 'しばこし';
+            ui.toast('✓ ' + t('settings.saved'));
+          }
+        });
         root.querySelectorAll('[data-set]').forEach((el) => el.addEventListener('change', () =>
           change(() => saveSetting(el.dataset.set, el.checked), `[data-set="${el.dataset.set}"]`, true)));
         root.querySelectorAll('[data-text-size]').forEach((b) => b.addEventListener('click', () =>
