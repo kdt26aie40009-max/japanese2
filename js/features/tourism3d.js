@@ -1579,33 +1579,72 @@
     });
     shiba.scale.setScalar(0.32);
     scene.add(shiba);
-    let stride = 0, offsetX = 0, offsetZ = 0, lastYaw;
+    let stride = 0, chasing = false, running = false;
+    const trail = [];
+    const target = new T.Vector3();
     const bubble = document.createElement('div');
     bubble.className = 'tour-speech';
     container.appendChild(bubble);
     const headPoint = new T.Vector3();
     function placeGuide(dx, dz, dt) {
-      const distance = Math.hypot(dx, dz);
-      const sn = Math.sin(yaw), cs = Math.cos(yaw);
-      const side = Math.min(1.35, camera.aspect * 0.84);
-      const depth = 3.45;
-      if (distance) stride += distance * 7;
-      const step = distance && !reduceMotion ? Math.sin(stride) : 0;
-      const x = pos.x - sn * depth + cs * side;
-      const z = pos.z - cs * depth - sn * side;
-      // Settle after stopping and rotate the remaining lag with the camera.
-      const turn = yaw - lastYaw;
-      if (!dt || reduceMotion || lastYaw == null) {
-        offsetX = offsetZ = 0;
-      } else {
-        const lag = Math.exp(-12 * dt);
-        const ox = offsetX, oz = offsetZ;
-        offsetX = (ox * Math.cos(turn) + oz * Math.sin(turn) - dx) * lag;
-        offsetZ = (oz * Math.cos(turn) - ox * Math.sin(turn) - dz) * lag;
+      const p = shiba.position;
+      const moved = Math.hypot(dx, dz);
+      // Only spawn and checkpoint jumps use the camera's initial heading.
+      if (!dt || moved) {
+        const fx = dt ? dx / moved : -Math.sin(yaw);
+        const fz = dt ? dz / moved : -Math.cos(yaw);
+        target.set(pos.x, 0, pos.z);
+        // Shorten the diagonal offset at walls and narrow turns.
+        for (let i = 1; i <= 10; i++) {
+          const x = pos.x - (1.65 * fx + 0.95 * fz) * i / 10;
+          const z = pos.z - (1.65 * fz - 0.95 * fx) * i / 10;
+          if (!canWalk(layout, x, z)) break;
+          target.set(x, 0, z);
+        }
+        if (!dt) {
+          p.copy(target);
+          shiba.rotation.y = Math.atan2(pos.x - p.x, pos.z - p.z);
+          chasing = running = false;
+          trail.length = 0;
+        }
+        const last = trail[trail.length - 1];
+        if (!last || Math.hypot(pos.x - last.x, pos.z - last.z) >= 0.25) {
+          trail.push({ x: pos.x, z: pos.z });
+        }
       }
-      lastYaw = yaw;
-      shiba.position.set(x + offsetX, 0.5 + Math.abs(step) * 0.055, z + offsetZ);
-      shiba.rotation.y = yaw - Math.atan2(side, depth);
+
+      const gap = Math.hypot(target.x - p.x, target.z - p.z);
+      // Separate start and stop distances prevent shuffling at rest.
+      chasing = gap > (chasing ? 0.12 : 0.75);
+      running = chasing && gap > (running ? 0.85 : 1.9);
+      let travel = 0;
+      if (chasing && dt) {
+        // Take a shortcut only across walkable ground. Otherwise retrace the player.
+        const clear = (point) => {
+          const x = point.x - p.x, z = point.z - p.z;
+          const count = Math.ceil(Math.hypot(x, z) / 0.18);
+          for (let i = 1; i <= count; i++) {
+            if (!canWalk(layout, p.x + x * i / count, p.z + z * i / count)) return false;
+          }
+          return true;
+        };
+        let goal = target;
+        while (trail.length > 1 && clear(trail[1])) trail.shift();
+        if (!clear(target)) goal = trail[0];
+        if (goal && (goal === target || clear(goal))) {
+          const x = goal.x - p.x, z = goal.z - p.z;
+          const distance = Math.hypot(x, z);
+          travel = Math.min(distance, (running ? RUN * 1.3 : WALK * 1.05) * dt);
+          if (travel) {
+            p.x += x * travel / distance;
+            p.z += z * travel / distance;
+            shiba.rotation.y = Math.atan2(x, z);
+          }
+        }
+      }
+      stride += travel * (running ? 5 : 7);
+      const step = travel && !reduceMotion ? Math.sin(stride) : 0;
+      p.y = 0.5 + Math.abs(step) * (running ? 0.085 : 0.055);
       feet[0].position.z = 0.56 + step * 0.22;
       feet[1].position.z = 0.56 - step * 0.22;
       camera.updateMatrixWorld();
