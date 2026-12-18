@@ -1656,19 +1656,18 @@
       bubble.style.top = 'calc(' + (50 - 50 * headPoint.y) + '% - 9px)';
     }
 
-    const walkerGeo = new T.SphereGeometry(1, 8, 6);
-    const walkerSkin = ctx.mat(0xf0c99d);
+    if (!IJC.NpcModel) throw new Error('3D NPC model is unavailable');
+    const npcKit = IJC.NpcModel.kit(T, asset => { disposables.push(asset); return asset; });
     const walkers = [
       { kind: 'person', color: ctx.mat(0x548c88), seed: 91 },
       { kind: 'shop', color: ctx.mat(0xb75b4a), seed: 137 }
     ].map((cfg, i) => {
-      const group = new T.Group();
-      const body = new T.Mesh(walkerGeo, cfg.color); body.position.y = 0.72; body.scale.set(0.28, 0.48, 0.22); group.add(body);
-      const head = new T.Mesh(walkerGeo, walkerSkin); head.position.y = 1.36; head.scale.set(0.2, 0.22, 0.2); group.add(head);
-      const hair = new T.Mesh(walkerGeo, ctx.mat(i ? 0x392a25 : 0x252c34)); hair.position.set(0, 1.49, -0.025); hair.scale.set(0.205, 0.1, 0.2); group.add(hair);
+      const phase = i * 0.5;
+      const rig = npcKit.rig('walk', phase);
+      const group = npcKit.make({ top: i ? 0xb75b4a : 0x548c88, bottom: i ? 0x49372f : 0x30343a }, rig);
       group.position.set(layout.spawn.x + (i ? 1.1 : -0.65), 0, layout.spawn.z - 2.8);
       scene.add(group);
-      return { ...cfg, group, body, x: group.position.x, z: group.position.z, target: null, wait: 1 + i * 1.2, random: rng(cfg.seed) };
+      return { ...cfg, group, rig, x: group.position.x, z: group.position.z, target: null, wait: 1 + i * 1.2, random: rng(cfg.seed) };
     });
     let npcNear = null;
     function chooseWalkerTarget(actor) {
@@ -1689,14 +1688,13 @@
         if (!actor.target) actor.target = chooseWalkerTarget(actor);
         const dx = actor.target.x - actor.x, dz = actor.target.z - actor.z, distance = Math.hypot(dx, dz);
         if (distance < 0.16) { actor.target = null; actor.wait = 1.2 + actor.random() * 2.4; continue; }
-        const step = Math.min(distance, dt * 0.62);
+        const step = Math.min(distance, dt * npcKit.walkSpeed);
         if (!canWalk(layout, actor.x + dx / distance * step, actor.z + dz / distance * step)) {
           actor.target = null;
           continue;
         }
         actor.x += dx / distance * step; actor.z += dz / distance * step;
         actor.group.position.set(actor.x, 0, actor.z); actor.group.rotation.y = Math.atan2(dx, dz);
-        actor.body.position.y = 0.72 + (reduceMotion ? 0 : Math.abs(Math.sin(now / 120)) * 0.035);
       }
       let best = null, distance = 3.5;
       walkers.forEach(actor => { const d = Math.hypot(actor.x - pos.x, actor.z - pos.z); if (d < distance) { distance = d; best = actor.kind; } });
@@ -1946,6 +1944,7 @@
     }
 
     function update(dt, now) {
+      npcKit.update(dt);
       const x = pos.x, z = pos.z;
       const moving = !paused && move(dt);
       camera.position.set(pos.x, EYE, pos.z);
