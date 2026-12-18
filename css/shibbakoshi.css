@@ -8,10 +8,6 @@
 .sk-room h2 {font-size:clamp(17px,4vw,21px);margin:0;color:inherit}
 .sk-room small {background:#ffdc99;border-radius:20px;padding:3px 8px;font-size:12px}
 .sk-scene {border-radius:23px;overflow:hidden;border:3px solid #805439}
-.sk-scene {touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
-.sk-room.sk-petting .sk-scene {animation:sk-happy .38s ease-in-out 3}
-.sk-scene.sk-stroking {cursor:grabbing}
-@keyframes sk-happy {50%{transform:scale(1.012) rotate(-.35deg)}}
 .sk-scene svg {display:block;width:100%;height:auto}
 .sk-room .sk-talk {background:#fff;border-radius:15px;padding:10px 5px;text-align:center;margin:10px 0;color:inherit;font-size:15px}
 .sk-room label {font-size:14px}
@@ -33,10 +29,74 @@
 .sk-sleep .sk-scene {filter:brightness(.83) saturate(.7)}
 @media(max-width:330px){.sk-actions{grid-template-columns:repeat(2,1fr)}}
 @media(prefers-reduced-motion:no-preference){
-  .sk-pup {transform-origin:170px 184px;animation:sk-breathe 3s ease-in-out infinite}
-  .sk-sleep .sk-pup {animation-duration:5s}
+  .sk-dog {transform-origin:170px 184px;animation:sk-breathe 3s ease-in-out infinite}
+  .sk-sleep .sk-dog {animation-duration:5s}
   @keyframes sk-breathe {50%{transform:scale(1.012,.97)}}
 }
-
-
-.sk-room .sk-talk{color:#533422}
+.sk-room {position:relative}
+.sk-room .sk-talk {color:#533422}
+.sk-room .sk-scene,.sk-room [data-care="0"] {user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.sk-room .sk-dog,.sk-room [data-care="0"] {touch-action:none;cursor:grab}
+.sk-room .sk-scene {touch-action:none}
+.sk-room .sk-drag-food {display:none;position:absolute;transform:translate(-50%,-50%);font-size:36px;line-height:1;pointer-events:none;z-index:3;filter:drop-shadow(0 3px 3px #743c2444)}
+.sk-offer .sk-drag-food {display:block}
+.sk-offer [data-care="0"] span {opacity:.25}
+.sk-ready .sk-drag-food {filter:drop-shadow(0 0 7px #ffbe27)}
+.sk-ready .sk-scene {border-color:#248069}
+.sk-joy,.sk-fetch,.sk-bite,.sk-jaw,.sk-room:is(.sk-petting,.sk-eating) .sk-awake {display:none}
+.sk-room:is(.sk-petting,.sk-eating) .sk-joy,
+.sk-room:is(.sk-eating,.sk-playing,.sk-petting,.sk-ready) .sk-jaw,
+.sk-playing .sk-fetch,.sk-eating .sk-bite {display:block}
+.sk-bite {transform:translate(170px,139px)}
+.sk-fetch {transform:translate(170px,145px)}
+.sk-banner:has(.sk-care-host) {display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.sk-care-host {position:relative;min-width:0}
+.sk-compact.sk-room {margin:0;padding:8px;border:0;box-shadow:none;background:transparent}
+.sk-compact header,.sk-compact footer {display:none}
+.sk-compact .sk-actions {margin:8px 0 3px}
+.sk-compact .sk-actions button {font-size:12px;padding:3px 0;min-height:48px}
+.sk-compact label {font-size:12px;margin:3px 0}
+.sk-compact progress {height:9px}
+.sk-compact .sk-talk {font-size:13px;padding:5px;margin:4px 0}
+@media(max-width:660px){
+  .sk-banner:has(.sk-care-host) {grid-template-columns:100%}
+  .sk-compact.sk-room {padding:0}
+}
+@media(prefers-reduced-motion:no-preference){
+  .sk-room:is(.sk-petting,.sk-playing,.sk-eating) .sk-tail {transform-origin:224px 158px;animation:sk-wag .26s ease-in-out infinite alternate}
+  .sk-petting .sk-dog {animation:sk-nuzzle .55s ease-in-out infinite alternate}
+  .sk-petting .sk-fx {animation:sk-heart .8s ease-out infinite}
+  .sk-eating .sk-jaw {transform-origin:170px 131px;animation:sk-chew .32s ease-in-out infinite}
+  .sk-eating .sk-bite {animation:sk-eat 1.45s ease-in-out forwards}
+  .sk-eating .sk-dog {animation:sk-nod .32s ease-in-out infinite}
+  .sk-playing .sk-runner {transform-origin:170px 190px;animation:sk-chase 3s ease-in-out forwards}
+  .sk-playing .sk-fetch {animation:sk-roll 3s ease-in-out forwards}
+  .sk-playing .sk-foot {animation:sk-step .22s ease-in-out infinite alternate}
+  .sk-playing .sk-foot + .sk-foot {animation-direction:alternate-reverse}
+  .sk-playing .sk-dog {animation:sk-nod .22s ease-in-out infinite}
+  @keyframes sk-wag {from{transform:rotate(-18deg)}to{transform:rotate(19deg)}}
+  @keyframes sk-heart {from{transform:translateY(12px)}to{transform:translateY(-20px);opacity:0}}
+  @keyframes sk-nuzzle {from{transform:rotate(-5deg)}to{transform:rotate(5deg) scale(1.02,.94)}}
+  @keyframes sk-chew {50%{transform:scaleY(.12)}}
+  @keyframes sk-nod {50%{transform:scaleY(.96)}}
+  @keyframes sk-step {to{transform:translateY(-10px)}}
+  @keyframes sk-eat {
+    0%{transform:translate(170px,149px) scale(1)}
+    35%{transform:translate(170px,139px) scale(.72)}
+    70%{transform:translate(170px,141px) scale(.42)}
+    100%{transform:translate(170px,136px) scale(0)}
+  }
+  @keyframes sk-chase {
+    0%,100%{transform:translateX(0) scale(1)}
+    18%{transform:translateX(-76px) scale(.62)}
+    52%,60%{transform:translateX(105px) scale(.60)}
+    78%{transform:translateX(0) scale(.72)}
+  }
+  @keyframes sk-roll {
+    0%{transform:translate(32px,174px) rotate(0deg)}
+    42%,52%{transform:translate(275px,174px) rotate(870deg)}
+    60%{transform:translate(275px,163px) rotate(870deg)}
+    78%{transform:translate(170px,158px) rotate(870deg)}
+    100%{transform:translate(170px,145px) rotate(870deg)}
+  }
+}
