@@ -1593,13 +1593,16 @@
       const step = distance && !reduceMotion ? Math.sin(stride) : 0;
       const x = pos.x - sn * depth + cs * side;
       const z = pos.z - cs * depth - sn * side;
-      // Ease into motion, but keep the companion still as soon as walking stops.
-      if (distance && !reduceMotion) {
+      // Settle after stopping and rotate the remaining lag with the camera.
+      const turn = yaw - lastYaw;
+      if (!dt || reduceMotion || lastYaw == null) {
+        offsetX = offsetZ = 0;
+      } else {
         const lag = Math.exp(-12 * dt);
-        offsetX = (offsetX - dx) * lag;
-        offsetZ = (offsetZ - dz) * lag;
+        const ox = offsetX, oz = offsetZ;
+        offsetX = (ox * Math.cos(turn) + oz * Math.sin(turn) - dx) * lag;
+        offsetZ = (oz * Math.cos(turn) - ox * Math.sin(turn) - dz) * lag;
       }
-      if (yaw !== lastYaw || !dt) offsetX = offsetZ = 0;
       lastYaw = yaw;
       shiba.position.set(x + offsetX, 0.5 + Math.abs(step) * 0.055, z + offsetZ);
       shiba.rotation.y = yaw - Math.atan2(side, depth);
@@ -1609,8 +1612,8 @@
       headPoint.copy(shiba.position);
       headPoint.y += 0.64;
       headPoint.project(camera);
-      bubble.hidden = Math.abs(headPoint.y) > 1 || headPoint.z > 1;
-      bubble.style.left = (50 + 50 * headPoint.x) + '%';
+      bubble.hidden = Math.abs(headPoint.y) > 1 || Math.abs(headPoint.x) > 1 || Math.abs(headPoint.z) > 1;
+      bubble.style.setProperty('--anchor', (50 + 50 * headPoint.x) + '%');
       bubble.style.top = 'calc(' + (50 - 50 * headPoint.y) + '% - 9px)';
     }
 
@@ -1728,7 +1731,8 @@
       const onControl = el && /^(BUTTON|A)$/.test(el.tagName);
       if ((e.code === 'KeyE' || (e.key === 'Enter' && !onControl)) && (near || npcNear)) {
         e.preventDefault();
-        if (npcNear && !near) return opts.onTalk?.();
+        if (e.repeat) return;
+        if (npcNear && (!near || e.code === 'KeyE') && opts.onTalk) return opts.onTalk();
         if (opts.onInteract) opts.onInteract(near);
         return;
       }
