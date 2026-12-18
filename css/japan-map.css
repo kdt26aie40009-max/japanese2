@@ -1,0 +1,69 @@
+﻿/* The nine tiles show relative positions, not administrative boundaries. */
+.jp-atlas {
+  display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);
+  border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  background:var(--surface);margin:0 0 24px;overflow-wrap:anywhere;
+}
+.jp-sea {
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(5,minmax(54px,1fr));
+  grid-template-areas:"key key key . hokkaido" "key key key . tohoku" ". chugoku kinki chubu kanto" "kyushu shikoku . . ." "okinawa . scale scale scale";
+  padding:16px;gap:5px;color:#183f53;
+  background:radial-gradient(#a8cfd588 1px, transparent 1px) 0 0 / 16px 16px,linear-gradient(150deg,#f2faf8,#d5ecf4);
+}
+.jp-key{grid-area:key;align-self:start;line-height:1.35}
+.jp-key h2{font-size:1.25rem;margin:0 0 4px}
+.jp-key b,.jp-key p,.jp-scale{font-size:.82rem}
+.jp-key p{margin:6px 0}
+.jp-scale{grid-area:scale;justify-self:end;align-self:end}
+.jp-atlas button {
+  min-height:44px;min-width:0;border:1px solid #527c813d;border-radius:10px;
+  font:inherit;font-weight:700;font-size:.86rem;line-height:1.2;color:#143e48;
+  cursor:pointer;padding:5px 3px;touch-action:manipulation;overflow-wrap:anywhere;
+}
+.jp-sea button{box-shadow:0 3px 0 #527c8138}
+.jp-sea [data-region="hokkaido"]{grid-area:hokkaido;background:#badff6}
+.jp-sea [data-region="tohoku"]{grid-area:tohoku;background:#a8dfda}
+.jp-sea [data-region="kanto"]{grid-area:kanto;background:#c9e7ae}
+.jp-sea [data-region="chubu"]{grid-area:chubu;background:#ede6a3}
+.jp-sea [data-region="kinki"]{grid-area:kinki;background:#ffd1a2}
+.jp-sea [data-region="chugoku"]{grid-area:chugoku;background:#ffc3b9}
+.jp-sea [data-region="shikoku"]{grid-area:shikoku;background:#ddcef4}
+.jp-sea [data-region="kyushu"]{grid-area:kyushu;background:#f5bed7}
+.jp-sea [data-region="okinawa"]{grid-area:okinawa;background:#99dfef;border-radius:24px}
+.jp-atlas button[aria-pressed="true"]{background:#154b5b;color:white;border:2px solid white;box-shadow:0 0 0 2px #154b5b}
+.jp-atlas button:focus-visible,.jp-atlas button:hover{outline:3px solid #bd4926;outline-offset:1px}
+.jp-info{min-width:0;padding:18px}
+.jp-list{display:flex;flex-wrap:wrap;gap:7px}
+.jp-list button{background:var(--surface-2);color:var(--ink);padding:6px 10px}
+.jp-info h3{margin:16px 0 8px;font-size:1.22rem}
+.jp-info small{display:inline-block;margin-left:8px;font-size:.84rem;color:var(--muted);font-weight:400}
+.jp-info dl{margin:0;display:grid;grid-template-columns:minmax(4.2em,32%) 1fr;align-items:baseline}
+.jp-info dt,.jp-info dd{border-top:1px solid var(--line);padding:9px 0;margin:0;align-self:stretch}
+.jp-info dt{font-size:.85rem;color:var(--muted);padding-right:6px}
+.jp-info dd{font-weight:600}
+.jp-info p{margin:4px 0 10px}
+.jp-info details{margin-top:8px;font-size:.85rem}
+.jp-info summary,.jp-info details a{padding:10px 0;cursor:pointer}
+.jp-info details a{display:block}
+.jp-guide-link{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:44px}
+@media(max-width:920px){
+  .jp-atlas{grid-template-columns:minmax(0,1fr)}
+  .jp-sea{grid-template-rows:repeat(5,minmax(48px,auto))}
+}
+@media(max-width:520px){
+  .jp-sea{
+    grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(6,minmax(46px,auto));
+    grid-template-areas:"key key key hokkaido" "key key key tohoku" ". . chubu kanto" ". chugoku kinki ." "kyushu shikoku . ." "okinawa . scale scale";
+    gap:6px;padding:10px;
+  }
+  .jp-sea button{font-size:.8rem}
+  .jp-info{padding:14px}
+  .jp-list button{padding:5px 8px}
+}
+.jp-atlas{align-items:start}
+.jp-sea{align-self:start;min-height:340px}
+.jp-lessons summary{font-weight:700;color:var(--accent)}
+.jp-lessons section{padding:12px 0;border-top:1px solid var(--line)}
+.jp-lessons h4{font-size:1.05rem;margin:6px 0}
+.jp-lessons blockquote{margin:8px 0;padding:8px 12px;background:var(--surface-2);border-left:3px solid var(--accent)}
+@media(max-width:920px){.jp-sea{min-height:0}}

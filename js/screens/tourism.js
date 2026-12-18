@@ -475,6 +475,7 @@
       const spots = data().spots;
       root.innerHTML = `
         ${ui.head(t('guide.title'), '#/explore')}
+        <div data-japan-map></div>
         <p class="muted screen-lead">${ui.esc(t('guide.lead'))}</p>
         ${spots.length ? `<div class="grid-2">${spots.map((s) => `
           <a class="card tile hub-tile" href="${href(s)}">
@@ -489,6 +490,10 @@
           </a>`).join('')}</div>`
           : `<div class="card empty"><span class="empty-icon" aria-hidden="true">🗾</span>${ui.esc(t('guide.empty'))}</div>`}
         <p class="small muted section">${ui.esc(t('guide.noGps'))}</p>`;
+      IJC.mountJapanMap?.(root.querySelector('[data-japan-map]'), id => {
+        const spot = spots.find(s => s.id === id);
+        return spot ? `<a class="jp-guide-link" href="${href(spot)}">${ui.ruby(spot.title)} ${tourChip(spot)} →</a>` : '';
+      });
     }
   };
 
