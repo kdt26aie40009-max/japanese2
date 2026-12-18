@@ -12,14 +12,39 @@
 No sign-up. Your progress is stored only in your browser.
 登録は不要です。学習記録はお使いのブラウザーの中だけに保存されます。
 
-## What you can do / できること
+## Getting started / 遊び方
 
-- Japanese lessons: 10 levels, from hiragana to polite speech / 10 レベルの日本語学習（ひらがなから敬語まで）
-- Quizzes, kana time attack, review and word book / クイズ、かなタイムアタック、復習、単語帳
-- Conversation practice / 会話練習
-- Culture encyclopedia and travel guides for six places / 文化図鑑、6 地点の観光ガイド
-- 3D tour of Fushimi Inari, unlocked with 1,000 coins earned by studying / 3D 観光（伏見稲荷。学習でもらえるコイン 1,000 枚で開放）
-- 7 languages / 7 言語: English・日本語・简体中文・한국어・Tiếng Việt・नेपाली・Bahasa Indonesia
+[試験公開版を開く](https://kdt26aie40009-max.github.io/japanese2/) → **START** → 表示言語を選択 → 開始ボタンの順に進みます。ホームの「統合試遊版 · 機能一覧」からレベル別学習、文化図鑑、観光ガイドなどを選べます。
+
+Open the trial, press **START**, choose a language and confirm. The trial menu on the home screen is in Japanese.
+
+## Lessons and culture / 日本語と文化
+
+- **10レベル・96ステージ・904問**。練習313問と確認テスト591問の合計です。説明と例を読んで練習し、確認テストで80%以上正解すると次のステージが開きます。
+- クイズ、かなタイムアタック、会話練習、復習、単語帳を使えます。学習カレンダーや目標で進み具合を確認できます。
+- **表示は7言語**（日本語・English・简体中文・한국어・Tiếng Việt・नेपाली・Bahasa Indonesia）。設定で言語、ふりがな、意味の表示を変更できます。
+- **日本文化**の図鑑では、食べ物や学校生活、日常の習慣と関連する日本語を学べます。図鑑から開ける**ネット文化**の30項目では、用語の由来、使われた時代、用例や注意点を紹介しています。
+
+The course includes 904 questions across 96 stages and 10 levels. Seven interface languages are available. The culture encyclopedia also covers 30 topics in Japanese internet culture.
+
+## Travel / 観光ガイドと3D散策
+
+6地点に観光ガイドと3Dフィールドがあります。通常プレイでの開放状況は次のとおりです。
+
+| 地点 | 3D散策の新規開放 |
+| --- | --- |
+| 伏見稲荷大社 | 学習で獲得したコイン1,000枚で開放 |
+| 浅草、奈良公園、姫路城、道頓堀、富士山 | 必要なコイン数が未設定のため、現在は新規開放できません |
+
+開放した地点で「3D」を選び、矢印キーや画面のスティックで歩きます。ドラッグで周囲を見渡し、立ち寄り地点を巡ったり、Blenderで制作したモデルを使うNPCに近づいて会話したりできます。
+
+Guides cover six destinations. Only Fushimi Inari can currently be unlocked for a 3D walk, using 1,000 coins earned through study.
+
+## Shibbakoshi / ｼｯﾊﾞｺｼの育成と散策
+
+ホームでｼｯﾊﾞｺｼの頭を長押ししてなでたり、ご飯を口元へ運んだり、ボール遊びや寝かしつけをしたりできます。お世話は無料です。満腹度は約6時間で100から0になりますが、空腹によるペナルティはありません。3D散策ではｼｯﾊﾞｺｼがプレイヤーの後をついて歩きます。
+
+Feed, pet and play fetch with Shibbakoshi at home. Your companion follows you on 3D walks.
 
 ## Known issues / 既知の問題
 
@@ -31,7 +56,6 @@ No sign-up. Your progress is stored only in your browser.
   病院と薬の教材にある健康保険証の説明は、現在の制度と合わない場合があります。公式の情報を確認してください。
 - The travel guides are under review. Check official websites before you visit.
   観光ガイドはレビュー中です。行く前に公式サイトを確認してください。
-- 3D tours of the other five places are not open yet. / ほかの 5 地点の 3D 観光は、まだ開放できません。
 - Clearing your browser data deletes your progress; there is no backup feature yet.
   ブラウザーのデータを消すと学習記録も消えます。バックアップ機能はまだありません。
 - The trial menu is in Japanese only. / 試遊メニューは日本語だけです。
@@ -39,5 +63,5 @@ No sign-up. Your progress is stored only in your browser.
 
 ## License / ライセンス
 
-- [three.js](https://threejs.org/) 0.187.0 — MIT License, Copyright © 2010-2026 three.js authors. Full text: [vendor/three/LICENSE](vendor/three/LICENSE)
+- [three.js](https://threejs.org/) 0.187.0 — MIT License, Copyright © 2010-2026 three.js authors. [MIT License text](https://opensource.org/license/mit)
 - The license for this app itself has not been decided yet. / このアプリ本体のライセンスは未定です。
