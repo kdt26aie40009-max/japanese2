@@ -29,16 +29,20 @@ The course includes 904 questions across 96 stages and 10 levels. Seven interfac
 
 ## Travel / 観光ガイドと3D散策
 
-6地点に観光ガイドと3Dフィールドがあります。通常プレイでの開放状況は次のとおりです。
+全6地点の観光ガイドを無料で読めます。3D散策は、行きたい地点を選んで学習で獲得したコインで開放します。コインを使うのは初回の開放時だけです。**開放済みの地点には何度でも無料で再入場できます。**
 
-| 地点 | 3D散策の新規開放 |
-| --- | --- |
-| 伏見稲荷大社 | 学習で獲得したコイン1,000枚で開放 |
-| 浅草、奈良公園、姫路城、道頓堀、富士山 | 必要なコイン数が未設定のため、現在は新規開放できません |
+| 地点 | 初回の開放に必要なコイン |
+| --- | ---: |
+| 伏見稲荷大社 | 1,000 |
+| 浅草 | 1,500 |
+| 奈良公園 | 2,000 |
+| 姫路城 | 2,500 |
+| 道頓堀 | 3,000 |
+| 富士山 | 3,500 |
 
 開放した地点で「3D」を選び、矢印キーや画面のスティックで歩きます。ドラッグで周囲を見渡し、立ち寄り地点を巡ったり、Blenderで制作したモデルを使うNPCに近づいて会話したりできます。
 
-Guides cover six destinations. Only Fushimi Inari can currently be unlocked for a 3D walk, using 1,000 coins earned through study.
+All six guides are free. Unlock each 3D walk once with coins earned through study. Return visits are free.
 
 ## Shibbakoshi / ｼｯﾊﾞｺｼの育成と散策
 

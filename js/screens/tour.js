@@ -243,7 +243,7 @@
   function priceLabel(st) {
     if (st.price === null) return t('tour.priceTbd');
     if (st.price === 0) return t('tour.free');
-    return t('tour.price', { n: st.price.toLocaleString() });
+    return t('tour.price', { n: st.price.toLocaleString(IJC.i18n.lang) });
   }
 
   /** 一覧・切り替えから「3D で歩く」を選んだステージ（その画面を開いたら、すぐ 3D を始める） */
@@ -341,8 +341,8 @@
         const have = IJC.Coins.earned();
         const ask = asking === st.id && !short
           ? `<div class="notice notice-info stack" style="display:block" data-ask>
-              <p style="margin:0"><strong>${ui.esc(t('tour.unlockAsk', { n: st.price.toLocaleString(), name: ui.plain(name) }))}</strong></p>
-              <p class="small" style="margin:6px 0 0">${ui.esc(t('tour.after', { n: (have - st.price).toLocaleString() }))}</p>
+              <p style="margin:0"><strong>${ui.esc(t('tour.unlockAsk', { n: st.price.toLocaleString(IJC.i18n.lang), name: ui.plain(name) }))}</strong></p>
+              <p class="small" style="margin:6px 0 0">${ui.esc(t('tour.after', { n: (have - st.price).toLocaleString(IJC.i18n.lang) }))}</p>
               <p class="small muted" style="margin:6px 0 0">${ui.esc(t('tour.unlockNote'))}</p>
               <div class="tour-actions" style="margin-top:10px">
                 <button type="button" class="btn btn-primary" data-confirm="${ui.esc(st.id)}">${ui.esc(t('tour.unlockDo'))}</button>
@@ -353,7 +353,7 @@
         return `<div class="card stack">${head}
           ${spot.summary ? `<p style="margin:0">${jaText(spot.summary)}</p>` : ''}
           ${short ? `<div class="row" style="gap:8px;flex-wrap:wrap">
-              <p class="small muted" style="margin:0;flex:1">${ui.esc(t('tour.need', { n: short.toLocaleString() }))}</p>
+              <p class="small muted" style="margin:0;flex:1">${ui.esc(t('tour.need', { n: short.toLocaleString(IJC.i18n.lang) }))}</p>
               <a class="btn btn-secondary btn-small" href="#/learn" data-earn>📘 ${ui.esc(t('tour.earn'))}</a>
             </div>` : ''}
           ${ask || `<button type="button" class="btn btn-primary btn-block" data-unlock="${ui.esc(st.id)}" ${short ? 'disabled' : ''}>🔓 ${ui.esc(priceLabel(st))}</button>`}
@@ -364,7 +364,7 @@
         root.innerHTML = `
           ${ui.head(t('tour.title'), '#/explore')}
           <p class="muted">${ui.esc(t('tour.lead'))}</p>
-          <p class="small"><strong>🪙 ${ui.esc(t('tour.coins', { n: IJC.Coins.earned().toLocaleString() }))}</strong></p>
+          <p class="small"><strong>🪙 ${ui.esc(t('tour.coins', { n: IJC.Coins.earned().toLocaleString(IJC.i18n.lang) }))}</strong></p>
           <div class="section">
             <h2>${ui.esc(t('tour.cat.famous'))}</h2>
             <div class="stack">${T.stages('famous').length ? T.stages('famous').map(card).join('') : `<div class="card muted" data-nodata>${ui.esc(t('tour.noData'))}</div>`}</div>

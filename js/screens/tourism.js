@@ -331,7 +331,7 @@
   /** 3D 観光の入り口：開放状況・残高・不足枚数。不足なら学習への導線 */
   function tourPanel(tour) {
     const ui = IJC.ui;
-    const n = (v) => Number(v || 0).toLocaleString();
+    const n = (v) => Number(v || 0).toLocaleString(IJC.i18n.lang);
     const head = (chip) => `
       <div class="guide-3d-head">
         <span class="guide-3d-icon" aria-hidden="true">🏮</span>
@@ -396,7 +396,7 @@
     if (tour.unlocked) return `<span class="chip chip-ok">✓ 3D ${ui.esc(t('guide.unlocked'))}</span>`;
     if (tour.price === null) return `<span class="chip chip-lock">🔒 ${ui.esc(t('guide.chipTbd'))}</span>`;
     if (tour.price === 0) return `<span class="chip chip-lock">🔓 ${ui.esc(t('guide.chipFree'))}</span>`;
-    return `<span class="chip chip-lock">🔒 ${ui.esc(t('guide.chip3d', { n: tour.price.toLocaleString() }))}</span>`;
+    return `<span class="chip chip-lock">🔒 ${ui.esc(t('guide.chip3d', { n: tour.price.toLocaleString(IJC.i18n.lang) }))}</span>`;
   }
 
   /** 日本語（ふりがな付き）＋意味（「意味を表示」設定に従う） */
