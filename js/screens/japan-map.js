@@ -84,16 +84,22 @@
       if (!items?.length) return '';
       const [heading, review] = lessonLabels[lang] || lessonLabels.en;
       const categories = {touristSpot:spot, dialect, localFood:specialty};
-      return `<details class="jp-lessons"><summary>${esc(heading)}</summary>${items.map(item => `
-        <section>
-          <div class="small muted">${esc(categories[item.type])} · ${label(item.area)}</div>
-          <h4>${bilingual(item.name)} ${item.name.ja === item.reading ? '' : `<small lang="ja">${esc(item.reading)}</small>`}</h4>
+      return `<div class="jp-lessons">${items.map(item => `
+        <details data-lesson="${esc(item.id)}">
+          <summary>
+            <span class="small muted">${esc(categories[item.type])}</span>
+            ${item.reviewStatus === '確認中' ? `<span class="chip">${esc(review)}</span>` : ''}
+            <strong>${bilingual(item.name)}</strong>
+          </summary>
+          <p class="small muted">${label(item.area)}</p>
           <p>${label(item.meaning)}</p>
+          <h4>${esc(heading)}</h4>
+          <p lang="ja">${esc(item.reading)}</p>
           <blockquote><span lang="ja">${esc(item.example.ja)}</span>${lang === 'ja' ? '' : '<br>' + label(item.example)}</blockquote>
-          ${item.reviewStatus === '確認中' ? `<span class="chip">${esc(review)}</span>` : ''}
+          <h4>${esc(IJC.t('guide.sources'))}</h4>
           ${item.sources.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)} ↗</a>
             <span class="small muted">${esc(IJC.t('guide.checked',{d:s.checkedAt}))}</span>`).join('')}
-        </section>`).join('')}</details>`;
+        </details>`).join('')}</div>`;
     }
     function choose(pref) {
       selected = pref.id;
@@ -108,15 +114,10 @@
         tile.classList.toggle('is-region', tile.dataset.area === pref.region);
         tile.setAttribute('aria-pressed', String(tile.dataset.tile === selected));
       }
-      const sourceLinks = pref.sources.map(url => `<a target="_blank" rel="noopener noreferrer" href="${esc(url)}">${esc(new URL(url).hostname)} ↗</a>`).join('');
       host.querySelector('article').innerHTML = `<h3>${bilingual(pref.name)}</h3>
-        <dl><dt>${esc(spot)}</dt><dd>${bilingual(pref.spot)}</dd>
-        <dt>${esc(dialect)}</dt><dd><span lang="ja">${esc(pref.dialect)}</span> → ${label(pref.meaning)}</dd>
-        <dt>${esc(specialty)}</dt><dd>${bilingual(pref.specialty)}</dd></dl>
-        <p class="small muted">${esc(note)}</p>
         ${tours[selected] ? tourLink(tours[selected]) : ''}
         ${lessons(selected)}
-        <details><summary>${esc(IJC.t('guide.sources'))}</summary>${esc(IJC.t('guide.checked',{d:pref.checked}))} ${sourceLinks}</details>`;
+        <p class="small muted">${esc(note)}</p>`;
     }
     host.addEventListener('keydown', event => {
       if (!event.target.matches('[data-tile]') || !['Enter', ' '].includes(event.key)) return;

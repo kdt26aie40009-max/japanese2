@@ -37,13 +37,13 @@ The course includes 904 questions across 96 stages and 10 levels. Seven interfac
 
 ## Travel / 観光ガイドと3D散策
 
-観光ガイドの上部にある日本地図で地方を選び、都道府県をタップすると、観光地・方言の一例と意味・名物を7言語で確認できます。「出典・確認日」から参考資料を開けます。方言の使い方には地域差や世代差があります。
+観光ガイドの日本地図から、9地方・47都道府県の教材を7言語で読めます。地図上の県を直接選ぶか、地方ボタンで所属する都道府県を光らせて一覧から選びます。PCでは地図と解説を約7対3で横に並べ、スマホでは地図の下に解説を表示します。
 
-北海道では「読み方と例文」から小樽運河・なまら・ジンギスカンの解説を開けます。方言の使用状況や翻訳は確認中です。
+各都道府県に観光地・方言・名物を1件ずつ、合計141項目を収録しています。項目名を押すと、地域、意味、読み方、例文、出典と確認日を表示します。全項目に「確認中」と表示しています。方言には地域差や世代差があり、用法や翻訳の自然さは引き続き確認しています。
 
 地図は47都道府県を9地方に分けた簡略図です。三重県は近畿に含め、九州と沖縄は別に表示します。山梨県と静岡県の富士山は同じ散策地点です。
 
-Select a region and a prefecture on the map to explore a sight, a local expression and a specialty. The map covers all 47 prefectures. Six destinations offer 3D walks. Hokkaido also has readings and example sentences under review.
+Select a prefecture on the map or use the regional buttons. All 47 prefectures across nine regions have three lessons each, covering a sight, a local expression and a specialty. Open any of the 141 lessons for readings, examples and dated sources. All lessons are available in seven languages and marked under review. Six destinations offer 3D walks.
 
 全6地点の観光ガイドを無料で読めます。3D散策は、初回プレゼントや学習で獲得したコインで開放します。コインを使うのは初回の開放時だけです。**開放済みの地点には何度でも無料で再入場できます。**
 
