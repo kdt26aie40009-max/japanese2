@@ -1,4 +1,4 @@
-﻿/** Region tiles are schematic. Prefecture codes, not display names, identify places. */
+﻿/** Prefecture tiles are schematic. Prefecture codes, not display names, identify places. */
 (() => {
   'use strict';
   const regions = [
@@ -12,9 +12,24 @@
     ['kyushu', '九州', 'Kyushu', '九州', '규슈', 'Kyushu', 'क्युशु', 'Kyushu'],
     ['okinawa', '沖縄', 'Okinawa', '冲绳', '오키나와', 'Okinawa', 'ओकिनावा', 'Okinawa']
   ];
+  // Grid coordinates by prefecture code: column, row, optional width and height.
+  const tiles = {
+    '01':[7.8,0,2.2,1.65],
+    '02':[8,2,2], '03':[9,3], '04':[9,4], '05':[8,3], '06':[8,4], '07':[8,5,2],
+    '08':[9,6,1,2], '09':[8,6], '10':[7,6], '11':[7,7,2], '12':[9,8,1,2],
+    '13':[7,8,2], '14':[7,9,2],
+    '15':[6,5,2], '16':[5,6], '17':[4,5.5,1,1.5], '18':[4,7],
+    '19':[6,8], '20':[6,6,1,2], '21':[5,7,1,2], '22':[6,9], '23':[5,9],
+    '24':[4,9,1,2], '25':[4,8], '26':[3,8], '27':[2,9], '28':[2,8],
+    '29':[3,9], '30':[2,10,2],
+    '31':[1,8], '32':[0,8], '33':[1,9], '34':[0,9], '35':[0,10],
+    '36':[4.2,12.35], '37':[4.2,11.35], '38':[3.2,11.35], '39':[3.2,12.35],
+    '40':[1.5,11.35], '41':[0.5,11.35], '42':[0,12.35], '43':[1,12.35,1,2],
+    '44':[2,12.35], '45':[2,13.35,1,2], '46':[0.5,14.35,1.5], '47':[0,15.75,1.5]
+  };
   const copy = {
-    ja: ['日本地図', '地方を選び、都道府県をタップしてください。', '観光地', '方言の一例', '名物', '地域や世代によって言い方は異なります。', '簡略図', '9地方・47都道府県'],
-    en: ['Japan map', 'Choose a region, then a prefecture.', 'Place to visit', 'Local expression', 'Local specialty', 'Usage varies by area and generation.', 'Schematic map', '9 regions · 47 prefectures'],
+    ja: ['日本地図', '地図や地方別の一覧から都道府県を選んでください。', '観光地', '方言の一例', '名物', '地域や世代によって言い方は異なります。', '簡略図', '9地方・47都道府県'],
+    en: ['Japan map', 'Select a prefecture on the map or from a regional list.', 'Place to visit', 'Local expression', 'Local specialty', 'Usage varies by area and generation.', 'Schematic map', '9 regions · 47 prefectures'],
     zh: ['日本地图', '先选地区，再选都道府县。', '景点', '方言示例', '特产', '说法因地区和年龄而异。', '示意图', '9个地区 · 47个都道府县'],
     ko: ['일본 지도', '지역을 고른 뒤 도도부현을 선택하세요.', '관광지', '방언 예시', '명물', '지역과 세대에 따라 표현이 달라요.', '약도', '9개 지역 · 47개 도도부현'],
     vi: ['Bản đồ Nhật Bản', 'Chọn vùng rồi chọn tỉnh.', 'Điểm tham quan', 'Ví dụ về phương ngữ', 'Đặc sản', 'Cách nói thay đổi theo vùng và thế hệ.', 'Sơ đồ', '9 vùng · 47 tỉnh'],
@@ -40,10 +55,24 @@
     const label = value => esc(pickUi(value));
     const bilingual = value => label(value) + (pickUi(value) === value.ja ? '' : `<small lang="ja">${esc(value.ja)}</small>`);
     const button = (id, text, attr) => `<button type="button" data-${attr}="${esc(id)}" aria-pressed="false">${esc(text)}</button>`;
+    function tile(pref) {
+      const [x, y, width = 1, height = 1] = tiles[pref.id];
+      const w = width * 48, h = height * 42;
+      const name = pref.name.ja.replace(/[都府県]$/, '');
+      return `<g transform="translate(${x*48} ${y*42})" role="button" tabindex="0"
+          data-tile="${pref.id}" data-area="${pref.region}" aria-label="${label(pref.name)}" aria-pressed="false">
+        <title>${label(pref.name)}</title>
+        <rect x="1.5" y="1.5" width="${w-3}" height="${h-3}" rx="5"/>
+        <text lang="ja" x="${w/2}" y="${h/2}" dy=".36em" font-size="${name.length === 3 && width === 1 ? 13 : 19}">${esc(name)}</text>
+      </g>`;
+    }
     host.className = 'jp-atlas';
     host.innerHTML = `<div class="jp-sea" role="group" aria-label="${esc(title)}">
       <div class="jp-key"><h2>${esc(title)}</h2><b>${esc(total)}</b><p>${esc(hint)}</p></div>
-      ${regions.map(r => button(r[0], r[index], 'region')).join('')}
+      <svg class="jp-map" viewBox="0 0 480 704" role="group" aria-label="${esc(title)}">
+        ${data.map(tile).join('')}
+      </svg>
+      <div class="jp-regions">${regions.map(r => button(r[0], r[index], 'region')).join('')}</div>
       <small class="jp-scale">${esc(scale)}</small>
     </div><div class="jp-info"><div class="jp-list" role="group"></div>
       <article aria-live="polite" aria-atomic="true"></article></div>`;
@@ -73,6 +102,9 @@
         list.innerHTML = data.filter(p => p.region === pref.region).map(p => button(p.id, pickUi(p.name), 'pref')).join('');
       }
       for (const b of list.children) b.setAttribute('aria-pressed', String(b.dataset.pref === selected));
+      for (const tile of host.querySelectorAll('[data-tile]')) {
+        tile.setAttribute('aria-pressed', String(tile.dataset.tile === selected));
+      }
       const sourceLinks = pref.sources.map(url => `<a target="_blank" rel="noopener noreferrer" href="${esc(url)}">${esc(new URL(url).hostname)} ↗</a>`).join('');
       host.querySelector('article').innerHTML = `<h3>${bilingual(pref.name)}</h3>
         <dl><dt>${esc(spot)}</dt><dd>${bilingual(pref.spot)}</dd>
@@ -83,10 +115,16 @@
         ${lessons(selected)}
         <details><summary>${esc(IJC.t('guide.sources'))}</summary>${esc(IJC.t('guide.checked',{d:pref.checked}))} ${sourceLinks}</details>`;
     }
+    host.addEventListener('keydown', event => {
+      if (!event.target.matches('[data-tile]') || !['Enter', ' '].includes(event.key)) return;
+      event.preventDefault();
+      if (!event.repeat) choose(data.find(p => p.id === event.target.dataset.tile));
+    });
     host.addEventListener('click', event => {
-      const b = event.target.closest('button');
+      const b = event.target.closest('button, [data-tile]');
       if (!b) return;
-      const pref = data.find(p => b.dataset.pref ? p.id === b.dataset.pref : p.region === b.dataset.region);
+      const id = b.dataset.tile || b.dataset.pref;
+      const pref = data.find(p => id ? p.id === id : p.region === b.dataset.region);
       if (pref) choose(pref);
     });
     choose(data.find(p => p.id === selected) || data[0]);

@@ -5,31 +5,37 @@
   background:var(--surface);margin:0 0 24px;overflow-wrap:anywhere;
 }
 .jp-sea {
-  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(5,minmax(54px,1fr));
-  grid-template-areas:"key key key . hokkaido" "key key key . tohoku" ". chugoku kinki chubu kanto" "kyushu shikoku . . ." "okinawa . scale scale scale";
-  padding:16px;gap:5px;color:#183f53;
+  position:relative;padding:12px;color:#183f53;
   background:radial-gradient(#a8cfd588 1px, transparent 1px) 0 0 / 16px 16px,linear-gradient(150deg,#f2faf8,#d5ecf4);
 }
-.jp-key{grid-area:key;align-self:start;line-height:1.35}
+.jp-key{position:absolute;top:16px;left:5%;width:56%;line-height:1.35}
 .jp-key h2{font-size:1.25rem;margin:0 0 4px}
 .jp-key b,.jp-key p,.jp-scale{font-size:.82rem}
 .jp-key p{margin:6px 0}
-.jp-scale{grid-area:scale;justify-self:end;align-self:end}
+.jp-scale{display:block;text-align:right;margin-top:6px}
 .jp-atlas button {
   min-height:44px;min-width:0;border:1px solid #527c813d;border-radius:10px;
   font:inherit;font-weight:700;font-size:.86rem;line-height:1.2;color:#143e48;
   cursor:pointer;padding:5px 3px;touch-action:manipulation;overflow-wrap:anywhere;
 }
-.jp-sea button{box-shadow:0 3px 0 #527c8138}
-.jp-sea [data-region="hokkaido"]{grid-area:hokkaido;background:#badff6}
-.jp-sea [data-region="tohoku"]{grid-area:tohoku;background:#a8dfda}
-.jp-sea [data-region="kanto"]{grid-area:kanto;background:#c9e7ae}
-.jp-sea [data-region="chubu"]{grid-area:chubu;background:#ede6a3}
-.jp-sea [data-region="kinki"]{grid-area:kinki;background:#ffd1a2}
-.jp-sea [data-region="chugoku"]{grid-area:chugoku;background:#ffc3b9}
-.jp-sea [data-region="shikoku"]{grid-area:shikoku;background:#ddcef4}
-.jp-sea [data-region="kyushu"]{grid-area:kyushu;background:#f5bed7}
-.jp-sea [data-region="okinawa"]{grid-area:okinawa;background:#99dfef;border-radius:24px}
+.jp-map{display:block;width:100%;max-width:480px;margin:auto}
+.jp-map g{cursor:pointer;touch-action:manipulation}
+.jp-map rect{fill:var(--area);stroke:#183f5338}
+.jp-map text{fill:#123749;text-anchor:middle;font-weight:700;pointer-events:none}
+.jp-map [aria-pressed=true] rect{fill:#154b5b;stroke:white;stroke-width:2}
+.jp-map [aria-pressed=true] text{fill:white}
+.jp-map g:focus-visible rect,.jp-map g:hover rect{stroke:#ad3818;stroke-width:3}
+.jp-regions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+.jp-sea button{background:var(--area);box-shadow:0 3px 0 #527c8138}
+.jp-sea [data-region="hokkaido"],.jp-map [data-area="hokkaido"]{--area:#badff6}
+.jp-sea [data-region="tohoku"],.jp-map [data-area="tohoku"]{--area:#a8dfda}
+.jp-sea [data-region="kanto"],.jp-map [data-area="kanto"]{--area:#c9e7ae}
+.jp-sea [data-region="chubu"],.jp-map [data-area="chubu"]{--area:#ede6a3}
+.jp-sea [data-region="kinki"],.jp-map [data-area="kinki"]{--area:#ffd1a2}
+.jp-sea [data-region="chugoku"],.jp-map [data-area="chugoku"]{--area:#ffc3b9}
+.jp-sea [data-region="shikoku"],.jp-map [data-area="shikoku"]{--area:#ddcef4}
+.jp-sea [data-region="kyushu"],.jp-map [data-area="kyushu"]{--area:#f5bed7}
+.jp-sea [data-region="okinawa"],.jp-map [data-area="okinawa"]{--area:#99dfef}
 .jp-atlas button[aria-pressed="true"]{background:#154b5b;color:white;border:2px solid white;box-shadow:0 0 0 2px #154b5b}
 .jp-atlas button:focus-visible,.jp-atlas button:hover{outline:3px solid #bd4926;outline-offset:1px}
 .jp-info{min-width:0;padding:18px}
@@ -48,14 +54,9 @@
 .jp-guide-link{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:44px}
 @media(max-width:920px){
   .jp-atlas{grid-template-columns:minmax(0,1fr)}
-  .jp-sea{grid-template-rows:repeat(5,minmax(48px,auto))}
+  .jp-sea{padding:6px}
 }
 @media(max-width:520px){
-  .jp-sea{
-    grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(6,minmax(46px,auto));
-    grid-template-areas:"key key key hokkaido" "key key key tohoku" ". . chubu kanto" ". chugoku kinki ." "kyushu shikoku . ." "okinawa . scale scale";
-    gap:6px;padding:10px;
-  }
   .jp-sea button{font-size:.8rem}
   .jp-info{padding:14px}
   .jp-list button{padding:5px 8px}
