@@ -84,11 +84,12 @@
       if (!items?.length) return '';
       const [heading, review] = lessonLabels[lang] || lessonLabels.en;
       const categories = {touristSpot:spot, dialect, localFood:specialty};
-      return `<div class="jp-lessons">${items.map(item => `
+      return `<div class="jp-lessons" lang="${esc(lang)}">${items.map(item => `
         <details data-lesson="${esc(item.id)}">
           <summary>
-            <span class="small muted">${esc(categories[item.type])}</span>
+            <span class="jp-category small muted">${esc(categories[item.type])}</span>
             ${item.reviewStatus === '確認中' ? `<span class="chip">${esc(review)}</span>` : ''}
+            <span class="jp-disclosure" aria-hidden="true"></span>
             <strong>${bilingual(item.name)}</strong>
           </summary>
           <p class="small muted">${label(item.area)}</p>
