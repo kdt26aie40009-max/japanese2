@@ -1,6 +1,6 @@
-﻿/* The nine tiles show relative positions, not administrative boundaries. */
+﻿/* Prefecture tiles show relative positions, not administrative boundaries. */
 .jp-atlas {
-  display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);
+  display:grid;grid-template-columns:minmax(0,7fr) minmax(0,3fr);
   border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
   background:var(--surface);margin:0 0 24px;overflow-wrap:anywhere;
 }
@@ -18,11 +18,19 @@
   font:inherit;font-weight:700;font-size:.86rem;line-height:1.2;color:#143e48;
   cursor:pointer;padding:5px 3px;touch-action:manipulation;overflow-wrap:anywhere;
 }
-.jp-map{display:block;width:100%;max-width:480px;margin:auto}
+.jp-map{display:block;width:100%;margin:auto}
 .jp-map g{cursor:pointer;touch-action:manipulation}
 .jp-map rect{fill:var(--area);stroke:#183f5338}
 .jp-map text{fill:#123749;text-anchor:middle;font-weight:700;pointer-events:none}
-.jp-map [aria-pressed=true] rect{fill:#154b5b;stroke:white;stroke-width:2}
+.jp-map .is-region rect{
+  stroke:color-mix(in srgb,var(--area) 70%,#183f53);
+  stroke-width:2;
+  filter:drop-shadow(0 0 4px var(--area)) saturate(1.35);
+}
+.jp-map [aria-pressed=true] rect{
+  fill:#154b5b;stroke:white;stroke-width:2.5;
+  filter:drop-shadow(0 0 2px #154b5b) drop-shadow(0 0 5px var(--area));
+}
 .jp-map [aria-pressed=true] text{fill:white}
 .jp-map g:focus-visible rect,.jp-map g:hover rect{stroke:#ad3818;stroke-width:3}
 .jp-regions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
@@ -38,7 +46,12 @@
 .jp-sea [data-region="okinawa"],.jp-map [data-area="okinawa"]{--area:#99dfef}
 .jp-atlas button[aria-pressed="true"]{background:#154b5b;color:white;border:2px solid white;box-shadow:0 0 0 2px #154b5b}
 .jp-atlas button:focus-visible,.jp-atlas button:hover{outline:3px solid #bd4926;outline-offset:1px}
-.jp-info{min-width:0;padding:18px}
+.jp-info{min-width:0;padding:16px}
+@media(min-width:921px){
+  .jp-info article dl{display:block}
+  .jp-info article dt{padding-bottom:2px}
+  .jp-info article dd{border-top:0;padding-top:0}
+}
 .jp-list{display:flex;flex-wrap:wrap;gap:7px}
 .jp-list button{background:var(--surface-2);color:var(--ink);padding:6px 10px}
 .jp-info h3{margin:16px 0 8px;font-size:1.22rem}

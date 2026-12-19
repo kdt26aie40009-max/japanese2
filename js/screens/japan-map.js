@@ -14,19 +14,20 @@
   ];
   // Grid coordinates by prefecture code: column, row, optional width and height.
   const tiles = {
-    '01':[8.8,0,2.2,1.65],
+    '01':[8.5,0,2.5,1.65],
     '02':[9,2,2], '03':[10,3], '04':[10,4], '05':[9,3], '06':[9,4], '07':[9,5,2],
-    '08':[10,6,1,2], '09':[9,6], '10':[8,6], '11':[8,7,2], '12':[10,8,1,2.5],
-    '13':[9,8], '14':[9,9],
-    '15':[7,5,2], '16':[6,6], '17':[5,5.5,1,1.5], '18':[5,7,1,2],
-    '19':[8,8], '20':[7,6,1,3], '21':[6,7,1,2], '22':[8,9], '23':[7,9],
-    '24':[7,10,1,2], '25':[6,9], '26':[5,9], '27':[5,10], '28':[4,9,1,2],
-    '29':[6,10], '30':[5,11,2],
-    '31':[3,9], '32':[2,9], '33':[3,10], '34':[2,10], '35':[1,10],
-    '36':[3.75,12.35,1.25], '37':[3.75,11.35,1.25],
-    '38':[2.5,11.35,1.25], '39':[2.5,12.35,1.25],
-    '40':[1,11.35,1.15], '41':[0,11.35], '42':[0,12.35], '43':[0.5,13.35,1.5],
-    '44':[1,12.35,1.15], '45':[2,13.7,1,1.65], '46':[0.5,14.35,1.5], '47':[0,15.75,1.5]
+    '08':[10,6,1,2], '09':[9,6,1,1.2], '10':[8,6.25,1,0.95], '11':[8,7.2,2,1], '12':[10,8,1,2.2],
+    '13':[9,8.2], '14':[9,9.2],
+    '15':[7,5,2,1.25], '16':[6,6], '17':[5,5.5,1,1.5], '18':[5,7,1,2],
+    '19':[8,8.2], '20':[7,6.25,1,2.75], '21':[6,7,1,2], '22':[8,9.2], '23':[7,9,1,1.2],
+    '24':[7,10.2,1,1.5], '25':[6,9], '26':[5,9], '27':[5,10], '28':[4,9,1,2],
+    '29':[6,10], '30':[5,11,2,1.25],
+    '31':[3,9], '32':[1.5,9,1.5], '33':[3,10], '34':[2,10], '35':[0.85,10,1.15],
+    '36':[3.8,12.35,1.2], '37':[3.8,11.35,1.2],
+    '38':[2.6,11.35,1.2], '39':[2.6,12.35,1.2],
+    '40':[1.1,11.35,1.15], '41':[0.1,11.35], '42':[0,12.35,1,1.15],
+    '43':[0.15,13.5,1.1], '44':[1,12.35,1.25,1.15], '45':[1.25,13.5,1,1.5],
+    '46':[0.15,14.5,1.1], '47':[0,15.85,1.5]
   };
   const copy = {
     ja: ['日本地図', '地図や地方別の一覧から都道府県を選んでください。', '観光地', '方言の一例', '名物', '地域や世代によって言い方は異なります。', '簡略図', '9地方・47都道府県'],
@@ -64,13 +65,13 @@
           data-tile="${pref.id}" data-area="${pref.region}" aria-label="${label(pref.name)}" aria-pressed="false">
         <title>${label(pref.name)}</title>
         <rect x="1.5" y="1.5" width="${w-3}" height="${h-3}" rx="5"/>
-        <text lang="ja" x="${w/2}" y="${h/2}" dy=".36em" font-size="${name.length === 3 && width === 1 ? 13 : 19}">${esc(name)}</text>
+        <text lang="ja" x="${w/2}" y="${h/2}" dy=".36em" font-size="${Math.min(19, Math.floor((w - 8) / name.length))}">${esc(name)}</text>
       </g>`;
     }
     host.className = 'jp-atlas';
     host.innerHTML = `<div class="jp-sea" role="group" aria-label="${esc(title)}">
       <div class="jp-key"><h2>${esc(title)}</h2><b>${esc(total)}</b><p>${esc(hint)}</p></div>
-      <svg class="jp-map" viewBox="0 0 528 704" role="group" aria-label="${esc(title)}">
+      <svg class="jp-map" viewBox="0 0 528 708" role="group" aria-label="${esc(title)}">
         ${data.map(tile).join('')}
       </svg>
       <div class="jp-regions">${regions.map(r => button(r[0], r[index], 'region')).join('')}</div>
@@ -104,6 +105,7 @@
       }
       for (const b of list.children) b.setAttribute('aria-pressed', String(b.dataset.pref === selected));
       for (const tile of host.querySelectorAll('[data-tile]')) {
+        tile.classList.toggle('is-region', tile.dataset.area === pref.region);
         tile.setAttribute('aria-pressed', String(tile.dataset.tile === selected));
       }
       const sourceLinks = pref.sources.map(url => `<a target="_blank" rel="noopener noreferrer" href="${esc(url)}">${esc(new URL(url).hostname)} ↗</a>`).join('');
