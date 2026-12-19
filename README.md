@@ -31,9 +31,9 @@ Confirm your language after START to receive **5,000 coins** once per save, incl
 - **10レベル・96ステージ・904問**。練習313問と確認テスト591問の合計です。説明と例を読んで練習し、確認テストで80%以上正解すると次のステージが開きます。
 - クイズ、かなタイムアタック、会話練習、復習、単語帳を使えます。学習カレンダーや目標で進み具合を確認できます。
 - **表示は7言語**（日本語・English・简体中文・한국어・Tiếng Việt・नेपाली・Bahasa Indonesia）。設定で言語、ふりがな、意味の表示を変更できます。
-- **日本文化**の図鑑では、食べ物や学校生活、日常の習慣と関連する日本語を学べます。図鑑から開ける**ネット文化**の30項目では、用語の由来、使われた時代、用例や注意点を紹介しています。
+- **日本文化**の図鑑では、食べ物や学校生活、日常の習慣と関連する日本語を学べます。
 
-The course includes 904 questions across 96 stages and 10 levels. Seven interface languages are available. The culture encyclopedia also covers 30 topics in Japanese internet culture.
+The course includes 904 questions across 96 stages and 10 levels. Seven interface languages are available.
 
 ## Travel / 観光ガイドと3D散策
 

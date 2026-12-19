@@ -24,41 +24,6 @@
     return !!(f && f.enabled);
   }
 
-  // 記事の形式、各言語の訳、出典を検証する。
-  IJC.netCultureEnabled = function () {
-    const articles = IJC.data.netCulture;
-    const flag = IJC.data.features?.find(f => f.id === 'net-culture');
-    if (flag?.enabled !== true || !Array.isArray(articles) || !articles.length ||
-        typeof IJC.screens.netCulture?.render !== 'function' ||
-        typeof IJC.screens.netCultureDetail?.render !== 'function') return false;
-    const ids = new Set();
-    const text = value => typeof value === 'string' && value.trim().length > 0;
-    const complete = copy => ['title', 'body', 'origin', 'era', 'note'].every(k => text(copy?.[k])) &&
-      Array.isArray(copy.examples) && copy.examples.length > 0 && copy.examples.every(text);
-    return articles.every(a => {
-      if (!a || typeof a.id !== 'string' || !/^net-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(a.id) ||
-          ids.has(a.id) || !text(a.category) || !text(a.reading) || !complete(a) ||
-          !['en', 'zh', 'ko', 'vi', 'ne', 'id'].every(lang => complete(a.meaning?.[lang])) ||
-          !Number.isInteger(a.period?.from) || (a.period.to !== null &&
-          (!Number.isInteger(a.period.to) || a.period.to < a.period.from))) return false;
-      ids.add(a.id);
-      // 確認中の記事も掲載し、確認記録がある場合は日付を検証する。
-      if (a.reviewedOn != null) {
-        if (!text(a.reviewedOn) || !/^\d{4}-\d{2}-\d{2}$/.test(a.reviewedOn)) return false;
-        const date = new Date(a.reviewedOn + 'T00:00:00Z');
-        if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== a.reviewedOn) return false;
-      }
-      return Array.isArray(a.sources) && a.sources.length > 0 &&
-        a.sources.every(s => text(s?.title) && text(s.url) && /^https:\/\/[^\s]+$/.test(s.url));
-    });
-  };
-
-  function netCultureRedirect({ id }) {
-    if (!IJC.netCultureEnabled()) return '/culture';
-    if (id && !IJC.data.netCulture.some(article => article.id === id)) return '/net-culture';
-    return null;
-  }
-
   /** 画面の一覧（URL → 画面） */
   const ROUTES = [
     ['/', 'home'],
@@ -168,8 +133,6 @@
     ROUTES.forEach(([path, screen, feature]) => {
       if (!feature || featureOn(feature)) IJC.Router.add(path, screen);
     });
-    IJC.Router.add('/net-culture', 'netCulture', netCultureRedirect);
-    IJC.Router.add('/net-culture/:id', 'netCultureDetail', netCultureRedirect);
     const updateNav = IJC.Router.updateNav;
     IJC.Router.updateNav = (active) => updateNav(NAV_GROUP[active] || active);
     // 起動のたびタイトルを表示する。以降の通常遷移には干渉しない。
