@@ -48,10 +48,11 @@
 
     function renderChoices(q, body) {
       const options = ui.shuffle(q.choices);
-      const short = options.every((c) => ui.plain(c).length <= 8);
+      const labels = options.map((c) => IJC.Content.choiceText(q, c));
+      const short = labels.every((c) => ui.plain(c).length <= 8);
       // 1〜2 文字の選択肢（ぱ・ば など）は、形の違いが分かるように大きく表示する
-      const chars = options.every((c) => ui.plain(c).replace(/\s/g, '').length <= 2);
-      body.innerHTML = `<div class="choices ${short ? 'two-col' : ''} ${chars ? 'char-choices' : ''}">${options
+      const chars = labels.every((c) => ui.plain(c).replace(/\s/g, '').length <= 2);
+      body.innerHTML = `<div class="choices ${short ? 'two-col' : ''} ${chars ? 'char-choices' : ''}">${labels
         .map((c, i) => `<button type="button" class="choice" data-i="${i}">${ui.ruby(c)}<span class="mark" aria-hidden="true"></span></button>`)
         .join('')}</div>`;
       const buttons = Array.from(body.querySelectorAll('.choice'));

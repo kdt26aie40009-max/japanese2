@@ -308,8 +308,12 @@
     },
 
     /** 正しい答え（表示用の文字列） */
+    // Keep grading keys stable when displaying translated meanings.
+    choiceText(q, key) {
+      return q.choiceLabels?.[key]?.[IJC.i18n.meaningLang] || key;
+    },
     answerText(q) {
-      return Array.isArray(q.answer) ? q.answer.join('') : q.answer;
+      return Array.isArray(q.answer) ? q.answer.join('') : Content.choiceText(q, q.answer);
     }
   };
 

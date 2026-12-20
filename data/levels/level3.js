@@ -109,15 +109,25 @@
           }
         ],
         practice: [
-          { id: 'L3-s1-p1', type: 'choice', q: '「水」の{意味|いみ}は？', choices: ['water', 'fire', 'tree', 'gold'], answer: 'water' },
+          { id: 'L3-s1-p1', type: 'choice', q: '「水」の{意味|いみ}は？', choiceLabels: {
+              "water": { zh: '水', ko: '물', vi: 'nước', ne: 'पानी', id: 'air' },
+              "fire": { zh: '火', ko: '불', vi: 'lửa', ne: 'आगो', id: 'api' },
+              "tree": { zh: '树', ko: '나무', vi: 'cây', ne: 'रूख', id: 'pohon' },
+              "gold": { zh: '黄金', ko: '금', vi: 'vàng', ne: 'सुन', id: 'emas' }
+            }, choices: ['water', 'fire', 'tree', 'gold'], answer: 'water' },
           { id: 'L3-s1-p2', type: 'choice', q: '「月曜日」の{読|よ}み{方|かた}は？', choices: ['げつようび', 'がつようび', 'つきようび', 'にちようび'], answer: 'げつようび' },
-          { id: 'L3-s1-p3', type: 'fill', q: '＿＿を{飲|の}みます。（water）', choices: ['水', '火', '木', '土'], answer: '水' }
+          { id: 'L3-s1-p3', type: 'fill', q: '＿＿を{飲|の}みます。（みず）', choices: ['水', '火', '木', '土'], answer: '水' }
         ],
         test: [
           { id: 'L3-s1-t1', type: 'choice', q: '「火」の{訓読|くんよ}みは？', choices: ['ひ', 'か', 'き', 'みず'], answer: 'ひ' },
           { id: 'L3-s1-t2', type: 'choice', q: '「木曜日」の{読|よ}み{方|かた}は？', choices: ['もくようび', 'きようび', 'ぼくようび', 'きんようび'], answer: 'もくようび' },
           { id: 'L3-s1-t3', type: 'choice', q: '「お金」の{読|よ}み{方|かた}は？', choices: ['おかね', 'おきん', 'おこん', 'おつち'], answer: 'おかね' },
-          { id: 'L3-s1-t4', type: 'choice', q: '「土曜日」の{意味|いみ}は？', choices: ['Saturday', 'Sunday', 'Friday', 'Monday'], answer: 'Saturday' },
+          { id: 'L3-s1-t4', type: 'choice', q: '「土曜日」の{意味|いみ}は？', choiceLabels: {
+              "Saturday": { zh: '星期六', ko: '토요일', vi: 'thứ Bảy', ne: 'शनिबार', id: 'Sabtu' },
+              "Sunday": { zh: '星期日', ko: '일요일', vi: 'Chủ nhật', ne: 'आइतबार', id: 'Minggu' },
+              "Friday": { zh: '星期五', ko: '금요일', vi: 'thứ Sáu', ne: 'शुक्रबार', id: 'Jumat' },
+              "Monday": { zh: '星期一', ko: '월요일', vi: 'thứ Hai', ne: 'सोमबार', id: 'Senin' }
+            }, choices: ['Saturday', 'Sunday', 'Friday', 'Monday'], answer: 'Saturday' },
           { id: 'L3-s1-t5', type: 'choice', q: '「日本」の{読|よ}み{方|かた}は？', choices: ['にほん', 'ひほん', 'にちほん', 'じつほん'], answer: 'にほん' }
         ]
       },
@@ -288,14 +298,24 @@
           }
         ],
         practice: [
-          { id: 'L3-s2-p1', type: 'choice', q: '「山」の{意味|いみ}は？', choices: ['mountain', 'river', 'person', 'mouth'], answer: 'mountain' },
+          { id: 'L3-s2-p1', type: 'choice', q: '「山」の{意味|いみ}は？', choiceLabels: {
+              "mountain": { zh: '山', ko: '산', vi: 'núi', ne: 'पहाड', id: 'gunung' },
+              "river": { zh: '河', ko: '강', vi: 'sông', ne: 'नदी', id: 'sungai' },
+              "person": { zh: '人', ko: '사람', vi: 'người', ne: 'मानिस', id: 'orang' },
+              "mouth": { zh: '嘴', ko: '입', vi: 'miệng', ne: 'मुख', id: 'mulut' }
+            }, choices: ['mountain', 'river', 'person', 'mouth'], answer: 'mountain' },
           { id: 'L3-s2-p2', type: 'choice', q: '「出口」の{読|よ}み{方|かた}は？', choices: ['でぐち', 'でくち', 'しゅっこう', 'だしぐち'], answer: 'でぐち' },
           { id: 'L3-s2-p3', type: 'picture', image: '🌋', imageLabel: 'volcano', q: 'これは{何|なん}ですか。', choices: ['{火山|かざん}', '{富士山|ふじさん}', '{川|かわ}', '{大学|だいがく}'], answer: '{火山|かざん}' }
         ],
         test: [
           { id: 'L3-s2-t1', type: 'choice', q: '「大人」の{読|よ}み{方|かた}は？', choices: ['おとな', 'だいじん', 'たいじん', 'おおひと'], answer: 'おとな', explain: '{特別|とくべつ}な{読|よ}み{方|かた}です。' },
           { id: 'L3-s2-t2', type: 'choice', q: '「日本人」の{読|よ}み{方|かた}は？', choices: ['にほんじん', 'にほんにん', 'にほんひと', 'にちほんじん'], answer: 'にほんじん' },
-          { id: 'L3-s2-t3', type: 'choice', q: '「入口」の{意味|いみ}は？', choices: ['entrance', 'exit', 'population', 'mouth'], answer: 'entrance' },
+          { id: 'L3-s2-t3', type: 'choice', q: '「入口」の{意味|いみ}は？', choiceLabels: {
+              "entrance": { zh: '入口', ko: '입구', vi: 'lối vào', ne: 'प्रवेशद्वार', id: 'pintu masuk' },
+              "exit": { zh: '出口', ko: '출구', vi: 'lối ra', ne: 'निकास', id: 'pintu keluar' },
+              "population": { zh: '人口', ko: '인구', vi: 'dân số', ne: 'जनसङ्ख्या', id: 'jumlah penduduk' },
+              "mouth": { zh: '嘴', ko: '입', vi: 'miệng', ne: 'मुख', id: 'mulut' }
+            }, choices: ['entrance', 'exit', 'population', 'mouth'], answer: 'entrance' },
           { id: 'L3-s2-t4', type: 'choice', q: '「小学校」の{読|よ}み{方|かた}は？', choices: ['しょうがっこう', 'しょうがくこう', 'こがっこう', 'ちいがっこう'], answer: 'しょうがっこう' },
           { id: 'L3-s2-t5', type: 'fill', q: '{日本|にほん}の＿＿は、{約|やく}1{億|おく}2{千万人|せんまんにん}です。', choices: ['人口', '入口', '出口', '大人'], answer: '人口', explain: '{人口|じんこう} = population' }
         ]
@@ -591,7 +611,7 @@
           { id: 'L3-s6-t3', type: 'choice', q: '「今年」の{読|よ}み{方|かた}は？', choices: ['ことし', 'いまとし', 'こんねん', 'きょねん'], answer: 'ことし' },
           { id: 'L3-s6-t4', type: 'choice', q: '「半分」はどれですか。', choices: ['1/2', '2', '1/4', '1/3'], answer: '1/2' },
           { id: 'L3-s6-t5', type: 'fill', q: '2{時|じ}30{分|ぷん}は、2{時|じ}＿＿です。', choices: ['半', '分', '前', '後'], answer: '半' },
-          { id: 'L3-s6-t6', type: 'order', q: 'ならべて{文|ぶん}を{作|つく}りましょう。', answer: ['{毎朝|まいあさ}', '{七時|しちじ}', 'に', '{起|お}きます'] }
+          { id: 'L3-s6-t6', type: 'order', q: 'ならべて{文|ぶん}を{作|つく}りましょう。', answer: ['{毎朝|まいあさ}', '{七時|しちじ}', 'に', '{起|お}きます'], alternatives: [['{七時|しちじ}', 'に', '{毎朝|まいあさ}', '{起|お}きます']] }
         ]
       },
 

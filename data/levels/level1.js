@@ -5,9 +5,8 @@
  * - ふりがな：{漢字|かんじ}
  * - 意味：meaning: { en, zh, ko, vi, ne, id }
  * - 問題の形式は js/features/quiz-engine.js の先頭を参照
- * - 問題の id は必須の固定文字列（docs/handoff/qid-claude2.md の契約）。既存904問は tests/qa/QID-904.csv の
- *   L?-s?-p?／t? を明記済みで、永続キーなので変えない・使い回さない。並べかえ・軽微な訂正でも id は保持する。
- *   新しい問題は q-00000001〜q-99999999（半角8桁）を教材担当が発行する。実行時の連番は使わない
+ * - 問題の id は必ず明記する（例：id: 'L1-s1-p1'）。既存904問の id は tests/qa/QID-904.csv の永続キーで、
+ *   並べかえ・軽微な訂正でも変えない。別の問題に差し替えるときは q-00000001 形式で新しく発行する
  * - ステージの並び順は自由に変えてよい（id は変えない）
  */
 (function () {
@@ -273,7 +272,12 @@
           { id: 'L1-s3-t1', type: 'choice', q: '「は」に「゜」をつけると？', choices: ['ぱ', 'ば', 'わ', 'ほ'], answer: 'ぱ' },
           { id: 'L1-s3-t2', type: 'choice', q: '「きって」の{読|よ}み{方|かた}は？', speak: 'きって', choices: ['kitte', 'kite', 'kitsute', 'kiite'], answer: 'kitte' },
           { id: 'L1-s3-t3', type: 'picture', image: '👜', imageLabel: 'bag', q: 'これは{何|なん}ですか。', choices: ['かばん', 'ざっし', 'しゅくだい', 'さんぽ'], answer: 'かばん' },
-          { id: 'L1-s3-t4', type: 'choice', q: '「ちょっと」の{意味|いみ}は？', speak: 'ちょっと', choices: ['a little', 'very', 'again', 'tomorrow'], answer: 'a little' },
+          { id: 'L1-s3-t4', type: 'choice', q: '「ちょっと」の{意味|いみ}は？', speak: 'ちょっと', choiceLabels: {
+              "a little": { zh: '一点儿', ko: '조금', vi: 'một chút', ne: 'अलिकति', id: 'sedikit' },
+              "very": { zh: '非常', ko: '매우', vi: 'rất', ne: 'धेरै', id: 'sangat' },
+              "again": { zh: '再一次', ko: '다시', vi: 'lại một lần nữa', ne: 'फेरि', id: 'lagi' },
+              "tomorrow": { zh: '明天', ko: '내일', vi: 'ngày mai', ne: 'भोलि', id: 'besok' }
+            }, choices: ['a little', 'very', 'again', 'tomorrow'], answer: 'a little' },
           { id: 'L1-s3-t5', type: 'order', q: 'ならべて「がっこう」にしましょう。', answer: ['が', 'っ', 'こ', 'う'], explain: '{学校|がっこう} = school' }
         ]
       },
@@ -406,7 +410,7 @@
           { id: 'L1-s2-t4', type: 'choice', q: 'ひらがなの「お」は、カタカナでどれ？', choices: ['オ', 'ア', 'エ', 'ウ'], answer: 'オ' },
           {
             id: 'L1-s2-t5', type: 'choice', q: '「コーヒー」の「ー」は{何|なん}ですか。',
-            choices: ['{音|おと}を{長|なが}くする', '{音|おと}を{止|と}める', '「い」の{音|おと}', '「ん」の{音|おと}'],
+            choices: ['{音|おと}を{長|なが}くする', '{音|おと}を{止|と}める', '{音|おと}を{短|みじか}くする', '「ん」の{音|おと}'],
             answer: '{音|おと}を{長|なが}くする'
           }
         ]
