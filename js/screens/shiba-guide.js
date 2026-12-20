@@ -34,12 +34,23 @@
     container.querySelectorAll('[data-pat]').forEach(b=>b.onclick=pat);
     return ()=>clearTimeout(timer);
   }
+  // Title call: every tap makes a new Audio so repeated taps may overlap.
+  const CALL_SRC = 'audio/title-call.mp3';
+  const callLabel = {ja:'タイトルコールを聞く',en:'Play the title call',zh:'播放标题语音',ko:'타이틀 콜 듣기',vi:'Nghe lời chào tiêu đề',ne:'शीर्षक आवाज सुन्नुहोस्',id:'Putar suara judul'};
+  function playCall() {
+    try {
+      const audio = new Audio(CALL_SRC);
+      const p = audio.play();
+      if (p && p.catch) p.catch(() => {});
+    } catch (e) { /* audio unavailable: stay silent */ }
+  }
   IJC.screens.title = {
     title:()=> 'Japanese Culture',
     render(root){
       document.body.classList.add('sk-title-page');
       root.innerHTML=`<div class="sk-world">
         ${[[15,19],[34,21],[79,13],[90,30],[23,54],[76,52],[50,76],[30,85],[85,83]].map(([x,y],i)=>`<i class="sk-petal" style="left:${x}%;top:${y}%;animation-delay:-${i*1.8}s"></i>`).join('')}
+        <button type="button" class="sk-call"><span aria-hidden="true">🔊</span></button>
         <div class="sk-center"><h1 class="sk-logo" lang="en"><span>Japanese</span> <span>Culture</span></h1>
         <p class="sk-sub"></p>
         <button class="sk-pup" data-pat type="button">${image()}<output aria-live="polite"></output></button>
@@ -50,11 +61,28 @@
       root.querySelector('.sk-sub').textContent=say(0);
       root.querySelector('.sk-pup').setAttribute('aria-label',petName()+' · '+say(1));
       const cleanup=react(root,[2,7,3],()=>IJC.i18n.lang,()=> '');
+      const call=root.querySelector('.sk-call'), label=callLabel[IJC.i18n.lang]||callLabel.en;
+      call.setAttribute('aria-label',label);
+      call.title=label;
+      call.onclick=playCall;
+      // START reacts once, plays the call and moves on after ~2s; the audio
+      // is not tied to the DOM, so it keeps playing to the end on the next screen.
+      let leaving=0;
       start.onclick=()=>{
-        IJC.titleFlow=true;
-        Router.go('/language');
+        if(leaving) return;
+        start.disabled=true;
+        start.setAttribute('aria-busy','true');
+        playCall();
+        leaving=setTimeout(()=>{
+          leaving=-1;
+          IJC.titleFlow=true;
+          Router.go('/language');
+        },2000);
       };
-      return ()=>{cleanup();document.body.classList.remove('sk-title-page');};
+      return ()=>{
+        if(leaving>0) clearTimeout(leaving);
+        cleanup();document.body.classList.remove('sk-title-page');
+      };
     }
   };
   function home(root) {
