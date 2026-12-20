@@ -23,6 +23,9 @@ body.tt-fading #app, body.tt-fading .topbar { opacity: 0; transition: opacity .3
   font-size: clamp(38px, min(9vw, 10svh), 88px); color: #fff;
   text-shadow: 0 4px 0 #d8432f, 0 10px 26px #0b113080;
 }
+/* 上段「しばこしと征く」・下段「日本旅行」（下段だけ1.15倍、字体は共通） */
+.tt-logo span { display: block; font: inherit; }
+.tt-logo span + span { font-size: 1.15em; }
 .tt-sub {
   margin: clamp(14px, 2.6svh, 24px) 0 clamp(22px, 4svh, 38px); max-width: 34em;
   font-weight: 700; line-height: 1.6; font-size: clamp(14px, 2.1svh, 18px); color: #fff1dc; overflow-wrap: anywhere;

@@ -13,6 +13,8 @@
   const FADE = 380;
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const t = (k, v) => IJC.t(k, v);
+  // 作品名（固有名）なので全言語で日本語表記。説明文・ボタンのラベルは7言語で切り替える。
+  const NAME = ['しばこしと征く', '日本旅行'];
 
   IJC.i18n.add('ja', { 'tourTitle.call': 'タイトルコールを聞く' });
   IJC.i18n.add('en', { 'tourTitle.call': 'Play the title call' });
@@ -85,7 +87,7 @@
 
   IJC.screens.tourTitle = {
     nav: 'explore',
-    title: () => t('tour.title'),
+    title: () => NAME.join(''),
     render(root) {
       const ui = IJC.ui;
       document.body.classList.add('tt-page');
@@ -95,7 +97,7 @@
         ${[[12, 22], [26, 12], [72, 16], [88, 28], [48, 8], [60, 26]].map(([x, y], i) => `<i class="tt-star" style="left:${x}%;top:${y}%;animation-delay:-${i * 0.7}s"></i>`).join('')}
         <div class="tt-center">
           <p class="tt-kicker" lang="en">3D JAPAN TOUR</p>
-          <h1 class="tt-logo">${ui.esc(t('tour.title'))}</h1>
+          <h1 class="tt-logo" lang="ja"><span>${NAME[0]}</span><span>${NAME[1]}</span></h1>
           <p class="tt-sub">${ui.esc(t('tour.lead'))}</p>
           <button type="button" class="tt-start" lang="en">START</button>
         </div>
