@@ -65,19 +65,23 @@
       call.setAttribute('aria-label',label);
       call.title=label;
       call.onclick=playCall;
-      // START reacts once, plays the call and moves on after ~2s; the audio
+      // START reacts once, plays the call and moves on after 3s; the audio
       // is not tied to the DOM, so it keeps playing to the end on the next screen.
+      const holdMs=2500, fadeMs=500;
       let leaving=0;
       start.onclick=()=>{
         if(leaving) return;
         start.disabled=true;
         start.setAttribute('aria-busy','true');
+        root.querySelector('.sk-world').animate?.([{opacity:1},{opacity:0}],{
+          delay:holdMs,duration:fadeMs,easing:'linear',fill:'forwards'
+        });
         playCall();
         leaving=setTimeout(()=>{
           leaving=-1;
           IJC.titleFlow=true;
           Router.go('/language');
-        },2000);
+        },holdMs+fadeMs);
       };
       return ()=>{
         if(leaving>0) clearTimeout(leaving);
