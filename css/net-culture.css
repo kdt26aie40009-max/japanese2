@@ -1,0 +1,108 @@
+﻿/* =========================================================
+   11. 番外編「日本のネット文化」（C1-UX-014）
+   ========================================================= */
+.nc-cats { display: grid; gap: var(--space-2); grid-template-columns: repeat(auto-fill, minmax(min(10rem, 100%), 1fr)); }
+.nc-cat, .nc-entry { display: flex; align-items: center; gap: var(--space-3); text-align: left; color: var(--ink); text-decoration: none; }
+.nc-cat {
+  min-width: 0; min-height: 64px; padding: var(--space-2) var(--space-3); font: inherit; font-weight: 700; cursor: pointer;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm);
+}
+.nc-entry { margin-bottom: var(--space-4); font-weight: 700; }
+.nc-cat:hover, .nc-entry:hover, .nc-card:hover { border-color: var(--muted); }
+.nc-cat-icon { flex: none; width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; font-size: 22px; background: var(--art, var(--primary-soft)); }
+.nc-cat-text { min-width: 0; line-height: 1.5; overflow-wrap: anywhere; }
+.nc-cat-text > .small { display: block; font-weight: 400; }
+.nc-group > h2 { scroll-margin-top: calc(var(--header-h) + env(safe-area-inset-top) + var(--space-3)); line-height: 1.6; }
+.nc-group > h2:focus:not(:focus-visible) { outline: none; }
+.nc-list { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); }
+.nc-list > .card { margin-top: 0; }
+.nc-card { display: flex; flex-direction: column; gap: 4px; min-width: 0; min-height: 64px; color: var(--ink); text-decoration: none; overflow-wrap: anywhere; scroll-margin-block: calc(var(--header-h) + var(--space-4)) calc(var(--nav-h) + var(--space-4)); }
+.nc-card-title { font-size: 1.1rem; font-weight: 700; line-height: 1.7; }
+.screen-netCulture .chip, .screen-netCultureDetail .chip { white-space: normal; max-width: 100%; }
+.chip-draft { color: #7a5200; border-color: var(--warn); background: var(--warn-soft); }
+.nc-meta { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-3); }
+.screen-netCultureDetail .card { overflow-wrap: anywhere; }
+.screen-netCultureDetail .screen-head h1 { min-width: 0; overflow-wrap: anywhere; line-height: 1.6; }
+.nc-text, .nc-ex { line-height: 2; }
+.nc-ex { display: block; font-weight: 700; }
+.nc-examples li { flex-wrap: nowrap; }
+.nc-examples .grow { min-width: 0; }
+.nc-examples .meaning { display: block; }
+.nc-reading .icon-btn { margin-left: var(--space-2); }
+.nc-note { border-left: 6px solid var(--warn); background: var(--warn-soft); }
+.nc-sources { list-style: none; padding: 0; margin: 0; }
+.nc-sources li + li { border-top: 1px dashed var(--line); }
+.nc-sources a { display: flex; align-items: center; min-height: 44px; }
+.nc-sources li { padding: 4px 0; }
+.nc-host { display: block; }
+.nc-foot .btn { flex: 1 1 auto; max-width: 100%; height: auto; padding-block: 8px; white-space: normal; }
+
+/* Keep numbers, kana and ruby in one inline formatting context. */
+.nc-card .nc-period {
+  display: block;
+  flex: 0 0 auto;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: normal;
+  line-break: strict;
+  line-height: 1.85;
+  border-radius: 12px;
+}
+.nc-period ruby { white-space: nowrap; }
+
+/* ---------- ネット文化年表（#/net-culture-timeline） ---------- */
+.nc-tl-entry { display: flex; align-items: center; gap: var(--space-3); margin: var(--space-3) 0; color: var(--ink); text-decoration: none; font-weight: 700; }
+.nc-tl-entry:hover { border-color: var(--muted); }
+.tl-controls fieldset { border: 0; margin: 0 0 var(--space-3); padding: 0; min-width: 0; }
+.tl-controls legend { font-weight: 700; margin-bottom: var(--space-2); padding: 0; }
+.tl-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.tl-chip {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; max-width: 100%; padding: 4px 12px;
+  font: inherit; font-weight: 700; line-height: 1.5; text-align: left; overflow-wrap: anywhere; cursor: pointer;
+  color: var(--ink); background: var(--surface); border: 2px solid var(--cat, var(--line)); border-radius: 999px;
+}
+.tl-chip[aria-pressed="true"] { background: var(--cat-soft, var(--primary-soft)); box-shadow: inset 0 0 0 2px var(--cat, var(--primary)); }
+.tl-chip[aria-pressed="true"]::before { content: "✓"; color: var(--cat, var(--primary)); }
+.tl-chip-all { --cat: var(--ink); }
+.tl-chip:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+.tl-swatch { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--cat-soft); box-shadow: inset 0 0 0 2px var(--cat); font-size: 14px; }
+.tl-chip-n { flex: none; font-weight: 400; font-size: .85em; color: var(--muted); }
+.tl-legend { margin: 0; }
+.tl-status { margin: var(--space-3) 0 0; font-weight: 700; }
+.tl-decade-head {
+  position: sticky; top: calc(var(--header-h) + env(safe-area-inset-top)); z-index: 1;
+  margin: var(--space-4) 0 var(--space-2); padding: 4px 0; background: var(--bg, #fff);
+}
+.tl-items { list-style: none; margin: 0; padding: 0; position: relative; }
+.tl-items::before { content: ""; position: absolute; top: 0; bottom: 0; left: 2.6rem; width: 3px; background: var(--line); border-radius: 2px; }
+.tl-item { position: relative; display: grid; grid-template-columns: 4.2rem minmax(0, 1fr); gap: var(--space-2); margin-bottom: var(--space-3); scroll-margin-block: calc(var(--header-h) + 3rem) calc(var(--nav-h) + var(--space-4)); }
+.tl-item::before { content: ""; position: absolute; left: calc(2.6rem - 6px); top: 1.1rem; width: 15px; height: 15px; border-radius: 50%; background: var(--cat); box-shadow: 0 0 0 3px var(--surface); }
+.tl-year { padding-top: .5rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--cat); text-align: left; font-size: .95rem; }
+.tl-card { margin: 0; min-width: 0; border-left: 6px solid var(--cat); overflow-wrap: anywhere; }
+.tl-cat { display: inline-block; margin: 0 0 4px; padding: 2px 10px; border-radius: 999px; font-size: .85rem; font-weight: 700; color: var(--cat); background: var(--cat-soft); line-height: 1.7; }
+.tl-title { margin: 0; font-size: 1.15rem; line-height: 1.7; }
+.tl-years { margin: var(--space-2) 0; }
+.tl-years .chip { white-space: normal; max-width: 100%; }
+.tl-origin { border-color: var(--cat); }
+.tl-peak { background: var(--cat-soft); border-color: var(--cat); }
+.tl-peak-unknown { background: var(--surface); border-style: dashed; }
+.tl-span { position: relative; height: 12px; margin: 4px 0 var(--space-2); border-radius: 6px; background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px calc(100% / 4.7)); background-color: var(--surface-2, #f3f4f6); }
+.tl-span-peak { position: absolute; top: 2px; bottom: 2px; min-width: 4px; border-radius: 4px; background: var(--cat); opacity: .55; }
+.tl-span-origin { position: absolute; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--surface); border: 3px solid var(--cat); box-sizing: border-box; top: -1px; }
+.tl-body { line-height: 2; margin: 0; }
+.tl-box { margin-top: var(--space-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); line-height: 1.8; }
+.tl-box p { margin: 0; }
+.tl-caution { border-left: 6px solid var(--warn); background: var(--warn-soft); }
+.tl-rights { border-left: 6px solid var(--line); background: var(--surface-2, #f5f5f5); }
+.tl-sources { margin-top: var(--space-2); }
+.tl-sources summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; }
+.tl-read { margin-top: var(--space-2); height: auto; min-height: 44px; padding-block: 8px; white-space: normal; text-align: left; max-width: 100%; }
+@media (max-width: 420px) {
+  .tl-items::before { left: .45rem; }
+  .tl-item { grid-template-columns: minmax(0, 1fr); padding-left: 1.4rem; }
+  .tl-item::before { left: 0; top: .55rem; }
+  .tl-year { padding-top: 0; }
+}
+.tl-chip-label { min-width: 0; }
+.tl-approx { margin-top: var(--space-2); color: var(--muted); line-height: 1.8; }
+.tl-approx p { margin: 0; }

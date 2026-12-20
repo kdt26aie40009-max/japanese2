@@ -78,6 +78,8 @@
       },
       preview: () => ((IJC.data.culture && IJC.data.culture.categories) || []).map((c) => c.icon).join(' ')
     },
+    { feature: 'net-culture', href: '#/net-culture', icon: '🌐',
+      label: 'netCulture.title', sub: () => t('netCulture.entry') },
     // 観光ガイド（js/screens/tourism.js）。data/tourism.js の観光地の数を出す
     {
       feature: 'tourism', href: '#/guide', icon: '🗺️',
@@ -91,6 +93,7 @@
   ];
 
   function featureState(id) {
+    if (id === 'net-culture' && !IJC.netCultureEnabled?.()) return 'off';
     const f = (IJC.data.features || []).find((x) => x.id === id);
     return f ? (f.enabled ? 'on' : 'soon') : 'none';
   }
