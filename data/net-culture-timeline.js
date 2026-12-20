@@ -3,7 +3,7 @@
  *
  * 1項目の形：
  *   id        'tl-' で始まる小文字英数字とハイフン。公開後は固定し、削除後も再利用しない
- *   category  platform / slang / meme / flash / mad / video / vocaloid / utattemita / odottemita / inmu / vtuber / sns
+ *   category  platform / slang / meme / flash / mad / video / vocaloid / utattemita / odottemita / vtuber / sns
  *   article   解説記事（data/net-culture.js）の id。title・body を省くと記事の題名・説明・訳・出典を引き継ぐ
  *   origin    発祥年（最初に現れた年）。記事を引き継ぐ項目で省くと記事の period.from
  *   peak      流行年 { from, to }（to: null は現在まで）。出典で確認できないときは null（「確認中」と表示）
@@ -15,8 +15,7 @@
  *
  * 年は 2026-12-20 に出典で確認できたものだけを書いた。流行年は新語・流行語大賞、JC・JK流行語大賞、
  * 報道での利用者数・再生数などの記述にもとづく目安。作品の動画・音楽・画像・歌詞はのせない。
- * 淫夢ネタは差別・迷惑行為の問題を伝えるためだけに載せ、元映像の題名・出演者・用例はのせない。
- */
+  */
 IJC.registerData('netCultureTimeline', [
   // ---------- 掲示板・サイト ----------
   { id: 'tl-pasokon-tsushin', category: 'platform', article: 'net-pasokon-tsushin', peak: null },
@@ -203,7 +202,7 @@ IJC.registerData('netCultureTimeline', [
 
   // ---------- MAD動画 ----------
   {
-    id: 'tl-mad', category: 'mad', event: true, origin: 2008,
+    id: 'tl-mad', category: 'mad', article: 'net-mad', event: true, origin: 2008,
     originNote: 'MADの{始|はじ}まりには{諸説|しょせつ}があり、{年|とし}は{確認中|かくにんちゅう}です。ここでは、{動画|どうが}サイトでMADと{著作権|ちょさくけん}が{議論|ぎろん}された2008{年|ねん}の{記事|きじ}を{目安|めやす}にしています。',
     title: 'MAD{動画|どうが}と{著作権|ちょさくけん}の{議論|ぎろん}',
     body: 'MAD{動画|どうが}は、アニメや{映像|えいぞう}、{音楽|おんがく}を{編集|へんしゅう}・{加工|かこう}して{作|つく}る{動画|どうが}です。{動画|どうが}サイトで{多|おお}く{投稿|とうこう}されるようになり、2008{年|ねん}には{権利者|けんりしゃ}が{認|みと}める「{公認|こうにん}MAD」の{可能性|かのうせい}も{議論|ぎろん}されました。',
@@ -226,7 +225,7 @@ IJC.registerData('netCultureTimeline', [
 
   // ---------- ボカロ ----------
   {
-    id: 'tl-vocaloid', category: 'vocaloid', event: true, origin: 2003,
+    id: 'tl-vocaloid', category: 'vocaloid', article: 'net-vocaloid', event: true, origin: 2003,
     title: 'VOCALOID（ボーカロイド）の{発表|はっぴょう}',
     body: '{歌詞|かし}と{音符|おんぷ}を{入力|にゅうりょく}すると{歌声|うたごえ}を{作|つく}れる{技術|ぎじゅつ}を、ヤマハが2003{年|ねん}に{発表|はっぴょう}しました。2004{年|ねん}に{最初|さいしょ}の{製品|せいひん}が{出|で}て、{同|おな}じ{年|とし}の11{月|がつ}に{日本語|にほんご}で{歌|うた}える{最初|さいしょ}の{製品|せいひん}が{発売|はつばい}されました。',
     sources: [
@@ -244,7 +243,7 @@ IJC.registerData('netCultureTimeline', [
     }
   },
   {
-    id: 'tl-hatsune-miku', category: 'vocaloid', article: 'net-utattemita', origin: 2007, peak: { from: 2007, to: 2007 },
+    id: 'tl-hatsune-miku', category: 'vocaloid', article: 'net-vocaloid', origin: 2007, peak: { from: 2007, to: 2007 },
     title: '{初音|はつね}ミク',
     body: '2007{年|ねん}8{月|がつ}31{日|にち}に{発売|はつばい}された{歌声|うたごえ}{合成|ごうせい}ソフトのキャラクターです。ニコニコ{動画|どうが}に{投稿|とうこう}された{曲|きょく}が{話題|わだい}になり、{発売|はつばい}してすぐに{異例|いれい}の{売|う}れ{行|ゆ}きになりました。ボカロ{曲|きょく}を{作|つく}る{人|ひと}は「ボカロP」と{呼|よ}ばれます。',
     rights: '{初音|はつね}ミクのイラストや{名前|なまえ}には{権利者|けんりしゃ}がいて、ファンの{作品|さくひん}にも{利用|りよう}の{決|き}まり（ガイドライン）があります。{使|つか}う{前|まえ}に{公式|こうしき}の{決|き}まりを{確|たし}かめましょう。',
@@ -264,7 +263,7 @@ IJC.registerData('netCultureTimeline', [
     }
   },
   {
-    id: 'tl-vocalo-p', category: 'vocaloid', event: true, origin: 2012,
+    id: 'tl-vocalo-p', category: 'vocaloid', article: 'net-vocaloid', event: true, origin: 2012,
     title: 'ボカロPから{人気|にんき}アーティストへ',
     body: 'ボカロ{曲|きょく}を{作|つく}っていた{人|ひと}が、{自分|じぶん}で{歌|うた}うアーティストとして{活躍|かつやく}するようになりました。「ハチ」の{名前|なまえ}で{活動|かつどう}していた{米津玄師|よねづけんし}は2012{年|ねん}に{本名|ほんみょう}での{活動|かつどう}を{始|はじ}め、ボカロPのAyaseが{作|つく}ったYOASOBIの{曲|きょく}は2020{年|ねん}にチャート1{位|い}になりました。',
     sources: [
@@ -312,7 +311,7 @@ IJC.registerData('netCultureTimeline', [
 
   // ---------- 踊ってみた ----------
   {
-    id: 'tl-odottemita', category: 'odottemita', origin: 2007, peak: { from: 2010, to: 2010 },
+    id: 'tl-odottemita', category: 'odottemita', article: 'net-odottemita', origin: 2007, peak: { from: 2010, to: 2010 },
     title: '{踊|おど}ってみた',
     body: '{曲|きょく}に{合|あ}わせて{自分|じぶん}で{踊|おど}る{様子|ようす}を{撮|と}って{投稿|とうこう}する{動画|どうが}です。ニコニコ{動画|どうが}で2007{年|ねん}3{月|がつ}ごろから{現|あらわ}れ、2010{年|ねん}には{定番|ていばん}のジャンルと{紹介|しょうかい}されています。',
     rights: '{曲|きょく}を{流|なが}して{踊|おど}る{動画|どうが}にも{音楽|おんがく}の{著作権|ちょさくけん}があります。{投稿|とうこう}するサービスの{決|き}まりと、{使|つか}う{音源|おんげん}の{利用|りよう}{条件|じょうけん}を{確|たし}かめましょう。{学校|がっこう}の{制服|せいふく}や{家|いえ}の{周|まわ}りなど、{身元|みもと}がわかるものが{映|うつ}らないように{気|き}をつけましょう。',
@@ -328,7 +327,7 @@ IJC.registerData('netCultureTimeline', [
     }
   },
   {
-    id: 'tl-koi-dance', category: 'odottemita', origin: 2016, peak: { from: 2016, to: 2016 },
+    id: 'tl-koi-dance', category: 'odottemita', article: 'net-odottemita', origin: 2016, peak: { from: 2016, to: 2016 },
     title: '{恋|こい}ダンス',
     body: '2016{年|ねん}10{月|がつ}から{放送|ほうそう}されたテレビドラマの{最後|さいご}に、{出演者|しゅつえんしゃ}が{主題歌|しゅだいか}に{合|あ}わせて{踊|おど}ったダンスです。{公式|こうしき}の{動画|どうが}が{公開|こうかい}{後|ご}1{日|にち}で100{万|まん}{回|かい}{再生|さいせい}され、12{月|がつ}には5000{万|まん}{回|かい}を{超|こ}えました。',
     sources: [
@@ -346,33 +345,9 @@ IJC.registerData('netCultureTimeline', [
     }
   },
 
-  // ---------- 淫夢ネタ（注意） ----------
-  {
-    id: 'tl-inmu', category: 'inmu', origin: 2001, peak: { from: 2015, to: null },
-    originNote: '{元|もと}になった{映像|えいぞう}の{発売|はつばい}{年|ねん}（2001{年|ねん}）は、{百科|ひゃっか}サイトのWikipediaでだけ{確認|かくにん}できました。{研究|けんきゅう}{論文|ろんぶん}は、2015{年|ねん}ごろから{関連|かんれん}{動画|どうが}の{再生|さいせい}{数|すう}が{伸|の}びたと{書|か}いています。',
-    title: '{淫夢|いんむ}ネタ',
-    body: '{成人|せいじん}{向|む}けの{映像|えいぞう}を{素材|そざい}にしたネットミームで、{動画|どうが}サイトやSNSで{広|ひろ}まりました。この{年表|ねんぴょう}では、{問題|もんだい}を{知|し}るためだけに{紹介|しょうかい}し、{内容|ないよう}や{言葉|ことば}の{例|れい}はのせません。',
-    caution: '{同性愛者|どうせいあいしゃ}をからかう{差別的|さべつてき}なネタだと{批判|ひはん}されています。{実在|じつざい}の{出演者|しゅつえんしゃ}の{権利|けんり}の{問題|もんだい}や、ゆかりの{場所|ばしょ}に{集|あつ}まる{迷惑|めいわく}{行為|こうい}も{報道|ほうどう}されています。{冗談|じょうだん}のつもりでも{人|ひと}を{傷|きず}つけるので、{使|つか}わないでください。',
-    sources: [
-      { title: 'KAI-YOU「ラッパーrirugiliyangugili、同性愛者を侮辱する迷惑集団に突撃してMV撮影を敢行」（2025-08-11）', url: 'https://kai-you.net/article/93131' },
-      { title: '五十嵐輝・小山友介・田中絵麻「ゲーム実況ユーザーのプラットフォーム移動分析からみるニコニコ動画の成長と停滞」（デジタルゲーム学研究 18巻2号、2025）', url: 'https://www.jstage.jst.go.jp/article/digraj/18/2/18_1/_pdf' },
-      { title: '打田秀太「オンラインへの人類学的調査の適用――Xにおける淫夢を事例に」（文化人類学研究 25巻、2024）', url: 'https://www.jstage.jst.go.jp/article/wsca/25/0/25_262/_pdf/-char/en' },
-      { title: 'Wikipedia日本語版「真夏の夜の淫夢」（元の映像の発売年の確認だけに使用）', url: 'https://ja.wikipedia.org/wiki/%E7%9C%9F%E5%A4%8F%E3%81%AE%E5%A4%9C%E3%81%AE%E6%B7%AB%E5%A4%A2' }
-    ],
-    checkedOn: '2026-12-20',
-    meaning: {
-      en: { title: 'Inmu memes', body: 'Net memes made from adult-video footage that spread on video sites and social media. This timeline introduces them only so that you know about the problems, and does not include their content or example phrases.', originNote: 'The release year of the original footage (2001) could only be confirmed on Wikipedia. A research paper says views of related videos grew from around 2015.', caution: 'These memes are criticized as discriminatory jokes that mock gay people. Problems with the rights of the real performers and nuisance behavior by groups gathering at related places have also been reported. Even as a joke they hurt people, so please do not use them.' },
-      zh: { title: '淫梦梗', body: '以成人影像为素材的网络迷因，在视频网站和社交网络上传播。本年表介绍它只是为了让人了解其中的问题，不收录内容和用语示例。', originNote: '原影像的发售年份（2001年）只能在维基百科上确认。研究论文写道，相关视频的播放量从2015年前后开始增长。', caution: '这类梗被批评为嘲弄同性恋者的歧视性内容。也有报道指出涉及真实出演者的权利问题，以及聚集在相关地点的扰民行为。即使只是开玩笑也会伤害他人，请不要使用。' },
-      ko: { title: '인무 밈', body: '성인용 영상을 소재로 한 인터넷 밈으로, 동영상 사이트와 SNS에서 퍼졌습니다. 이 연표에서는 문제를 알리기 위해서만 소개하며, 내용이나 말의 예는 싣지 않습니다.', originNote: '원래 영상의 발매 연도(2001년)는 백과 사이트인 위키백과에서만 확인할 수 있었습니다. 연구 논문은 2015년 무렵부터 관련 동영상의 재생 수가 늘었다고 씁니다.', caution: '동성애자를 조롱하는 차별적인 밈이라는 비판을 받고 있습니다. 실존 출연자의 권리 문제와, 관련 장소에 모이는 민폐 행위도 보도되었습니다. 농담이라도 사람에게 상처를 주므로 사용하지 마세요.' },
-      vi: { title: 'Meme Inmu', body: 'Meme mạng lấy tư liệu từ video dành cho người lớn, lan truyền trên các trang video và mạng xã hội. Niên biểu này chỉ giới thiệu để bạn biết về các vấn đề, không đăng nội dung hay ví dụ từ ngữ.', originNote: 'Năm phát hành của video gốc (2001) chỉ xác nhận được trên Wikipedia. Một bài nghiên cứu viết rằng lượt xem các video liên quan tăng từ khoảng năm 2015.', caution: 'Meme này bị chỉ trích là trò đùa phân biệt đối xử, chế giễu người đồng tính. Báo chí cũng đưa tin về vấn đề quyền của những người diễn có thật và hành vi gây phiền khi tụ tập ở các địa điểm liên quan. Dù chỉ là đùa thì vẫn làm tổn thương người khác, vì vậy xin đừng sử dụng.' },
-      ne: { title: 'इन्मु मिम', body: 'वयस्कका लागि बनेको भिडियोलाई सामग्री बनाएर भिडियो साइट र सामाजिक सञ्जालमा फैलिएको नेट मिम हो। यो समयरेखामा समस्याबारे जानकारी दिन मात्र परिचय गराइएको छ; सामग्री वा शब्दका उदाहरण राखिएका छैनन्।', originNote: 'मूल भिडियो बिक्रीमा आएको वर्ष (सन् २००१) विकिपिडियामा मात्र पुष्टि गर्न सकियो। एउटा अनुसन्धान लेखअनुसार सन् २०१५ तिरदेखि सम्बन्धित भिडियोहरू हेर्ने संख्या बढ्यो।', caution: 'यसलाई समलिङ्गीहरूको खिल्ली उडाउने भेदभावपूर्ण मिम भनेर आलोचना गरिएको छ। वास्तविक कलाकारहरूको अधिकारको समस्या र सम्बन्धित ठाउँमा जम्मा भएर गरिने दुःख दिने व्यवहार पनि समाचारमा आएका छन्। ठट्टाका लागि भए पनि अरूलाई चोट पुर्‍याउँछ, त्यसैले प्रयोग नगर्नुहोस्।' },
-      id: { title: 'Meme Inmu', body: 'Meme internet yang memakai cuplikan video dewasa sebagai bahan dan menyebar di situs video serta media sosial. Lini masa ini memperkenalkannya hanya agar kamu tahu masalahnya, dan tidak memuat isi atau contoh ungkapannya.', originNote: 'Tahun rilis video aslinya (2001) hanya bisa dipastikan di Wikipedia. Sebuah makalah penelitian menulis bahwa jumlah tayangan video terkait meningkat sejak sekitar 2015.', caution: 'Meme ini dikritik sebagai lelucon diskriminatif yang mengejek orang gay. Masalah hak para pemeran yang nyata dan perilaku mengganggu dari kelompok yang berkumpul di tempat terkait juga diberitakan. Meski hanya bercanda, tetap menyakiti orang, jadi jangan dipakai.' }
-    }
-  },
-
   // ---------- VTuber ----------
   {
-    id: 'tl-kizuna-ai', category: 'vtuber', origin: 2016, peak: { from: 2018, to: 2018 },
+    id: 'tl-kizuna-ai', category: 'vtuber', article: 'net-vtuber', origin: 2016, peak: { from: 2018, to: 2018 },
     title: 'キズナアイと「バーチャルYouTuber」',
     body: '2016{年|ねん}12{月|がつ}1{日|にち}にYouTubeで{活動|かつどう}を{始|はじ}めたCGのキャラクターで、{自分|じぶん}を「バーチャルYouTuber」と{名乗|なの}りました。2018{年|ねん}にチャンネル{登録者|とうろくしゃ}が100{万|まん}{人|にん}、200{万|まん}{人|にん}を{超|こ}えました。',
     sources: [
@@ -390,7 +365,7 @@ IJC.registerData('netCultureTimeline', [
     }
   },
   {
-    id: 'tl-vtuber-boom', category: 'vtuber', article: 'net-kirinuki', origin: 2017, peak: { from: 2018, to: 2018 },
+    id: 'tl-vtuber-boom', category: 'vtuber', article: 'net-vtuber', origin: 2017, peak: { from: 2018, to: 2018 },
     title: 'VTuberブーム',
     body: 'CGやイラストのキャラクターの{姿|すがた}で{動画|どうが}や{配信|はいしん}をする{人|ひと}が、2017{年|ねん}12{月|がつ}から{急|きゅう}に{増|ふ}え、2018{年|ねん}3{月|がつ}には1,000{人|にん}を{超|こ}えました。2018{年|ねん}にはVTuberのグループも{次々|つぎつぎ}に{生|う}まれました。',
     caution: '{中|なか}の{人|ひと}の{素顔|すがお}や{本名|ほんみょう}を{探|さが}したり、{広|ひろ}めたりするのはやめましょう。',

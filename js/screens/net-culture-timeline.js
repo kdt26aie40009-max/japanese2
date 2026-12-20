@@ -20,7 +20,6 @@
     { id: 'vocaloid', icon: '🎹', color: '#00727c', soft: '#d5f1f3' },
     { id: 'utattemita', icon: '🎤', color: '#b0124f', soft: '#fde3ec' },
     { id: 'odottemita', icon: '💃', color: '#a84800', soft: '#ffe9d2' },
-    { id: 'inmu', icon: '🚫', color: '#6d4c41', soft: '#efe6e1' },
     { id: 'vtuber', icon: '🎭', color: '#3949ab', soft: '#e3e6fa' },
     { id: 'sns', icon: '📱', color: '#01669f', soft: '#dceefa' }
   ];

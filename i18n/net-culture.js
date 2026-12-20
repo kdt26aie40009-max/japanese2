@@ -259,7 +259,6 @@ IJC.i18n.add('ja', {
   'netCulture.tl.cat.vocaloid': 'ボカロ',
   'netCulture.tl.cat.utattemita': '{歌|うた}ってみた',
   'netCulture.tl.cat.odottemita': '{踊|おど}ってみた',
-  'netCulture.tl.cat.inmu': '{淫夢|いんむ}ネタ（{注意|ちゅうい}）',
   'netCulture.tl.cat.vtuber': 'VTuber',
   'netCulture.tl.cat.sns': 'SNS',
 });
@@ -298,7 +297,6 @@ IJC.i18n.add('en', {
   'netCulture.tl.cat.vocaloid': 'Vocaloid',
   'netCulture.tl.cat.utattemita': 'Utattemita (Song Covers)',
   'netCulture.tl.cat.odottemita': 'Odottemita (Dance Covers)',
-  'netCulture.tl.cat.inmu': 'Inmu Memes (Caution)',
   'netCulture.tl.cat.vtuber': 'VTubers',
   'netCulture.tl.cat.sns': 'Social Media',
 });
@@ -337,7 +335,6 @@ IJC.i18n.add('zh', {
   'netCulture.tl.cat.vocaloid': 'VOCALOID（虚拟歌手）',
   'netCulture.tl.cat.utattemita': '翻唱（歌ってみた）',
   'netCulture.tl.cat.odottemita': '翻跳（踊ってみた）',
-  'netCulture.tl.cat.inmu': '淫梦梗（注意）',
   'netCulture.tl.cat.vtuber': '虚拟主播（VTuber）',
   'netCulture.tl.cat.sns': '社交网络',
 });
@@ -376,7 +373,6 @@ IJC.i18n.add('ko', {
   'netCulture.tl.cat.vocaloid': '보컬로이드',
   'netCulture.tl.cat.utattemita': '우탓테미타(커버곡)',
   'netCulture.tl.cat.odottemita': '오돗테미타(커버 댄스)',
-  'netCulture.tl.cat.inmu': '인무 밈(주의)',
   'netCulture.tl.cat.vtuber': '버튜버',
   'netCulture.tl.cat.sns': 'SNS',
 });
@@ -415,7 +411,6 @@ IJC.i18n.add('vi', {
   'netCulture.tl.cat.vocaloid': 'Vocaloid',
   'netCulture.tl.cat.utattemita': 'Utattemita (hát cover)',
   'netCulture.tl.cat.odottemita': 'Odottemita (nhảy cover)',
-  'netCulture.tl.cat.inmu': 'Meme Inmu (cần chú ý)',
   'netCulture.tl.cat.vtuber': 'VTuber',
   'netCulture.tl.cat.sns': 'Mạng xã hội',
 });
@@ -454,7 +449,6 @@ IJC.i18n.add('ne', {
   'netCulture.tl.cat.vocaloid': 'भोकालोइड',
   'netCulture.tl.cat.utattemita': 'उतात्तेमिता (गीत कभर)',
   'netCulture.tl.cat.odottemita': 'ओदोत्तेमिता (नृत्य कभर)',
-  'netCulture.tl.cat.inmu': 'इन्मु मिम (सावधानी)',
   'netCulture.tl.cat.vtuber': 'VTuber',
   'netCulture.tl.cat.sns': 'सामाजिक सञ्जाल',
 });
@@ -493,7 +487,6 @@ IJC.i18n.add('id', {
   'netCulture.tl.cat.vocaloid': 'Vocaloid',
   'netCulture.tl.cat.utattemita': 'Utattemita (cover lagu)',
   'netCulture.tl.cat.odottemita': 'Odottemita (cover tari)',
-  'netCulture.tl.cat.inmu': 'Meme Inmu (perhatian)',
   'netCulture.tl.cat.vtuber': 'VTuber',
   'netCulture.tl.cat.sns': 'Media Sosial',
 });
