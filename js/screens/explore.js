@@ -87,7 +87,7 @@
       }
     },
     // 3D 日本観光（Claude 3 の js/screens/tour.js）
-    { feature: 'town-3d', href: '#/tour', icon: '🏮' }
+    { feature: 'town-3d', href: '#/tour-title', icon: '🏮' }
   ];
 
   function featureState(id) {

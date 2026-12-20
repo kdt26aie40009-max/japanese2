@@ -33,6 +33,7 @@
     ['/guide', 'tourismGuide', 'tourism'],
     ['/guide/:id', 'tourismSpot', 'tourism'],
     ['/tour', 'tour', 'town-3d'],
+    ['/tour-title', 'tourTitle', 'town-3d'],
     ['/tour/:stageId', 'tourStage', 'town-3d'],
     ['/me', 'mypage'],
     ['/levels', 'levels'],

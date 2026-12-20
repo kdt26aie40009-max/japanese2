@@ -1,0 +1,82 @@
+/* 3D 日本観光の専用タイトル画面（js/screens/tour-title.js） */
+body.tt-fading #app, body.tt-fading .topbar { opacity: 0; transition: opacity .38s ease; }
+.tt-page .topbar { display: none; }
+.tt-page #app { animation: none; }
+
+.tt-world {
+  position: fixed; inset: 0; z-index: 30; overflow: hidden auto; isolation: isolate;
+  display: grid; place-items: center;
+  background: linear-gradient(180deg, #16224a 0%, #33407a 38%, #a1597a 70%, #f08a5d 100%);
+  color: #fff8ec; font-family: "Arial Rounded MT Bold", "Yu Gothic UI", "Meiryo", sans-serif;
+  animation: tt-in .5s ease both;
+}
+.tt-world * { box-sizing: border-box; }
+.tt-world.tt-leaving { opacity: 0; transition: opacity .38s ease; }
+.tt-center {
+  position: relative; z-index: 2; width: min(92vw, 760px); text-align: center;
+  display: flex; flex-direction: column; align-items: center;
+  padding: max(84px, env(safe-area-inset-top)) 0 clamp(150px, 30svh, 260px);
+}
+.tt-kicker { margin: 0 0 10px; font-weight: 900; letter-spacing: .32em; font-size: clamp(12px, 1.8svh, 15px); color: #ffd28a; }
+.tt-logo {
+  margin: 0; font-weight: 1000; line-height: 1.08; letter-spacing: .02em; overflow-wrap: anywhere;
+  font-size: clamp(38px, min(9vw, 10svh), 88px); color: #fff;
+  text-shadow: 0 4px 0 #d8432f, 0 10px 26px #0b113080;
+}
+.tt-sub {
+  margin: clamp(14px, 2.6svh, 24px) 0 clamp(22px, 4svh, 38px); max-width: 34em;
+  font-weight: 700; line-height: 1.6; font-size: clamp(14px, 2.1svh, 18px); color: #fff1dc; overflow-wrap: anywhere;
+  text-shadow: 0 1px 6px #10173a;
+}
+.tt-world .tt-start {
+  cursor: pointer; position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 19px;
+  background: linear-gradient(#ff7952, #e23e2c); color: #fff; letter-spacing: .12em;
+  font: 1000 clamp(24px, 3.8svh, 36px)/1 "Trebuchet MS", sans-serif;
+  border: 4px solid #fff7de; padding: .48em 1.85em; border-radius: 60px; text-shadow: 0 2px #a52f24;
+  box-shadow: 0 6px 0 #9e3827, 0 13px 18px #0b113060, inset 0 3px #ffac80; transition: transform .14s;
+}
+.tt-start::before { content: ""; border: .33em solid transparent; border-left: .53em solid #fff; border-right: 0; filter: drop-shadow(0 2px #b13f28); }
+.tt-start:hover { transform: translateY(-3px); filter: brightness(1.06); }
+.tt-start:active, .tt-world .tt-start[disabled] { transform: translateY(4px); }
+.tt-world .tt-start[disabled] { cursor: default; }
+
+.tt-world .tt-call, .tt-world .tt-back {
+  position: absolute; z-index: 3; top: max(22px, env(safe-area-inset-top));
+  width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; padding: 0;
+  cursor: pointer; background: #fff9eae6; border: 2px solid #fffef5; color: #18394b; text-decoration: none;
+  box-shadow: 0 4px 0 #0b113040, 0 6px 22px #0b113030; font-size: 24px; font-weight: 900; line-height: 1;
+  transition: transform .14s;
+}
+.tt-world .tt-back { left: max(22px, env(safe-area-inset-left)); }
+.tt-world .tt-call { right: max(22px, env(safe-area-inset-right)); }
+.tt-call:hover, .tt-back:hover { transform: translateY(-2px) scale(1.05); }
+.tt-call:active, .tt-back:active { transform: translateY(3px) scale(.95); }
+.tt-world :focus-visible { outline: 3px solid #ffd28a; outline-offset: 3px; }
+
+.tt-art { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: clamp(150px, 34svh, 300px); z-index: 1; pointer-events: none; }
+.tt-lanterns > g { animation: tt-sway 4s ease-in-out infinite alternate; transform-box: fill-box; }
+.tt-star { position: absolute; z-index: 0; width: 4px; height: 4px; border-radius: 50%; background: #fff6d8; box-shadow: 0 0 8px #fff6d8; animation: tt-twinkle 3.2s ease-in-out infinite; pointer-events: none; }
+
+@keyframes tt-in { from { opacity: 0; } }
+@keyframes tt-twinkle { 50% { opacity: .25; } }
+@keyframes tt-sway { from { rotate: -4deg; } to { rotate: 4deg; } }
+
+@media (max-width: 720px) {
+  .tt-world .tt-call, .tt-world .tt-back { top: max(14px, env(safe-area-inset-top)); width: 46px; height: 46px; font-size: 21px; }
+  .tt-world .tt-back { left: max(14px, env(safe-area-inset-left)); }
+  .tt-world .tt-call { right: max(14px, env(safe-area-inset-right)); }
+  .tt-center { padding-top: max(76px, env(safe-area-inset-top)); }
+  .tt-art { height: clamp(120px, 24svh, 210px); }
+  .tt-center { padding-bottom: clamp(130px, 26svh, 220px); }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  .tt-center { padding: 58px 0 clamp(96px, 26svh, 150px); }
+  .tt-art { height: clamp(90px, 28svh, 150px); }
+  .tt-logo { font-size: min(7vw, 13svh); }
+  .tt-sub { margin: 8px 0 14px; font-size: 14px; }
+  .tt-world .tt-start { font-size: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tt-world, .tt-world * { animation: none !important; transition: none !important; }
+  body.tt-fading #app, body.tt-fading .topbar { transition: none; }
+}

@@ -4,7 +4,7 @@
  */
 // 同じオリジンで動く他のアプリや、別の設置場所のキャッシュは保持する。
 const PREFIX = 'ijc-cod2-play:' + self.registration.scope + ':v';
-const CACHE = PREFIX + '37';
+const CACHE = PREFIX + '38';
 const FILES = [
   './',
   './index.html',
@@ -14,6 +14,9 @@ const FILES = [
   './icons/shibbakoshi.svg',
   './icons/shiba-hills.svg',
   './audio/title-call.mp3',
+  './audio/tourism-title-call.mp3',
+  './css/tour-title.css',
+  './js/screens/tour-title.js',
   './js/features/shiba-model.js',
   './js/screens/shibbakoshi.js',
   './js/screens/shiba-guide.js',
