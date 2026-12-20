@@ -8,6 +8,7 @@
 
   const IJC = (window.IJC = window.IJC || {});
 
+  IJC.appName = 'It’s Japanese culture!!';
   IJC.version = '0.1.0';
 
   IJC.data = {

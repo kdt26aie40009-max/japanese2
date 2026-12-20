@@ -73,7 +73,8 @@
       cleanup = screen.render(root, found.params) || null;
 
       const title = typeof screen.title === 'function' ? screen.title(found.params) : '';
-      document.title = title ? `${IJC.ui.plain(title)} | It's Japanese culture` : "It's Japanese culture";
+      const page = title ? IJC.ui.plain(title).trim() : '';
+      document.title = page && page !== IJC.appName ? page + ' | ' + IJC.appName : IJC.appName;
       Router.updateNav(screen.nav);
       window.scrollTo(0, 0);
       main.focus({ preventScroll: true });

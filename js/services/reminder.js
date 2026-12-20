@@ -39,7 +39,7 @@
       const left = reminder.remaining();
       if (left <= 0) return;
       try {
-        new Notification("It's Japanese culture", {
+        new Notification(IJC.appName, {
           body: IJC.t('reminder.body', { n: left }),
           icon: 'icons/icon.svg'
         });

@@ -12,11 +12,15 @@ body.sk-title-page{padding:0;margin:0;background:#c8e7de}
 .sk-lang svg{width:21px;pointer-events:none}
 .sk-world select{color:inherit;cursor:pointer;appearance:none;min-height:44px;width:auto;min-width:120px;max-width:65vw;background:none;border:0;line-height:1.25;font-family:inherit;font-size:16px;font-weight:700;padding:8px 38px 8px 48px;margin:0 -16px 0 -37px;border-radius:inherit;box-shadow:none}
 .sk-lang::after{content:"";width:7px;height:7px;border-bottom:2px solid;border-right:2px solid;transform:translateY(-2px) rotate(45deg);pointer-events:none}
-.sk-center{width:min(96vw,790px);text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:74px 0 32px;position:relative;z-index:1}
+.sk-center{width:min(96vw,790px);text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 0 32px;position:relative;z-index:1}
 .sk-logo{display:flex;align-items:center;flex-direction:column;margin:0!important;font-family:"Arial Rounded MT Bold","Trebuchet MS",sans-serif;font-weight:1000;letter-spacing:-.055em;line-height:.91;font-size:clamp(60px,min(10vw,11.6svh),116px);transform:rotate(-4deg);color:#1a4050;filter:drop-shadow(0 5px #d19a5a) drop-shadow(0 7px 0 #ae774929)}
 .sk-logo span{display:block;paint-order:stroke fill;-webkit-text-stroke:.145em #fff9e8;text-shadow:0 .027em currentColor}
-.sk-logo span:last-child{color:#e65237;font-size:1.12em;position:relative}
-.sk-logo span:last-child::after{content:"日";font:bold .255em/1.2 "Yu Mincho",serif;position:absolute;right:-1.55em;bottom:.15em;background:#d54632;border:.09em solid white;border-radius:.17em;color:white;-webkit-text-stroke:0;transform:rotate(9deg);padding:.06em}
+/* 「It’s」は Japanese の左上（Japa の上）に Japanese の約60%で載せる。字体・色・縁取り・影は継承 */
+.sk-logo{padding-top:.5em}
+.sk-logo>span:first-child{position:relative}
+.sk-logo .sk-its{position:absolute;left:.04em;bottom:86%;font-size:.6em;line-height:1;white-space:nowrap;letter-spacing:-.03em}
+.sk-logo>span:last-child{color:#e65237;font-size:1.12em;position:relative}
+.sk-logo>span:last-child::after{content:"日";font:bold .255em/1.2 "Yu Mincho",serif;position:absolute;right:-1.55em;bottom:.15em;background:#d54632;border:.09em solid white;border-radius:.17em;color:white;-webkit-text-stroke:0;transform:rotate(9deg);padding:.06em}
 .sk-sub{margin:clamp(16px,3svh,27px) 0 0;font-weight:800;font-size:clamp(14px,2.2svh,20px);letter-spacing:.08em;color:#284a4c;text-shadow:0 1px 4px white}
 .sk-pup,.sk-face{display:block;background:none;border:none;box-shadow:none;padding:0;cursor:pointer;position:relative;border-radius:50%;isolation:isolate}
 .sk-pup{width:clamp(243px,min(84vw,42svh),415px);margin:1.4svh 0 .8svh;transition:transform .2s}

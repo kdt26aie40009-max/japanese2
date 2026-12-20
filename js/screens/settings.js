@@ -160,7 +160,7 @@
 
           <div class="card section">
             <h2>ℹ️ ${ui.esc(t('settings.about'))}</h2>
-            <p>It's Japanese culture　ver. ${ui.esc(IJC.version)}</p>
+            <p>${ui.esc(IJC.appName)}　ver. ${ui.esc(IJC.version)}</p>
             <h3>${ui.esc(t('settings.future'))}</h3>
             <ul class="small muted">${IJC.data.features.filter((f) => !f.enabled).map((f) => `<li>${ui.esc(t('feature.' + f.id))}</li>`).join('')}</ul>
           </div>`;

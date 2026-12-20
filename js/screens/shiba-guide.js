@@ -44,14 +44,15 @@
       if (p && p.catch) p.catch(() => {});
     } catch (e) { /* audio unavailable: stay silent */ }
   }
+  const TITLE_NAME = IJC.appName;
   IJC.screens.title = {
-    title:()=> 'Japanese Culture',
+    title:()=> '',
     render(root){
       document.body.classList.add('sk-title-page');
       root.innerHTML=`<div class="sk-world">
         ${[[15,19],[34,21],[79,13],[90,30],[23,54],[76,52],[50,76],[30,85],[85,83]].map(([x,y],i)=>`<i class="sk-petal" style="left:${x}%;top:${y}%;animation-delay:-${i*1.8}s"></i>`).join('')}
         <button type="button" class="sk-call"><span aria-hidden="true">🔊</span></button>
-        <div class="sk-center"><h1 class="sk-logo" lang="en"><span>Japanese</span> <span>Culture</span></h1>
+        <div class="sk-center"><h1 class="sk-logo" lang="en" aria-label="${TITLE_NAME}"><span><span class="sk-its">It’s</span> Japanese</span> <span>culture!!</span></h1>
         <p class="sk-sub"></p>
         <button class="sk-pup" data-pat type="button">${image()}<output aria-live="polite"></output></button>
         <button type="button" class="sk-start" lang="en">START</button>
@@ -97,7 +98,7 @@
     block.className='sk-banner';
     block.innerHTML=`<div class="sk-care-host"></div>
       <div class="sk-copy"><strong>${ui.esc(petName())}</strong><p aria-live="polite">${ui.esc(say(greeting))}</p>
-      <div class="sk-links"><button data-model type="button">3D</button><a href="#/shibbakoshi">${ui.esc(IJC.screens.shibbakoshi.title())}</a><a href="#/title">Japanese Culture</a></div></div>`;
+      <div class="sk-links"><button data-model type="button">3D</button><a href="#/shibbakoshi">${ui.esc(IJC.screens.shibbakoshi.title())}</a><a href="#/title" lang="en">${TITLE_NAME}</a></div></div>`;
     root.querySelector('.home-top').after(block);
     const cleanup=pet(block.querySelector('.sk-care-host'), {compact:true});
     block.querySelector('[data-model]').onclick=()=>IJC.ShibaModel.open(say);

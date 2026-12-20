@@ -34,7 +34,7 @@
         ${first ? '' : ui.head(t('lang.title'), '#/settings')}
         <div class="card lang-intro ${first ? 'first' : ''}">
           ${first ? `<span class="brand-mark big" aria-hidden="true">日</span>
-          <h1>It's Japanese culture</h1>` : ''}
+          <h1>${ui.esc(IJC.appName)}</h1>` : ''}
           <p class="lang-ask">🌏 Choose your language<br><span lang="ja">表示する言語を選んでください</span></p>
           <p class="small muted">${ui.esc(t('lang.note'))}</p>
         </div>
