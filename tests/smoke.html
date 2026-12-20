@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smoke test</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <script>
+    // 本番の学習記録を消さないよう、テスト専用の保存キーを使う
+    window.IJC_STORAGE_KEY = 'ijc-smoke-test';
+    window.__errors = [];
+    window.addEventListener('error', (e) => window.__errors.push(String(e.message) + ' @ ' + e.filename + ':' + e.lineno));
+    window.addEventListener('unhandledrejection', (e) => window.__errors.push('unhandled: ' + String(e.reason)));
+  </script>
+</head>
+<body>
+  <!--
+    自動テスト：このファイルをブラウザで開くと、全画面と全ステージを自動で操作して結果を表示する。
+    index.html と同じ順番でスクリプトを読み込むこと（ファイルを追加したらここにも追加）。
+  -->
+  <header class="topbar"><div class="topbar-inner"><nav class="nav" id="nav"></nav></div></header>
+  <main id="app" tabindex="-1"></main>
+  <div id="toast"></div>
+  <pre id="out" style="white-space:pre-wrap;padding:16px;font-size:13px"></pre>
+
+  <script src="../js/core/registry.js"></script>
+  <script src="../js/core/i18n.js"></script>
+  <script src="../data/languages.js"></script>
+  <script src="../i18n/ja.js"></script>
+  <script src="../i18n/en.js"></script>
+  <script src="../i18n/zh.js"></script>
+  <script src="../i18n/ko.js"></script>
+  <script src="../i18n/vi.js"></script>
+  <script src="../i18n/ne.js"></script>
+  <script src="../i18n/id.js"></script>
+  <script src="../data/levels/level1.js"></script>
+  <script src="../data/levels/level2.js"></script>
+  <script src="../data/levels/level3.js"></script>
+  <script src="../data/levels/level4.js"></script>
+  <script src="../data/levels/level5.js"></script>
+  <script src="../data/levels/level6.js"></script>
+  <script src="../data/levels/level7.js"></script>
+  <script src="../data/levels/level8.js"></script>
+  <script src="../data/levels/level9.js"></script>
+  <script src="../data/levels/level10.js"></script>
+  <script src="../data/kana.js"></script>
+  <script src="../data/culture.js"></script>
+  <script src="../data/conversations.js"></script>
+  <script src="../data/topics.js"></script>
+  <script src="../data/tourism.js"></script>
+  <script src="../data/easy-dictionary.js"></script>
+  <script src="../data/badges.js"></script>
+  <script src="../data/features.js"></script>
+  <script src="../data/shop.js"></script>
+  <script src="../data/challenges.js"></script>
+  <script src="../js/core/store.js"></script>
+  <script src="../js/core/ui.js"></script>
+  <script src="../js/core/content.js"></script>
+  <script src="../js/core/badges.js"></script>
+  <script src="../js/core/coins.js"></script>
+  <script src="../js/core/progress.js"></script>
+  <script src="../js/core/plans.js"></script>
+  <script src="../js/core/shop.js"></script>
+  <script src="../js/core/router.js"></script>
+  <script src="../js/core/tourism-progress.js"></script>
+  <script src="../js/services/speech.js"></script>
+  <script src="../js/services/ai.js"></script>
+  <script src="../js/services/easy-japanese.js"></script>
+  <script src="../js/services/conversation.js"></script>
+  <script src="../js/services/reminder.js"></script>
+  <script src="../js/features/quiz-engine.js"></script>
+  <script src="../js/features/shiba-model.js"></script>
+  <script src="../js/features/tourism3d.js"></script>
+  <script src="../js/screens/language.js"></script>
+  <script src="../js/screens/profile.js"></script>
+  <script src="../js/screens/home.js"></script>
+  <script src="../js/screens/learn.js"></script>
+  <script src="../js/screens/levels.js"></script>
+  <script src="../js/screens/stage.js"></script>
+  <script src="../js/screens/quiz.js"></script>
+  <script src="../js/screens/result.js"></script>
+  <script src="../js/screens/review.js"></script>
+  <script src="../js/screens/words.js"></script>
+  <script src="../js/screens/talk.js"></script>
+  <script src="../js/screens/topics.js"></script>
+  <script src="../js/screens/easy.js"></script>
+  <script src="../js/screens/culture.js"></script>
+  <script src="../js/screens/explore.js"></script>
+  <script src="../js/screens/tourism.js"></script>
+  <script src="../js/screens/tour.js"></script>
+  <script src="../js/screens/tour-title.js"></script>
+  <script src="../js/screens/mypage.js"></script>
+  <script src="../js/screens/calendar.js"></script>
+  <script src="../js/screens/goals.js"></script>
+  <script src="../js/screens/plans.js"></script>
+  <script src="../js/screens/shop.js"></script>
+  <script src="../js/screens/settings.js"></script>
+  <script src="../js/screens/shibbakoshi.js"></script>
+  <script src="../js/screens/shiba-guide.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="smoke.js"></script>
+</body>
+</html>
