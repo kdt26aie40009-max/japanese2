@@ -18,9 +18,9 @@ IJC.registerData('features', [
   { id: 'coins', enabled: true },
   { id: 'plans', enabled: true },
   { id: 'shop', enabled: true },
+  { id: 'culture-photos', enabled: true },
 
   { id: 'jlpt-mock', enabled: false },
-  { id: 'culture-photos', enabled: false },
   { id: 'coin-purchase', enabled: false },
   { id: 'ai-chat', enabled: false },
   { id: 'ai-pronunciation', enabled: false },

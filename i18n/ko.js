@@ -205,6 +205,8 @@ IJC.i18n.add('ko', {
   'culture.read': '읽음',
   'culture.noFav': '즐겨찾기가 아직 없어요.',
   'culture.listen': '설명 듣기',
+  'culture.photo': '사진',
+  'culture.photoEdited': '일부 자르고 축소함',
   'culture.expressions': '관련 일본어',
   'culture.favOn': '즐겨찾기',
   'culture.favOff': '즐겨찾기에 추가',

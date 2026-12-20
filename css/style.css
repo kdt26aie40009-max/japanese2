@@ -517,10 +517,17 @@ a.stage-row:hover { border-color: var(--muted); }
 /* 文化 */
 .culture-card { text-decoration: none; color: var(--ink); padding: 0; overflow: hidden; display: flex; flex-direction: column; }
 .culture-card:hover { border-color: var(--muted); }
-.culture-art { height: 120px; display: grid; place-items: center; font-size: 3.4rem; background: var(--art, var(--primary-soft)); }
+.culture-art { position: relative; height: 120px; display: grid; place-items: center; font-size: 3.4rem; background: var(--art, var(--primary-soft)); overflow: hidden; }
+.culture-art.has-photo { height: auto; aspect-ratio: 16 / 10; }
+.culture-art img, .culture-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.has-photo .culture-icon { opacity: 0; }
 .culture-card .body { padding: 12px 16px 16px; }
 .culture-card h2 { font-size: 1.05rem; margin: 0; }
-.culture-hero { height: 180px; border-radius: var(--radius); display: grid; place-items: center; font-size: 5rem; background: var(--art, var(--primary-soft)); margin-bottom: 16px; }
+.culture-figure { margin: 0 0 16px; }
+.culture-hero { position: relative; height: 180px; border-radius: var(--radius); display: grid; place-items: center; font-size: 5rem; background: var(--art, var(--primary-soft)); overflow: hidden; }
+.culture-hero.has-photo { height: auto; aspect-ratio: 16 / 10; max-height: 420px; width: 100%; }
+.culture-credit { margin: 6px 2px 0; font-size: .78rem; line-height: 1.5; overflow-wrap: anywhere; }
+.culture-credit a { color: inherit; }
 .culture-desc p { font-size: 1.08rem; line-height: 2.1; }
 .expr-list { list-style: none; padding: 0; margin: 0; }
 .expr-list li { display: flex; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px dashed var(--line); flex-wrap: wrap; }

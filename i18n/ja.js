@@ -209,6 +209,8 @@ IJC.i18n.add('ja', {
   'culture.read': '読んだ',
   'culture.noFav': 'お気に入りはまだありません。',
   'culture.listen': '説明を聞く',
+  'culture.photo': '写真',
+  'culture.photoEdited': '一部をトリミング・縮小',
   'culture.expressions': '関連する日本語',
   'culture.favOn': 'お気に入り',
   'culture.favOff': 'お気に入りに追加',

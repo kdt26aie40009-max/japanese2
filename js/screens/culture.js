@@ -10,6 +10,25 @@
     return c.name ? IJC.i18n.pickUi(c.name) : t('culture.cat.' + c.id);
   }
 
+  /** 写真の出典表示（作者・ライセンス・元ページ）。data/culture.js の photo */
+  function photoCredit(x) {
+    const p = x.photo;
+    if (!x.image || !p) return '';
+    const ui = IJC.ui;
+    const lic = p.licenseUrl
+      ? `<a href="${ui.esc(p.licenseUrl)}" target="_blank" rel="noopener noreferrer license">${ui.esc(p.license)}</a>`
+      : ui.esc(p.license);
+    return `<figcaption class="culture-credit small muted">${ui.esc(t('culture.photo'))}: ${ui.esc(p.author)} / ${lic} / <a href="${ui.esc(p.source)}" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> (${ui.esc(t('culture.photoEdited'))})</figcaption>`;
+  }
+
+  /** 写真が読み込めないときは絵文字に戻す */
+  function photoFallback(root) {
+    root.querySelectorAll('.has-photo img').forEach((img) => {
+      const fail = () => { img.parentElement.classList.remove('has-photo'); img.remove(); };
+      if (img.complete && !img.naturalWidth) fail(); else img.addEventListener('error', fail, { once: true });
+    });
+  }
+
   function isFav(id) {
     return IJC.Store.state.favorites.culture.includes(id);
   }
@@ -49,7 +68,7 @@
             const cat = data.categories.find((c) => c.id === x.category);
             return `
             <a class="card culture-card" href="#/culture/${x.id}">
-              <div class="culture-art" style="--art:${cat ? cat.color : ''}" aria-hidden="true">${x.image ? `<img src="${ui.esc(x.image)}" alt="" loading="lazy">` : x.icon}</div>
+              <div class="culture-art${x.image ? ' has-photo' : ''}" style="--art:${cat ? cat.color : ''}" aria-hidden="true"><span class="culture-icon">${x.icon}</span>${x.image ? `<img src="${ui.esc(x.image)}" alt="" loading="lazy" decoding="async" width="800" height="500">` : ''}</div>
               <div class="body">
                 <h2>${ui.ruby(x.title)}</h2>
                 <div class="chips">
@@ -61,6 +80,7 @@
             </a>`;
           }).join('')}</div>`
           : `<div class="card empty"><span class="empty-icon" aria-hidden="true">☆</span>${ui.esc(t('culture.noFav'))}</div>`}`;
+        photoFallback(root);
         root.querySelectorAll('[data-f]').forEach((b) => b.addEventListener('click', () => {
           filter = b.dataset.f;
           draw();
@@ -98,7 +118,10 @@
 
       root.innerHTML = `
         ${ui.head(x.title, '#/culture')}
-        <div class="culture-hero" style="--art:${cat ? cat.color : ''}" role="img" aria-label="${ui.esc(ui.plain(x.title))}">${x.image ? `<img src="${ui.esc(x.image)}" alt="">` : x.icon}</div>
+        <figure class="culture-figure">
+          <div class="culture-hero${x.image ? ' has-photo' : ''}" style="--art:${cat ? cat.color : ''}" role="img" aria-label="${ui.esc(ui.plain(x.title))}"><span class="culture-icon" aria-hidden="true">${x.icon}</span>${x.image ? `<img src="${ui.esc(x.image)}" alt="" decoding="async" width="800" height="500">` : ''}</div>
+          ${photoCredit(x)}
+        </figure>
         <div class="row mb-3">
           <span class="chip">${cat ? cat.icon : ''} ${ui.esc(catName(cat))}</span>
           <span class="spacer"></span>
@@ -124,6 +147,7 @@
           <a class="btn btn-primary" href="#/culture/${next.id}">${ui.esc(t('culture.next'))}：${ui.ruby(next.title)} →</a>
         </div>`;
 
+      photoFallback(root);
       root.addEventListener('click', (e) => {
         if (!e.target.closest('[data-act="fav"]')) return;
         const on = toggleFav(x.id);

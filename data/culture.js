@@ -1,6 +1,7 @@
 /**
  * 日本文化図鑑。
- * icon は仮のイラスト（絵文字）。写真・イラストはあとで追加する。
+ * icon は種類・読み込み失敗時の予備（絵文字）。image は images/culture/ の WebP 写真（800×500）。
+ * photo は写真の出典とライセンス（Wikimedia Commons、作者・ライセンス・元ページ）。表示と docs/culture-photo-credits.md を一致させること。
  * item.en は互換性のため名前は en のまま、6 言語（en, zh, ko, vi, ne, id）の要約を持つ。
  * お気に入りは item.id で保存されるので、既存の id は変えないこと。
  * item.sources は数字・年号など確かめられる事実の出典（下の sources の id）。
@@ -41,6 +42,8 @@ IJC.registerData('culture', {
     // ===================== 食文化 =====================
     {
       id: 'onigiri', category: 'food', icon: '🍙',
+      image: 'images/culture/onigiri.webp',
+      photo: { author: 'Pcs34560', license: 'Public domain', licenseUrl: '', source: 'https://commons.wikimedia.org/wiki/File:Onigiri.JPG', file: 'File:Onigiri.JPG', checkedAt: '2026-12-20' },
       title: 'おにぎり',
       description: [
         'ごはんを{三角|さんかく}や{丸|まる}の{形|かたち}にしたものです。',
@@ -64,6 +67,8 @@ IJC.registerData('culture', {
     },
     {
       id: 'ramen', category: 'food', icon: '🍜',
+      image: 'images/culture/ramen.webp',
+      photo: { author: 'Quercus acuta', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', source: 'https://commons.wikimedia.org/wiki/File:Shoyu_Ramen%EF%BC%88Tokyo_Ramen%EF%BC%89_-_01.jpg', file: 'File:Shoyu Ramen（Tokyo Ramen） - 01.jpg', checkedAt: '2026-12-20' },
       title: 'ラーメン',
       description: [
         'ラーメンは、{日本|にほん}でとても{人気|にんき}のある{料理|りょうり}です。',
@@ -87,6 +92,8 @@ IJC.registerData('culture', {
     },
     {
       id: 'washoku', category: 'food', icon: '🍚',
+      image: 'images/culture/washoku.webp',
+      photo: { author: 'サフィル', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', source: 'https://commons.wikimedia.org/wiki/File:Japanese_Home_Dinner_1Soup_and_Many_Dishes.jpg', file: 'File:Japanese Home Dinner 1Soup and Many Dishes.jpg', checkedAt: '2026-12-20' },
       sources: ['maff-washoku'],
       title: '{和食|わしょく}',
       description: [
@@ -111,6 +118,8 @@ IJC.registerData('culture', {
     },
     {
       id: 'sushi', category: 'food', icon: '🍣',
+      image: 'images/culture/sushi.webp',
+      photo: { author: 'Alberto Carrasco Casado', license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0/', source: 'https://commons.wikimedia.org/wiki/File:Tokyo-Kaiten_sushi,_Japan_(2010).jpg', file: 'File:Tokyo-Kaiten sushi, Japan (2010).jpg', checkedAt: '2026-12-20' },
       title: '{寿司|すし}',
       description: [
         '{寿司|すし}は、{酢|す}を{混|ま}ぜたごはんに、{魚|さかな}などをのせた{料理|りょうり}です。',
@@ -136,6 +145,8 @@ IJC.registerData('culture', {
     // ===================== 伝統行事・祭り =====================
     {
       id: 'shogatsu', category: 'events', icon: '🎍',
+      image: 'images/culture/shogatsu.webp',
+      photo: { author: 'Ocdp', license: 'CC0', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/', source: 'https://commons.wikimedia.org/wiki/File:Osechi_001.jpg', file: 'File:Osechi 001.jpg', checkedAt: '2026-12-20' },
       title: 'お{正月|しょうがつ}',
       description: [
         '1{月|がつ}1{日|にち}は、{新|あたら}しい{年|とし}の{始|はじ}まりです。',
@@ -160,6 +171,8 @@ IJC.registerData('culture', {
     },
     {
       id: 'hanami', category: 'events', icon: '🌸',
+      image: 'images/culture/hanami.webp',
+      photo: { author: 'Nesnad', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', source: 'https://commons.wikimedia.org/wiki/File:Hikarigaokapark-hanami-April4-2015.jpg', file: 'File:Hikarigaokapark-hanami-April4-2015.jpg', checkedAt: '2026-12-20' },
       sources: ['jma-sakura'],
       title: 'お{花見|はなみ}',
       description: [
@@ -184,6 +197,8 @@ IJC.registerData('culture', {
     },
     {
       id: 'matsuri', category: 'events', icon: '🏮',
+      image: 'images/culture/matsuri.webp',
+      photo: { author: 'Eckhard Pecher', license: 'CC BY 2.5', licenseUrl: 'https://creativecommons.org/licenses/by/2.5/', source: 'https://commons.wikimedia.org/wiki/File:Asakusa_Sanja_Matsuri_May06.jpg', file: 'File:Asakusa Sanja Matsuri May06.jpg', checkedAt: '2026-12-20' },
       title: 'お{祭|まつ}り',
       description: [
         '{日本|にほん}では、{一年中|いちねんじゅう}いろいろな{場所|ばしょ}でお{祭|まつ}りがあります。',
@@ -208,6 +223,8 @@ IJC.registerData('culture', {
     },
     {
       id: 'tanabata', category: 'events', icon: '🎋',
+      image: 'images/culture/tanabata.webp',
+      photo: { author: 'そらみみ', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', source: 'https://commons.wikimedia.org/wiki/File:Bamboo_in_front_of_Kyushu_University_Central_Library.jpg', file: 'File:Bamboo in front of Kyushu University Central Library.jpg', checkedAt: '2026-12-20' },
       title: '{七夕|たなばた}',
       description: [
         '{七夕|たなばた}は、7{月|がつ}7{日|か}の{行事|ぎょうじ}です。',
@@ -232,6 +249,8 @@ IJC.registerData('culture', {
     },
     {
       id: 'obon', category: 'events', icon: '🕯️',
+      image: 'images/culture/obon.webp',
+      photo: { author: 'Yasu', license: 'Public domain', licenseUrl: '', source: 'https://commons.wikimedia.org/wiki/File:Bon_odori_at_Hanazono_Shrine.jpg', file: 'File:Bon odori at Hanazono Shrine.jpg', checkedAt: '2026-12-20' },
       title: 'お{盆|ぼん}',
       description: [
         'お{盆|ぼん}は、{亡|な}くなった{家族|かぞく}や{先祖|せんぞ}をむかえる{行事|ぎょうじ}です。',
@@ -258,6 +277,8 @@ IJC.registerData('culture', {
     // ===================== 学校生活 =====================
     {
       id: 'souji', category: 'school', icon: '🧹',
+      image: 'images/culture/souji.webp',
+      photo: { author: 'fo.ol', license: 'CC BY-SA 2.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/', source: 'https://commons.wikimedia.org/wiki/File:Cleaning_the_gym_(5871943).jpg', file: 'File:Cleaning the gym (5871943).jpg', checkedAt: '2026-12-20' },
       title: '{掃除|そうじ}の{時間|じかん}',
       description: [
         '{日本|にほん}の{多|おお}くの{学校|がっこう}では、{生徒|せいと}が{自分|じぶん}たちで{教室|きょうしつ}を{掃除|そうじ}します。',
@@ -280,6 +301,8 @@ IJC.registerData('culture', {
     },
     {
       id: 'kyushoku', category: 'school', icon: '🥛',
+      image: 'images/culture/kyushoku.webp',
+      photo: { author: 'Douglas P Perkins', license: 'CC BY 3.0', licenseUrl: 'https://creativecommons.org/licenses/by/3.0/', source: 'https://commons.wikimedia.org/wiki/File:Japanese_school_lunch.jpg', file: 'File:Japanese school lunch.jpg', checkedAt: '2026-12-20' },
       title: '{給食|きゅうしょく}',
       description: [
         '{多|おお}くの{小学校|しょうがっこう}や{中学校|ちゅうがっこう}では、{昼|ひる}ごはんに{給食|きゅうしょく}を{食|た}べます。',
@@ -303,6 +326,8 @@ IJC.registerData('culture', {
     },
     {
       id: 'bukatsu', category: 'school', icon: '⚽',
+      image: 'images/culture/bukatsu.webp',
+      photo: { author: 'DX Broadrec', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/', source: 'https://commons.wikimedia.org/wiki/File:High_school_baseball_in_Yokohama_Stadium_Japan_2007-2.jpg', file: 'File:High school baseball in Yokohama Stadium Japan 2007-2.jpg', checkedAt: '2026-12-20' },
       title: '{部活動|ぶかつどう}',
       description: [
         '{授業|じゅぎょう}のあと、スポーツや{音楽|おんがく}などの{活動|かつどう}をします。',
@@ -326,6 +351,8 @@ IJC.registerData('culture', {
     },
     {
       id: 'undokai', category: 'school', icon: '🏃',
+      image: 'images/culture/undokai.webp',
+      photo: { author: '663highland', license: 'CC BY 2.5', licenseUrl: 'https://creativecommons.org/licenses/by/2.5/', source: 'https://commons.wikimedia.org/wiki/File:130928_Takatsuki_City_Nampeidai_elementary_school_Osaka_pref_Japan02n.jpg', file: 'File:130928 Takatsuki City Nampeidai elementary school Osaka pref Japan02n.jpg', checkedAt: '2026-12-20' },
       title: '{運動会|うんどうかい}',
       description: [
         '{運動会|うんどうかい}は、{学校|がっこう}のスポーツの{行事|ぎょうじ}です。',
@@ -352,6 +379,8 @@ IJC.registerData('culture', {
     // ===================== 日常生活のマナー =====================
     {
       id: 'ojigi', category: 'manners', icon: '🙇',
+      image: 'images/culture/ojigi.webp',
+      photo: { author: 'Maya-Anaïs Yataghène from Paris, France', license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0/', source: 'https://commons.wikimedia.org/wiki/File:Japan_-_Tokyo_(9980668875).jpg', file: 'File:Japan - Tokyo (9980668875).jpg', checkedAt: '2026-12-20' },
       title: 'お{辞儀|じぎ}',
       description: [
         '{日本|にほん}では、あいさつのときにお{辞儀|じぎ}をします。',
@@ -374,6 +403,8 @@ IJC.registerData('culture', {
     },
     {
       id: 'hashi', category: 'manners', icon: '🥢',
+      image: 'images/culture/hashi.webp',
+      photo: { author: 'pelican from Tokyo, Japan', license: 'CC BY-SA 2.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/', source: 'https://commons.wikimedia.org/wiki/File:Appetizer_(31062865971).jpg', file: 'File:Appetizer (31062865971).jpg', checkedAt: '2026-12-20' },
       title: 'お{箸|はし}のマナー',
       description: [
         '{日本|にほん}では、お{箸|はし}を{使|つか}って{食|た}べます。',
@@ -397,6 +428,8 @@ IJC.registerData('culture', {
     },
     {
       id: 'kutsu', category: 'manners', icon: '👞',
+      image: 'images/culture/kutsu.webp',
+      photo: { author: 'm-louis .® from Osaka, Japan', license: 'CC BY-SA 2.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/', source: 'https://commons.wikimedia.org/wiki/File:%E3%81%AA%E3%81%8C%E3%82%89%E3%81%AE%E5%BA%A7%E3%83%BB%E5%BA%A7%E3%80%8C%E5%A4%A9%E5%8F%B0%E5%A3%B0%E6%98%8E_%E6%B8%85%E9%9B%85%E5%93%80%E6%B8%A9%E3%81%AE%E8%AA%BF%E3%81%B9%E3%80%8D_(14272804662).jpg', file: 'File:ながらの座・座「天台声明 清雅哀温の調べ」 (14272804662).jpg', checkedAt: '2026-12-20' },
       title: '{靴|くつ}を{脱|ぬ}ぐ',
       description: [
         '{家|いえ}に{入|はい}るとき、{玄関|げんかん}で{靴|くつ}を{脱|ぬ}ぎます。',
@@ -419,6 +452,8 @@ IJC.registerData('culture', {
     },
     {
       id: 'gomi', category: 'manners', icon: '♻️',
+      image: 'images/culture/gomi.webp',
+      photo: { author: 'Connie', license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0/', source: 'https://commons.wikimedia.org/wiki/File:Recycling_info_in_Tokyo_2008.jpg', file: 'File:Recycling info in Tokyo 2008.jpg', checkedAt: '2026-12-20' },
       title: 'ゴミの{分別|ぶんべつ}',
       description: [
         'ゴミは、{種類|しゅるい}ごとに{分|わ}けて{出|だ}します。',
@@ -443,6 +478,8 @@ IJC.registerData('culture', {
     },
     {
       id: 'onsen', category: 'manners', icon: '♨️',
+      image: 'images/culture/onsen.webp',
+      photo: { author: 'R34SkylineGT-R V-SpecⅡNür', license: 'CC BY 3.0', licenseUrl: 'https://creativecommons.org/licenses/by/3.0/', source: 'https://commons.wikimedia.org/wiki/File:Yufuin_Onsen_Rotenburo.JPG', file: 'File:Yufuin Onsen Rotenburo.JPG', checkedAt: '2026-12-20' },
       title: '{銭湯|せんとう}・{温泉|おんせん}のマナー',
       description: [
         '{銭湯|せんとう}や{温泉|おんせん}では、{服|ふく}を{全部|ぜんぶ}{脱|ぬ}いで{入|はい}ります。',
@@ -468,6 +505,8 @@ IJC.registerData('culture', {
     // ===================== 交通・公共施設 =====================
     {
       id: 'densha', category: 'transport', icon: '🚃',
+      image: 'images/culture/densha.webp',
+      photo: { author: 'キャンター', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', source: 'https://commons.wikimedia.org/wiki/File:Abukuma_Express_AB900_Inside_(Green).jpg', file: 'File:Abukuma Express AB900 Inside (Green).jpg', checkedAt: '2026-12-20' },
       title: '{電車|でんしゃ}のマナー',
       description: [
         '{電車|でんしゃ}の{中|なか}では、{電話|でんわ}で{話|はな}さないようにします。',
@@ -492,6 +531,8 @@ IJC.registerData('culture', {
     },
     {
       id: 'iccard', category: 'transport', icon: '💳',
+      image: 'images/culture/iccard.webp',
+      photo: { author: 'タチヤマカムイ', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', source: 'https://commons.wikimedia.org/wiki/File:Suica_card_tap.jpg', file: 'File:Suica card tap.jpg', checkedAt: '2026-12-20' },
       title: 'ICカード',
       description: [
         'ICカードがあると、{電車|でんしゃ}やバスに{簡単|かんたん}に{乗|の}れます。',
@@ -516,6 +557,8 @@ IJC.registerData('culture', {
     },
     {
       id: 'koban', category: 'transport', icon: '👮',
+      image: 'images/culture/koban.webp',
+      photo: { author: 'Hirho', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', source: 'https://commons.wikimedia.org/wiki/File:Ch%C5%AB%C5%8D_Police_Station_Kiyokawa_Police_Box_4-29_Kiyokawa-3-ch%C5%8Dme_Ch%C5%AB%C5%8D-ku_Fukuoka_City_20230711.jpg', file: 'File:Chūō Police Station Kiyokawa Police Box 4-29 Kiyokawa-3-chōme Chūō-ku Fukuoka City 20230711.jpg', checkedAt: '2026-12-20' },
       sources: ['npa-110'],
       title: '{交番|こうばん}',
       description: [
@@ -541,6 +584,8 @@ IJC.registerData('culture', {
     },
     {
       id: 'shiyakusho', category: 'transport', icon: '🏢',
+      image: 'images/culture/shiyakusho.webp',
+      photo: { author: 'J o', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/', source: 'https://commons.wikimedia.org/wiki/File:Sapporo-City-Hall-01.jpg', file: 'File:Sapporo-City-Hall-01.jpg', checkedAt: '2026-12-20' },
       title: '{市役所|しやくしょ}',
       description: [
         '{市役所|しやくしょ}は、{市|し}の{仕事|しごと}をする{所|ところ}です。',
@@ -567,6 +612,8 @@ IJC.registerData('culture', {
     // ===================== 観光地 =====================
     {
       id: 'kyoto', category: 'sightseeing', icon: '⛩️',
+      image: 'images/culture/kyoto.webp',
+      photo: { author: 'Guilhem Vellut from Annecy, France', license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0/', source: 'https://commons.wikimedia.org/wiki/File:Fushimi_Inari_Shrine_@_Kyoto_(13406174775).jpg', file: 'File:Fushimi Inari Shrine @ Kyoto (13406174775).jpg', checkedAt: '2026-12-20' },
       sources: ['kyoto-city-history'],
       title: '{京都|きょうと}',
       description: [
@@ -592,6 +639,8 @@ IJC.registerData('culture', {
     },
     {
       id: 'fujisan', category: 'sightseeing', icon: '🗻',
+      image: 'images/culture/fujisan.webp',
+      photo: { author: 'Michael Day', license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0/', source: 'https://commons.wikimedia.org/wiki/File:Fuji-san_(2561261489).jpg', file: 'File:Fuji-san (2561261489).jpg', checkedAt: '2026-12-20' },
       sources: ['gsi-fuji', 'bunka-whs'],
       title: '{富士山|ふじさん}',
       description: [
@@ -617,6 +666,8 @@ IJC.registerData('culture', {
     },
     {
       id: 'okinawa', category: 'sightseeing', icon: '🏝️',
+      image: 'images/culture/okinawa.webp',
+      photo: { author: 'ippei naoi', license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0/', source: 'https://commons.wikimedia.org/wiki/File:Hidden_Beach_on_Ishigaki_(256415711).jpg', file: 'File:Hidden Beach on Ishigaki (256415711).jpg', checkedAt: '2026-12-20' },
       sources: ['okinawa-pref-history'],
       title: '{沖縄|おきなわ}',
       description: [
@@ -642,6 +693,8 @@ IJC.registerData('culture', {
     },
     {
       id: 'hokkaido', category: 'sightseeing', icon: '❄️',
+      image: 'images/culture/hokkaido.webp',
+      photo: { author: 'Materialscientist', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/', source: 'https://commons.wikimedia.org/wiki/File:SapporoFestival8.JPG', file: 'File:SapporoFestival8.JPG', checkedAt: '2026-12-20' },
       sources: ['snowfes', 'cas-ainu'],
       title: '{北海道|ほっかいどう}',
       description: [
@@ -670,6 +723,8 @@ IJC.registerData('culture', {
     // ===================== 歴史・伝統 =====================
     {
       id: 'shiro', category: 'history', icon: '🏯',
+      image: 'images/culture/shiro.webp',
+      photo: { author: 'Anagoria', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', source: 'https://commons.wikimedia.org/wiki/File:20260429_Burg_Himeji_01,_Hy%C5%8Dgo,_Japan_anagoria.jpg', file: 'File:20260429 Burg Himeji 01, Hyōgo, Japan anagoria.jpg', checkedAt: '2026-12-20' },
       sources: ['bunka-whs'],
       title: 'お{城|しろ}',
       description: [
@@ -694,6 +749,8 @@ IJC.registerData('culture', {
     },
     {
       id: 'kimono', category: 'history', icon: '👘',
+      image: 'images/culture/kimono.webp',
+      photo: { author: 'H.Hmoderato', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', source: 'https://commons.wikimedia.org/wiki/File:A_Japanese_lady_wearing_a_Furisode.jpg', file: 'File:A Japanese lady wearing a Furisode.jpg', checkedAt: '2026-12-20' },
       title: '{着物|きもの}',
       description: [
         '{着物|きもの}は、{日本|にほん}の{伝統的|でんとうてき}な{服|ふく}です。',
@@ -718,6 +775,8 @@ IJC.registerData('culture', {
     },
     {
       id: 'sado', category: 'history', icon: '🍵',
+      image: 'images/culture/sado.webp',
+      photo: { author: 'Georges Seguin (Okki)', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/', source: 'https://commons.wikimedia.org/wiki/File:Japanese_tea_ceremony_20100502_Japan_Matsuri_12.jpg', file: 'File:Japanese tea ceremony 20100502 Japan Matsuri 12.jpg', checkedAt: '2026-12-20' },
       sources: ['urasenke-history'],
       title: '{茶道|さどう}',
       description: [
@@ -742,6 +801,8 @@ IJC.registerData('culture', {
     },
     {
       id: 'bushi', category: 'history', icon: '⚔️',
+      image: 'images/culture/bushi.webp',
+      photo: { author: 'Mikhail (Vokabre) Shcherbakov from Moscow, Russia', license: 'CC BY-SA 2.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/', source: 'https://commons.wikimedia.org/wiki/File:%22Samurai_Art_of_War%22_exibition_(%D0%92%D1%8B%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D0%B0_%22%D0%A1%D0%B0%D0%BC%D1%83%D1%80%D0%B0%D0%B8_Art_of_War%22)_(5912019016).jpg', file: 'File:"Samurai Art of War" exibition (Выставка "Самураи Art of War") (5912019016).jpg', checkedAt: '2026-12-20' },
       title: '{武士|ぶし}',
       description: [
         '{武士|ぶし}は、{昔|むかし}の{日本|にほん}で{戦|たたか}う{仕事|しごと}をした{人|ひと}たちです。「{侍|さむらい}」とも{言|い}います。',
@@ -768,6 +829,8 @@ IJC.registerData('culture', {
     // ===================== 現代の文化 =====================
     {
       id: 'anime', category: 'modern', icon: '📺',
+      image: 'images/culture/anime.webp',
+      photo: { author: 'Phineyes', license: 'CC0', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/', source: 'https://commons.wikimedia.org/wiki/File:Sotokanda,_Akihabara_Electric_Town_at_night_20231114.png', file: 'File:Sotokanda, Akihabara Electric Town at night 20231114.png', checkedAt: '2026-12-20' },
       title: 'アニメ・マンガ',
       description: [
         '{日本|にほん}のアニメとマンガは、{世界中|せかいじゅう}で{人気|にんき}があります。',
@@ -792,6 +855,8 @@ IJC.registerData('culture', {
     },
     {
       id: 'konbini', category: 'modern', icon: '🏪',
+      image: 'images/culture/konbini.webp',
+      photo: { author: 'Ocr7041r38', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', source: 'https://commons.wikimedia.org/wiki/File:Cvs_fresh.jpg', file: 'File:Cvs fresh.jpg', checkedAt: '2026-12-20' },
       title: 'コンビニ',
       description: [
         'コンビニは、24{時間|じかん}{開|あ}いている{店|みせ}が{多|おお}いです。',
@@ -816,6 +881,8 @@ IJC.registerData('culture', {
     },
     {
       id: 'jihanki', category: 'modern', icon: '🥤',
+      image: 'images/culture/jihanki.webp',
+      photo: { author: 'the.Firebottle', license: 'CC BY-SA 2.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/', source: 'https://commons.wikimedia.org/wiki/File:%E4%BB%8A%E3%81%AA%E3%82%89%E6%8A%BD%E9%81%B8%E3%81%A7%E5%85%A8%E9%A1%8D%E3%82%AD%E3%83%A3%E3%83%83%E3%82%B7%E3%83%A5%E3%83%90%E3%83%83%E3%82%AF_(17447909236).jpg', file: 'File:今なら抽選で全額キャッシュバック (17447909236).jpg', checkedAt: '2026-12-20' },
       title: '{自動販売機|じどうはんばいき}',
       description: [
         '{日本|にほん}には、{自動販売機|じどうはんばいき}がとても{多|おお}いです。',
@@ -840,6 +907,8 @@ IJC.registerData('culture', {
     },
     {
       id: 'karaoke', category: 'modern', icon: '🎤',
+      image: 'images/culture/karaoke.webp',
+      photo: { author: '円周率３パーセント', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', source: 'https://commons.wikimedia.org/wiki/File:Naka_20210612-05.jpg', file: 'File:Naka 20210612-05.jpg', checkedAt: '2026-12-20' },
       title: 'カラオケ',
       description: [
         'カラオケは、{日本|にほん}で{生|う}まれた{遊|あそ}びです。',

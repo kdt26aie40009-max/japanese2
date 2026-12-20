@@ -205,6 +205,8 @@ IJC.i18n.add('zh', {
   'culture.read': '已读',
   'culture.noFav': '还没有收藏。',
   'culture.listen': '听说明',
+  'culture.photo': '照片',
+  'culture.photoEdited': '已裁剪和缩小',
   'culture.expressions': '相关日语',
   'culture.favOn': '已收藏',
   'culture.favOff': '加入收藏',

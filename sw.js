@@ -4,7 +4,7 @@
  */
 // 同じオリジンで動く他のアプリや、別の設置場所のキャッシュは保持する。
 const PREFIX = 'ijc-cod2-play:' + self.registration.scope + ':v';
-const CACHE = PREFIX + '41';
+const CACHE = PREFIX + '42';
 const FILES = [
   './',
   './index.html',
@@ -126,8 +126,11 @@ self.addEventListener('activate', (e) => {
   );
 });
 
+// 日本文化図鑑の写真は表示したときに取得し、次回以降オフラインでも使えるようにする（事前には読み込まない）。
+const CULTURE_PHOTOS = ["anime","bukatsu","bushi","densha","fujisan","gomi","hanami","hashi","hokkaido","iccard","jihanki","karaoke","kimono","koban","konbini","kutsu","kyoto","kyushoku","matsuri","obon","ojigi","okinawa","onigiri","onsen","ramen","sado","shiro","shiyakusho","shogatsu","souji","sushi","tanabata","undokai","washoku"].map((id) => './images/culture/' + id + '.webp');
+
 // Three.js は初回の 3D 起動で取得し、次回以降オフラインでも使えるようにする。
-const ASSETS = new Set([...FILES, './vendor/three/three.classic.js', './js/fields/fushimi-inari.model.js']
+const ASSETS = new Set([...FILES, ...CULTURE_PHOTOS, './vendor/three/three.classic.js', './js/fields/fushimi-inari.model.js']
   .map((path) => new URL(path, self.registration.scope).href));
 
 // ネットワークを優先し、失敗時はこの版のキャッシュを使う。

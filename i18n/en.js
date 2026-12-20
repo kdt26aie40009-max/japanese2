@@ -205,6 +205,8 @@ IJC.i18n.add('en', {
   'culture.read': 'Read',
   'culture.noFav': 'No favorites yet.',
   'culture.listen': 'Listen to the explanation',
+  'culture.photo': 'Photo',
+  'culture.photoEdited': 'cropped and resized',
   'culture.expressions': 'Related Japanese',
   'culture.favOn': 'Favorite',
   'culture.favOff': 'Add to favorites',

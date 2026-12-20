@@ -205,6 +205,8 @@ IJC.i18n.add('vi', {
   'culture.read': 'Đã đọc',
   'culture.noFav': 'Chưa có mục yêu thích.',
   'culture.listen': 'Nghe giải thích',
+  'culture.photo': 'Ảnh',
+  'culture.photoEdited': 'đã cắt và thu nhỏ',
   'culture.expressions': 'Tiếng Nhật liên quan',
   'culture.favOn': 'Yêu thích',
   'culture.favOff': 'Thêm vào yêu thích',

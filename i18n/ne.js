@@ -205,6 +205,8 @@ IJC.i18n.add('ne', {
   'culture.read': 'पढिसकेको',
   'culture.noFav': 'अहिलेसम्म मनपर्ने छैन।',
   'culture.listen': 'व्याख्या सुन्नुहोस्',
+  'culture.photo': 'फोटो',
+  'culture.photoEdited': 'काटेर सानो पारिएको',
   'culture.expressions': 'सम्बन्धित जापानी',
   'culture.favOn': 'मनपर्ने',
   'culture.favOff': 'मनपर्नेमा थप्नुहोस्',

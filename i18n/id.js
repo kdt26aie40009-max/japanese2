@@ -205,6 +205,8 @@ IJC.i18n.add('id', {
   'culture.read': 'Sudah dibaca',
   'culture.noFav': 'Belum ada favorit.',
   'culture.listen': 'Dengarkan penjelasan',
+  'culture.photo': 'Foto',
+  'culture.photoEdited': 'dipotong dan diperkecil',
   'culture.expressions': 'Bahasa Jepang terkait',
   'culture.favOn': 'Favorit',
   'culture.favOff': 'Tambah ke favorit',
