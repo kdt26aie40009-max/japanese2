@@ -1272,5 +1272,587 @@ IJC.registerData('netCultureTimeline', [
         "caution": "Apa yang kamu ucapkan atau tampilkan dalam siaran langsung segera sampai ke banyak orang. Jangan membuka informasi pribadi."
       }
     }
+  },
+
+  // ---------- 追加：音MAD・やる夫・2ちゃんねる・ニコニコ・年代別のミーム（2026-12-21） ----------
+  {
+    "id": "tl-otomad",
+    "category": "mad",
+    "article": "net-mad",
+    "origin": 2022,
+    "event": true,
+    "originNote": "{音|おと}MADの{始|はじ}まりの{年|とし}には{諸説|しょせつ}があります。ニコニコ{動画|どうが}ができる{前|まえ}から{作|つく}られていたと{言|い}われます。ここでは、{公式|こうしき}が{音|おと}MADの{投稿|とうこう}{企画|きかく}を{開|ひら}いた2022{年|ねん}を{目安|めやす}にしています。",
+    "title": "{音|おと}MADと{公式|こうしき}の{投稿|とうこう}{企画|きかく}",
+    "body": "{音|おと}MADは、{音楽|おんがく}のリズムに{合|あ}わせて、{映像|えいぞう}や{声|こえ}の{素材|そざい}を{編集|へんしゅう}して{作|つく}るMAD{動画|どうが}です。2022{年|ねん}8{月|がつ}、ニコニコとテレビアニメの{公式|こうしき}が、{公式|こうしき}の{素材|そざい}を{使|つか}って{作|つく}る「{音|おと}MAD{部門|ぶもん}」のある{投稿|とうこう}{企画|きかく}を{開|ひら}きました。",
+    "rights": "{元|もと}の{映像|えいぞう}・{声|こえ}・{音楽|おんがく}には{著作権|ちょさくけん}があり、{許可|きょか}なく{使|つか}うと{著作権|ちょさくけん}の{侵害|しんがい}になることがあります。{公式|こうしき}が{素材|そざい}と{使|つか}い{方|かた}のルールを{決|き}めているときは、それに{従|したが}いましょう。",
+    "sources": [
+      {
+        "title": "ねとらぼ「ニコニコで「邪神ちゃんMAD&動画投稿祭」の開催が決定　アニメ「邪神ちゃんドロップキックX」公式がMAD動画を含む二次創作を奨励」（2022-08-13）",
+        "url": "https://nlab.itmedia.co.jp/cont/articles/3341552/"
+      },
+      {
+        "title": "アニメ！アニメ！「ニコニコ動画とマンガ家こげどんぼが連動 MAD企画コンテスト」（2009-02-21）",
+        "url": "https://animeanime.jp/article/2009/02/21/4278.html"
+      },
+      {
+        "title": "ニコニコ大百科「音MAD」（ファン編集の百科）",
+        "url": "https://dic.nicovideo.jp/a/%E9%9F%B3mad"
+      }
+    ],
+    "checkedOn": "2026-12-21",
+    "meaning": {
+      "en": {
+        "title": "Oto-MAD and an official posting event",
+        "body": "Oto-MAD are MAD videos made by editing footage and voice material to match the rhythm of music. In August 2022, Niconico and the official team of a TV anime held a posting event with an \"Oto-MAD category\", in which people made works using official material.",
+        "originNote": "There are different views on the year Oto-MAD began. It is said they were made even before Niconico Douga existed. Here, 2022, when an official Oto-MAD posting event was held, is used as a guide.",
+        "rights": "The original footage, voices and music are protected by copyright, and using them without permission can be copyright infringement. When the official side sets rules for materials and how to use them, follow those rules."
+      },
+      "zh": {
+        "title": "音MAD与官方投稿活动",
+        "body": "音MAD是配合音乐节奏，剪辑影像和声音素材制作而成的MAD视频。2022年8月，NICONICO与一部电视动画的官方举办了设有“音MAD部门”的投稿活动，参加者使用官方素材进行创作。",
+        "originNote": "关于音MAD开始的年份有多种说法。据说在NICONICO动画出现之前就已经有人制作。这里以官方举办音MAD投稿活动的2022年为大致标准。",
+        "rights": "原来的影像、声音和音乐都有著作权，未经许可使用可能构成侵权。官方规定了素材和使用规则时，请遵守这些规则。"
+      },
+      "ko": {
+        "title": "오토MAD(음MAD)와 공식 투고 기획",
+        "body": "오토MAD는 음악의 리듬에 맞춰 영상과 목소리 소재를 편집해서 만드는 MAD 동영상입니다. 2022년 8월, 니코니코와 TV 애니메이션 공식이 공식 소재를 사용해 만드는 \"오토MAD 부문\"이 있는 투고 기획을 열었습니다.",
+        "originNote": "오토MAD가 시작된 해에는 여러 설이 있습니다. 니코니코 동화가 생기기 전부터 만들어졌다고 합니다. 여기서는 공식이 오토MAD 투고 기획을 연 2022년을 기준으로 삼았습니다.",
+        "rights": "원래의 영상·목소리·음악에는 저작권이 있으며, 허락 없이 사용하면 저작권 침해가 될 수 있습니다. 공식이 소재와 사용 규칙을 정해 두었을 때는 그 규칙을 따릅시다."
+      },
+      "vi": {
+        "title": "Oto-MAD và sự kiện đăng video chính thức",
+        "body": "Oto-MAD là video MAD được làm bằng cách biên tập hình ảnh và giọng nói cho khớp với nhịp điệu của âm nhạc. Tháng 8 năm 2022, Niconico và phía chính thức của một bộ anime truyền hình đã tổ chức sự kiện đăng video có \"hạng mục Oto-MAD\", nơi mọi người làm tác phẩm bằng tư liệu chính thức.",
+        "originNote": "Có nhiều ý kiến khác nhau về năm Oto-MAD bắt đầu. Người ta nói rằng chúng đã được làm từ trước khi có Niconico Douga. Ở đây lấy năm 2022, khi phía chính thức tổ chức sự kiện đăng Oto-MAD, làm mốc.",
+        "rights": "Hình ảnh, giọng nói và âm nhạc gốc đều có bản quyền, nếu dùng mà không được phép có thể vi phạm bản quyền. Khi phía chính thức đã đặt ra quy tắc về tư liệu và cách dùng, hãy tuân theo quy tắc đó."
+      },
+      "ne": {
+        "title": "ओतो MAD र आधिकारिक पोस्ट गर्ने कार्यक्रम",
+        "body": "ओतो MAD भनेको संगीतको तालसँग मिलाएर भिडियो र आवाजका सामग्री सम्पादन गरी बनाइने MAD भिडियो हो। सन् २०२२ को अगस्टमा निकोनिको र एउटा टिभी एनिमेको आधिकारिक पक्षले आधिकारिक सामग्री प्रयोग गरेर बनाउने \"ओतो MAD विभाग\" भएको पोस्ट गर्ने कार्यक्रम आयोजना गरे।",
+        "originNote": "ओतो MAD सुरु भएको वर्षबारे विभिन्न मत छन्। निकोनिको दोउगा बन्नुअघि नै यस्ता भिडियो बनाइन्थे भनिन्छ। यहाँ आधिकारिक पक्षले ओतो MAD पोस्ट गर्ने कार्यक्रम गरेको सन् २०२२ लाई आधार मानिएको छ।",
+        "rights": "मूल भिडियो, आवाज र संगीतमा प्रतिलिपि अधिकार हुन्छ, र अनुमतिबिना प्रयोग गर्दा प्रतिलिपि अधिकारको उल्लङ्घन हुन सक्छ। आधिकारिक पक्षले सामग्री र प्रयोगका नियम तोकेको बेला ती नियम पालना गरौँ।"
+      },
+      "id": {
+        "title": "Oto-MAD dan acara unggah resmi",
+        "body": "Oto-MAD adalah video MAD yang dibuat dengan menyunting bahan gambar dan suara agar sesuai dengan irama musik. Pada Agustus 2022, Niconico dan pihak resmi sebuah anime TV mengadakan acara unggah yang memiliki \"kategori Oto-MAD\", tempat orang membuat karya dengan bahan resmi.",
+        "originNote": "Ada berbagai pendapat tentang tahun dimulainya Oto-MAD. Konon, video seperti ini sudah dibuat sebelum Niconico Douga ada. Di sini, tahun 2022, saat pihak resmi mengadakan acara unggah Oto-MAD, dipakai sebagai patokan.",
+        "rights": "Gambar, suara, dan musik aslinya memiliki hak cipta, dan memakainya tanpa izin bisa melanggar hak cipta. Jika pihak resmi sudah menetapkan aturan bahan dan cara pemakaiannya, ikutilah aturan itu."
+      }
+    }
+  },
+  {
+    "id": "tl-yaruo",
+    "category": "meme",
+    "article": "net-aa",
+    "origin": 2007,
+    "peak": {
+      "from": 2007,
+      "to": 2008
+    },
+    "originNote": "やる{夫|お}というキャラクターが{生|う}まれた{年|とし}は{確認|かくにん}できませんでした。ここでは、やる{夫|お}を{使|つか}った{作品|さくひん}が{多|おお}く{投稿|とうこう}され、「やる{夫|お}スレ」という{呼|よ}び{名|な}が{定着|ていちゃく}した2007〜2008{年|ねん}ごろを{目安|めやす}にしています。",
+    "title": "「やる{夫|お}」とやる{夫|お}スレ",
+    "body": "やる{夫|お}は、2ちゃんねるで{人気|にんき}になったAA（アスキーアート）のキャラクターです。AAと{文章|ぶんしょう}で{物語|ものがたり}を{進|すす}める{作品|さくひん}が{掲示板|けいじばん}に{投稿|とうこう}され、やる{夫|お}が{主人公|しゅじんこう}になって{仕事|しごと}や{歴史|れきし}などを{説明|せつめい}する{作品|さくひん}もありました。2009{年|ねん}と2019{年|ねん}には、{作品|さくひん}が{本|ほん}になりました。",
+    "caution": "{掲示板|けいじばん}の{作品|さくひん}の{中|なか}には、{子|こ}どもに{向|む}かない{表現|ひょうげん}をふくむものもあります。{読|よ}むときは{気|き}をつけましょう。",
+    "sources": [
+      {
+        "title": "ITmedia NEWS「「ネットの中だけではもったいない」　「やる夫」本が伝える奥深さ」（2009-08-28）",
+        "url": "https://www.itmedia.co.jp/news/article/0908/28/1090828090/"
+      },
+      {
+        "title": "ねとらぼ「「やる夫スレ」の傑作4編が書籍になるようです　今再び脚光浴びる「やる夫」、企画者に意図を聞いた」（2019-10-11）",
+        "url": "https://nlab.itmedia.co.jp/cont/articles/3296433/"
+      }
+    ],
+    "checkedOn": "2026-12-21",
+    "meaning": {
+      "en": {
+        "title": "\"Yaruo\" and Yaruo threads",
+        "body": "Yaruo is an AA (ASCII art) character that became popular on 2channel. Works that tell stories with AA and text were posted on the message board, and in some of them Yaruo is the main character who explains things such as jobs and history. In 2009 and 2019, some of these works were made into books.",
+        "originNote": "The year the character Yaruo was born could not be confirmed. Here, around 2007–2008, when many works using Yaruo were posted and the name \"Yaruo threads\" became established, is used as a guide.",
+        "caution": "Some works on message boards contain expressions that are not suitable for children. Be careful when reading them."
+      },
+      "zh": {
+        "title": "“やる夫（Yaruo）”与やる夫串",
+        "body": "やる夫是在2channel上走红的AA（ASCII艺术）角色。论坛上有人投稿用AA和文字推进故事的作品，其中也有以やる夫为主角来讲解职业、历史等内容的作品。2009年和2019年，部分作品被出版成书。",
+        "originNote": "无法确认やる夫这个角色诞生的年份。这里以使用やる夫的作品大量出现、“やる夫串”这一叫法固定下来的2007～2008年前后为大致标准。",
+        "caution": "论坛上的作品中，也有含有不适合儿童的表达的内容。阅读时请注意。"
+      },
+      "ko": {
+        "title": "\"야루오\"와 야루오 스레",
+        "body": "야루오는 2채널에서 인기를 얻은 AA(아스키 아트) 캐릭터입니다. AA와 문장으로 이야기를 진행하는 작품이 게시판에 투고되었고, 야루오가 주인공이 되어 직업이나 역사 등을 설명하는 작품도 있었습니다. 2009년과 2019년에는 작품이 책으로 나왔습니다.",
+        "originNote": "야루오라는 캐릭터가 태어난 해는 확인할 수 없었습니다. 여기서는 야루오를 사용한 작품이 많이 투고되고 \"야루오 스레\"라는 이름이 자리 잡은 2007~2008년경을 기준으로 삼았습니다.",
+        "caution": "게시판 작품 중에는 아이에게 맞지 않는 표현이 들어 있는 것도 있습니다. 읽을 때는 주의합시다."
+      },
+      "vi": {
+        "title": "\"Yaruo\" và Yaruo thread",
+        "body": "Yaruo là nhân vật AA (tranh ký tự ASCII) trở nên nổi tiếng trên 2channel. Trên diễn đàn có những tác phẩm kể chuyện bằng AA và chữ, trong đó có tác phẩm lấy Yaruo làm nhân vật chính để giải thích về nghề nghiệp, lịch sử, v.v. Năm 2009 và năm 2019, một số tác phẩm đã được in thành sách.",
+        "originNote": "Không xác nhận được năm nhân vật Yaruo ra đời. Ở đây lấy khoảng năm 2007–2008, khi nhiều tác phẩm dùng Yaruo được đăng và cái tên \"Yaruo thread\" trở nên phổ biến, làm mốc.",
+        "caution": "Trong các tác phẩm trên diễn đàn có cả những cách diễn đạt không phù hợp với trẻ em. Hãy cẩn thận khi đọc."
+      },
+      "ne": {
+        "title": "\"यारुओ\" र यारुओ थ्रेड",
+        "body": "यारुओ २च्यानलमा लोकप्रिय भएको AA (अक्षरले बनाइएको चित्र) पात्र हो। AA र वाक्यले कथा अघि बढाउने रचनाहरू बुलेटिन बोर्डमा पोस्ट गरिए, र तीमध्ये यारुओ मुख्य पात्र भएर पेसा, इतिहास आदि बुझाउने रचना पनि थिए। सन् २००९ र २०१९ मा केही रचना किताब बनेर प्रकाशित भए।",
+        "originNote": "यारुओ पात्र जन्मेको वर्ष पुष्टि गर्न सकिएन। यहाँ यारुओ प्रयोग गरिएका धेरै रचना पोस्ट भएका र \"यारुओ थ्रेड\" भन्ने नाम चल्तीमा आएको सन् २००७–२००८ तिरको समयलाई आधार मानिएको छ।",
+        "caution": "बुलेटिन बोर्डका रचनामध्ये केहीमा बालबालिकालाई उपयुक्त नहुने अभिव्यक्ति पनि हुन्छ। पढ्दा ध्यान दिऔँ।"
+      },
+      "id": {
+        "title": "\"Yaruo\" dan Yaruo thread",
+        "body": "Yaruo adalah karakter AA (seni ASCII) yang menjadi populer di 2channel. Karya yang menjalankan cerita dengan AA dan teks diunggah ke papan buletin, dan ada juga karya yang menjadikan Yaruo tokoh utama untuk menjelaskan pekerjaan, sejarah, dan lainnya. Pada 2009 dan 2019, beberapa karya diterbitkan menjadi buku.",
+        "originNote": "Tahun lahirnya karakter Yaruo tidak dapat dipastikan. Di sini, sekitar 2007–2008, saat banyak karya yang memakai Yaruo diunggah dan sebutan \"Yaruo thread\" menjadi umum, dipakai sebagai patokan.",
+        "caution": "Sebagian karya di papan buletin berisi ungkapan yang tidak cocok untuk anak-anak. Berhati-hatilah saat membacanya."
+      }
+    }
+  },
+  {
+    "id": "tl-2ch-sc",
+    "category": "platform",
+    "article": "net-2channel",
+    "origin": 2014,
+    "event": true,
+    "title": "2ちゃんねるが2つに{分|わ}かれる",
+    "body": "2014{年|ねん}、2ちゃんねるの{運営|うんえい}をめぐって、2ちゃんねるを{作|つく}った{人|ひと}とサーバーの{運営|うんえい}{会社|がいしゃ}が{対立|たいりつ}しました。4{月|がつ}には、2ちゃんねるを{作|つく}った{人|ひと}が、{中身|なかみ}がよく{似|に}た{掲示板|けいじばん}「2ch.sc」を{開|ひら}き、2ちゃんねるは2つに{分|わ}かれました。",
+    "sources": [
+      {
+        "title": "INTERNET Watch「２ちゃんねる、新ドメイン「2ch.sc」へ移行？　ひろゆき氏を名乗る予告文書」（2014-04-02）",
+        "url": "https://internet.watch.impress.co.jp/docs/news/20140402_642453.html"
+      },
+      {
+        "title": "J-CASTニュース「ひろゆき氏の「2ch.sc」ついに公開　現2chとソックリ、一体どっちが「本家本元」？」（2014-04-12）",
+        "url": "https://www.j-cast.com/2014/04/12201992.html"
+      },
+      {
+        "title": "KAI-YOU「「2ちゃんねる」が「5ちゃんねる」に名称変更　18年の歴史に幕」（2017-10-02）",
+        "url": "https://kai-you.net/article/46029"
+      }
+    ],
+    "checkedOn": "2026-12-21",
+    "meaning": {
+      "en": {
+        "title": "2channel splits in two",
+        "body": "In 2014, the person who created 2channel and the company running its servers came into conflict over how the site was run. In April, the person who created 2channel opened a message board called \"2ch.sc\" with very similar content, and 2channel split in two."
+      },
+      "zh": {
+        "title": "2channel一分为二",
+        "body": "2014年，围绕2channel的运营，2channel的创建者与服务器运营公司发生了对立。4月，2channel的创建者开设了内容非常相似的论坛“2ch.sc”，2channel由此分成了两个。"
+      },
+      "ko": {
+        "title": "2채널이 둘로 나뉘다",
+        "body": "2014년, 2채널의 운영을 둘러싸고 2채널을 만든 사람과 서버 운영 회사가 대립했습니다. 4월에는 2채널을 만든 사람이 내용이 아주 비슷한 게시판 \"2ch.sc\"를 열었고, 2채널은 둘로 나뉘었습니다."
+      },
+      "vi": {
+        "title": "2channel tách làm hai",
+        "body": "Năm 2014, người tạo ra 2channel và công ty vận hành máy chủ đã xảy ra đối lập về việc vận hành 2channel. Tháng 4, người tạo ra 2channel đã mở diễn đàn \"2ch.sc\" có nội dung rất giống, và 2channel bị tách làm hai."
+      },
+      "ne": {
+        "title": "२च्यानल दुई भागमा बाँडियो",
+        "body": "सन् २०१४ मा २च्यानलको सञ्चालनबारे २च्यानल बनाउने व्यक्ति र सर्भर सञ्चालन गर्ने कम्पनीबीच विवाद भयो। अप्रिलमा २च्यानल बनाउने व्यक्तिले धेरै मिल्दोजुल्दो सामग्री भएको बुलेटिन बोर्ड \"2ch.sc\" खोले, र २च्यानल दुई भागमा बाँडियो।"
+      },
+      "id": {
+        "title": "2channel terbelah dua",
+        "body": "Pada 2014, pembuat 2channel dan perusahaan pengelola servernya berselisih soal pengelolaan situs. Pada bulan April, pembuat 2channel membuka papan buletin \"2ch.sc\" yang isinya sangat mirip, sehingga 2channel terbelah menjadi dua."
+      }
+    }
+  },
+  {
+    "id": "tl-5channel",
+    "category": "platform",
+    "article": "net-2channel",
+    "origin": 2017,
+    "event": true,
+    "title": "2ちゃんねるが「5ちゃんねる」に",
+    "body": "2017{年|ねん}10{月|がつ}1{日|ついたち}、2ch.netの{名前|なまえ}とドメインが「5ちゃんねる」（5ch.net）に{変|か}わりました。{権利|けんり}をめぐる{問題|もんだい}に{対処|たいしょ}するためと{説明|せつめい}されています。",
+    "sources": [
+      {
+        "title": "KAI-YOU「「2ちゃんねる」が「5ちゃんねる」に名称変更　18年の歴史に幕」（2017-10-02）",
+        "url": "https://kai-you.net/article/46029"
+      },
+      {
+        "title": "J-CASTニュース「「2ちゃんねるが5chになっててビビった」 動物キャラが「2」を蹴って「5」にする動画も」（2017-10-01）",
+        "url": "https://www.j-cast.com/2017/10/01309978.html"
+      }
+    ],
+    "checkedOn": "2026-12-21",
+    "meaning": {
+      "en": {
+        "title": "2channel becomes \"5channel\"",
+        "body": "On October 1, 2017, the name and domain of 2ch.net changed to \"5channel\" (5ch.net). It was explained that this was done to deal with problems over rights."
+      },
+      "zh": {
+        "title": "2channel改名为“5channel”",
+        "body": "2017年10月1日，2ch.net的名称和域名改为“5channel”（5ch.net）。据说明，这是为了应对围绕权利的问题。"
+      },
+      "ko": {
+        "title": "2채널이 \"5채널\"로",
+        "body": "2017년 10월 1일, 2ch.net의 이름과 도메인이 \"5채널\"(5ch.net)로 바뀌었습니다. 권리를 둘러싼 문제에 대처하기 위해서라고 설명되었습니다."
+      },
+      "vi": {
+        "title": "2channel đổi thành \"5channel\"",
+        "body": "Ngày 1 tháng 10 năm 2017, tên và tên miền của 2ch.net đã đổi thành \"5channel\" (5ch.net). Việc này được giải thích là để xử lý các vấn đề liên quan đến quyền."
+      },
+      "ne": {
+        "title": "२च्यानल \"५च्यानल\" बन्यो",
+        "body": "सन् २०१७ अक्टोबर १ मा 2ch.net को नाम र डोमेन \"५च्यानल\" (5ch.net) मा परिवर्तन भयो। अधिकारसम्बन्धी समस्या समाधान गर्न यसो गरिएको भनी बताइएको छ।"
+      },
+      "id": {
+        "title": "2channel menjadi \"5channel\"",
+        "body": "Pada 1 Oktober 2017, nama dan domain 2ch.net berubah menjadi \"5channel\" (5ch.net). Perubahan ini dijelaskan sebagai cara untuk menangani masalah terkait hak."
+      }
+    }
+  },
+  {
+    "id": "tl-chokaigi",
+    "category": "video",
+    "origin": 2012,
+    "event": true,
+    "title": "ニコニコ{超会議|ちょうかいぎ}",
+    "body": "2012{年|ねん}4{月|がつ}28{日|にち}と29{日|にち}、ニコニコ{動画|どうが}の{大|おお}きなイベント「ニコニコ{超会議|ちょうかいぎ}」が、{千葉県|ちばけん}の{幕張|まくはり}メッセで{初|はじ}めて{開|ひら}かれました。ゲーム{実況|じっきょう}やVOCALOID、{東方|とうほう}Projectなどのコーナーがあり、{会場|かいじょう}の{来場者|らいじょうしゃ}は9{万|まん}2{千|せん}{人|にん}を{超|こ}えました。{次|つぎ}の{年|とし}にも{開|ひら}かれることが{発表|はっぴょう}されました。",
+    "sources": [
+      {
+        "title": "AV Watch「ニコニコ動画を地上に再現「ニコニコ超会議」が開催」（2012-05-01）",
+        "url": "https://av.watch.impress.co.jp/docs/news/20120501_530602.html"
+      },
+      {
+        "title": "AV Watch「「ニコニコ超会議2」が、2013年4月に開催予定」（2012-07-18）",
+        "url": "https://av.watch.impress.co.jp/docs/news/547514.html"
+      }
+    ],
+    "checkedOn": "2026-12-21",
+    "meaning": {
+      "en": {
+        "title": "Niconico Chokaigi",
+        "body": "On April 28 and 29, 2012, Niconico Douga's big event \"Niconico Chokaigi\" was held for the first time at Makuhari Messe in Chiba Prefecture. There were areas for things such as game commentary, VOCALOID and Touhou Project, and more than 92,000 people came to the venue. It was announced that the event would be held again the next year."
+      },
+      "zh": {
+        "title": "NICONICO超会议",
+        "body": "2012年4月28日和29日，NICONICO动画的大型活动“NICONICO超会议”首次在千叶县的幕张展览馆举行。会场设有游戏实况、VOCALOID、东方Project等区域，现场来场人数超过9万2千人。主办方还宣布第二年也将举办。"
+      },
+      "ko": {
+        "title": "니코니코 초회의",
+        "body": "2012년 4월 28일과 29일, 니코니코 동화의 큰 이벤트 \"니코니코 초회의\"가 지바현의 마쿠하리 멧세에서 처음 열렸습니다. 게임 실황, VOCALOID, 동방 Project 등의 코너가 있었고, 행사장 방문자는 9만 2천 명을 넘었습니다. 다음 해에도 열린다는 것이 발표되었습니다."
+      },
+      "vi": {
+        "title": "Niconico Chokaigi",
+        "body": "Ngày 28 và 29 tháng 4 năm 2012, sự kiện lớn của Niconico Douga là \"Niconico Chokaigi\" lần đầu tiên được tổ chức tại Makuhari Messe ở tỉnh Chiba. Có các khu như bình luận game, VOCALOID, Touhou Project, và số người đến hội trường vượt quá 92.000 người. Ban tổ chức cũng thông báo sự kiện sẽ được tổ chức vào năm sau."
+      },
+      "ne": {
+        "title": "निकोनिको चोकाइगी",
+        "body": "सन् २०१२ अप्रिल २८ र २९ मा निकोनिको दोउगाको ठूलो कार्यक्रम \"निकोनिको चोकाइगी\" पहिलो पटक चिबा प्रान्तको माकुहारी मेस्सेमा आयोजना भयो। गेम कमेन्ट्री, VOCALOID, तोहो प्रोजेक्ट आदिका खण्डहरू थिए, र स्थलमा आउने मानिसको संख्या ९२ हजार नाघ्यो। अर्को वर्ष पनि आयोजना हुने घोषणा गरियो।"
+      },
+      "id": {
+        "title": "Niconico Chokaigi",
+        "body": "Pada 28 dan 29 April 2012, acara besar Niconico Douga, \"Niconico Chokaigi\", pertama kali diadakan di Makuhari Messe, Prefektur Chiba. Ada area untuk siaran komentar game, VOCALOID, Touhou Project, dan lainnya, dan pengunjung di lokasi lebih dari 92.000 orang. Diumumkan juga bahwa acara ini akan diadakan lagi tahun berikutnya."
+      }
+    }
+  },
+  {
+    "id": "tl-nico-cyberattack",
+    "category": "video",
+    "origin": 2024,
+    "event": true,
+    "title": "ニコニコへのサイバー{攻撃|こうげき}",
+    "body": "2024{年|ねん}6{月|がつ}8{日|か}、ニコニコが{大|おお}きなサイバー{攻撃|こうげき}を{受|う}け、{動画|どうが}や{生放送|なまほうそう}などのサービスが{止|と}まりました。6{月|がつ}14{日|か}には、{一部|いちぶ}の{動画|どうが}だけを{見|み}られる{臨時|りんじ}のサイト「ニコニコ{動画|どうが}（Re:{仮|かり}）」が{公開|こうかい}され、8{月|がつ}5{日|か}にニコニコ{動画|どうが}が{新|あたら}しいバージョンで{再開|さいかい}しました。",
+    "caution": "ネットのサービスは、{急|きゅう}に{止|と}まることがあります。{大切|たいせつ}な{作品|さくひん}やデータは、{自分|じぶん}でも{保存|ほぞん}しておきましょう。",
+    "sources": [
+      {
+        "title": "Impress Watch「ニコニコに大規模なサイバー攻撃　「週末の復旧は困難」」（2024-06-08）",
+        "url": "https://www.watch.impress.co.jp/docs/news/1598555.html"
+      },
+      {
+        "title": "INTERNET Watch「ニコニコ、「近いうちに復旧見込み時期伝える」と公式Xでアピール、「ニコニコ広場（Re:仮）」の公開も」（2024-07-16）",
+        "url": "https://internet.watch.impress.co.jp/docs/news/1608386.html"
+      },
+      {
+        "title": "ファミ通.com「ニコニコ動画、8月5日より正式にサービス再開。ニコ生はじめ多くのサービスが8月中に順次利用可能に。月額会員らへの補填内容も確定」（2024-07-26）",
+        "url": "https://www.famitsu.com/article/202407/12282"
+      }
+    ],
+    "checkedOn": "2026-12-21",
+    "meaning": {
+      "en": {
+        "title": "Cyberattack on Niconico",
+        "body": "On June 8, 2024, Niconico suffered a large cyberattack, and services such as videos and live streaming stopped. On June 14, a temporary site where only some videos could be watched, \"Niconico Douga (Re:Kari)\", was opened, and on August 5 Niconico Douga restarted as a new version.",
+        "caution": "Online services can suddenly stop. Keep your own copies of important works and data."
+      },
+      "zh": {
+        "title": "NICONICO遭受网络攻击",
+        "body": "2024年6月8日，NICONICO遭受大规模网络攻击，视频、直播等服务停止。6月14日，只能观看部分视频的临时网站“NICONICO动画（Re:仮）”上线，8月5日NICONICO动画以新版本恢复服务。",
+        "caution": "网络服务有时会突然停止。重要的作品和数据，自己也要保存一份。"
+      },
+      "ko": {
+        "title": "니코니코에 대한 사이버 공격",
+        "body": "2024년 6월 8일, 니코니코가 대규모 사이버 공격을 받아 동영상과 생방송 등의 서비스가 멈췄습니다. 6월 14일에는 일부 동영상만 볼 수 있는 임시 사이트 \"니코니코 동화(Re:가)\"가 공개되었고, 8월 5일에 니코니코 동화가 새 버전으로 재개되었습니다.",
+        "caution": "인터넷 서비스는 갑자기 멈출 수 있습니다. 소중한 작품이나 데이터는 스스로도 저장해 둡시다."
+      },
+      "vi": {
+        "title": "Vụ tấn công mạng vào Niconico",
+        "body": "Ngày 8 tháng 6 năm 2024, Niconico bị tấn công mạng quy mô lớn, các dịch vụ như video và phát trực tiếp bị ngừng. Ngày 14 tháng 6, trang web tạm thời \"Niconico Douga (Re:Kari)\" chỉ xem được một số video đã được mở, và ngày 5 tháng 8 Niconico Douga hoạt động trở lại với phiên bản mới.",
+        "caution": "Dịch vụ trên mạng có thể đột ngột dừng lại. Hãy tự lưu giữ những tác phẩm và dữ liệu quan trọng."
+      },
+      "ne": {
+        "title": "निकोनिकोमाथि साइबर आक्रमण",
+        "body": "सन् २०२४ जुन ८ मा निकोनिकोमाथि ठूलो साइबर आक्रमण भयो, र भिडियो तथा लाइभ प्रसारणजस्ता सेवा बन्द भए। जुन १४ मा केही भिडियो मात्र हेर्न मिल्ने अस्थायी साइट \"निकोनिको दोउगा (Re:कारी)\" सार्वजनिक गरियो, र अगस्ट ५ मा निकोनिको दोउगा नयाँ संस्करणमा फेरि सुरु भयो।",
+        "caution": "इन्टरनेटका सेवा अचानक बन्द हुन सक्छन्। महत्त्वपूर्ण रचना र डेटा आफैँले पनि सुरक्षित राखौँ।"
+      },
+      "id": {
+        "title": "Serangan siber terhadap Niconico",
+        "body": "Pada 8 Juni 2024, Niconico terkena serangan siber besar, dan layanan seperti video dan siaran langsung berhenti. Pada 14 Juni, situs sementara \"Niconico Douga (Re:Kari)\" yang hanya bisa menampilkan sebagian video dibuka, dan pada 5 Agustus Niconico Douga dibuka kembali dengan versi baru.",
+        "caution": "Layanan internet bisa tiba-tiba berhenti. Simpan juga sendiri karya dan data yang penting."
+      }
+    }
+  },
+  {
+    "id": "tl-emoji",
+    "category": "platform",
+    "origin": 1999,
+    "peak": null,
+    "title": "{携帯|けいたい}{電話|でんわ}の{絵文字|えもじ}",
+    "body": "1999{年|ねん}、NTTドコモが{携帯|けいたい}{電話|でんわ}に、{小|ちい}さな{絵|え}の{文字|もじ}「{絵文字|えもじ}」を{入|い}れました。iモードのメールなどで{使|つか}われ、2016{年|ねん}にはニューヨーク{近代|きんだい}{美術館|びじゅつかん}（MoMA）が、{最初|さいしょ}の176{種類|しゅるい}を{収蔵品|しゅうぞうひん}に{加|くわ}えました。",
+    "sources": [
+      {
+        "title": "美術手帖「MoMAも収蔵するドコモの「Emoji」（絵文字）」（2023-01-07）",
+        "url": "https://bijutsutecho.com/magazine/news/exhibition/1994"
+      },
+      {
+        "title": "ケータイ Watch「MoMAに収蔵された「絵文字」の“父”、栗田氏が語った開発当時のエピソード」（2016-12-22）",
+        "url": "https://k-tai.watch.impress.co.jp/docs/news/1036520.html"
+      }
+    ],
+    "checkedOn": "2026-12-21",
+    "meaning": {
+      "en": {
+        "title": "Emoji on mobile phones",
+        "body": "In 1999, NTT DOCOMO put small picture characters called \"emoji\" into its mobile phones. They were used in i-mode mail and other places, and in 2016 the Museum of Modern Art (MoMA) in New York added the original 176 emoji to its collection."
+      },
+      "zh": {
+        "title": "手机的绘文字（emoji）",
+        "body": "1999年，NTT DOCOMO在手机中加入了叫作“绘文字”的小图画文字。它们被用于i-mode邮件等，2016年，纽约现代艺术博物馆（MoMA）将最初的176个绘文字收为馆藏。"
+      },
+      "ko": {
+        "title": "휴대전화의 그림 문자(이모지)",
+        "body": "1999년, NTT 도코모가 휴대전화에 작은 그림 문자인 \"에모지(그림 문자)\"를 넣었습니다. i모드 메일 등에서 사용되었고, 2016년에는 뉴욕 현대미술관(MoMA)이 최초의 176종을 소장품에 추가했습니다."
+      },
+      "vi": {
+        "title": "Emoji trên điện thoại di động",
+        "body": "Năm 1999, NTT DOCOMO đã đưa những ký tự hình ảnh nhỏ gọi là \"emoji\" vào điện thoại di động. Chúng được dùng trong thư i-mode và nhiều nơi khác, và năm 2016 Bảo tàng Nghệ thuật Hiện đại New York (MoMA) đã đưa 176 emoji đầu tiên vào bộ sưu tập."
+      },
+      "ne": {
+        "title": "मोबाइल फोनका इमोजी",
+        "body": "सन् १९९९ मा NTT डोकोमोले मोबाइल फोनमा \"इमोजी\" भनिने साना चित्र-अक्षर राख्यो। यी i-mode इमेल आदिमा प्रयोग भए, र सन् २०१६ मा न्यूयोर्कको आधुनिक कला संग्रहालय (MoMA) ले सुरुका १७६ प्रकारलाई आफ्नो संग्रहमा थप्यो।"
+      },
+      "id": {
+        "title": "Emoji di ponsel",
+        "body": "Pada 1999, NTT DOCOMO memasukkan huruf bergambar kecil yang disebut \"emoji\" ke dalam ponselnya. Emoji dipakai di surel i-mode dan tempat lain, dan pada 2016 Museum of Modern Art (MoMA) di New York menambahkan 176 emoji pertama ke dalam koleksinya."
+      }
+    }
+  },
+  {
+    "id": "tl-blog-ryukougo",
+    "category": "sns",
+    "article": "net-blog",
+    "origin": 2005,
+    "event": true,
+    "title": "「ブログ」が{流行語|りゅうこうご}{大賞|たいしょう}のトップテンに",
+    "body": "{日記|にっき}や{感想|かんそう}を{簡単|かんたん}に{公開|こうかい}できる「ブログ」が{広|ひろ}まり、2005{年|ねん}の{新語|しんご}・{流行語|りゅうこうご}{大賞|たいしょう}でトップテンに{選|えら}ばれました。{受賞|じゅしょう}したのは、{人気|にんき}ブログの{作者|さくしゃ}でした。",
+    "caution": "ブログに{写真|しゃしん}や{文章|ぶんしょう}をのせるときは、{自分|じぶん}や{友|とも}だちの{名前|なまえ}・{学校|がっこう}・{住所|じゅうしょ}などがわからないように{気|き}をつけましょう。",
+    "sources": [
+      {
+        "title": "自由国民社「現代用語の基礎知識」選 ユーキャン新語・流行語大賞 第22回 2005年",
+        "url": "https://www.jiyu.co.jp/singo/index.php?eid=00022"
+      },
+      {
+        "title": "INTERNET Watch「2005年流行語大賞は「想定内」と「小泉劇場」～トップ10には「萌え～」」（2005-12-01）",
+        "url": "https://internet.watch.impress.co.jp/cda/news/2005/12/01/10062.html"
+      }
+    ],
+    "checkedOn": "2026-12-21",
+    "meaning": {
+      "en": {
+        "title": "\"Blog\" makes the Buzzword of the Year top ten",
+        "body": "Blogs, which let people easily publish diaries and impressions, spread, and \"blog\" was chosen for the top ten of the 2005 Buzzword of the Year Awards. The award went to the author of a popular blog.",
+        "caution": "When you post photos or writing on a blog, be careful not to reveal things such as your or your friends' names, school or address."
+      },
+      "zh": {
+        "title": "“博客”入选流行语大奖前十",
+        "body": "可以轻松公开日记和感想的“博客”逐渐普及，在2005年的新语·流行语大奖中，“博客”入选前十。获奖的是一个人气博客的作者。",
+        "caution": "在博客上发布照片或文章时，注意不要让别人知道自己或朋友的名字、学校、住址等。"
+      },
+      "ko": {
+        "title": "\"블로그\"가 유행어 대상 톱텐에",
+        "body": "일기나 감상을 간단히 공개할 수 있는 \"블로그\"가 널리 퍼져, 2005년 신어·유행어 대상에서 톱텐에 뽑혔습니다. 수상자는 인기 블로그의 작성자였습니다.",
+        "caution": "블로그에 사진이나 글을 올릴 때는 자신이나 친구의 이름·학교·주소 등을 알 수 없도록 주의합시다."
+      },
+      "vi": {
+        "title": "\"Blog\" vào top 10 giải thưởng từ thịnh hành",
+        "body": "\"Blog\", nơi có thể dễ dàng công khai nhật ký và cảm nghĩ, đã trở nên phổ biến, và từ \"blog\" được chọn vào top 10 của Giải thưởng từ mới và từ thịnh hành năm 2005. Người nhận giải là tác giả của một blog nổi tiếng.",
+        "caution": "Khi đăng ảnh hoặc bài viết lên blog, hãy cẩn thận để người khác không biết tên, trường học, địa chỉ, v.v. của bạn hoặc bạn bè."
+      },
+      "ne": {
+        "title": "\"ब्लग\" लोकप्रिय शब्द पुरस्कारको शीर्ष दसमा",
+        "body": "दैनिकी र विचार सजिलै सार्वजनिक गर्न सकिने \"ब्लग\" फैलियो, र सन् २००५ को नयाँ शब्द तथा लोकप्रिय शब्द पुरस्कारमा शीर्ष दसमा छानियो। पुरस्कार पाउने व्यक्ति एउटा लोकप्रिय ब्लगका लेखक थिए।",
+        "caution": "ब्लगमा फोटो वा लेख राख्दा आफ्नो वा साथीको नाम, विद्यालय, ठेगाना आदि थाहा नहोस् भनेर ध्यान दिऔँ।"
+      },
+      "id": {
+        "title": "\"Blog\" masuk sepuluh besar penghargaan kata populer",
+        "body": "\"Blog\", tempat orang bisa dengan mudah memublikasikan catatan harian dan kesan, menyebar luas, dan kata \"blog\" terpilih masuk sepuluh besar Penghargaan Kata Baru dan Kata Populer tahun 2005. Penerima penghargaannya adalah penulis sebuah blog populer.",
+        "caution": "Saat mengunggah foto atau tulisan di blog, berhati-hatilah agar nama, sekolah, alamat, dan sebagainya milikmu atau temanmu tidak diketahui."
+      }
+    }
+  },
+  {
+    "id": "tl-ice-bucket",
+    "category": "sns",
+    "origin": 2014,
+    "event": true,
+    "title": "アイス・バケツ・チャレンジ",
+    "body": "{難病|なんびょう}のALS（{筋萎縮性側索硬化症|きんいしゅくせいそくさくこうかしょう}）を{知|し}ってもらい、{支援|しえん}につなげるための{活動|かつどう}です。{寄付|きふ}をするか、{氷水|こおりみず}をかぶるかを{選|えら}び、{次|つぎ}にやる{人|ひと}を{指名|しめい}します。2014{年|ねん}にアメリカを{中心|ちゅうしん}に{話題|わだい}になり、8{月|がつ}には{日本|にほん}でも{広|ひろ}めるプロジェクトが{始|はじ}まりました。",
+    "caution": "{指名|しめい}が{次々|つぎつぎ}に{続|つづ}くしくみには、「{不幸|ふこう}の{手紙|てがみ}と{変|か}わらない」という{批判|ひはん}もありました。{指名|しめい}されても、{参加|さんか}するかどうかは{自由|じゆう}です。{冷|つめ}たい{水|みず}をかぶるのは{体|からだ}に{危|あぶ}ないこともあります。",
+    "sources": [
+      {
+        "title": "週刊アスキー「楽天三木谷社長も氷水“ALS アイス・バケツ・チャレンジ”を広めるプロジェクトスタート」（2014-08-21）",
+        "url": "https://weekly.ascii.jp/elem/000/002/625/2625373/"
+      },
+      {
+        "title": "J-CASTニュース「「氷水チャレンジ」鈴木おさむ、金城武ら次を指名せず… 反発の声も増える中、指名された安倍首相はどうする」（2014-08-22）",
+        "url": "https://www.j-cast.com/2014/08/22213837.html"
+      }
+    ],
+    "checkedOn": "2026-12-21",
+    "meaning": {
+      "en": {
+        "title": "The Ice Bucket Challenge",
+        "body": "An activity to raise awareness of the serious disease ALS (amyotrophic lateral sclerosis) and lead to support for it. Participants choose to donate or to pour ice water over themselves, and then name the next people to do it. In 2014 it became a hot topic mainly in the United States, and in August a project to spread it in Japan also started.",
+        "caution": "The system of nominations continuing one after another was also criticized as \"no different from a chain letter\". Even if you are nominated, you are free to decide whether to take part. Pouring cold water over yourself can be dangerous for your body."
+      },
+      "zh": {
+        "title": "冰桶挑战",
+        "body": "这是让人们了解难治疾病ALS（肌萎缩侧索硬化症）并促进支援的活动。参加者选择捐款或者往身上浇冰水，然后点名下一个人。2014年在美国等地成为话题，8月日本也开始了推广这一活动的项目。",
+        "caution": "接连点名的方式也受到批评，被说成“和连锁信没有区别”。即使被点名，是否参加也是自由的。往身上浇冷水有时会对身体造成危险。"
+      },
+      "ko": {
+        "title": "아이스 버킷 챌린지",
+        "body": "난치병인 ALS(근위축성 측삭 경화증)를 알리고 지원으로 이어지게 하기 위한 활동입니다. 기부를 할지 얼음물을 뒤집어쓸지를 고르고, 다음에 할 사람을 지명합니다. 2014년에 미국을 중심으로 화제가 되었고, 8월에는 일본에서도 널리 알리는 프로젝트가 시작되었습니다.",
+        "caution": "지명이 계속 이어지는 방식에는 \"행운의 편지와 다를 바 없다\"는 비판도 있었습니다. 지명을 받아도 참가할지는 자유입니다. 차가운 물을 뒤집어쓰는 것은 몸에 위험할 수도 있습니다."
+      },
+      "vi": {
+        "title": "Thử thách dội nước đá (Ice Bucket Challenge)",
+        "body": "Đây là hoạt động giúp mọi người biết đến bệnh hiểm nghèo ALS (bệnh xơ cứng teo cơ một bên) và kết nối tới việc hỗ trợ. Người tham gia chọn quyên góp hoặc dội nước đá lên người, rồi chỉ định người tiếp theo. Năm 2014, hoạt động này gây chú ý chủ yếu ở Mỹ, và vào tháng 8 tại Nhật Bản cũng bắt đầu dự án để lan rộng hoạt động này.",
+        "caution": "Cách chỉ định nối tiếp nhau cũng bị chỉ trích là \"không khác gì thư xui xẻo\". Dù được chỉ định, bạn vẫn được tự do quyết định có tham gia hay không. Dội nước lạnh lên người có thể nguy hiểm cho cơ thể."
+      },
+      "ne": {
+        "title": "आइस बकेट च्यालेन्ज",
+        "body": "निको हुन गाह्रो रोग ALS (एमायोट्रोफिक लेटरल स्क्लेरोसिस) बारे जानकारी दिन र सहयोगमा जोड्न गरिएको अभियान हो। सहभागीले चन्दा दिने कि बरफको पानी खन्याउने भनेर छान्छन्, अनि अर्को गर्ने व्यक्तिलाई मनोनयन गर्छन्। सन् २०१४ मा मुख्य गरी अमेरिकामा यो चर्चामा आयो, र अगस्टमा जापानमा पनि यसलाई फैलाउने परियोजना सुरु भयो।",
+        "caution": "मनोनयन एकपछि अर्को गर्दै जाने तरिकालाई \"दुर्भाग्यको चिठीभन्दा फरक छैन\" भनेर आलोचना पनि भयो। मनोनयन भए पनि भाग लिने कि नलिने भन्ने आफ्नो इच्छा हो। चिसो पानी खन्याउनु शरीरका लागि खतरनाक पनि हुन सक्छ।"
+      },
+      "id": {
+        "title": "Ice Bucket Challenge",
+        "body": "Kegiatan untuk memperkenalkan penyakit berat ALS (sklerosis lateral amiotrofik) dan mendorong dukungan. Peserta memilih untuk berdonasi atau menyiram diri dengan air es, lalu menunjuk orang berikutnya. Pada 2014 kegiatan ini ramai dibicarakan terutama di Amerika Serikat, dan pada bulan Agustus proyek untuk menyebarkannya juga dimulai di Jepang.",
+        "caution": "Sistem penunjukan yang terus bersambung juga dikritik \"tidak ada bedanya dengan surat berantai\". Meskipun ditunjuk, kamu bebas memutuskan ikut atau tidak. Menyiram diri dengan air dingin juga bisa berbahaya bagi tubuh."
+      }
+    }
+  },
+  {
+    "id": "tl-insta-bae",
+    "category": "sns",
+    "article": "net-bae",
+    "origin": 2017,
+    "event": true,
+    "title": "「インスタ{映|ば}え」が{流行語|りゅうこうご}{大賞|たいしょう}に",
+    "body": "{写真|しゃしん}を{共有|きょうゆう}するSNS「Instagram」で{見|み}た{目|め}がいいことを{表|あらわ}す「インスタ{映|ば}え」が、2017{年|ねん}の{新語|しんご}・{流行語|りゅうこうご}{大賞|たいしょう}で{年間|ねんかん}{大賞|たいしょう}に{選|えら}ばれました。「いいね」を{集|あつ}めるために、{文章|ぶんしょう}より{写真|しゃしん}の{見|み}た{目|め}が{大切|たいせつ}にされる{風潮|ふうちょう}を{表|あらわ}す{言葉|ことば}として{紹介|しょうかい}されました。",
+    "caution": "{写真|しゃしん}を{撮|と}るときは、ほかの{人|ひと}の{顔|かお}が{写|うつ}らないように、またお{店|みせ}や{観光地|かんこうち}のルールを{守|まも}るように{気|き}をつけましょう。",
+    "sources": [
+      {
+        "title": "自由国民社「現代用語の基礎知識」選 ユーキャン新語・流行語大賞 第34回 2017年（年間大賞「インスタ映え」）",
+        "url": "https://www.jiyu.co.jp/singo/index.php?eid=00034"
+      },
+      {
+        "title": "ITmedia NEWS「流行語大賞「インスタ映え」とは何だったのか　2017年を振り返る」（2017-12-27）",
+        "url": "https://www.itmedia.co.jp/news/article/1712/27/1171227100/"
+      }
+    ],
+    "checkedOn": "2026-12-21",
+    "meaning": {
+      "en": {
+        "title": "\"Insta-bae\" wins the Buzzword of the Year",
+        "body": "\"Insta-bae\", which means looking good on the photo-sharing social network Instagram, was chosen as the grand prize of the 2017 Buzzword of the Year Awards. It was presented as a word that describes the trend of valuing how photos look more than writing, in order to collect \"likes\".",
+        "caution": "When you take photos, be careful not to include other people's faces, and follow the rules of shops and tourist spots."
+      },
+      "zh": {
+        "title": "“Insta映（出片）”获得流行语大奖",
+        "body": "表示在照片分享社交网站“Instagram”上看起来好看的“Insta映”，被选为2017年新语·流行语大奖的年度大奖。它被介绍为表示一种风气的词：为了收集“点赞”，比起文字更重视照片的外观。",
+        "caution": "拍照时，请注意不要拍到别人的脸，并遵守店铺和景点的规定。"
+      },
+      "ko": {
+        "title": "\"인스타 바에\"가 유행어 대상에",
+        "body": "사진을 공유하는 SNS \"Instagram\"에서 보기 좋은 것을 나타내는 \"인스타 바에(인스타 감성)\"가 2017년 신어·유행어 대상에서 연간 대상으로 뽑혔습니다. \"좋아요\"를 모으기 위해 글보다 사진의 겉모습을 중요하게 여기는 풍조를 나타내는 말로 소개되었습니다.",
+        "caution": "사진을 찍을 때는 다른 사람의 얼굴이 찍히지 않도록, 그리고 가게나 관광지의 규칙을 지키도록 주의합시다."
+      },
+      "vi": {
+        "title": "\"Insta-bae\" đoạt giải từ thịnh hành",
+        "body": "\"Insta-bae\", từ chỉ việc trông đẹp trên mạng xã hội chia sẻ ảnh \"Instagram\", đã được chọn là giải thưởng lớn của năm trong Giải thưởng từ mới và từ thịnh hành năm 2017. Từ này được giới thiệu là cách nói về xu hướng coi trọng vẻ ngoài của ảnh hơn chữ viết để thu được nhiều \"lượt thích\".",
+        "caution": "Khi chụp ảnh, hãy cẩn thận để không chụp vào mặt người khác, và tuân theo quy định của cửa hàng hay điểm du lịch."
+      },
+      "ne": {
+        "title": "\"इन्स्टा बाए\" लोकप्रिय शब्द पुरस्कारमा",
+        "body": "फोटो साझा गर्ने सामाजिक सञ्जाल \"Instagram\" मा राम्रो देखिनुलाई जनाउने \"इन्स्टा बाए\" सन् २०१७ को नयाँ शब्द तथा लोकप्रिय शब्द पुरस्कारमा वर्षको मुख्य पुरस्कारका लागि छानियो। \"लाइक\" बटुल्न लेखभन्दा फोटोको रूपलाई महत्त्व दिने चलन जनाउने शब्दका रूपमा यसलाई परिचय गराइयो।",
+        "caution": "फोटो खिच्दा अरू मानिसको अनुहार नपरोस् भनेर, र पसल तथा पर्यटकीय स्थलका नियम पालना गर्न ध्यान दिऔँ।"
+      },
+      "id": {
+        "title": "\"Insta-bae\" meraih penghargaan kata populer",
+        "body": "\"Insta-bae\", kata untuk sesuatu yang tampak bagus di media sosial berbagi foto \"Instagram\", terpilih sebagai penghargaan utama tahunan dalam Penghargaan Kata Baru dan Kata Populer 2017. Kata ini diperkenalkan sebagai ungkapan untuk kecenderungan lebih mementingkan tampilan foto daripada tulisan demi mengumpulkan \"suka\".",
+        "caution": "Saat memotret, berhati-hatilah agar wajah orang lain tidak ikut terfoto, dan patuhi aturan toko atau tempat wisata."
+      }
+    }
+  },
+  {
+    "id": "tl-kaeruka",
+    "category": "sns",
+    "article": "net-kaeruka",
+    "origin": 2023,
+    "event": true,
+    "title": "「{蛙化|かえるか}{現象|げんしょう}」が{流行語|りゅうこうご}{大賞|たいしょう}のトップテンに",
+    "body": "{好意|こうい}を{持|も}っていた{相手|あいて}が、ちょっとしたきっかけで{急|きゅう}にいやになる{気持|きも}ちを、{若者|わかもの}が「{蛙化|かえるか}」という{言葉|ことば}で{表|あらわ}して{共感|きょうかん}し{合|あ}いました。2023{年|ねん}の{新語|しんご}・{流行語|りゅうこうご}{大賞|たいしょう}でトップテンに{選|えら}ばれ、{背景|はいけい}にはSNSでの{交流|こうりゅう}が{多|おお}くなったことがあると{説明|せつめい}されています。",
+    "caution": "{本人|ほんにん}に{向|む}かって「{蛙化|かえるか}した」と{言|い}うと、{相手|あいて}をとても{傷|きず}つけることがあります。",
+    "sources": [
+      {
+        "title": "自由国民社「現代用語の基礎知識」選 新語・流行語大賞 第40回 2023年（トップテン「蛙化現象」）",
+        "url": "https://www.jiyu.co.jp/singo/index.php?eid=00040"
+      },
+      {
+        "title": "nippon.com「2023年の新語・流行語大賞は「アレ」」（2023-12-01）",
+        "url": "https://www.nippon.com/ja/japan-topics/c03836/"
+      }
+    ],
+    "checkedOn": "2026-12-21",
+    "meaning": {
+      "en": {
+        "title": "\"Kaeruka phenomenon\" makes the Buzzword of the Year top ten",
+        "body": "Young people used the word \"kaeruka\" (turning into a frog) to describe suddenly coming to dislike someone they had liked because of a small trigger, and they related to each other's feelings about it. It was chosen for the top ten of the 2023 Buzzword of the Year Awards, and it is explained that one background is that more interaction happened on social media.",
+        "caution": "Saying \"I got kaeruka\" directly to the person can hurt them very much."
+      },
+      "zh": {
+        "title": "“蛙化现象”入选流行语大奖前十",
+        "body": "对原本有好感的人，因为一点小事突然讨厌起来，年轻人用“蛙化”这个词来表达这种心情并互相共鸣。它入选了2023年新语·流行语大奖前十，据说明，其背景之一是在社交网络上的交流变多了。",
+        "caution": "如果当面对本人说“我蛙化了”，可能会深深伤害对方。"
+      },
+      "ko": {
+        "title": "\"개구리화 현상\"이 유행어 대상 톱텐에",
+        "body": "호감을 갖고 있던 상대가 사소한 계기로 갑자기 싫어지는 마음을 젊은이들이 \"개구리화\"라는 말로 표현하며 서로 공감했습니다. 2023년 신어·유행어 대상에서 톱텐에 뽑혔고, 배경에는 SNS에서의 교류가 많아진 것이 있다고 설명되었습니다.",
+        "caution": "본인에게 대놓고 \"개구리화했다\"고 말하면 상대에게 큰 상처를 줄 수 있습니다."
+      },
+      "vi": {
+        "title": "\"Hiện tượng hóa ếch\" vào top 10 giải thưởng từ thịnh hành",
+        "body": "Giới trẻ dùng từ \"kaeruka\" (hóa ếch) để diễn tả cảm giác đột nhiên thấy ghét người mình từng có cảm tình chỉ vì một chuyện nhỏ, và cùng nhau đồng cảm. Từ này được chọn vào top 10 của Giải thưởng từ mới và từ thịnh hành năm 2023, và được giải thích rằng một bối cảnh là việc giao lưu trên mạng xã hội đã tăng lên.",
+        "caution": "Nếu nói thẳng với người đó rằng \"mình bị hóa ếch rồi\", có thể làm người đó tổn thương rất nhiều."
+      },
+      "ne": {
+        "title": "\"भ्यागुता बन्ने घटना\" लोकप्रिय शब्द पुरस्कारको शीर्ष दसमा",
+        "body": "मन पराएको व्यक्तिप्रति सानो कुराले अचानक मन नपर्ने भावनालाई युवाहरूले \"काएरुका\" (भ्यागुता बन्नु) भन्ने शब्दले व्यक्त गरे र एकअर्काको भावना बुझे। यो सन् २०२३ को नयाँ शब्द तथा लोकप्रिय शब्द पुरस्कारमा शीर्ष दसमा छानियो, र यसको पृष्ठभूमिमा सामाजिक सञ्जालमा हुने कुराकानी बढेको कुरा रहेको बताइएको छ।",
+        "caution": "सम्बन्धित व्यक्तिलाई सिधै \"काएरुका भयो\" भन्दा उनलाई धेरै चोट पुग्न सक्छ।"
+      },
+      "id": {
+        "title": "\"Fenomena kaeruka\" masuk sepuluh besar penghargaan kata populer",
+        "body": "Anak muda memakai kata \"kaeruka\" (berubah jadi katak) untuk menggambarkan perasaan tiba-tiba tidak suka pada orang yang tadinya disukai karena hal kecil, dan saling berempati. Kata ini terpilih masuk sepuluh besar Penghargaan Kata Baru dan Kata Populer 2023, dan dijelaskan bahwa salah satu latarnya adalah makin banyaknya interaksi di media sosial.",
+        "caution": "Mengatakan \"aku kaeruka\" langsung kepada orangnya bisa sangat menyakiti perasaannya."
+      }
+    }
   }
 ]);

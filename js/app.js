@@ -173,6 +173,8 @@
     IJC.Router.add('/net-culture/:id', 'netCultureDetail', netCultureRedirect);
     IJC.Router.add('/net-culture-timeline', 'netCultureTimeline', () =>
       netCultureRedirect({}) || (IJC.screens.netCultureTimeline && IJC.netCultureTimeline?.entries().length ? null : '/net-culture'));
+    IJC.Router.add('/net-culture-quiz', 'netCultureQuiz', () =>
+      netCultureRedirect({}) || (IJC.screens.netCultureQuiz && IJC.netCultureQuiz?.questions().length ? null : '/net-culture'));
     const updateNav = IJC.Router.updateNav;
     IJC.Router.updateNav = (active) => updateNav(NAV_GROUP[active] || active);
     // 起動のたびタイトルを表示する。以降の通常遷移には干渉しない。

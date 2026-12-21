@@ -57,6 +57,9 @@
   /** 年表の画面とデータがそろっているときだけ、年表への入口を出す */
   const timelineOn = () => !!(IJC.screens.netCultureTimeline && IJC.netCultureTimeline && IJC.netCultureTimeline.entries().length);
 
+  /** クイズの画面と問題がそろっているときだけ、クイズへの入口を出す */
+  const quizOn = () => !!(IJC.screens.netCultureQuiz && IJC.netCultureQuiz && IJC.netCultureQuiz.questions().length);
+
   // 記事から一覧へ戻ったときの位置 { id, top }（画面内の高さ）。このページを開いている間だけ覚える
   let returnTo = null;
 
@@ -87,6 +90,8 @@
         <p>${ui.esc(t('netCulture.lead'))}</p>
         ${timelineOn() ? `<a class="card nc-tl-entry" href="#/net-culture-timeline"><span class="nc-cat-icon" aria-hidden="true">📅</span>
           <span class="nc-cat-text">${ui.esc(t('netCulture.tl.title'))}<span class="small muted">${ui.esc(t('netCulture.tl.entry'))}</span></span></a>` : ''}
+        ${quizOn() ? `<a class="card nc-tl-entry nc-quiz-entry" href="#/net-culture-quiz"><span class="nc-cat-icon" aria-hidden="true">❓</span>
+          <span class="nc-cat-text">${ui.esc(t('netCulture.q.title'))}<span class="small muted">${ui.esc(t('netCulture.q.entry'))}</span></span></a>` : ''}
         <nav aria-labelledby="nc-cats">
           <h2 id="nc-cats">${ui.esc(t('netCulture.categories'))}</h2>
           <div class="nc-cats">

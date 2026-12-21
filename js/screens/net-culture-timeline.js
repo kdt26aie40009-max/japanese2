@@ -97,6 +97,8 @@
 
   /** 記事詳細から「年表で見る」で開いたとき、その記事の項目へ移る */
   IJC.netCultureTimelineFocus = function (articleId) { state.focus = { article: articleId }; };
+  /** クイズの解説などから、年表の特定の項目を開いて移る */
+  IJC.netCultureTimelineFocusEntry = function (entryId) { state.focus = { entry: entryId }; };
 
   const sourcesHtml = (e) => `<ul class="nc-sources">${e.sources.map((s) => `
       <li><a href="${IJC.ui.esc(safeUrl(s.url))}" target="_blank" rel="noopener noreferrer"

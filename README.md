@@ -44,11 +44,15 @@ Across all 10 levels, the revised questions give more context for counters, poli
 
 **ネットスラング辞典の101記事**で、言葉の意味や由来、用例、相手を傷つけないための注意点を読めます。日常的なスラングは辞典で、動画文化やSNSの歩みは年表で調べられます。
 
-**縦型のネット文化年表は46項目・14カテゴリー**です。年と名前の行を押すと、解説や出典が開きます。「絞り込みと並べ方」で複数のカテゴリーを選び、年代順と流行時期の順を切り替えられます。関連記事がある項目では、年表と辞典を行き来できます。
+**ネット文化クイズ**は辞典の入口から遊べます。意味15問・使い方15問・文化史13問の計43問から、1回10問の4択に挑戦できます。答えた後は解説と関連記事や年表を確認できます。通常の904問とは独立しており、成績は保存されず、コインなどの報酬もありません。
+
+**縦型のネット文化年表は57項目・14カテゴリー**です。年と名前の行を押すと、解説や出典が開きます。「絞り込みと並べ方」で複数のカテゴリーを選び、年代順と流行時期の順を切り替えられます。関連記事がある項目では、年表と辞典を行き来できます。
 
 年表の年は、資料に記録された出来事や普及時期の目安です。言葉が初めて使われた年とは限りません。人による確認が終わっていない項目には「確認中」と表示します。
 
-Explore 34 illustrated articles with real photographs and photo credits. The slang dictionary has 101 articles with examples and notes on respectful use. Tap any of the 46 rows on the vertical timeline for details and sources. Filter by 14 categories or sort by date or period of popularity. Dates may reflect documented use rather than the first appearance. Entries awaiting human review are marked “Under review.”
+Explore 34 illustrated articles with real photographs and photo credits. The slang dictionary has 101 articles with examples and notes on respectful use. Tap any of the 57 rows on the vertical timeline for details and sources. Filter by 14 categories or sort by date or period of popularity. Dates may reflect documented use rather than the first appearance. Entries awaiting human review are marked “Under review.”
+
+The separate internet culture quiz offers 43 multiple-choice questions on meanings, usage and history. Play ten at a time and follow the explanations back to the dictionary or timeline. Scores are not saved and there are no rewards.
 
 ## 3D travel / 3D日本旅行「しばこしと征く日本旅行」
 

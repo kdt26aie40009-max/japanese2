@@ -120,3 +120,30 @@
 .tl-chip-label { min-width: 0; }
 .tl-approx { margin-top: var(--space-2); color: var(--muted); line-height: 1.8; }
 .tl-approx p { margin: 0; }
+
+/* ---------- ネット文化クイズ（#/net-culture-quiz） ---------- */
+.ncq-start .ncq-go { margin-top: var(--space-2); width: 100%; height: auto; min-height: 48px; white-space: normal; }
+.ncq-progress { margin: 0 0 4px; font-weight: 700; }
+.ncq-card { margin-top: var(--space-3); overflow-wrap: anywhere; }
+.ncq-type { --cat: var(--primary-dark, #333); --cat-soft: var(--primary-soft); }
+.ncq-type-usage { --cat: #a84800; --cat-soft: #ffe9d2; }
+.ncq-type-history { --cat: #3949ab; --cat-soft: #e3e6fa; }
+.ncq-q { font-size: 1.15rem; line-height: 2; margin: var(--space-2) 0; }
+.ncq-q:focus:not(:focus-visible) { outline: none; }
+.ncq-card .choices { margin-top: var(--space-3); }
+.ncq-card .choice { display: flex; align-items: flex-start; gap: var(--space-2); text-align: left; font-size: 1rem; line-height: 1.8; height: auto; min-height: 48px; white-space: normal; }
+.ncq-card .choice-no { flex: none; font-weight: 800; color: var(--muted); }
+.ncq-card .choice-text { min-width: 0; }
+.ncq-card .choice-text .meaning { display: block; }
+.ncq-feedback { margin-top: var(--space-3); padding: var(--space-3); border-radius: var(--radius-sm); line-height: 1.9; }
+.ncq-feedback.is-right { background: var(--ok-soft); }
+.ncq-feedback.is-miss { background: var(--ng-soft); }
+.ncq-verdict { margin: 0; font-weight: 800; font-size: 1.1rem; }
+.ncq-explain { margin: var(--space-1, 4px) 0 0; }
+.ncq-ref { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+.ncq-foot { margin-top: var(--space-3); }
+.ncq-foot .btn { height: auto; min-height: 48px; white-space: normal; }
+.ncq-missed { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+.ncq-missed .card { margin: 0; line-height: 1.9; overflow-wrap: anywhere; }
+.ncq-missed p { margin: 0; }
+.ncq-q-small { font-weight: 700; }
