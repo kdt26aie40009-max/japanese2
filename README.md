@@ -81,6 +81,14 @@ Select a prefecture on the map or use the regional buttons. All 47 prefectures a
 
 All six guides are free. Unlock each 3D walk once with your welcome gift or study rewards. Return visits are free. On mobile, tap **Full screen** in portrait or landscape. Tap **Exit full screen** to return. If native full screen is unavailable, the walk fills the browser viewport.
 
+## Screen backgrounds / 画面の背景
+
+**アイテムショップ → 画面の背景**で、桜並木、夏の花火大会、京都の紅葉、雪景色、星空と富士山、和室と日本庭園の6種類を、**各500コイン**で交換できます。交換前にプレビューで見え方を確認できます。
+
+通常タイトル・3D日本旅行タイトル・ホームの3画面に、それぞれ別の背景を設定できます。交換だけでは背景は変わりません。持っている背景は何度でも無料で切り替えられ、画面ごとに「初期背景に戻す」こともできます。
+
+Preview six backgrounds in the item shop. Each costs 500 coins once. Choose a background separately for the main title, 3D travel title and home screen. Switching or restoring the default is free.
+
 ## Shibakoshi / しばこしの育成と散策
 
 初期名は「しばこし」です。**設定 → 相棒の名前 → 名前を保存** で、いつでも無料で変更できます。空欄で保存すると初期名に戻ります。名前はブラウザーに保存され、表示言語を変えてもホーム、お世話、セリフ、3D散策で同じ名前を使います。名前を変えても育成記録は残ります。

@@ -12,7 +12,8 @@ IJC.registerData('shop', {
     { id: 'title', icon: '🎖️' },        // 称号
     { id: 'theme', icon: '🎨' },        // 学習画面のテーマ
     { id: 'card', icon: '🃏' },         // 単語帳のカードデザイン
-    { id: 'badge', icon: '✨' }         // 特別なバッジ（プロフィールに飾る）
+    { id: 'badge', icon: '✨' },        // 特別なバッジ（プロフィールに飾る）
+    { id: 'scene', icon: '🏞️' }         // 画面の背景（タイトル・3D 旅行タイトル・ホームに個別に設定）
   ],
   items: [
     { id: 'bg-sakura', type: 'background', price: 30, preview: '🌸', value: 'linear-gradient(135deg, #ffe4ec, #ffc9d6)' },
@@ -44,6 +45,14 @@ IJC.registerData('shop', {
 
     { id: 'badge-furin', type: 'badge', price: 30, preview: '🎐', value: '🎐' },
     { id: 'badge-chochin', type: 'badge', price: 40, preview: '🏮', value: '🏮' },
-    { id: 'badge-hanabi', type: 'badge', price: 50, preview: '🎆', value: '🎆' }
+    { id: 'badge-hanabi', type: 'badge', price: 50, preview: '🎆', value: '🎆' },
+
+    // 画面の背景：一度交換すれば、3 か所（js/core/shop.js の SCENE_SLOTS）へ何度でも無料で設定できる
+    { id: 'scene-sakura-namiki', type: 'scene', price: 500, preview: '🌸', value: 'icons/scenes/sakura-namiki.svg' },
+    { id: 'scene-natsu-hanabi', type: 'scene', price: 500, preview: '🎆', value: 'icons/scenes/natsu-hanabi.svg' },
+    { id: 'scene-kyoto-momiji', type: 'scene', price: 500, preview: '🍁', value: 'icons/scenes/kyoto-momiji.svg' },
+    { id: 'scene-yukigeshiki', type: 'scene', price: 500, preview: '❄️', value: 'icons/scenes/yukigeshiki.svg' },
+    { id: 'scene-hoshizora-fuji', type: 'scene', price: 500, preview: '🗻', value: 'icons/scenes/hoshizora-fuji.svg' },
+    { id: 'scene-washitsu-teien', type: 'scene', price: 500, preview: '🍵', value: 'icons/scenes/washitsu-teien.svg' }
   ]
 });
