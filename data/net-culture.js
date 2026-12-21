@@ -10324,5 +10324,111 @@ IJC.registerData('netCulture', [
         "note": "Kata ini santai dan sering dipakai dalam obrolan antarteman dan di media sosial. Lawan kata “kami-taiō” adalah “shio-taiō” (pelayanan dingin). Ada orang yang menjunjung tinggi “kami” (Tuhan/dewa) dalam agamanya, jadi tergantung lawan bicara, berhati-hatilah dalam memakainya."
       }
     }
+  },
+  {
+    "id": "net-dopagaki",
+    "category": "safety",
+    "title": "ドパガキ",
+    "reading": "どぱがき",
+    "body": "ショート{動画|どうが}やSNS、ゲームなど、すぐに{楽|たの}しめる{強|つよ}い{刺激|しげき}に{夢中|むちゅう}になって、やめられない{人|ひと}を{見下|みくだ}して{言|い}う{言葉|ことば}です。{自分|じぶん}のことを{笑|わら}って{言|い}うときにも{使|つか}われます。",
+    "origin": "「ドーパミン{中毒|ちゅうどく}のガキ」を{短|みじか}くしたという{説|せつ}があります。2024{年|ねん}{末|まつ}のXの{投稿|とうこう}がきっかけとする{説|せつ}もありますが、{最初|さいしょ}の{使用例|しようれい}は{確認中|かくにんちゅう}です。",
+    "era": "2020{年代|ねんだい}〜",
+    "period": {
+      "from": 2024,
+      "to": null
+    },
+    "examples": [
+      "{気|き}がついたら3{時間|じかん}もショート{動画|どうが}を{見|み}ていた。{私|わたし}、ドパガキかも。",
+      "「ドパガキ」って、{人|ひと}に{向|む}けて{言|い}うと{失礼|しつれい}な{言葉|ことば}だよね。"
+    ],
+    "note": "「ガキ」が{入|はい}っていて、{人|ひと}を{見下|みくだ}す{言葉|ことば}です。{相手|あいて}に{向|む}けて{使|つか}わないようにしましょう。この{言葉|ことば}で{言|い}われて{嫌|いや}な{思|おも}いをしたら、その{人|ひと}から{距離|きょり}を{置|お}いたり、{家族|かぞく}や{先生|せんせい}など{信頼|しんらい}できる{人|ひと}に{相談|そうだん}したりしましょう。",
+    "sources": [
+      {
+        "title": "KAI-YOU「Z世代の流行語ランキング、2026年版を発表 1位は「ドパガキ」」（2026年11月24日）",
+        "url": "https://kai-you.net/article/97242"
+      },
+      {
+        "title": "@DIME「「10分だけ」が気づいたら深夜に…大人も注意したい〝脱ドパガキ〟スマホハック」（「ドーパミン中毒のガキ」の略）",
+        "url": "https://dime.jp/genre/2153776/"
+      },
+      {
+        "title": "ニコニコ大百科「ドパガキ」（ファン編集の百科）（2024年12月のXの投稿が由来とされる）",
+        "url": "https://dic.nicovideo.jp/a/%E3%83%89%E3%83%91%E3%82%AC%E3%82%AD"
+      }
+    ],
+    "reviewedOn": null,
+    "review": {
+      "source": false,
+      "text": false,
+      "translation": false
+    },
+    "meaning": {
+      "en": {
+        "title": "Dopagaki (dopamine-addicted kid)",
+        "body": "A word that looks down on people who are so absorbed in quick, strong stimulation like short videos, social media and games that they cannot stop. It is also used when laughing at oneself.",
+        "origin": "It may shorten “dōpamin chūdoku no gaki”. Some accounts link its spread to a post on X in late 2024. The first use is unconfirmed.",
+        "era": "2020s–",
+        "examples": [
+          "Before I knew it, I had been watching short videos for three hours. Maybe I'm a dopagaki.",
+          "\"Dopagaki\" is a rude word if you say it to someone, isn't it?"
+        ],
+        "note": "It contains \"gaki\" (brat) and is a word that looks down on people. Try not to use it toward others. If someone uses this word on you and it makes you feel bad, keep your distance from that person, or talk to someone you trust, such as your family or a teacher."
+      },
+      "zh": {
+        "title": "ドパガキ（多巴胺上瘾的小屁孩）",
+        "body": "这是一个瞧不起人的说法，指沉迷于短视频、社交媒体、游戏等能马上带来强烈刺激的东西而停不下来的人。也会用来自嘲。",
+        "origin": "可能是“ドーパミン中毒のガキ”的简称。有说法认为它因2024年底的一条X帖子而流传，最早用例尚待确认。",
+        "era": "2020年代～",
+        "examples": [
+          "回过神来，我已经看了3个小时短视频。我可能是个“ドパガキ”吧。",
+          "“ドパガキ”这个词，对别人说的话很不礼貌吧。"
+        ],
+        "note": "这个词里有“ガキ”（小屁孩），是瞧不起人的说法。请不要对别人使用。如果被别人这样说而感到不舒服，可以和那个人保持距离，或者找家人、老师等信得过的人商量。"
+      },
+      "ko": {
+        "title": "ドパガキ (도파가키, 도파민 중독 꼬맹이)",
+        "body": "쇼트 영상이나 SNS, 게임 등 바로 즐길 수 있는 강한 자극에 빠져서 그만두지 못하는 사람을 깔보며 하는 말입니다. 자기 자신을 웃으며 말할 때도 쓰입니다.",
+        "origin": "‘도파민 중독의 가키’를 줄였다는 설이 있습니다. 2024년 말 X 게시물로 퍼졌다는 설도 있으나 최초 용례는 확인 중입니다.",
+        "era": "2020년대~",
+        "examples": [
+          "정신 차려 보니 3시간이나 쇼트 영상을 보고 있었어. 나, 도파가키일지도.",
+          "'도파가키'라는 말, 남한테 하면 실례되는 말이지?"
+        ],
+        "note": "'가키(꼬맹이)'가 들어 있어서 사람을 깔보는 말입니다. 상대에게 쓰지 않도록 합시다. 이 말을 듣고 기분이 나빴다면, 그 사람과 거리를 두거나 가족이나 선생님 등 믿을 수 있는 사람에게 상담합시다."
+      },
+      "vi": {
+        "title": "ドパガキ (dopagaki) – Đứa nhóc nghiện dopamine",
+        "body": "Là từ coi thường người mê mẩn những kích thích mạnh có thể vui ngay như video ngắn, mạng xã hội, trò chơi… đến mức không dừng lại được. Từ này cũng được dùng khi tự cười chính mình.",
+        "origin": "Có giả thuyết cho rằng đây là cách nói tắt của “dōpamin chūdoku no gaki” và lan truyền từ một bài đăng trên X cuối năm 2024. Lần dùng đầu tiên chưa được xác nhận.",
+        "era": "Từ thập niên 2020",
+        "examples": [
+          "Đến lúc nhận ra thì mình đã xem video ngắn suốt 3 tiếng. Chắc mình là dopagaki rồi.",
+          "“Dopagaki” là từ bất lịch sự nếu nói với người khác nhỉ."
+        ],
+        "note": "Từ này có chữ “gaki” (đứa nhóc) và là từ coi thường người khác. Đừng dùng từ này với người khác. Nếu bị gọi như vậy và cảm thấy khó chịu, hãy giữ khoảng cách với người đó, hoặc nói chuyện với người mình tin tưởng như gia đình hay thầy cô."
+      },
+      "ne": {
+        "title": "दोपागाकी (डोपामिनको लत लागेको केटाकेटी)",
+        "body": "छोटा भिडियो, सामाजिक सञ्जाल, गेम जस्ता तुरुन्तै रमाइलो दिने बलियो उत्तेजनामा डुबेर छोड्न नसक्ने मानिसलाई हेप्दै भनिने शब्द हो। आफैंलाई हाँसोमा भन्दा पनि प्रयोग गरिन्छ।",
+        "origin": "यो “दोपामिन चुउदोकु नो गाकी” को छोटो रूप हुन सक्छ। सन् २०२४ को अन्त्यको X पोस्टबाट फैलिएको भनिन्छ तर पहिलो प्रयोग पुष्टि भएको छैन।",
+        "era": "सन् २०२० को दशक–",
+        "examples": [
+          "थाहै नपाई ३ घण्टासम्म छोटा भिडियो हेरिरहेछु। म दोपागाकी पो हुँ कि।",
+          "\"दोपागाकी\" भन्ने शब्द अरूलाई भन्दा अशिष्ट हुन्छ, होइन र?"
+        ],
+        "note": "यसमा \"गाकी\" (केटाकेटी) भन्ने शब्द छ, र यो मानिसलाई हेप्ने शब्द हो। अरूलाई यो शब्द प्रयोग नगरौं। यो शब्दले भनिँदा नराम्रो लाग्यो भने, त्यो व्यक्तिबाट टाढा बसौं, वा परिवार वा शिक्षक जस्ता भरोसा गर्न सकिने व्यक्तिसँग सल्लाह गरौं।"
+      },
+      "id": {
+        "title": "Dopagaki (bocah kecanduan dopamin)",
+        "body": "Kata yang merendahkan orang yang begitu asyik dengan rangsangan kuat yang bisa langsung dinikmati, seperti video pendek, media sosial, dan game, sampai tidak bisa berhenti. Kata ini juga dipakai saat menertawakan diri sendiri.",
+        "origin": "Mungkin kependekan dari “dōpamin chūdoku no gaki”. Ada dugaan istilah ini menyebar lewat unggahan X pada akhir 2024. Penggunaan pertama belum dipastikan.",
+        "era": "2020-an sampai sekarang",
+        "examples": [
+          "Tanpa sadar aku sudah nonton video pendek selama 3 jam. Mungkin aku dopagaki, ya.",
+          "Kata “dopagaki” itu tidak sopan kalau diucapkan ke orang lain, kan?"
+        ],
+        "note": "Kata ini mengandung “gaki” (bocah) dan merupakan kata yang merendahkan orang. Usahakan tidak memakainya kepada orang lain. Kalau kamu merasa tidak enak karena disebut dengan kata ini, jaga jarak dari orang itu, atau bicarakan dengan orang yang kamu percaya, seperti keluarga atau guru."
+      }
+    }
   }
 ]);

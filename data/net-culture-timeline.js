@@ -3,7 +3,7 @@
  *
  * 1項目の形：
  *   id        'tl-' で始まる小文字英数字とハイフン。公開後は固定し、削除後も再利用しない
- *   category  platform / slang / meme / flash / mad / video / vocaloid / utattemita / odottemita / vtuber / sns
+ *   category  platform / meme / flash / mad / video  / vocaloid / touhou / imas / gamejikkyo / utattemita / odottemita / safety / vtuber / sns
  *   article   解説記事（data/net-culture.js）の id。title・body を省くと記事の題名・説明・訳・出典を引き継ぐ
  *   origin    発祥年（最初に現れた年）。記事を引き継ぐ項目で省くと記事の period.from
  *   peak      流行年 { from, to }（to: null は現在まで）。出典で確認できないときは null（「確認中」と表示）
@@ -15,7 +15,7 @@
  *
  * 年は 2026-12-20 に出典で確認できたものだけを書いた。流行年は新語・流行語大賞、JC・JK流行語大賞、
  * 報道での利用者数・再生数などの記述にもとづく目安。作品の動画・音楽・画像・歌詞はのせない。
-  */
+ */
 IJC.registerData('netCultureTimeline', [
   // ---------- 掲示板・サイト ----------
   { id: 'tl-pasokon-tsushin', category: 'platform', article: 'net-pasokon-tsushin', peak: null },
@@ -43,53 +43,6 @@ IJC.registerData('netCultureTimeline', [
   },
   { id: 'tl-danmaku', category: 'video', article: 'net-danmaku', peak: null },
   { id: 'tl-kirinuki', category: 'video', article: 'net-kirinuki', peak: null },
-
-  // ---------- ネットスラング ----------
-  { id: 'tl-kaomoji', category: 'slang', article: 'net-kaomoji', peak: null },
-  { id: 'tl-w-kusa', category: 'slang', article: 'net-w-kusa', peak: null },
-  { id: 'tl-netabare', category: 'slang', article: 'net-netabare', peak: null },
-  { id: 'tl-tsuri', category: 'slang', article: 'net-tsuri', peak: null },
-  { id: 'tl-otsu', category: 'slang', article: 'net-otsu', peak: null },
-  { id: 'tl-romsen', category: 'slang', article: 'net-romsen', peak: null },
-  {
-    id: 'tl-guguru', category: 'slang', article: 'net-guguru', peak: { from: 2006, to: 2006 },
-    sources: [{ title: '現代用語の基礎知識選 ユーキャン新語・流行語大賞 第23回 2006年（「ググる」ノミネート）', url: 'https://www.jiyu.co.jp/singo/index.php?eid=00023' }],
-    checkedOn: '2026-12-20'
-  },
-  {
-    id: 'tl-enjo', category: 'slang', article: 'net-enjo', peak: { from: 2007, to: null },
-    sources: [
-      { title: '現代用語の基礎知識選 ユーキャン新語・流行語大賞 第24回 2007年（「炎上」ノミネート）', url: 'https://www.jiyu.co.jp/singo/index.php?eid=00024' },
-      { title: '現代用語の基礎知識選 ユーキャン新語・流行語大賞 第34回 2017年（「炎上○○」ノミネート）', url: 'https://www.jiyu.co.jp/singo/index.php?eid=00034' }
-    ],
-    checkedOn: '2026-12-20'
-  },
-  { id: 'tl-mibare', category: 'slang', article: 'net-mibare', peak: null },
-  {
-    id: 'tl-riaju', category: 'slang', article: 'net-riaju', peak: { from: 2010, to: 2010 },
-    sources: [{ title: '現代用語の基礎知識選 ユーキャン新語・流行語大賞 第27回 2010年（「リア充」ノミネート）', url: 'https://www.jiyu.co.jp/singo/index.php?eid=00027' }],
-    checkedOn: '2026-12-20'
-  },
-  { id: 'tl-emoi', category: 'slang', article: 'net-emoi', peak: null },
-  {
-    id: 'tl-nau', category: 'slang', article: 'net-nau', peak: { from: 2010, to: 2010 },
-    sources: [{ title: '現代用語の基礎知識選 ユーキャン新語・流行語大賞 第27回 2010年（「～なう」トップテン）', url: 'https://www.jiyu.co.jp/singo/index.php?eid=00027' }],
-    checkedOn: '2026-12-20'
-  },
-  { id: 'tl-owakon', category: 'slang', article: 'net-owakon', peak: null },
-  {
-    id: 'tl-pien', category: 'slang', article: 'net-pien', peak: { from: 2019, to: 2020 },
-    sources: [
-      { title: 'JC・JK流行語大賞（株式会社AMF）公式サイト（2019年コトバ部門1位「ぴえん」、2020年に派生語が入賞）', url: 'https://jcjkaward.com/' },
-      { title: 'SoraNews24 "Announcing the 2019 Junior and Senior High School Girls\' Buzzword Awards & 2020 predictions"（2019-12-09）', url: 'https://soranews24.com/2019/12/09/announcing-the-2019-junior-and-senior-high-school-girls-buzzword-awards-2020-predictions/' }
-    ],
-    checkedOn: '2026-12-20'
-  },
-  {
-    id: 'tl-shika-katan', category: 'slang', article: 'net-shika-katan', peak: { from: 2020, to: 2020 },
-    sources: [{ title: 'エキサイトニュース（Numan）「「◯◯しか勝たん」「ぴえんこえてぱおん」JC・JKが選ぶ『2020年流行語大賞』発表！」（2020-07-02）', url: 'https://www.excite.co.jp/news/article/Numan_SZ8vp/' }],
-    checkedOn: '2026-12-20'
-  },
 
   // ---------- ネットミーム ----------
   { id: 'tl-orz', category: 'meme', article: 'net-orz', peak: null },
@@ -158,8 +111,6 @@ IJC.registerData('netCultureTimeline', [
       id: { title: 'PPAP (Pikotaro)', body: 'Video lagu berdurasi sekitar 1 menit yang diunggah ke YouTube pada Agustus 2016. Pada September, seorang penyanyi terkenal luar negeri membagikannya sehingga menyebar ke seluruh dunia dan bahkan masuk tangga lagu Amerika.' }
     }
   },
-  { id: 'tl-ojisan-kobun', category: 'meme', article: 'net-ojisan-kobun', peak: null },
-
   // ---------- Flash ----------
   {
     id: 'tl-flash', category: 'flash', origin: 2002, peak: { from: 2002, to: 2005 },
@@ -345,6 +296,43 @@ IJC.registerData('netCultureTimeline', [
     }
   },
 
+  // ネット安全（講演年）
+  {
+    "id": "tl-digital-tattoo-talk",
+    "category": "safety",
+    "origin": 2013,
+    "event": true,
+    "article": "net-digital-tattoo",
+    "body": "2013年のTED講演で、フアン・エンリケスさんは、ネットで共有した情報が長く残ることをタトゥーにたとえました。写真を投稿する前に、写っている人の許可を得ましょう。",
+    "sources": [
+      {
+        "title": "TED2013 — Juan Enriquez: Your online life, permanent as a tattoo",
+        "url": "https://www.ted.com/talks/juan_enriquez_your_online_life_permanent_as_a_tattoo"
+      }
+    ],
+    "checkedOn": "2026-12-21",
+    "meaning": {
+      "en": {
+        "body": "In a 2013 TED talk, Juan Enriquez compared the lasting traces of online sharing to tattoos. Ask people before posting their photos."
+      },
+      "zh": {
+        "body": "在2013年的TED演讲中，Juan Enriquez将网上分享留下的持久痕迹比作纹身。发布他人照片前请先征得同意。"
+      },
+      "ko": {
+        "body": "2013년 TED 강연에서 Juan Enriquez는 온라인 공유의 흔적을 문신에 비유했습니다. 다른 사람의 사진을 올리기 전에 허락을 받으세요."
+      },
+      "vi": {
+        "body": "Trong bài nói chuyện TED năm 2013, Juan Enriquez ví dấu vết lâu dài của việc chia sẻ trên mạng với hình xăm. Hãy xin phép trước khi đăng ảnh người khác."
+      },
+      "ne": {
+        "body": "सन् २०१३ को TED वार्तामा Juan Enriquez ले अनलाइनमा साझा गरेको कुराको दीर्घकालीन छापलाई ट्याटुसँग तुलना गरे। अरूको फोटो राख्नुअघि अनुमति लिनुहोस्।"
+      },
+      "id": {
+        "body": "Dalam ceramah TED tahun 2013, Juan Enriquez mengibaratkan jejak berbagi di internet seperti tato. Mintalah izin sebelum mengunggah foto orang lain."
+      }
+    }
+  },
+
   // ---------- VTuber ----------
   {
     id: 'tl-kizuna-ai', category: 'vtuber', article: 'net-vtuber', origin: 2016, peak: { from: 2018, to: 2018 },
@@ -419,7 +407,6 @@ IJC.registerData('netCultureTimeline', [
       id: { title: 'Twitter versi bahasa Jepang dirilis', body: 'Pada April 2008, Twitter versi bahasa Jepang, media sosial untuk mengunggah tulisan pendek, dirilis. Banyak kata seperti "~nau" dan "kara-ripu" menyebar dari Twitter.' }
     }
   },
-  { id: 'tl-kagiaka', category: 'sns', article: 'net-kagiaka', peak: null },
   {
     id: 'tl-line', category: 'sns', article: 'net-kidoku-suru', event: true, origin: 2011,
     title: 'LINEのサービス{開始|かいし}',
@@ -434,21 +421,6 @@ IJC.registerData('netCultureTimeline', [
       ne: { title: 'LINE सेवा सुरु', body: 'सन् २०११ जुन २३ मा सन्देश एप "LINE" सुरु भयो। पूर्वी जापान महाभूकम्पको बेला परिवार र साथीहरूसँग सम्पर्क गर्न नसकेको अनुभव यसको कारण भएको बताइएको छ। "कितोकु सुरु" (पढेर जवाफ नदिनु) जस्ता शब्द जन्मिए।' },
       id: { title: 'LINE diluncurkan', body: 'Aplikasi pesan LINE dimulai pada 23 Juni 2011. Perusahaannya menjelaskan bahwa pemicunya adalah pengalaman tidak bisa menghubungi keluarga dan teman saat Gempa Besar Jepang Timur. Kata-kata seperti "kidoku surū" (hanya membaca tanpa membalas) pun lahir.' }
     }
-  },
-  { id: 'tl-sora-ripu', category: 'sns', article: 'net-sora-ripu', peak: null },
-  { id: 'tl-kidoku-suru', category: 'sns', article: 'net-kidoku-suru', peak: null },
-  {
-    id: 'tl-oshi', category: 'sns', article: 'net-oshi', peak: { from: 2021, to: null },
-    sources: [
-      { title: '現代用語の基礎知識選 ユーキャン新語・流行語大賞 第38回 2021年（「推し活」ノミネート）', url: 'https://www.jiyu.co.jp/singo/index.php?eid=00038' },
-      { title: '現代用語の基礎知識選 ユーキャン新語・流行語大賞 第40回 2023年（「推しの子／アイドル」ノミネート）', url: 'https://www.jiyu.co.jp/singo/index.php?eid=00040' }
-    ],
-    checkedOn: '2026-12-20'
-  },
-  {
-    id: 'tl-bae', category: 'sns', article: 'net-bae', peak: { from: 2017, to: 2017 },
-    sources: [{ title: '現代用語の基礎知識選 ユーキャン新語・流行語大賞 第34回 2017年（「インスタ映え」年間大賞）', url: 'https://www.jiyu.co.jp/singo/index.php?eid=00034' }],
-    checkedOn: '2026-12-20'
   },
   {
     id: 'tl-tiktok', category: 'sns', origin: 2017, peak: { from: 2018, to: 2018 },
@@ -486,6 +458,819 @@ IJC.registerData('netCultureTimeline', [
       vi: { title: 'Twitter đổi thành "X"', body: 'Tháng 7 năm 2023, tên và logo của Twitter được đổi thành "X". Hiện nay vẫn có nhiều người dùng các từ "tweet" và "Twitter".' },
       ne: { title: 'Twitter "X" बन्यो', body: 'सन् २०२३ जुलाईमा Twitter को नाम र लोगो "X" मा परिवर्तन भयो। अहिले पनि धेरै मानिसहरू "ट्विट" र "ट्विटर" भन्ने शब्द प्रयोग गर्छन्।' },
       id: { title: 'Twitter menjadi "X"', body: 'Pada Juli 2023, nama dan logo Twitter berubah menjadi "X". Sampai sekarang masih banyak orang yang memakai kata "tweet" dan "Twitter".' }
+    }
+  },
+
+  // ---------- 文化史（ニコニコ御三家・東方Project・アイドルマスター・Flash・ミーム・ゲーム実況・動画）2026-12-21 ----------
+  {
+    "id": "tl-niconico-gosanke",
+    "category": "platform",
+    "event": true,
+    "origin": 2009,
+    "title": "「ニコニコ{御三家|ごさんけ}」",
+    "body": "VOCALOID・{東方|とうほう}Project・アイドルマスターの3つは、ニコニコ{動画|どうが}でとても{人気|にんき}があり、「{御三家|ごさんけ}」と{呼|よ}ばれました。2009{年|ねん}10{月|がつ}の{新|あたら}しいニコニコ{動画|どうが}では、ランキングがこの3つにかたよらないように、3つを{別|べつ}の{枠|わく}にしました。",
+    "sources": [
+      {
+        "title": "ITmedia NEWS「ニコ動（9）は「原点回帰」　アイマス、ボカロ、東方を“隔離”」（2009-10-28）",
+        "url": "https://www.itmedia.co.jp/news/articles/0910/28/news101.html"
+      },
+      {
+        "title": "ASCII.jp「「アイドルマスター」はニコニコ動画の遊び方を作った」（2013-09-26）",
+        "url": "https://ascii.jp/elem/000/000/827/827599/"
+      }
+    ],
+    "checkedOn": "2026-12-21",
+    "meaning": {
+      "en": {
+        "title": "The \"Big Three\" of Niconico",
+        "body": "VOCALOID, Touhou Project and THE IDOLM@STER were very popular on Niconico Douga and were called the \"gosanke\" (Big Three). In the new version of Niconico Douga in October 2009, the three were put in a separate section so that the rankings would not be dominated by them."
+      },
+      "zh": {
+        "title": "“NICONICO御三家”",
+        "body": "VOCALOID、东方Project和偶像大师这三类在NICONICO动画上极受欢迎，被称为“御三家”。2009年10月推出的新版NICONICO动画中，为了不让排行榜被这三类占据，把它们单独划分到另外的栏目里。"
+      },
+      "ko": {
+        "title": "\"니코니코 御三家(고산케)\"",
+        "body": "VOCALOID, 동방 Project, 아이돌마스터 세 가지는 니코니코 동화에서 매우 인기가 많아 \"고산케(御三家)\"라고 불렸습니다. 2009년 10월의 새 니코니코 동화에서는 랭킹이 이 세 가지에 치우치지 않도록 세 장르를 별도의 틀로 나누었습니다."
+      },
+      "vi": {
+        "title": "\"Ngự tam gia\" của Niconico",
+        "body": "VOCALOID, Touhou Project và THE IDOLM@STER rất được yêu thích trên Niconico Douga và được gọi là \"gosanke\" (ngự tam gia). Trong phiên bản Niconico Douga mới vào tháng 10 năm 2009, ba thể loại này được tách sang một mục riêng để bảng xếp hạng không bị chúng chiếm hết."
+      },
+      "ne": {
+        "title": "\"निकोनिको गोसान्के\" (तीन ठूला विधा)",
+        "body": "VOCALOID, तोहो Project र आइडलमास्टर — यी तीन विधा निकोनिको डोउगामा धेरै लोकप्रिय थिए र तिनलाई \"गोसान्के\" (तीन ठूला) भनियो। सन् २००९ अक्टोबरको नयाँ निकोनिको डोउगामा र्याङ्किङ यी तीनमा मात्र नढल्कियोस् भनेर तिनलाई छुट्टै खण्डमा राखियो।"
+      },
+      "id": {
+        "title": "\"Tiga Besar\" Niconico",
+        "body": "VOCALOID, Touhou Project, dan THE IDOLM@STER sangat populer di Niconico Douga dan disebut \"gosanke\" (Tiga Besar). Pada versi baru Niconico Douga bulan Oktober 2009, ketiganya dipisahkan ke bagian tersendiri agar peringkat tidak dikuasai oleh ketiganya."
+      }
+    }
+  },
+  {
+    "id": "tl-touhou",
+    "category": "touhou",
+    "origin": 1996,
+    "peak": null,
+    "originNote": "大学の学園祭での展示を1996年とする資料と、制作を1995年とする資料があります。ファン編集の資料も含むため、最初の公開時期は確認中です。",
+    "title": "{東方|とうほう}Projectの{始|はじ}まり",
+    "body": "ZUNさんが{作|つく}る{同人|どうじん}ゲームのシリーズで、{最初|さいしょ}の{作品|さくひん}「{東方|とうほう}{靈異伝|りょういでん}」はPC-98というパソコン{向|む}けでした。のちに「{上海|しゃんはい}アリス{幻樂団|げんがくだん}」の{名前|なまえ}で{新|あたら}しい{作品|さくひん}を{出|だ}し、ファンの{二次創作|にじそうさく}とともに{大|おお}きく{発展|はってん}しました。",
+    "sources": [
+      {
+        "title": "4Gamer.net「―特集―　シューティングの方法論 第1回」（ZUN氏インタビュー）",
+        "url": "https://www.4gamer.net/specials/shanghai_alice/zone_z.shtml"
+      },
+      {
+        "title": "ニコニコ大百科「東方Project」（ファン編集の百科）",
+        "url": "https://dic.nicovideo.jp/a/%E6%9D%B1%E6%96%B9project"
+      },
+      {
+        "title": "PC Gamer \"The story of the Touhou sensation\" (2014-11-24)",
+        "url": "https://www.pcgamer.com/the-story-behind-the-touhou-sensation"
+      },
+      {
+        "title": "電ファミニコゲーマー「『東方Project』ゲーム原曲の3週連続サブスク配信が8月14日より開催。…動画配信に関するガイドラインも公開」（2021-07-09）",
+        "url": "https://news.denfaminicogamer.jp/news/210708r"
+      }
+    ],
+    "checkedOn": "2026-12-21",
+    "meaning": {
+      "en": {
+        "title": "The beginning of Touhou Project",
+        "body": "A series of doujin (self-published) games made by ZUN. The first work, \"Touhou Reiiden\", was for a PC called the PC-98. Later, new works were released under the name \"Team Shanghai Alice\", and the series grew greatly together with fans' derivative works.",
+        "originNote": "Some sources date the festival showing to 1996 and others date production to 1995. Sources include fan-edited material. The first public showing is unconfirmed."
+      },
+      "zh": {
+        "title": "东方Project的起点",
+        "body": "由ZUN制作的同人游戏系列，第一部作品《东方灵异传》是面向名为PC-98的电脑的游戏。之后以“上海爱丽丝幻乐团”的名义推出新作品，并与粉丝的二次创作一起发展壮大。",
+        "originNote": "有资料称1996年在大学校园祭展出，也有资料称1995年制作。资料包括爱好者编辑的内容，首次公开时间待核实。"
+      },
+      "ko": {
+        "title": "동방 Project의 시작",
+        "body": "ZUN 씨가 만드는 동인 게임 시리즈로, 첫 작품 \"동방영이전\"은 PC-98이라는 컴퓨터용이었습니다. 이후 \"상하이 앨리스 환악단\"이라는 이름으로 새 작품을 냈고, 팬들의 2차 창작과 함께 크게 발전했습니다.",
+        "originNote": "대학 축제 전시를 1996년으로, 제작을 1995년으로 보는 자료가 있습니다. 팬 편집 자료가 포함되어 최초 공개 시기는 확인 중입니다."
+      },
+      "vi": {
+        "title": "Khởi đầu của Touhou Project",
+        "body": "Đây là loạt game doujin (tự phát hành) do ZUN làm. Tác phẩm đầu tiên \"Touhou Reiiden\" dành cho máy tính PC-98. Về sau, các tác phẩm mới được phát hành dưới tên \"Team Shanghai Alice\", và loạt game phát triển mạnh cùng với sáng tác phái sinh của người hâm mộ.",
+        "originNote": "Có nguồn ghi trưng bày tại lễ hội đại học năm 1996, nguồn khác ghi sản xuất năm 1995. Có cả tài liệu do người hâm mộ biên soạn. Thời điểm ra mắt chưa được xác nhận."
+      },
+      "ne": {
+        "title": "तोहो Project को सुरुवात",
+        "body": "ZUN ले बनाउने दोउजिन (आफैं प्रकाशित) गेमको शृङ्खला हो। पहिलो कृति \"तोहो रेइइदेन\" PC-98 नामको कम्प्युटरका लागि थियो। पछि \"सांघाई एलिस गेनगाकुदान\" नामबाट नयाँ कृतिहरू निकालियो, र फ्यानहरूको दोस्रो सिर्जनासँगै यो धेरै फैलियो।",
+        "originNote": "केही स्रोतले विश्वविद्यालयको प्रदर्शन सन् १९९६ मा र केहीले निर्माण सन् १९९५ मा भएको बताउँछन्। प्रशंसकले सम्पादन गरेका स्रोत पनि भएकाले पहिलो सार्वजनिक प्रदर्शनको मिति पुष्टि भएको छैन।"
+      },
+      "id": {
+        "title": "Awal Touhou Project",
+        "body": "Seri game doujin (terbitan mandiri) buatan ZUN. Karya pertamanya, \"Touhou Reiiden\", dibuat untuk komputer bernama PC-98. Kemudian karya baru dirilis dengan nama \"Team Shanghai Alice\", dan seri ini berkembang pesat bersama karya turunan para penggemar.",
+        "originNote": "Ada sumber yang menyebut pameran kampus pada 1996 dan pembuatan pada 1995. Sebagian sumber disunting penggemar. Waktu penayangan pertama belum dipastikan."
+      }
+    }
+  },
+  {
+    "id": "tl-touhou-koumakyou",
+    "category": "touhou",
+    "event": true,
+    "origin": 2002,
+    "title": "「{東方|とうほう}{紅魔郷|こうまきょう}」",
+    "body": "2002{年|ねん}、{上海|しゃんはい}アリス{幻樂団|げんがくだん}の「{東方|とうほう}{紅魔郷|こうまきょう}」がコミックマーケットで{頒布|はんぷ}され、{当時|とうじ}の{記事|きじ}では{会場|かいじょう}で{完売|かんばい}したと{書|か}かれています。Windows{向|む}けの{最初|さいしょ}の{東方|とうほう}で、たくさんの{弾|たま}をよける「{弾幕|だんまく}」のシューティングゲームです。",
+    "sources": [
+      {
+        "title": "窓の杜「巫女や魔法使いの冒険を描くシューティングゲーム「東方紅魔郷 体験版」」（2002-08-29）",
+        "url": "https://forest.watch.impress.co.jp/article/2002/08/29/touhoukoumakyou.html"
+      },
+      {
+        "title": "Game*Spark「「東方Project」原作ゲームのエンディングは配信禁止。『東方紅魔郷：New Classic』リリース前に…ガイドラインを確認しておこう」（2026-09-04）",
+        "url": "https://www.gamespark.jp/article/2026/09/04/171768.html"
+      }
+    ],
+    "checkedOn": "2026-12-21",
+    "meaning": {
+      "en": {
+        "title": "\"Touhou Koumakyou\" (Embodiment of Scarlet Devil)",
+        "body": "In 2002, Team Shanghai Alice's \"Touhou Koumakyou\" was distributed at Comic Market, and an article at the time wrote that it sold out at the venue. It was the first Touhou game for Windows, a \"danmaku\" (bullet curtain) shooting game where you dodge many bullets."
+      },
+      "zh": {
+        "title": "《东方红魔乡》",
+        "body": "2002年，上海爱丽丝幻乐团的《东方红魔乡》在Comic Market（同人展）上发行，当时的报道写道它在会场全部售完。这是第一部面向Windows的东方作品，是躲避大量子弹的“弹幕”射击游戏。"
+      },
+      "ko": {
+        "title": "\"동방홍마향\"",
+        "body": "2002년, 상하이 앨리스 환악단의 \"동방홍마향\"이 코믹 마켓에서 배포되었고, 당시 기사에는 행사장에서 완판되었다고 쓰여 있습니다. Windows용 첫 동방 작품으로, 많은 탄을 피하는 \"탄막\" 슈팅 게임입니다."
+      },
+      "vi": {
+        "title": "\"Touhou Koumakyou\"",
+        "body": "Năm 2002, \"Touhou Koumakyou\" của Team Shanghai Alice được phát hành tại Comic Market, và bài báo thời đó viết rằng game đã bán hết tại hội chợ. Đây là game Touhou đầu tiên cho Windows, một game bắn súng \"danmaku\" (màn đạn) phải né rất nhiều viên đạn."
+      },
+      "ne": {
+        "title": "\"तोहो कोउमाक्यो\"",
+        "body": "सन् २००२ मा सांघाई एलिस गेनगाकुदानको \"तोहो कोउमाक्यो\" कमिक मार्केटमा वितरण गरियो, र त्यस बेलाको लेखमा कार्यक्रमस्थलमै सबै बिक्यो भनी लेखिएको छ। यो Windows का लागि पहिलो तोहो गेम हो, जसमा धेरै गोली छल्नुपर्ने \"दानमाकु\" (गोलीको पर्दा) शैलीको सुटिङ गेम हो।"
+      },
+      "id": {
+        "title": "\"Touhou Koumakyou\"",
+        "body": "Pada 2002, \"Touhou Koumakyou\" karya Team Shanghai Alice dibagikan di Comic Market, dan artikel saat itu menulis bahwa game ini habis terjual di lokasi acara. Ini adalah game Touhou pertama untuk Windows, sebuah game tembak-menembak \"danmaku\" (tirai peluru) tempat pemain menghindari banyak peluru."
+      }
+    }
+  },
+  {
+    "id": "tl-touhou-guideline",
+    "category": "touhou",
+    "event": true,
+    "origin": 2021,
+    "title": "{東方|とうほう}Projectの{動画|どうが}{配信|はいしん}ガイドライン",
+    "body": "2021{年|ねん}7{月|がつ}、{東方|とうほう}Projectの{公式|こうしき}の{二次創作|にじそうさく}ガイドラインに、{動画|どうが}{配信|はいしん}サービスへの{投稿|とうこう}のルールが{加|くわ}わりました。{個人|こじん}のファン{活動|かつどう}としての{配信|はいしん}は{基本的|きほんてき}に{認|みと}められています。2024{年|ねん}5{月|がつ}にも、クラウドファンディングなどについて{更新|こうしん}されました。",
+    "rights": "{個人|こじん}のファン{活動|かつどう}としての{二次創作|にじそうさく}は、{常識|じょうしき}の{範囲|はんい}で{基本的|きほんてき}に{自由|じゆう}です。ただし、{公式|こうしき}と{間違|まちが}えられる{内容|ないよう}、{原作|げんさく}ゲームのエンディングの{公開|こうかい}、スクリーンショットとプレイ{動画|どうが}{以外|いがい}のゲーム{素材|そざい}の{公開|こうかい}は{禁止|きんし}です。{会社|かいしゃ}が{営利|えいり}{目的|もくてき}で{使|つか}うときは{問|と}い{合|あ}わせが{必要|ひつよう}です。{作|つく}る{前|まえ}に{最新|さいしん}のガイドラインを{確|たし}かめましょう。",
+    "sources": [
+      {
+        "title": "東方Projectよもやまニュース「東方Projectの二次創作ガイドライン」",
+        "url": "https://touhou-project.news/guideline/"
+      },
+      {
+        "title": "電ファミニコゲーマー「『東方Project』ゲーム原曲の3週連続サブスク配信が8月14日より開催。…動画配信に関するガイドラインも公開」（2021-07-09）",
+        "url": "https://news.denfaminicogamer.jp/news/210708r"
+      },
+      {
+        "title": "AUTOMATON「東方Project二次創作ガイドライン更新、「クラウドファンディングは原則控えてほしい」とお願い。…」（2024-05-31）",
+        "url": "https://automaton-media.com/articles/newsjp/20240531-295683/"
+      },
+      {
+        "title": "Game*Spark「「東方Project」原作ゲームのエンディングは配信禁止。…ガイドラインを確認しておこう」（2026-09-04）",
+        "url": "https://www.gamespark.jp/article/2026/09/04/171768.html"
+      }
+    ],
+    "checkedOn": "2026-12-21",
+    "meaning": {
+      "en": {
+        "title": "Touhou Project's video streaming guidelines",
+        "body": "In July 2021, rules for posting to video streaming services were added to Touhou Project's official guidelines for derivative works. Streaming as an individual fan activity is basically allowed. The guidelines were also updated in May 2024 about crowdfunding and other topics.",
+        "rights": "Derivative works made as an individual fan activity are basically free within common sense. However, content that could be mistaken for official content, showing the original game's ending, and publishing game materials other than screenshots and play videos are prohibited. Companies that want to use it for profit need to contact the rights holder. Check the latest guidelines before you make something."
+      },
+      "zh": {
+        "title": "东方Project的视频发布指南",
+        "body": "2021年7月，东方Project官方的二次创作指南中加入了向视频发布服务投稿的规则。作为个人粉丝活动的直播和发布基本上是被允许的。2024年5月，指南又就众筹等内容进行了更新。",
+        "rights": "作为个人粉丝活动的二次创作，在常识范围内基本是自由的。但是，容易被误认为官方的内容、公开原作游戏的结局、公开截图和游玩视频以外的游戏素材都是被禁止的。公司以营利为目的使用时需要咨询。创作前请先确认最新的指南。"
+      },
+      "ko": {
+        "title": "동방 Project의 동영상 배포 가이드라인",
+        "body": "2021년 7월, 동방 Project 공식 2차 창작 가이드라인에 동영상 서비스 투고 규칙이 추가되었습니다. 개인 팬 활동으로서의 방송은 기본적으로 허용됩니다. 2024년 5월에도 크라우드 펀딩 등에 관해 갱신되었습니다.",
+        "rights": "개인 팬 활동으로서의 2차 창작은 상식의 범위 안에서 기본적으로 자유입니다. 다만 공식으로 오해받을 수 있는 내용, 원작 게임 엔딩 공개, 스크린샷과 플레이 동영상 이외의 게임 소재 공개는 금지입니다. 회사가 영리 목적으로 사용할 때는 문의가 필요합니다. 만들기 전에 최신 가이드라인을 확인합시다."
+      },
+      "vi": {
+        "title": "Hướng dẫn đăng video của Touhou Project",
+        "body": "Tháng 7 năm 2021, quy định về việc đăng lên các dịch vụ video được thêm vào hướng dẫn sáng tác phái sinh chính thức của Touhou Project. Việc phát sóng như một hoạt động người hâm mộ cá nhân về cơ bản được cho phép. Tháng 5 năm 2024, hướng dẫn cũng được cập nhật về gây quỹ cộng đồng và các nội dung khác.",
+        "rights": "Sáng tác phái sinh như hoạt động người hâm mộ cá nhân về cơ bản là tự do trong phạm vi thường thức. Tuy nhiên, nội dung dễ bị nhầm là chính thức, công khai đoạn kết của game gốc, và công khai tài nguyên game ngoài ảnh chụp màn hình và video chơi game đều bị cấm. Công ty muốn dùng vì mục đích lợi nhuận cần liên hệ hỏi trước. Hãy kiểm tra hướng dẫn mới nhất trước khi sáng tác."
+      },
+      "ne": {
+        "title": "तोहो Project को भिडियो प्रसारण निर्देशिका",
+        "body": "सन् २०२१ जुलाईमा तोहो Project को आधिकारिक दोस्रो सिर्जना निर्देशिकामा भिडियो सेवाहरूमा पोस्ट गर्ने नियम थपियो। व्यक्तिगत फ्यान गतिविधिका रूपमा गरिने प्रसारणलाई आधारभूत रूपमा अनुमति छ। सन् २०२४ मेमा क्राउडफन्डिङ आदिबारे पनि अद्यावधिक गरियो।",
+        "rights": "व्यक्तिगत फ्यान गतिविधिका रूपमा गरिने दोस्रो सिर्जना सामान्य समझको दायराभित्र आधारभूत रूपमा स्वतन्त्र छ। तर आधिकारिक हो भनी भ्रम पार्ने सामग्री, मूल गेमको अन्त्य (एन्डिङ) सार्वजनिक गर्नु, र स्क्रिनसट तथा खेल भिडियोबाहेकका गेम सामग्री सार्वजनिक गर्नु निषेधित छ। कम्पनीले नाफाका लागि प्रयोग गर्दा सोधपुछ गर्नुपर्छ। बनाउनुअघि नयाँ निर्देशिका जाँच गरौं।"
+      },
+      "id": {
+        "title": "Pedoman unggah video Touhou Project",
+        "body": "Pada Juli 2021, aturan tentang mengunggah ke layanan video ditambahkan ke pedoman karya turunan resmi Touhou Project. Siaran sebagai kegiatan penggemar perorangan pada dasarnya diizinkan. Pada Mei 2024, pedoman juga diperbarui soal crowdfunding dan hal lain.",
+        "rights": "Karya turunan sebagai kegiatan penggemar perorangan pada dasarnya bebas dalam batas akal sehat. Namun, konten yang bisa disangka resmi, membuka ending game aslinya, dan membagikan materi game selain tangkapan layar dan video permainan dilarang. Perusahaan yang ingin memakainya untuk mencari untung perlu bertanya terlebih dahulu. Periksa pedoman terbaru sebelum berkarya."
+      }
+    }
+  },
+  {
+    "id": "tl-imas",
+    "category": "imas",
+    "origin": 2005,
+    "peak": null,
+    "title": "アイドルマスター",
+    "body": "2005{年|ねん}7{月|がつ}26{日|にち}に、ナムコ（{今|いま}のバンダイナムコエンターテインメント）が{稼働|かどう}を{始|はじ}めたゲームセンター{向|む}けのゲームです。プレイヤーは{芸能|げいのう}{事務所|じむしょ}のプロデューサーになって、アイドルを{育|そだ}てます。のちにアニメや{新|あたら}しいゲームが{作|つく}られる{大|おお}きなシリーズになりました。",
+    "sources": [
+      {
+        "title": "ファミ通.com「初代『アイマス』が稼動を開始した日。人気シリーズの原点はアーケード版から始まった。…【今日は何の日？】」（2025-07-26）",
+        "url": "https://www.famitsu.com/article/202507/48205"
+      },
+      {
+        "title": "ASCII.jp「「アイドルマスター」はニコニコ動画の遊び方を作った」（2013-09-26）",
+        "url": "https://ascii.jp/elem/000/000/827/827599/"
+      }
+    ],
+    "checkedOn": "2026-12-21",
+    "meaning": {
+      "en": {
+        "title": "THE IDOLM@STER",
+        "body": "An arcade game that Namco (now Bandai Namco Entertainment) started running on July 26, 2005. The player becomes a producer at a talent agency and raises idols. It later became a big series with anime and new games."
+      },
+      "zh": {
+        "title": "偶像大师",
+        "body": "2005年7月26日由南梦宫（现在的万代南梦宫娱乐）开始运营的街机游戏。玩家成为演艺事务所的制作人，培养偶像。之后发展成包括动画和新游戏在内的大型系列。"
+      },
+      "ko": {
+        "title": "아이돌마스터",
+        "body": "2005년 7월 26일에 남코(지금의 반다이남코 엔터테인먼트)가 가동을 시작한 오락실용 게임입니다. 플레이어는 연예 기획사의 프로듀서가 되어 아이돌을 키웁니다. 이후 애니메이션과 새 게임이 만들어지는 큰 시리즈가 되었습니다."
+      },
+      "vi": {
+        "title": "THE IDOLM@STER",
+        "body": "Game thùng (arcade) được Namco (nay là Bandai Namco Entertainment) bắt đầu vận hành vào ngày 26 tháng 7 năm 2005. Người chơi trở thành nhà sản xuất của một công ty giải trí và đào tạo thần tượng. Về sau, nó trở thành một loạt lớn có cả anime và các game mới."
+      },
+      "ne": {
+        "title": "आइडलमास्टर",
+        "body": "सन् २००५ जुलाई २६ मा नाम्को (अहिलेको बान्दाइ नाम्को इन्टरटेनमेन्ट) ले सञ्चालन सुरु गरेको गेम सेन्टरको गेम हो। खेलाडी मनोरञ्जन कम्पनीको प्रोड्युसर बनेर आइडलहरूलाई हुर्काउँछ। पछि एनिमे र नयाँ गेमहरू बनेको ठूलो शृङ्खला भयो।"
+      },
+      "id": {
+        "title": "THE IDOLM@STER",
+        "body": "Game arkade yang mulai dioperasikan Namco (sekarang Bandai Namco Entertainment) pada 26 Juli 2005. Pemain menjadi produser di agensi hiburan dan membina idola. Kemudian game ini menjadi seri besar dengan anime dan game-game baru."
+      }
+    }
+  },
+  {
+    "id": "tl-imas-nico",
+    "category": "imas",
+    "article": "net-mad",
+    "origin": 2007,
+    "peak": null,
+    "title": "ニコニコ{動画|どうが}のアイドルマスター{動画|どうが}（ニコマス）",
+    "body": "2007{年|ねん}1{月|がつ}に{発売|はつばい}されたXbox 360{版|ばん}のライブの{場面|ばめん}を{編集|へんしゅう}した{動画|どうが}が、{同|おな}じころに{始|はじ}まったニコニコ{動画|どうが}にたくさん{投稿|とうこう}されました。{投稿者|とうこうしゃ}のコミュニティが{早|はや}くからでき、こうした{動画|どうが}は「ニコマス」とも{呼|よ}ばれます。VOCALOIDの{作者|さくしゃ}の「P」という{名前|なまえ}にも{影響|えいきょう}を{与|あた}えたとされます。",
+    "rights": "ゲームの{映像|えいぞう}や{音楽|おんがく}には{権利|けんり}があります。バンダイナムコエンターテインメントは2022{年|ねん}に{共通|きょうつう}の「ゲーム{実況|じっきょう}ポリシー」を{公開|こうかい}し、アイドルマスターシリーズもこれに{変|か}わりました。{動画|どうが}を{作|つく}るときは、{最新|さいしん}のルールを{確|たし}かめましょう。",
+    "sources": [
+      {
+        "title": "ファミ通.com「『アイドルマスター』がXbox 360で家庭用ゲームに初登場。…【今日は何の日？】」（2020-01-25）",
+        "url": "https://www.famitsu.com/news/202001/25191176.html"
+      },
+      {
+        "title": "ASCII.jp「「アイドルマスター」はニコニコ動画の遊び方を作った」（2013-09-26）",
+        "url": "https://ascii.jp/elem/000/000/827/827599/"
+      },
+      {
+        "title": "ニコニコ大百科「ニコマス」（ファン編集の百科）",
+        "url": "https://dic.nicovideo.jp/a/%E3%83%8B%E3%82%B3%E3%83%9E%E3%82%B9"
+      },
+      {
+        "title": "電ファミニコゲーマー「バンダイナムコエンターテインメントが共通の“ゲーム実況ポリシー”を新たに公開。…」（2022-01-27）",
+        "url": "https://news.denfaminicogamer.jp/news/220126u"
+      }
+    ],
+    "checkedOn": "2026-12-21",
+    "meaning": {
+      "en": {
+        "title": "THE IDOLM@STER videos on Niconico (\"Nicomas\")",
+        "body": "Many videos that edited the live-performance scenes of the Xbox 360 version, released in January 2007, were posted on Niconico Douga, which started around the same time. A community of creators formed early, and these videos are also called \"Nicomas\". They are said to have influenced the \"P\" names used by VOCALOID creators.",
+        "rights": "Game footage and music have rights holders. In 2022, Bandai Namco Entertainment published a common \"game streaming policy\", and THE IDOLM@STER series switched to it. When you make videos, check the latest rules."
+      },
+      "zh": {
+        "title": "NICONICO动画上的偶像大师视频（“NICO MAS”）",
+        "body": "2007年1月发售的Xbox 360版中演唱会场景被剪辑成视频，大量投稿到差不多同一时期开始的NICONICO动画上。投稿者社区很早就形成了，这类视频也被称为“NICO MAS”。据说它们还影响了VOCALOID作者使用“P”这一称呼。",
+        "rights": "游戏的画面和音乐都有版权。万代南梦宫娱乐在2022年公开了统一的“游戏实况政策”，偶像大师系列也改为适用这一政策。制作视频时请确认最新规则。"
+      },
+      "ko": {
+        "title": "니코니코 동화의 아이돌마스터 동영상(\"니코마스\")",
+        "body": "2007년 1월에 발매된 Xbox 360판의 라이브 장면을 편집한 동영상이, 비슷한 시기에 시작된 니코니코 동화에 많이 투고되었습니다. 투고자 커뮤니티가 일찍부터 생겨났고, 이런 동영상은 \"니코마스\"라고도 불립니다. VOCALOID 작자들의 \"P\"라는 이름에도 영향을 주었다고 합니다.",
+        "rights": "게임 영상과 음악에는 권리가 있습니다. 반다이남코 엔터테인먼트는 2022년에 공통 \"게임 실황 정책\"을 공개했고, 아이돌마스터 시리즈도 이것으로 바뀌었습니다. 동영상을 만들 때는 최신 규칙을 확인합시다."
+      },
+      "vi": {
+        "title": "Video THE IDOLM@STER trên Niconico (\"Nicomas\")",
+        "body": "Nhiều video biên tập lại cảnh biểu diễn trong bản Xbox 360 phát hành tháng 1 năm 2007 đã được đăng lên Niconico Douga, dịch vụ bắt đầu vào khoảng cùng thời điểm. Cộng đồng người đăng video hình thành từ sớm, và những video này còn được gọi là \"Nicomas\". Người ta cho rằng chúng đã ảnh hưởng đến cách gọi tên \"P\" của các tác giả VOCALOID.",
+        "rights": "Hình ảnh và âm nhạc của game có chủ sở hữu quyền. Năm 2022, Bandai Namco Entertainment công bố \"chính sách phát sóng game\" chung, và loạt THE IDOLM@STER cũng chuyển sang chính sách này. Khi làm video, hãy kiểm tra quy định mới nhất."
+      },
+      "ne": {
+        "title": "निकोनिको डोउगामा आइडलमास्टर भिडियो (\"निकोमास\")",
+        "body": "सन् २००७ जनवरीमा निस्केको Xbox 360 संस्करणका लाइभ दृश्य सम्पादन गरिएका धेरै भिडियो, लगभग त्यही समयमा सुरु भएको निकोनिको डोउगामा पोस्ट गरिए। पोस्ट गर्नेहरूको समुदाय छिट्टै बन्यो, र यस्ता भिडियोलाई \"निकोमास\" पनि भनिन्छ। VOCALOID सर्जकहरूको \"P\" नाममा पनि यसले प्रभाव पारेको भनिन्छ।",
+        "rights": "गेमका दृश्य र संगीतमा अधिकार हुन्छ। बान्दाइ नाम्को इन्टरटेनमेन्टले सन् २०२२ मा साझा \"गेम लाइभ टिप्पणी नीति\" सार्वजनिक गर्‍यो, र आइडलमास्टर शृङ्खला पनि यसैमा बदलियो। भिडियो बनाउँदा नयाँ नियम जाँच गरौं।"
+      },
+      "id": {
+        "title": "Video THE IDOLM@STER di Niconico (\"Nicomas\")",
+        "body": "Banyak video yang menyunting adegan pertunjukan langsung dari versi Xbox 360, yang dirilis Januari 2007, diunggah ke Niconico Douga yang mulai pada waktu yang hampir sama. Komunitas pengunggah terbentuk sejak awal, dan video seperti ini juga disebut \"Nicomas\". Video ini disebut memengaruhi nama \"P\" yang dipakai para kreator VOCALOID.",
+        "rights": "Rekaman dan musik game memiliki pemegang hak. Pada 2022, Bandai Namco Entertainment merilis \"kebijakan siaran game\" bersama, dan seri THE IDOLM@STER juga beralih ke kebijakan ini. Saat membuat video, periksa aturan terbaru."
+      }
+    }
+  },
+  {
+    "id": "tl-flash-souko",
+    "category": "flash",
+    "article": "net-kojin-site",
+    "event": true,
+    "origin": 2004,
+    "title": "「おもしろフラッシュ{倉庫|そうこ}」の{人気|にんき}",
+    "body": "Flash{作品|さくひん}を{紹介|しょうかい}するサイトが{人気|にんき}を{集|あつ}め、{似|に}た{名前|なまえ}がいくつもあった「おもしろフラッシュ{倉庫|そうこ}」は、2004{年|ねん}から2007{年|ねん}までYahoo! JAPANの{年間|ねんかん}{検索|けんさく}ワードランキングに{入|はい}りました。2ちゃんねるのFLASH・{動画|どうが}{板|いた}では、「{紅白|こうはく}FLASH{合戦|がっせん}」「FLASH★BOMB」などのイベントも{盛|も}り{上|あ}がりました。",
+    "sources": [
+      {
+        "title": "ねとらぼ「「Flash終了」までの20年とはなんだったのか？ネット文化からアニメへ至るFlashの歴史を振り返る」（2017-08-01）",
+        "url": "https://nlab.itmedia.co.jp/cont/articles/3269746/"
+      }
+    ],
+    "checkedOn": "2026-12-21",
+    "meaning": {
+      "en": {
+        "title": "The popularity of \"Omoshiro Flash Souko\"",
+        "body": "Websites that introduced Flash works became popular, and \"Omoshiro Flash Souko\" (Funny Flash Warehouse), a name used by several similar sites, was in Yahoo! JAPAN's yearly search word ranking from 2004 to 2007. On 2channel's \"FLASH and video\" board, events such as \"Kouhaku FLASH Gassen\" and \"FLASH★BOMB\" were also very lively."
+      },
+      "zh": {
+        "title": "“有趣Flash仓库”的人气",
+        "body": "介绍Flash作品的网站很受欢迎，有好几个名字相似的“有趣Flash仓库”从2004年到2007年一直进入Yahoo! JAPAN的年度搜索词排行榜。在2ch的“FLASH・动画版”上，“红白FLASH合战”“FLASH★BOMB”等活动也非常热闹。"
+      },
+      "ko": {
+        "title": "\"재미있는 플래시 창고\"의 인기",
+        "body": "플래시 작품을 소개하는 사이트가 인기를 모았고, 비슷한 이름이 여럿 있었던 \"재미있는 플래시 창고(오모시로 플래시 소코)\"는 2004년부터 2007년까지 Yahoo! JAPAN의 연간 검색어 랭킹에 들었습니다. 2채널의 FLASH·동영상 게시판에서는 \"홍백 FLASH 합전\", \"FLASH★BOMB\" 같은 이벤트도 활기를 띠었습니다."
+      },
+      "vi": {
+        "title": "Sự nổi tiếng của \"Omoshiro Flash Souko\"",
+        "body": "Các trang web giới thiệu tác phẩm Flash trở nên phổ biến, và \"Omoshiro Flash Souko\" (Kho Flash vui nhộn), cái tên được nhiều trang tương tự sử dụng, đã lọt vào bảng xếp hạng từ khóa tìm kiếm hằng năm của Yahoo! JAPAN từ 2004 đến 2007. Trên mục \"FLASH và video\" của 2channel, các sự kiện như \"Kouhaku FLASH Gassen\" và \"FLASH★BOMB\" cũng rất sôi nổi."
+      },
+      "ne": {
+        "title": "\"ओमोसिरो फ्ल्यास सोउको\" को लोकप्रियता",
+        "body": "फ्ल्यास कृतिहरू परिचय गराउने वेबसाइटहरू लोकप्रिय भए, र मिल्दोजुल्दो नामका धेरै साइट भएको \"ओमोसिरो फ्ल्यास सोउको\" (रमाइला फ्ल्यासको गोदाम) सन् २००४ देखि २००७ सम्म Yahoo! JAPAN को वार्षिक खोज शब्द र्याङ्किङमा पर्‍यो। २ च्यानलको FLASH तथा भिडियो बोर्डमा \"कोहाकु FLASH गास्सेन\" र \"FLASH★BOMB\" जस्ता कार्यक्रम पनि रमाइला भए।"
+      },
+      "id": {
+        "title": "Popularitas \"Omoshiro Flash Souko\"",
+        "body": "Situs yang memperkenalkan karya Flash menjadi populer, dan \"Omoshiro Flash Souko\" (Gudang Flash Lucu), nama yang dipakai beberapa situs serupa, masuk peringkat kata pencarian tahunan Yahoo! JAPAN dari 2004 sampai 2007. Di papan \"FLASH dan video\" 2channel, acara seperti \"Kouhaku FLASH Gassen\" dan \"FLASH★BOMB\" juga sangat meriah."
+      }
+    }
+  },
+  {
+    "id": "tl-monar",
+    "category": "meme",
+    "article": "net-aa",
+    "origin": 1999,
+    "peak": null,
+    "originNote": "はっきりした{誕生|たんじょう}の{年|とし}は{確認|かくにん}できませんでした。ここでは2ちゃんねるができた1999{年|ねん}を{目安|めやす}にしています。",
+    "title": "モナー・ギコ{猫|ねこ}などのAAキャラクター",
+    "body": "モナーやギコ{猫|ねこ}は、{文字|もじ}を{組|く}み{合|あ}わせて{描|か}くAA（アスキーアート）のキャラクターで、2ちゃんねるなどの{掲示板|けいじばん}で{親|した}しまれました。2002{年|ねん}にタカラが「ギコ{猫|ねこ}」を{商標|しょうひょう}として{出願|しゅつがん}したときは、ネットの{利用者|りようしゃ}から{強|つよ}い{反発|はんぱつ}があり、{出願|しゅつがん}は{取|と}り{下|さ}げられました。",
+    "rights": "みんなが{使|つか}ってきたネットのキャラクターを、{会社|かいしゃ}が{自分|じぶん}だけのものにしてよいのかが{問題|もんだい}になりました。",
+    "sources": [
+      {
+        "title": "ITmedia NEWS「「のまネコ」は「モナー」？　ネットで騒動に」（2005-09-09）",
+        "url": "https://www.itmedia.co.jp/news/articles/0509/09/news088.html"
+      },
+      {
+        "title": "ねとらぼ「かーずSPのインターネット回顧録：モナー、ギコ猫、しぃ……　今となっては懐かしい、2ちゃんねるから生まれた「AA文化」をFlashで振り返る」（2017-10-14）",
+        "url": "https://nlab.itmedia.co.jp/cont/articles/3272038/"
+      },
+      {
+        "title": "INTERNET Watch「【2000年のINTERNET Watch】「IT革命」が流行語に、…「2ちゃんねる」に注目集まる」（2026-03-02）",
+        "url": "https://internet.watch.impress.co.jp/docs/special/30th/2076355.html"
+      }
+    ],
+    "checkedOn": "2026-12-21",
+    "meaning": {
+      "en": {
+        "title": "ASCII-art characters such as Mona and Giko",
+        "body": "Mona and Giko the cat are AA (ASCII art) characters drawn by combining text characters, and they were loved on message boards such as 2channel. When Takara applied to register \"Giko-neko\" as a trademark in 2002, internet users strongly objected, and the application was withdrawn.",
+        "originNote": "The exact year they were born could not be confirmed. Here, 1999, the year 2channel opened, is used as a guide.",
+        "rights": "It became a question of whether a company may take for itself an internet character that many people had been using."
+      },
+      "zh": {
+        "title": "MONA、GIKO猫等AA角色",
+        "body": "MONA和GIKO猫是用文字组合画出来的AA（ASCII艺术）角色，在2ch等论坛上很受喜爱。2002年TAKARA公司把“GIKO猫”申请为商标时，遭到网友的强烈反对，申请被撤回。",
+        "originNote": "无法确认它们诞生的确切年份。这里以2ch开设的1999年为大致标准。",
+        "rights": "这引发了公司能否把大家一直在用的网络角色据为己有的争议。"
+      },
+      "ko": {
+        "title": "모나·기코 고양이 등 AA 캐릭터",
+        "body": "모나와 기코 고양이는 문자를 조합해 그리는 AA(아스키 아트) 캐릭터로, 2채널 등의 게시판에서 사랑받았습니다. 2002년에 다카라가 \"기코 고양이\"를 상표로 출원했을 때 인터넷 이용자들의 강한 반발이 있었고, 출원은 취하되었습니다.",
+        "originNote": "정확한 탄생 연도는 확인할 수 없었습니다. 여기서는 2채널이 생긴 1999년을 기준으로 삼았습니다.",
+        "rights": "모두가 써 온 인터넷 캐릭터를 회사가 혼자만의 것으로 해도 되는지가 문제가 되었습니다."
+      },
+      "vi": {
+        "title": "Các nhân vật AA như Mona và mèo Giko",
+        "body": "Mona và mèo Giko là các nhân vật AA (tranh ký tự ASCII) được vẽ bằng cách ghép các ký tự chữ, và được yêu thích trên các diễn đàn như 2channel. Năm 2002, khi công ty Takara nộp đơn đăng ký \"mèo Giko\" làm nhãn hiệu, người dùng mạng phản đối mạnh mẽ và đơn đăng ký đã bị rút lại.",
+        "originNote": "Không xác nhận được năm ra đời chính xác. Ở đây lấy năm 1999, năm 2channel ra đời, làm mốc.",
+        "rights": "Vụ việc đặt ra câu hỏi liệu một công ty có được chiếm làm của riêng nhân vật mạng mà mọi người cùng sử dụng hay không."
+      },
+      "ne": {
+        "title": "मोना र गिको बिरालो जस्ता AA पात्र",
+        "body": "मोना र गिको बिरालो अक्षरहरू जोडेर बनाइने AA (ASCII कला) का पात्र हुन्, जसलाई २ च्यानल जस्ता बुलेटिन बोर्डमा मन पराइयो। सन् २००२ मा टाकारा कम्पनीले \"गिको बिरालो\" लाई ट्रेडमार्कका रूपमा आवेदन दिँदा इन्टरनेट प्रयोगकर्ताहरूले कडा विरोध गरे, र आवेदन फिर्ता लिइयो।",
+        "originNote": "जन्मेको ठ्याक्कै वर्ष पुष्टि गर्न सकिएन। यहाँ २ च्यानल खुलेको सन् १९९९ लाई आधार मानिएको छ।",
+        "rights": "सबैले प्रयोग गर्दै आएको इन्टरनेट पात्रलाई कम्पनीले आफ्नो मात्र बनाउन मिल्छ कि मिल्दैन भन्ने प्रश्न उठ्यो।"
+      },
+      "id": {
+        "title": "Karakter AA seperti Mona dan kucing Giko",
+        "body": "Mona dan kucing Giko adalah karakter AA (seni ASCII) yang digambar dengan menggabungkan huruf, dan disukai di papan buletin seperti 2channel. Ketika Takara mengajukan \"kucing Giko\" sebagai merek dagang pada 2002, pengguna internet sangat menentang, dan permohonan itu ditarik.",
+        "originNote": "Tahun lahirnya yang pasti tidak dapat dipastikan. Di sini tahun 1999, saat 2channel dibuka, dipakai sebagai patokan.",
+        "rights": "Muncul pertanyaan apakah perusahaan boleh memiliki sendiri karakter internet yang selama ini dipakai banyak orang."
+      }
+    }
+  },
+  {
+    "id": "tl-neko-meme",
+    "category": "meme",
+    "origin": 2024,
+    "peak": null,
+    "title": "{猫|ねこ}ミーム",
+    "body": "ネットで{広|ひろ}まった{猫|ねこ}のおもしろい{場面|ばめん}の{素材|そざい}を{切|き}り{貼|は}りして、{身|み}の{回|まわ}りの「あるある」などを{表|あらわ}す{動画|どうが}です。2024{年|ねん}にTikTokを{中心|ちゅうしん}に{大|おお}きく{流行|りゅうこう}し、{新語|しんご}・{流行語|りゅうこうご}{大賞|たいしょう}2024のノミネート{語|ご}に{選|えら}ばれました。",
+    "rights": "{元|もと}の{猫|ねこ}の{動画|どうが}にも、{撮|と}った{人|ひと}の{権利|けんり}があります。{素材|そざい}を{使|つか}うときは、{使|つか}ってよいものか{確|たし}かめましょう。",
+    "caution": "{自分|じぶん}や{友|とも}だちの{学校|がっこう}・{家|いえ}が{分|わ}かる{話|はなし}は、{動画|どうが}にしないようにしましょう。",
+    "sources": [
+      {
+        "title": "新語・流行語大賞「第41回 2024年 ノミネート語」",
+        "url": "https://www.jiyu.co.jp/singo/index.php?eid=00041"
+      },
+      {
+        "title": "ITmedia ビジネスオンライン「なぜ「猫ミーム」は流行り続けているのか？　ネットの最強コンテンツを分析」（2024-04-26）",
+        "url": "https://www.itmedia.co.jp/business/articles/2404/26/news040.html"
+      }
+    ],
+    "checkedOn": "2026-12-21",
+    "meaning": {
+      "en": {
+        "title": "Cat memes",
+        "body": "Videos that cut and paste funny cat clips that spread online to show everyday \"relatable\" moments. They became hugely popular in 2024, mainly on TikTok, and were chosen as a nominee for the 2024 New Words and Buzzwords Award.",
+        "rights": "The original cat videos also belong to the people who filmed them. When you use clips, check whether you are allowed to use them.",
+        "caution": "Do not make videos about stories that reveal your or your friends' school or home."
+      },
+      "zh": {
+        "title": "猫meme",
+        "body": "把网上流传的猫咪搞笑片段素材剪辑拼接，用来表现身边“常有的事”等的视频。2024年以TikTok为中心大流行，并入选了2024年新语・流行语大奖的提名词。",
+        "rights": "原本的猫咪视频也属于拍摄者。使用素材时，请确认是否可以使用。",
+        "caution": "不要把能让人知道自己或朋友的学校、住处的事情做成视频。"
+      },
+      "ko": {
+        "title": "고양이 밈",
+        "body": "인터넷에서 퍼진 고양이의 재미있는 장면 소재를 잘라 붙여서 주변의 \"공감 가는 일\" 등을 표현하는 동영상입니다. 2024년에 틱톡을 중심으로 크게 유행했고, 신어·유행어 대상 2024의 후보어로 뽑혔습니다.",
+        "rights": "원래의 고양이 동영상에도 찍은 사람의 권리가 있습니다. 소재를 쓸 때는 써도 되는 것인지 확인합시다.",
+        "caution": "자신이나 친구의 학교·집을 알 수 있는 이야기는 동영상으로 만들지 맙시다."
+      },
+      "vi": {
+        "title": "Meme mèo",
+        "body": "Là các video cắt ghép những cảnh mèo hài hước lan truyền trên mạng để thể hiện những chuyện \"ai cũng gặp\" trong cuộc sống quanh mình. Năm 2024, chúng thịnh hành mạnh, chủ yếu trên TikTok, và được chọn vào danh sách đề cử của Giải từ mới và từ thịnh hành 2024.",
+        "rights": "Video mèo gốc cũng thuộc quyền của người đã quay. Khi dùng tư liệu, hãy kiểm tra xem có được phép dùng không.",
+        "caution": "Đừng làm video về những chuyện có thể làm lộ trường học hay nhà của bạn hoặc bạn bè."
+      },
+      "ne": {
+        "title": "बिरालो मिम",
+        "body": "इन्टरनेटमा फैलिएका बिरालाका रमाइला दृश्यहरू काटेर जोडी, आफ्नो वरपरका \"सबैलाई हुने कुरा\" आदि देखाउने भिडियो हो। सन् २०२४ मा TikTok मा केन्द्रित भएर निकै लोकप्रिय भयो, र नयाँ शब्द तथा चर्चित शब्द पुरस्कार २०२४ को मनोनीत शब्दमा छानियो।",
+        "rights": "मूल बिरालाका भिडियोमा पनि खिच्ने मानिसको अधिकार हुन्छ। सामग्री प्रयोग गर्दा प्रयोग गर्न मिल्छ कि मिल्दैन जाँच गरौं।",
+        "caution": "आफ्नो वा साथीको विद्यालय वा घर थाहा हुने कुरा भिडियो नबनाऔं।"
+      },
+      "id": {
+        "title": "Meme kucing",
+        "body": "Video yang memotong dan menempel adegan lucu kucing yang menyebar di internet untuk menggambarkan hal-hal \"yang sering terjadi\" di sekitar kita. Pada 2024, meme ini sangat populer, terutama di TikTok, dan terpilih sebagai nominasi Penghargaan Kata Baru dan Kata Populer 2024.",
+        "rights": "Video kucing aslinya juga merupakan hak orang yang merekamnya. Saat memakai materi, periksa apakah boleh dipakai.",
+        "caution": "Jangan membuat video tentang cerita yang bisa membuka sekolah atau rumahmu atau temanmu."
+      }
+    }
+  },
+  {
+    "id": "tl-net-ryukougo",
+    "category": "meme",
+    "event": true,
+    "origin": 2007,
+    "title": "「ネット{流行語|りゅうこうご}{大賞|たいしょう}」の{始|はじ}まり",
+    "body": "その{年|とし}にネットでいちばん{盛|も}り{上|あ}がった{言葉|ことば}を{選|えら}ぶWebイベントで、2007{年|ねん}に{始|はじ}まりました。{一般|いっぱん}の{人|ひと}も{投票|とうひょう}でき、2018{年|ねん}にはニュースサイト「ガジェット{通信|つうしん}」が{中心|ちゅうしん}になって{募集|ぼしゅう}や{選考|せんこう}をしていました。",
+    "sources": [
+      {
+        "title": "ねとらぼ「平成最後の「ネット流行語大賞」一般投票スタート！　2018年もっともネットで盛り上がった言葉はどれ？」（2018-11-23）",
+        "url": "https://nlab.itmedia.co.jp/cont/articles/3284950/"
+      }
+    ],
+    "checkedOn": "2026-12-21",
+    "meaning": {
+      "en": {
+        "title": "The start of the \"Net Buzzword Award\"",
+        "body": "A web event that chooses the words that were most talked about online that year. It started in 2007. The general public can vote, and in 2018 the news site \"Gadget Tsushin\" was mainly in charge of collecting entries and selecting the winners."
+      },
+      "zh": {
+        "title": "“网络流行语大奖”的开始",
+        "body": "评选当年网上最热门词语的网络活动，始于2007年。普通人也可以投票，2018年时由新闻网站“Gadget通信”主导征集和评选。"
+      },
+      "ko": {
+        "title": "\"인터넷 유행어 대상\"의 시작",
+        "body": "그해 인터넷에서 가장 화제가 된 말을 고르는 웹 이벤트로, 2007년에 시작되었습니다. 일반인도 투표할 수 있으며, 2018년에는 뉴스 사이트 \"가젯 통신\"이 중심이 되어 모집과 선정을 했습니다."
+      },
+      "vi": {
+        "title": "Sự ra đời của \"Giải từ thịnh hành trên mạng\"",
+        "body": "Một sự kiện trên web chọn ra những từ được bàn tán nhiều nhất trên mạng trong năm, bắt đầu từ năm 2007. Người bình thường cũng có thể bình chọn, và vào năm 2018, trang tin \"Gadget Tsushin\" là đơn vị chính phụ trách thu thập và tuyển chọn."
+      },
+      "ne": {
+        "title": "\"नेट चर्चित शब्द पुरस्कार\" को सुरुवात",
+        "body": "त्यो वर्ष इन्टरनेटमा सबैभन्दा बढी चर्चा भएका शब्द छान्ने वेब कार्यक्रम हो, जुन सन् २००७ मा सुरु भयो। आम मानिसले पनि मतदान गर्न सक्छन्, र सन् २०१८ मा समाचार साइट \"गजेट चुसिन\" ले मुख्य भूमिका लिएर सङ्कलन र छनोट गरेको थियो।"
+      },
+      "id": {
+        "title": "Awal \"Penghargaan Kata Populer Internet\"",
+        "body": "Acara web yang memilih kata-kata yang paling ramai dibicarakan di internet pada tahun itu, dimulai pada 2007. Masyarakat umum juga bisa memilih, dan pada 2018 situs berita \"Gadget Tsushin\" menjadi penyelenggara utama pengumpulan dan seleksi."
+      }
+    }
+  },
+  {
+    "id": "tl-amabie",
+    "category": "meme",
+    "article": "net-hashtag",
+    "event": true,
+    "origin": 2020,
+    "title": "アマビエと「#アマビエチャレンジ」",
+    "body": "2020{年|ねん}、{新型|しんがた}コロナウイルスが{広|ひろ}がる{中|なか}で、{病気|びょうき}をおさめるといわれる{江戸|えど}{時代|じだい}の{妖怪|ようかい}「アマビエ」がSNSで{注目|ちゅうもく}されました。ハッシュタグをつけて{絵|え}を{投稿|とうこう}する{動|うご}きにプロの{漫画家|まんがか}なども{参加|さんか}し、{新語|しんご}・{流行語|りゅうこうご}{大賞|たいしょう}2020のトップテンに{選|えら}ばれました。",
+    "sources": [
+      {
+        "title": "新語・流行語大賞「第37回 2020年 授賞語」",
+        "url": "https://www.jiyu.co.jp/singo/index.php?eid=00037"
+      }
+    ],
+    "checkedOn": "2026-12-21",
+    "meaning": {
+      "en": {
+        "title": "Amabie and the \"#AmabieChallenge\"",
+        "body": "In 2020, as the novel coronavirus spread, \"Amabie\", a yokai (spirit) from the Edo period said to calm epidemics, drew attention on social media. Professional manga artists and others joined in posting drawings with hashtags, and the word was chosen for the top ten of the 2020 New Words and Buzzwords Award."
+      },
+      "zh": {
+        "title": "阿玛比埃与“#阿玛比埃挑战”",
+        "body": "2020年，在新冠病毒扩散期间，据说能平息疫病的江户时代妖怪“阿玛比埃”在社交网络上受到关注。职业漫画家等也参与了加上话题标签投稿画作的活动，这个词入选了2020年新语・流行语大奖前十名。"
+      },
+      "ko": {
+        "title": "아마비에와 \"#아마비에 챌린지\"",
+        "body": "2020년, 코로나19가 퍼지는 가운데 역병을 잠재운다고 전해지는 에도 시대의 요괴 \"아마비에\"가 SNS에서 주목받았습니다. 해시태그를 붙여 그림을 올리는 움직임에 프로 만화가 등도 참여했고, 신어·유행어 대상 2020 톱10에 뽑혔습니다."
+      },
+      "vi": {
+        "title": "Amabie và \"#AmabieChallenge\"",
+        "body": "Năm 2020, khi virus corona chủng mới lan rộng, \"Amabie\", một yêu quái thời Edo được cho là có thể dẹp dịch bệnh, đã được chú ý trên mạng xã hội. Cả các họa sĩ truyện tranh chuyên nghiệp cũng tham gia phong trào đăng tranh vẽ kèm hashtag, và từ này được chọn vào top 10 Giải từ mới và từ thịnh hành 2020."
+      },
+      "ne": {
+        "title": "आमाबिए र \"#आमाबिए च्यालेन्ज\"",
+        "body": "सन् २०२० मा नयाँ कोरोना भाइरस फैलिरहेका बेला, महामारी शान्त पार्छ भनिने एदो कालको भूतप्रेत पात्र \"आमाबिए\" सामाजिक सञ्जालमा चर्चामा आयो। ह्यासट्याग राखेर चित्र पोस्ट गर्ने अभियानमा व्यावसायिक मङ्गा कलाकारहरू पनि सहभागी भए, र यो शब्द नयाँ शब्द तथा चर्चित शब्द पुरस्कार २०२० को शीर्ष दसमा छानियो।"
+      },
+      "id": {
+        "title": "Amabie dan \"#AmabieChallenge\"",
+        "body": "Pada 2020, saat virus korona baru menyebar, \"Amabie\", yokai (makhluk gaib) dari zaman Edo yang konon dapat meredakan wabah, menjadi perhatian di media sosial. Komikus profesional dan lainnya ikut serta dalam gerakan mengunggah gambar dengan tagar, dan kata ini terpilih dalam sepuluh besar Penghargaan Kata Baru dan Kata Populer 2020."
+      }
+    }
+  },
+  {
+    "id": "tl-jikkyo-nico",
+    "category": "gamejikkyo",
+    "article": "net-jikkyou",
+    "origin": 2007,
+    "peak": {
+      "from": 2008,
+      "to": 2009
+    },
+    "title": "ニコニコ{動画|どうが}の「{実況|じっきょう}プレイ」",
+    "body": "ゲームを{遊|あそ}びながら{話|はな}す{声|こえ}もいっしょに{入|い}れた「{実況|じっきょう}プレイ{動画|どうが}」は、ニコニコ{動画|どうが}の{初期|しょき}の2007{年|ねん}から{少|すこ}しずつ{投稿|とうこう}されていました。2008{年|ねん}ごろから{急|きゅう}に{増|ふ}え、2009{年|ねん}にはゲーム{動画|どうが}の{中|なか}での{割合|わりあい}がいちばん{大|おお}きくなりました。",
+    "sources": [
+      {
+        "title": "ASCII.jp「再生数200億！ ニコニコ動画の半分は「ゲーム」タグでできている」（2015-06-25）",
+        "url": "https://ascii.jp/elem/000/001/021/1021640/"
+      },
+      {
+        "title": "AUTOMATON「ニコ動の実況プレイでゲーム売上が伸びたという実話」（2014-07-18）",
+        "url": "https://automaton-media.com/articles/columnjp/niconico-sales-boosted/"
+      }
+    ],
+    "checkedOn": "2026-12-21",
+    "meaning": {
+      "en": {
+        "title": "\"Let's Play\" videos on Niconico",
+        "body": "\"Jikkyou play\" videos, which include the player's voice talking while playing a game, were posted little by little from 2007, the early days of Niconico Douga. They increased rapidly from around 2008, and in 2009 their share among game videos was the largest."
+      },
+      "zh": {
+        "title": "NICONICO动画的“实况游玩”",
+        "body": "一边玩游戏一边把说话声音也录进去的“实况游玩视频”，从NICONICO动画初期的2007年起就有人陆续投稿。2008年前后数量急剧增加，2009年在游戏视频中所占的比例达到最大。"
+      },
+      "ko": {
+        "title": "니코니코 동화의 \"실황 플레이\"",
+        "body": "게임을 하면서 말하는 목소리도 함께 넣은 \"실황 플레이 동영상\"은 니코니코 동화 초기인 2007년부터 조금씩 투고되었습니다. 2008년 무렵부터 급격히 늘었고, 2009년에는 게임 동영상 중 차지하는 비율이 가장 커졌습니다."
+      },
+      "vi": {
+        "title": "\"Jikkyou play\" (video vừa chơi vừa bình luận) trên Niconico",
+        "body": "Các \"video jikkyou play\" ghi cả giọng người chơi nói chuyện trong lúc chơi game đã được đăng dần dần từ năm 2007, thời kỳ đầu của Niconico Douga. Số lượng tăng mạnh từ khoảng năm 2008, và đến năm 2009 thì tỷ lệ của chúng trong các video game là lớn nhất."
+      },
+      "ne": {
+        "title": "निकोनिको डोउगाको \"जिक्क्यो प्ले\"",
+        "body": "गेम खेल्दै बोलेको आवाज पनि सँगै राखिएका \"जिक्क्यो प्ले भिडियो\" निकोनिको डोउगाको सुरुआती समय सन् २००७ देखि थोरै थोरै पोस्ट हुँदै थिए। सन् २००८ तिरबाट यो एक्कासि बढ्यो, र सन् २००९ मा गेम भिडियोमध्ये यसको अनुपात सबैभन्दा ठूलो भयो।"
+      },
+      "id": {
+        "title": "\"Jikkyou play\" di Niconico",
+        "body": "Video \"jikkyou play\" yang juga merekam suara pemain berbicara sambil bermain game sudah diunggah sedikit demi sedikit sejak 2007, masa awal Niconico Douga. Jumlahnya meningkat tajam sejak sekitar 2008, dan pada 2009 porsinya di antara video game menjadi yang terbesar."
+      }
+    }
+  },
+  {
+    "id": "tl-jikkyo-live",
+    "category": "gamejikkyo",
+    "article": "net-jikkyou",
+    "event": true,
+    "origin": 2018,
+    "title": "ゲーム{会社|がいしゃ}の{実況|じっきょう}・{配信|はいしん}ガイドライン",
+    "body": "2018{年|ねん}11{月|がつ}、{任天堂|にんてんどう}がゲームの{映像|えいぞう}を{使|つか}った{動画|どうが}や{配信|はいしん}のガイドラインを{公開|こうかい}し、{決|き}められたサービスでの{収益化|しゅうえきか}も{認|みと}めました。2022{年|ねん}にはバンダイナムコエンターテインメントも{共通|きょうつう}の「ゲーム{実況|じっきょう}ポリシー」を{公開|こうかい}するなど、ゲーム{実況|じっきょう}はルールのある{文化|ぶんか}として{広|ひろ}がりました。",
+    "rights": "ゲームの{映像|えいぞう}や{音楽|おんがく}の{権利|けんり}は、ゲームを{作|つく}った{会社|かいしゃ}などにあります。{実況|じっきょう}や{配信|はいしん}をするときは、そのゲームの{会社|かいしゃ}のガイドラインを{読|よ}んで{守|まも}りましょう。{発売日|はつばいび}より{前|まえ}の{配信|はいしん}などは{認|みと}められていないことがあります。",
+    "caution": "{配信|はいしん}では、{名前|なまえ}・{学校|がっこう}・{住|す}んでいる{場所|ばしょ}などの{個人|こじん}{情報|じょうほう}が{声|こえ}や{画面|がめん}で{出|で}ないように{気|き}をつけましょう。",
+    "sources": [
+      {
+        "title": "ファミ通.com「任天堂がプレイ動画投稿などに関するガイドラインを公開。個人のYouTube、ニコニコなどでの収益化も認められることに」（2018-11-29）",
+        "url": "https://www.famitsu.com/news/201811/29168366.html"
+      },
+      {
+        "title": "電ファミニコゲーマー「バンダイナムコエンターテインメントが共通の“ゲーム実況ポリシー”を新たに公開。…」（2022-01-27）",
+        "url": "https://news.denfaminicogamer.jp/news/220126u"
+      }
+    ],
+    "checkedOn": "2026-12-21",
+    "meaning": {
+      "en": {
+        "title": "Game companies' guidelines for Let's Plays and streaming",
+        "body": "In November 2018, Nintendo published guidelines for videos and streams that use game footage, and also allowed monetization on designated services. In 2022, Bandai Namco Entertainment also published a common \"game streaming policy\", and game commentary spread as a culture with rules.",
+        "rights": "The rights to game footage and music belong to the companies that made the games and others. When you do commentary or streaming, read and follow that game company's guidelines. Streaming before the release date and similar things may not be allowed.",
+        "caution": "When streaming, be careful that personal information such as your name, school or where you live does not come out in your voice or on the screen."
+      },
+      "zh": {
+        "title": "游戏公司的实况・直播指南",
+        "body": "2018年11月，任天堂公开了使用游戏画面制作视频和直播的指南，并允许在指定服务上获得收益。2022年万代南梦宫娱乐也公开了统一的“游戏实况政策”等，游戏实况作为一种有规则的文化扩展开来。",
+        "rights": "游戏画面和音乐的权利属于制作游戏的公司等。进行实况或直播时，请阅读并遵守该游戏公司的指南。在发售日之前直播等行为有时是不被允许的。",
+        "caution": "直播时，注意不要通过声音或画面泄露姓名、学校、住处等个人信息。"
+      },
+      "ko": {
+        "title": "게임 회사의 실황·방송 가이드라인",
+        "body": "2018년 11월, 닌텐도가 게임 영상을 사용한 동영상과 방송에 관한 가이드라인을 공개하고, 지정된 서비스에서의 수익화도 인정했습니다. 2022년에는 반다이남코 엔터테인먼트도 공통 \"게임 실황 정책\"을 공개하는 등, 게임 실황은 규칙이 있는 문화로 퍼졌습니다.",
+        "rights": "게임 영상과 음악의 권리는 게임을 만든 회사 등에 있습니다. 실황이나 방송을 할 때는 그 게임 회사의 가이드라인을 읽고 지킵시다. 발매일 전 방송 등은 허용되지 않는 경우가 있습니다.",
+        "caution": "방송할 때는 이름·학교·사는 곳 같은 개인 정보가 목소리나 화면으로 나오지 않도록 조심합시다."
+      },
+      "vi": {
+        "title": "Hướng dẫn về bình luận và phát sóng game của các công ty game",
+        "body": "Tháng 11 năm 2018, Nintendo công bố hướng dẫn về video và phát sóng sử dụng hình ảnh game, đồng thời cho phép kiếm tiền trên các dịch vụ được chỉ định. Năm 2022, Bandai Namco Entertainment cũng công bố \"chính sách phát sóng game\" chung, và việc bình luận game lan rộng như một văn hóa có quy tắc.",
+        "rights": "Quyền đối với hình ảnh và âm nhạc của game thuộc về công ty làm ra game và những bên liên quan. Khi bình luận hay phát sóng, hãy đọc và tuân thủ hướng dẫn của công ty game đó. Việc phát sóng trước ngày phát hành có thể không được phép.",
+        "caution": "Khi phát sóng, hãy cẩn thận để thông tin cá nhân như tên, trường học, nơi ở không lộ ra qua giọng nói hay màn hình."
+      },
+      "ne": {
+        "title": "गेम कम्पनीका लाइभ टिप्पणी र प्रसारण निर्देशिका",
+        "body": "सन् २०१८ नोभेम्बरमा निन्टेन्डोले गेमका दृश्य प्रयोग गरिएका भिडियो र प्रसारणबारे निर्देशिका सार्वजनिक गर्‍यो, र तोकिएका सेवामा आम्दानी गर्न पनि अनुमति दियो। सन् २०२२ मा बान्दाइ नाम्को इन्टरटेनमेन्टले पनि साझा \"गेम लाइभ टिप्पणी नीति\" सार्वजनिक गर्‍यो, र गेम लाइभ टिप्पणी नियमसहितको संस्कृतिका रूपमा फैलियो।",
+        "rights": "गेमका दृश्य र संगीतको अधिकार गेम बनाउने कम्पनी आदिमा हुन्छ। लाइभ टिप्पणी वा प्रसारण गर्दा त्यो गेम कम्पनीको निर्देशिका पढेर पालना गरौं। बिक्री मितिभन्दा अघिको प्रसारण आदिलाई अनुमति नहुन सक्छ।",
+        "caution": "प्रसारण गर्दा नाम, विद्यालय, बस्ने ठाउँ जस्ता व्यक्तिगत जानकारी आवाज वा स्क्रिनमा नआओस् भनेर ध्यान दिऔं।"
+      },
+      "id": {
+        "title": "Pedoman siaran dan komentar game dari perusahaan game",
+        "body": "Pada November 2018, Nintendo merilis pedoman untuk video dan siaran yang memakai rekaman game, serta mengizinkan monetisasi di layanan yang ditentukan. Pada 2022, Bandai Namco Entertainment juga merilis \"kebijakan siaran game\" bersama, dan siaran komentar game menyebar sebagai budaya yang punya aturan.",
+        "rights": "Hak atas rekaman dan musik game dimiliki perusahaan pembuat game dan pihak terkait. Saat melakukan komentar atau siaran, baca dan patuhi pedoman perusahaan game tersebut. Siaran sebelum tanggal rilis dan hal serupa mungkin tidak diizinkan.",
+        "caution": "Saat siaran, berhati-hatilah agar informasi pribadi seperti nama, sekolah, atau tempat tinggal tidak terdengar atau terlihat di layar."
+      }
+    }
+  },
+  {
+    "id": "tl-esports",
+    "category": "gamejikkyo",
+    "event": true,
+    "origin": 2018,
+    "title": "「eスポーツ」が{流行語|りゅうこうご}{大賞|たいしょう}のトップテンに",
+    "body": "{対戦|たいせん}するゲームをスポーツの{競技|きょうぎ}としてとらえる「eスポーツ」が、2018{年|ねん}の{新語|しんご}・{流行語|りゅうこうご}{大賞|たいしょう}でノミネートされ、トップテンに{選|えら}ばれました。{受賞|じゅしょう}したのは{日本|にほん}eスポーツ{連合|れんごう}です。",
+    "sources": [
+      {
+        "title": "新語・流行語大賞「第35回 2018年 授賞語」",
+        "url": "https://www.jiyu.co.jp/singo/index.php?eid=00035"
+      },
+      {
+        "title": "ユーキャン「『現代用語の基礎知識』選 2018ユーキャン新語・流行語大賞 ノミネート語発表！」（2018-11-07）",
+        "url": "https://www.u-can.co.jp/company/news/1201193_3482.html"
+      }
+    ],
+    "checkedOn": "2026-12-21",
+    "meaning": {
+      "en": {
+        "title": "\"esports\" enters the Buzzword Award top ten",
+        "body": "\"esports\", which treats competitive video games as a sport, was nominated for the 2018 New Words and Buzzwords Award and chosen for the top ten. The award went to the Japan esports Union."
+      },
+      "zh": {
+        "title": "“电子竞技”入选流行语大奖前十",
+        "body": "把对战类游戏视为体育竞技的“电子竞技（e-sports）”，在2018年新语・流行语大奖中获得提名，并入选前十名。获奖者是日本电子竞技联合会。"
+      },
+      "ko": {
+        "title": "\"e스포츠\"가 유행어 대상 톱10에",
+        "body": "대전 게임을 스포츠 경기로 보는 \"e스포츠\"가 2018년 신어·유행어 대상 후보에 올랐고 톱10에 뽑혔습니다. 수상자는 일본 e스포츠 연합입니다."
+      },
+      "vi": {
+        "title": "\"Thể thao điện tử\" vào top 10 Giải từ thịnh hành",
+        "body": "\"Thể thao điện tử\" (esports), cách xem các game đối kháng như một môn thi đấu thể thao, đã được đề cử tại Giải từ mới và từ thịnh hành năm 2018 và được chọn vào top 10. Đơn vị nhận giải là Liên đoàn esports Nhật Bản."
+      },
+      "ne": {
+        "title": "\"इस्पोर्ट्स\" चर्चित शब्द पुरस्कारको शीर्ष दसमा",
+        "body": "प्रतिस्पर्धात्मक गेमलाई खेलकुद प्रतियोगिताका रूपमा हेर्ने \"इस्पोर्ट्स\" सन् २०१८ को नयाँ शब्द तथा चर्चित शब्द पुरस्कारमा मनोनीत भयो र शीर्ष दसमा छानियो। पुरस्कार जापान इस्पोर्ट्स संघले पायो।"
+      },
+      "id": {
+        "title": "\"esports\" masuk sepuluh besar Penghargaan Kata Populer",
+        "body": "\"esports\", yang memandang game pertandingan sebagai cabang olahraga, dinominasikan dalam Penghargaan Kata Baru dan Kata Populer 2018 dan terpilih masuk sepuluh besar. Penerima penghargaannya adalah Japan esports Union."
+      }
+    }
+  },
+  {
+    "id": "tl-youtube-ja",
+    "category": "video",
+    "event": true,
+    "origin": 2007,
+    "title": "YouTube{日本語|にほんご}{版|ばん}の{公開|こうかい}",
+    "body": "2007{年|ねん}6{月|がつ}19{日|にち}、YouTubeの{日本語|にほんご}{版|ばん}が{始|はじ}まり、メニューやヘルプ、{投稿|とうこう}の{画面|がめん}などが{日本語|にほんご}になりました。それまでも、{日本語|にほんご}での{検索|けんさく}や{投稿|とうこう}はできました。",
+    "sources": [
+      {
+        "title": "INTERNET Watch「YouTubeが日本語版サービスを開始、10カ国に対応」（2007-06-19）",
+        "url": "https://internet.watch.impress.co.jp/cda/news/2007/06/19/16089.html"
+      }
+    ],
+    "checkedOn": "2026-12-21",
+    "meaning": {
+      "en": {
+        "title": "The launch of YouTube's Japanese version",
+        "body": "On June 19, 2007, the Japanese version of YouTube started, and menus, help pages and upload screens became available in Japanese. Even before that, searching and posting in Japanese were possible."
+      },
+      "zh": {
+        "title": "YouTube日语版上线",
+        "body": "2007年6月19日，YouTube日语版上线，菜单、帮助以及投稿页面等都变成了日语。在此之前，也已经可以用日语搜索和投稿。"
+      },
+      "ko": {
+        "title": "유튜브 일본어판 공개",
+        "body": "2007년 6월 19일, 유튜브 일본어판이 시작되어 메뉴와 도움말, 투고 화면 등이 일본어가 되었습니다. 그 전에도 일본어로 검색하거나 투고할 수는 있었습니다."
+      },
+      "vi": {
+        "title": "Ra mắt phiên bản tiếng Nhật của YouTube",
+        "body": "Ngày 19 tháng 6 năm 2007, phiên bản tiếng Nhật của YouTube bắt đầu, các menu, trang trợ giúp và màn hình đăng video đều được chuyển sang tiếng Nhật. Trước đó, người dùng cũng đã có thể tìm kiếm và đăng bằng tiếng Nhật."
+      },
+      "ne": {
+        "title": "YouTube को जापानी संस्करण सार्वजनिक",
+        "body": "सन् २००७ जुन १९ मा YouTube को जापानी संस्करण सुरु भयो, र मेनु, सहायता तथा पोस्ट गर्ने पृष्ठहरू जापानी भाषामा भए। त्यसअघि पनि जापानी भाषामा खोज्न र पोस्ट गर्न सकिन्थ्यो।"
+      },
+      "id": {
+        "title": "Peluncuran YouTube versi bahasa Jepang",
+        "body": "Pada 19 Juni 2007, YouTube versi bahasa Jepang dimulai, dan menu, halaman bantuan, serta layar unggah menjadi berbahasa Jepang. Sebelumnya pun, pencarian dan unggahan dalam bahasa Jepang sudah bisa dilakukan."
+      }
+    }
+  },
+  {
+    "id": "tl-nico-live",
+    "category": "video",
+    "event": true,
+    "origin": 2007,
+    "title": "ニコニコ{生放送|なまほうそう}の{始|はじ}まり",
+    "body": "2007{年|ねん}12{月|がつ}25{日|にち}、ニコニコ{動画|どうが}で「ニコニコ{生放送|なまほうそう}」の{実験|じっけん}が{行|おこな}われ、{見|み}ている{人|ひと}がリアルタイムでコメントを{送|おく}れました。2008{年|ねん}12{月|がつ}には、{利用者|りようしゃ}が{自分|じぶん}で{放送|ほうそう}できる「ユーザー{生放送|なまほうそう}」が{加|くわ}わりました。",
+    "caution": "{生放送|なまほうそう}で{話|はな}したことや{映|うつ}ったものは、すぐに{多|おお}くの{人|ひと}に{届|とど}きます。{個人|こじん}{情報|じょうほう}を{出|だ}さないようにしましょう。",
+    "sources": [
+      {
+        "title": "INTERNET Watch「「ニコニコ動画」で生放送実験、ひろゆき氏ら開発秘話語る」（2007-12-25）",
+        "url": "https://internet.watch.impress.co.jp/cda/news/2007/12/25/17994.html"
+      },
+      {
+        "title": "INTERNET Watch「ニコニコ動画が12月12日で2周年、「ββ」公開」（2008-12-12）",
+        "url": "https://internet.watch.impress.co.jp/cda/news/2008/12/12/21856.html"
+      }
+    ],
+    "checkedOn": "2026-12-21",
+    "meaning": {
+      "en": {
+        "title": "The start of Niconico Live",
+        "body": "On December 25, 2007, an experiment of \"Niconico Live\" (Niconico Namahousou) was held on Niconico Douga, and viewers could send comments in real time. In December 2008, \"user live broadcasts\", which let users broadcast by themselves, were added.",
+        "caution": "What you say or show in a live broadcast reaches many people right away. Do not reveal personal information."
+      },
+      "zh": {
+        "title": "NICONICO直播的开始",
+        "body": "2007年12月25日，NICONICO动画进行了“NICONICO直播”的试验，观众可以实时发送评论。2008年12月，又增加了用户可以自己直播的“用户直播”。",
+        "caution": "在直播中说的话和拍到的东西会马上传给很多人。请不要透露个人信息。"
+      },
+      "ko": {
+        "title": "니코니코 생방송의 시작",
+        "body": "2007년 12월 25일, 니코니코 동화에서 \"니코니코 생방송\" 실험이 진행되어 시청자가 실시간으로 댓글을 보낼 수 있었습니다. 2008년 12월에는 이용자가 직접 방송할 수 있는 \"유저 생방송\"이 추가되었습니다.",
+        "caution": "생방송에서 말한 것이나 비친 것은 곧바로 많은 사람에게 전해집니다. 개인 정보를 드러내지 않도록 합시다."
+      },
+      "vi": {
+        "title": "Sự ra đời của Niconico Live",
+        "body": "Ngày 25 tháng 12 năm 2007, Niconico Douga thử nghiệm \"Niconico Live\" (Niconico Namahousou), người xem có thể gửi bình luận theo thời gian thực. Tháng 12 năm 2008, \"phát sóng trực tiếp của người dùng\", cho phép người dùng tự phát sóng, được bổ sung.",
+        "caution": "Những gì bạn nói hoặc để lộ trên sóng trực tiếp sẽ đến với nhiều người ngay lập tức. Đừng để lộ thông tin cá nhân."
+      },
+      "ne": {
+        "title": "निकोनिको लाइभ प्रसारणको सुरुवात",
+        "body": "सन् २००७ डिसेम्बर २५ मा निकोनिको डोउगामा \"निकोनिको लाइभ\" (नामाहोसो) को परीक्षण गरियो, र हेर्नेहरूले तुरुन्तै टिप्पणी पठाउन सक्थे। सन् २००८ डिसेम्बरमा प्रयोगकर्ता आफैंले प्रसारण गर्न सक्ने \"युजर लाइभ प्रसारण\" थपियो।",
+        "caution": "लाइभ प्रसारणमा बोलेको वा देखिएको कुरा तुरुन्तै धेरै मानिससम्म पुग्छ। व्यक्तिगत जानकारी नदेखाऔं।"
+      },
+      "id": {
+        "title": "Awal Niconico Live",
+        "body": "Pada 25 Desember 2007, uji coba \"Niconico Live\" (Niconico Namahousou) diadakan di Niconico Douga, dan penonton dapat mengirim komentar secara langsung. Pada Desember 2008, ditambahkan \"siaran langsung pengguna\" yang memungkinkan pengguna menyiarkan sendiri.",
+        "caution": "Apa yang kamu ucapkan atau tampilkan dalam siaran langsung segera sampai ke banyak orang. Jangan membuka informasi pribadi."
+      }
     }
   }
 ]);

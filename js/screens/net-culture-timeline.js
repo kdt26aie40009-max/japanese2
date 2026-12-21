@@ -12,14 +12,17 @@
   // 色は「線・点の色」と「淡い背景」。色だけに頼らず、アイコンと名前を必ず並べて出す
   const CATEGORIES = [
     { id: 'platform', icon: '🖥️', color: '#4a5a73', soft: '#e4e9f1' },
-    { id: 'slang', icon: '🔤', color: '#256b29', soft: '#e0f2e1' },
     { id: 'meme', icon: '🗿', color: '#7a6000', soft: '#fff4c9' },
     { id: 'flash', icon: '⚡', color: '#c62828', soft: '#fde2e2' },
     { id: 'mad', icon: '✂️', color: '#6a3d9a', soft: '#ece2f6' },
     { id: 'video', icon: '🎬', color: '#4f6b16', soft: '#edf4dc' },
     { id: 'vocaloid', icon: '🎹', color: '#00727c', soft: '#d5f1f3' },
+    { id: 'touhou', icon: '⛩️', color: '#a3122a', soft: '#fbe3e7' },
+    { id: 'imas', icon: '🌟', color: '#2557a7', soft: '#e1eafa' },
+    { id: 'gamejikkyo', icon: '🎮', color: '#256b29', soft: '#e0f2e1' },
     { id: 'utattemita', icon: '🎤', color: '#b0124f', soft: '#fde3ec' },
     { id: 'odottemita', icon: '💃', color: '#a84800', soft: '#ffe9d2' },
+    { id: 'safety', icon: '🛡️', color: '#6d4c41', soft: '#efe6e1' },
     { id: 'vtuber', icon: '🎭', color: '#3949ab', soft: '#e3e6fa' },
     { id: 'sns', icon: '📱', color: '#01669f', soft: '#dceefa' }
   ];
@@ -57,7 +60,7 @@
         .filter((s, i, all) => s && str(s.title) && safeUrl(s.url) && all.findIndex((x) => x && x.url === s.url) === i);
       if (!sources.length) return; // 出典のない項目は載せない
       seen.add(e.id);
-      out.push({ id: e.id, order, category: e.category, art, origin, peak, event,
+      out.push({ reviewed: !!(e.reviewedOn && e.review?.source && e.review.text && e.review.translation), id: e.id, order, category: e.category, art, origin, peak, event,
         approx: str(e.originNote) ? e.originNote : '', title, body, sources,
         rights: str(e.rights) ? e.rights : '', caution: str(e.caution) ? e.caution : '',
         checkedOn: str(e.checkedOn) ? e.checkedOn : '', meaning: e.meaning && typeof e.meaning === 'object' ? e.meaning : {},
@@ -90,47 +93,62 @@
   const pct = (y) => ((y - YEAR_MIN) / (THIS_YEAR + 1 - YEAR_MIN)) * 100;
 
   // 開いている間だけ覚える絞り込み・並べ方・戻る位置（保存はしない）
-  const state = { cats: new Set(), sort: 'origin', focus: null };
+  const state = { cats: new Set(), sort: 'origin', focus: null, open: new Set() };
 
   /** 記事詳細から「年表で見る」で開いたとき、その記事の項目へ移る */
-  IJC.netCultureTimelineFocus = function (articleId) { state.focus = articleId; };
+  IJC.netCultureTimelineFocus = function (articleId) { state.focus = { article: articleId }; };
 
-  function card(e) {
+  const sourcesHtml = (e) => `<ul class="nc-sources">${e.sources.map((s) => `
+      <li><a href="${IJC.ui.esc(safeUrl(s.url))}" target="_blank" rel="noopener noreferrer"
+          aria-label="${IJC.ui.esc(s.title + '（' + t('netCulture.newTab') + '）')}">${IJC.ui.esc(s.title)}</a>
+        <span class="small muted nc-host">${IJC.ui.esc(host(s.url))}</span></li>`).join('')}</ul>
+    ${e.checkedOn ? `<p class="small muted">${IJC.ui.esc(t('netCulture.reviewedOn', { date: e.checkedOn }))}</p>` : ''}`;
+
+  /** 開いた項目の詳細：誕生・流行時期・解説・注意・著作権・出典・関連記事 */
+  function panel(e) {
     const ui = IJC.ui;
     const c = catOf(e.category);
     const peakEnd = e.peak ? (e.peak.to === null ? THIS_YEAR + 1 : e.peak.to + 1) : 0;
     const label = e.event ? t('netCulture.tl.event', { year: e.origin }) : `${t('netCulture.tl.origin', { year: e.origin })}、${peakLabel(e.peak)}`;
+    const row = (icon, key, html) => `<div class="tl-dl"><dt>${icon} ${ui.esc(t('netCulture.tl.f.' + key))}</dt><dd>${html}</dd></div>`;
     return `
-      <li class="tl-item" data-entry="${e.id}"${e.art ? ` data-article="${e.art.id}"` : ''} style="--cat:${c.color};--cat-soft:${c.soft}">
-        <span class="tl-year" aria-hidden="true">${e.origin}</span>
-        <article class="card tl-card" aria-labelledby="tl-t-${e.id}">
-          <p class="tl-cat"><span aria-hidden="true">${c.icon}</span> ${ui.ruby(catName(c))}</p>
-          <h3 id="tl-t-${e.id}" class="tl-title">${ui.ruby(e.title)}</h3>
-          ${trHtml(e, 'title')}
-          <p class="chips tl-years">
-            ${e.event ? `<span class="chip tl-origin"><span aria-hidden="true">📌</span> ${ui.esc(t('netCulture.tl.event', { year: e.origin }))}</span>` : `
-            <span class="chip tl-origin"><span aria-hidden="true">🌱</span> ${ui.esc(t('netCulture.tl.origin', { year: e.origin }))}</span>
-            <span class="chip tl-peak${e.peak ? '' : ' tl-peak-unknown'}"><span aria-hidden="true">🔥</span> ${ui.esc(peakLabel(e.peak))}</span>`}
-          </p>
-          <div class="tl-span" role="img" aria-label="${ui.esc(label)}">
-            ${e.peak ? `<span class="tl-span-peak" style="left:${pct(e.peak.from).toFixed(2)}%;width:${(pct(peakEnd) - pct(e.peak.from)).toFixed(2)}%"></span>` : ''}
-            <span class="tl-span-origin" style="left:${pct(e.origin + 0.5).toFixed(2)}%"></span>
-          </div>
-          <p class="tl-body">${ui.ruby(e.body)}</p>
-          ${trHtml(e, 'body')}
-          ${e.approx ? `<div class="tl-approx small"><p>🌱 ${ui.ruby(e.approx)}</p>${trHtml(e, 'originNote')}</div>` : ''}
-          ${e.caution ? `<div class="tl-box tl-caution"><p><strong>⚠️ ${ui.esc(t('netCulture.tl.caution'))}</strong></p><p>${ui.ruby(e.caution)}</p>${trHtml(e, 'caution')}</div>` : ''}
-          ${e.rights ? `<div class="tl-box tl-rights"><p><strong>©️ ${ui.esc(t('netCulture.tl.rights'))}</strong></p><p>${ui.ruby(e.rights)}</p>${trHtml(e, 'rights')}</div>` : ''}
-          <details class="tl-sources">
-            <summary>${ui.esc(t('netCulture.tl.sourcesN', { n: e.sources.length }))}</summary>
-            <ul class="nc-sources">${e.sources.map((s) => `
-              <li><a href="${ui.esc(safeUrl(s.url))}" target="_blank" rel="noopener noreferrer"
-                  aria-label="${ui.esc(s.title + '（' + t('netCulture.newTab') + '）')}">${ui.esc(s.title)}</a>
-                <span class="small muted nc-host">${ui.esc(host(s.url))}</span></li>`).join('')}</ul>
-            ${e.checkedOn ? `<p class="small muted">${ui.esc(t('netCulture.reviewedOn', { date: e.checkedOn }))}</p>` : ''}
-          </details>
-          ${e.art ? `<a class="btn btn-secondary tl-read" href="#/net-culture/${e.art.id}"><span><span aria-hidden="true">📖</span> ${ui.esc(t('netCulture.tl.readArticle'))}<span class="tl-read-title">：${ui.ruby(e.art.title)}</span></span></a>` : ''}
-        </article>
+      <p class="tl-cat">${e.reviewed ? '' : `<span class="chip chip-draft">${ui.esc(t('netCulture.draft'))}</span>`} <span aria-hidden="true">${c.icon}</span> ${ui.ruby(catName(c))}</p>
+      ${trHtml(e, 'title')}
+      <dl class="tl-facts">
+        ${e.event ? row('📌', 'event', ui.esc(t('netCulture.tl.yearN', { year: e.origin }))) : `
+        ${row('🌱', 'origin', ui.esc(t('netCulture.tl.yearN', { year: e.origin })))}
+        ${row('🔥', 'peak', ui.esc(e.peak ? peakLabel(e.peak) : t('netCulture.tl.peakUnknown')))}`}
+      </dl>
+      ${e.event ? '' : `<div class="tl-span" role="img" aria-label="${ui.esc(label)}">
+        ${e.peak ? `<span class="tl-span-peak" style="left:${pct(e.peak.from).toFixed(2)}%;width:${(pct(peakEnd) - pct(e.peak.from)).toFixed(2)}%"></span>` : ''}
+        <span class="tl-span-origin" style="left:${pct(e.origin + 0.5).toFixed(2)}%"></span>
+      </div>`}
+      <h4 class="tl-h">📖 ${ui.esc(t('netCulture.tl.f.about'))}</h4>
+      <p class="tl-body">${ui.ruby(e.body)}</p>
+      ${trHtml(e, 'body')}
+      ${e.approx ? `<div class="tl-approx small"><p>🌱 ${ui.ruby(e.approx)}</p>${trHtml(e, 'originNote')}</div>` : ''}
+      ${e.caution ? `<div class="tl-box tl-caution"><p><strong>⚠️ ${ui.esc(t('netCulture.tl.caution'))}</strong></p><p>${ui.ruby(e.caution)}</p>${trHtml(e, 'caution')}</div>` : ''}
+      ${e.rights ? `<div class="tl-box tl-rights"><p><strong>©️ ${ui.esc(t('netCulture.tl.rights'))}</strong></p><p>${ui.ruby(e.rights)}</p>${trHtml(e, 'rights')}</div>` : ''}
+      <h4 class="tl-h">📚 ${ui.esc(t('netCulture.tl.sourcesN', { n: e.sources.length }))}</h4>
+      ${sourcesHtml(e)}
+      ${e.art ? `<h4 class="tl-h">🔗 ${ui.esc(t('netCulture.tl.f.related'))}</h4>
+      <a class="btn btn-secondary tl-read" href="#/net-culture/${e.art.id}"><span><span aria-hidden="true">📖</span> ${ui.ruby(e.art.title)}</span></a>` : ''}`;
+  }
+
+  /** 年表の1行：年・色の点・名称だけ。押すと詳細が開く */
+  function item(e) {
+    const ui = IJC.ui;
+    const c = catOf(e.category);
+    const open = state.open.has(e.id);
+    return `
+      <li class="tl-item${open ? ' is-open' : ''}" data-entry="${e.id}"${e.art ? ` data-article="${e.art.id}"` : ''} style="--cat:${c.color};--cat-soft:${c.soft}">
+        <button type="button" class="tl-row" aria-expanded="${open}" aria-controls="tl-p-${e.id}">
+          <span class="tl-year">${e.origin}</span>
+          <span class="tl-dot" aria-hidden="true"></span>
+          <span class="tl-name">${ui.ruby(e.title)}<span class="sr-only">（${ui.ruby(catName(c))}）</span></span>
+          <span class="tl-chev" aria-hidden="true"></span>
+        </button>
+        <div class="tl-panel card" id="tl-p-${e.id}"${open ? '' : ' hidden'}>${open ? panel(e) : ''}</div>
       </li>`;
   }
 
@@ -152,7 +170,9 @@
       root.innerHTML = `
         ${ui.head(t('netCulture.tl.title'), '#/net-culture')}
         <p>${ui.esc(t('netCulture.tl.lead'))}</p>
-        <div class="card tl-controls">
+        <p class="tl-dict"><a href="#/net-culture">🔤 ${ui.esc(t('netCulture.tl.dictLink'))}</a></p>
+        <details class="card tl-controls"${state.cats.size || state.sort !== 'origin' ? ' open' : ''}>
+          <summary class="tl-controls-sum">${ui.esc(t('netCulture.tl.controls'))}</summary>
           <fieldset class="tl-filter">
             <legend>${ui.esc(t('netCulture.tl.filter'))}</legend>
             <div class="tl-chips">
@@ -172,7 +192,7 @@
             </div>
           </fieldset>
           <p class="small muted tl-legend">${ui.esc(t('netCulture.tl.legend'))}</p>
-        </div>
+        </details>
         <p class="tl-status" role="status" aria-live="polite"></p>
         <div class="tl-list"></div>
         <section class="card section tl-about" aria-labelledby="tl-about">
@@ -206,7 +226,7 @@
         list.innerHTML = groups.map(({ g, items }) => `
           <section class="tl-decade" aria-labelledby="tl-d-${g}">
             <h2 id="tl-d-${g}" class="tl-decade-head">${ui.esc(g === 'unknown' ? t('netCulture.tl.peakUnknown') : t('netCulture.tl.decade', { decade: g }))}</h2>
-            <ol class="tl-items">${items.map(card).join('')}</ol>
+            <ol class="tl-items">${items.map(item).join('')}</ol>
           </section>`).join('');
       }
 
@@ -218,21 +238,36 @@
       }));
       root.querySelectorAll('[data-sort]').forEach((b) => b.addEventListener('click', () => { state.sort = b.dataset.sort; draw(); }));
       // 記事へ移る前に、戻ってきたときの位置を覚える
+      const byId = new Map(all.map((e) => [e.id, e]));
+      function toggle(li, open) {
+        const e = byId.get(li.dataset.entry);
+        const btn = li.querySelector('.tl-row');
+        const box = li.querySelector('.tl-panel');
+        if (open) { state.open.add(e.id); box.innerHTML = panel(e); } else state.open.delete(e.id);
+        btn.setAttribute('aria-expanded', String(open));
+        box.hidden = !open;
+        li.classList.toggle('is-open', open);
+      }
       list.addEventListener('click', (ev) => {
+        const row = ev.target.closest('.tl-row');
+        if (row) { const li = row.closest('.tl-item'); toggle(li, row.getAttribute('aria-expanded') !== 'true'); return; }
+        // 関連記事へ移る前に、戻ってきたときの項目を覚える
         const a = ev.target.closest('.tl-read');
-        if (a) state.focus = a.closest('[data-article]').dataset.article;
+        if (a) state.focus = { entry: a.closest('.tl-item').dataset.entry, back: true };
       });
       draw();
 
       const focus = state.focus;
       state.focus = null;
       if (focus) queueMicrotask(() => {
-        let item = root.querySelector(`.tl-item[data-article="${focus}"]`);
-        if (!item && state.cats.size) { state.cats.clear(); draw(); item = root.querySelector(`.tl-item[data-article="${focus}"]`); }
-        if (!item) return;
-        item.scrollIntoView({ block: 'center' });
-        const link = item.querySelector('.tl-read') || item.querySelector('summary');
-        if (link) link.focus({ preventScroll: true });
+        const find = () => root.querySelector(focus.entry ? `.tl-item[data-entry="${focus.entry}"]` : `.tl-item[data-article="${focus.article}"]`);
+        let li = find();
+        if (!li && state.cats.size) { state.cats.clear(); draw(); li = find(); }
+        if (!li) return;
+        if (!state.open.has(li.dataset.entry)) toggle(li, true);
+        li.scrollIntoView({ block: 'center' });
+        const target = (focus.back && li.querySelector('.tl-read')) || li.querySelector('.tl-row');
+        target.focus({ preventScroll: true });
       });
       // 解説記事以外へ移ったら、戻る位置を忘れる
       return () => { if (!/^#\/net-culture\//.test(location.hash)) state.focus = null; };

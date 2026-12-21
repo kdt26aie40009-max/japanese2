@@ -42,9 +42,13 @@ Across all 10 levels, the revised questions give more context for counters, poli
 
 **日本文化図鑑の全34記事**に実写写真を掲載しています。食べ物や学校生活、日常の習慣を写真で見ながら、関連する日本語を学べます。各写真の撮影者、出典、ライセンスも確認できます。
 
-**ネット文化の100記事**では、言葉の由来や用例、使うときの注意点を紹介します。「年表で見る」を押すと、白い丸で発祥年、色の帯で流行した時期を確認できます。年表ではカテゴリーで絞り込み、発祥年や流行年の順で比べられます。「解説記事を読む」から記事に戻れます。
+**ネットスラング辞典の101記事**で、言葉の意味や由来、用例、相手を傷つけないための注意点を読めます。日常的なスラングは辞典で、動画文化やSNSの歩みは年表で調べられます。
 
-Explore 34 illustrated articles with real photographs and photo credits. The 100 articles on Japanese internet culture explain where expressions came from and how people use them. On the timeline, a white dot marks the year of origin and a colored bar shows when a term was popular.
+**縦型のネット文化年表は46項目・14カテゴリー**です。年と名前の行を押すと、解説や出典が開きます。「絞り込みと並べ方」で複数のカテゴリーを選び、年代順と流行時期の順を切り替えられます。関連記事がある項目では、年表と辞典を行き来できます。
+
+年表の年は、資料に記録された出来事や普及時期の目安です。言葉が初めて使われた年とは限りません。人による確認が終わっていない項目には「確認中」と表示します。
+
+Explore 34 illustrated articles with real photographs and photo credits. The slang dictionary has 101 articles with examples and notes on respectful use. Tap any of the 46 rows on the vertical timeline for details and sources. Filter by 14 categories or sort by date or period of popularity. Dates may reflect documented use rather than the first appearance. Entries awaiting human review are marked “Under review.”
 
 ## 3D travel / 3D日本旅行「しばこしと征く日本旅行」
 
