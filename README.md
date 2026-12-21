@@ -1,7 +1,7 @@
-# It's Japanese culture（仮称 / working title）
+# It’s Japanese culture!!
 
-**Learn Japanese like a game, and discover Japanese culture along the way.**
-ゲーム感覚で日本語を学びながら、日本文化にも出会える Web アプリです。
+**Learn Japanese through 904 questions, explore Japanese culture and take Shibakoshi on six 3D walks.**
+**10レベル・96ステージ・904問・7言語対応**。日本語を練習して、相棒のしばこしと日本各地を旅しましょう。
 
 ## ▶ [Play now / 今すぐ遊ぶ](https://kdt26aie40009-max.github.io/japanese2/)
 
@@ -31,11 +31,20 @@ Confirm your language after START to receive **5,000 coins** once per save, incl
 - **10レベル・96ステージ・904問**。練習313問と確認テスト591問の合計です。説明と例を読んで練習し、確認テストで80%以上正解すると次のステージが開きます。
 - クイズ、かなタイムアタック、会話練習、復習、単語帳を使えます。学習カレンダーや目標で進み具合を確認できます。
 - **表示は7言語**（日本語・English・简体中文・한국어・Tiếng Việt・नेपाली・Bahasa Indonesia）。設定で言語、ふりがな、意味の表示を変更できます。
-- **日本文化**の図鑑では、食べ物や学校生活、日常の習慣と関連する日本語を学べます。
 
-The course includes 904 questions across 96 stages and 10 levels. Seven interface languages are available.
+全10レベルで問題文や選択肢を見直しました。たとえば、助数詞の読み方や敬語を使う場面を具体的に示し、読解の設問を本文に合わせました。意味を選ぶ問題では表示言語に合わせて選択肢を訳し、語順が複数通りある並べ替え問題では、登録された別の語順でも正解になります。
 
-## Travel / 観光ガイドと3D散策
+Across all 10 levels, the revised questions give more context for counters, polite speech and reading comprehension. Meaning questions show translated choices, and some sentence puzzles accept more than one correct word order.
+
+## Culture and internet history / 日本文化図鑑とネット文化年表
+
+**日本文化図鑑の全34記事**に実写写真を掲載しています。食べ物や学校生活、日常の習慣を写真で見ながら、関連する日本語を学べます。各写真の撮影者、出典、ライセンスも確認できます。
+
+**ネット文化の100記事**では、言葉の由来や用例、使うときの注意点を紹介します。「年表で見る」を押すと、白い丸で発祥年、色の帯で流行した時期を確認できます。年表ではカテゴリーで絞り込み、発祥年や流行年の順で比べられます。「解説記事を読む」から記事に戻れます。
+
+Explore 34 illustrated articles with real photographs and photo credits. The 100 articles on Japanese internet culture explain where expressions came from and how people use them. On the timeline, a white dot marks the year of origin and a colored bar shows when a term was popular.
+
+## 3D travel / 3D日本旅行「しばこしと征く日本旅行」
 
 観光ガイドの日本地図から、9地方・47都道府県の教材を7言語で読めます。地図上の県を直接選ぶか、地方ボタンで所属する都道府県を光らせて一覧から選びます。PCでは地図と解説を約7対3で横に並べ、スマホでは地図の下に解説を表示します。
 
@@ -56,7 +65,7 @@ Select a prefecture on the map or use the regional buttons. All 47 prefectures a
 | 道頓堀 | 3,000 |
 | 富士山 | 3,500 |
 
-開放した地点で「3D」を選び、矢印キーや画面のスティックで歩きます。ドラッグで周囲を見渡し、立ち寄り地点を巡ったり、Blenderで制作したモデルを使うNPCに近づいて会話したりできます。
+開放した地点で「3D」を選び、矢印キーや画面のスティックで歩きます。ドラッグで周囲を見渡し、立ち寄り地点を巡ったり、散策中に出会う人に近づいて会話したりできます。
 
 **スマホで全画面にする**　6地点とも、3D散策中に右上の「⛶ 全画面」をタップします。縦向き・横向きのまま切り替えられます。「全画面解除」で元の表示に戻り、「✕」で3D散策を終了します。iPhoneなどで標準の全画面表示が使えない場合は、ブラウザーの表示領域いっぱいに広がります。アドレスバーなどが残ることがあります。
 
@@ -75,17 +84,18 @@ Feed, pet and play fetch with Shibakoshi at home. Rename your companion for free
 - Lessons and translations have not been fully checked by teachers or native speakers. Some questions may reject a natural answer.
   教材と翻訳は、専門家や各言語の話者による確認が終わっていません。自然な答えが不正解になる問題があります。
 - The katakana list in Level 1 is missing ウ. / レベル 1 のカタカナ一覧に「ウ」がありません。
-- With furigana off, one Level 5 question shows identical choices. / ふりがなを OFF にすると、レベル 5 の 1 問で選択肢が同じ表示になります。
 - Hospital and medicine lessons may describe health insurance cards in an outdated way. Please check official information.
   病院と薬の教材にある健康保険証の説明は、現在の制度と合わない場合があります。公式の情報を確認してください。
 - The travel guides are under review. Check official websites before you visit.
   観光ガイドはレビュー中です。行く前に公式サイトを確認してください。
-- Clearing your browser data deletes your progress; there is no backup feature yet.
+- Clearing your browser data deletes your progress. There is no backup feature yet.
   ブラウザーのデータを消すと学習記録も消えます。バックアップ機能はまだありません。
 - The trial menu is in Japanese only. / 試遊メニューは日本語だけです。
 - Not fully tested on real phones. / 実機のスマートフォンでの確認は十分ではありません。
 
-## License / ライセンス
+## Photo credits and licenses / 写真の出典とライセンス
+
+- Culture photos come from Wikimedia Commons. See each article for attribution and reuse terms. / 文化図鑑の写真は Wikimedia Commons から採用しています。利用条件は各記事の写真クレジットをご確認ください。
 
 - [three.js](https://threejs.org/) 0.187.0 — MIT License, Copyright © 2010-2026 three.js authors. [MIT License text](https://opensource.org/license/mit)
 - The license for this app itself has not been decided yet. / このアプリ本体のライセンスは未定です。
