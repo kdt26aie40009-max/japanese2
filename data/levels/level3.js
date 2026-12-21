@@ -308,7 +308,15 @@
           { id: 'L3-s2-p3', type: 'picture', image: '🌋', imageLabel: 'volcano', q: 'これは{何|なん}ですか。', choices: ['{火山|かざん}', '{富士山|ふじさん}', '{川|かわ}', '{大学|だいがく}'], answer: '{火山|かざん}' }
         ],
         test: [
-          { id: 'L3-s2-t1', type: 'choice', q: '「大人」の{読|よ}み{方|かた}は？', choices: ['おとな', 'だいじん', 'たいじん', 'おおひと'], answer: 'おとな', explain: '{特別|とくべつ}な{読|よ}み{方|かた}です。' },
+          { id: 'L3-s2-t1', type: 'choice', q: '「大人と{子|こ}ども」の「大人」の{読|よ}み{方|かた}は？', choices: ['おとな', 'おおにん', 'だいひと', 'おとひと'], answer: 'おとな', explain: '「{大人|おとな}」は、{漢字|かんじ}2{字|じ}をまとめて「おとな」と{読|よ}みます。',
+            explainTranslations: {
+              en: "Read 大人 (adult) as a whole word, おとな.",
+              zh: "「大人」表示成年人，整个词读作「おとな」。",
+              ko: "어른이라는 뜻의 大人는 한 단어로 おとな라고 읽어요.",
+              vi: "大人 nghĩa là người lớn. Đọc cả từ là おとな.",
+              ne: "大人 को अर्थ वयस्क हो। पूरै शब्दलाई おとな पढिन्छ।",
+              id: "大人 berarti orang dewasa. Kata ini dibaca utuh sebagai おとな."
+            } },
           { id: 'L3-s2-t2', type: 'choice', q: '「日本人」の{読|よ}み{方|かた}は？', choices: ['にほんじん', 'にほんにん', 'にほんひと', 'にちほんじん'], answer: 'にほんじん' },
           { id: 'L3-s2-t3', type: 'choice', q: '「入口」の{意味|いみ}は？', choiceLabels: {
               "entrance": { zh: '入口', ko: '입구', vi: 'lối vào', ne: 'प्रवेशद्वार', id: 'pintu masuk' },
@@ -317,7 +325,15 @@
               "mouth": { zh: '嘴', ko: '입', vi: 'miệng', ne: 'मुख', id: 'mulut' }
             }, choices: ['entrance', 'exit', 'population', 'mouth'], answer: 'entrance' },
           { id: 'L3-s2-t4', type: 'choice', q: '「小学校」の{読|よ}み{方|かた}は？', choices: ['しょうがっこう', 'しょうがくこう', 'こがっこう', 'ちいがっこう'], answer: 'しょうがっこう' },
-          { id: 'L3-s2-t5', type: 'fill', q: '{日本|にほん}の＿＿は、{約|やく}1{億|おく}2{千万人|せんまんにん}です。', choices: ['人口', '入口', '出口', '大人'], answer: '人口', explain: '{人口|じんこう} = population' }
+          { id: 'L3-s2-t5', type: 'fill', q: '{日本|にほん}の＿＿は、{約|やく}1{億|おく}2{千万人|せんまんにん}です。', choices: ['人口', '入口', '出口', '大人'], answer: '人口', explain: '「{人口|じんこう}」は、その{地域|ちいき}に{住|す}む{人|ひと}の{数|かず}です。',
+            explainTranslations: {
+              en: "人口 means the number of people living in a place.",
+              zh: "「人口」指居住在某地的人数。",
+              ko: "人口는 한 지역에 사는 사람의 수예요.",
+              vi: "人口 là số người sống ở một nơi.",
+              ne: "人口 भनेको कुनै ठाउँमा बस्ने मानिसहरूको सङ्ख्या हो।",
+              id: "人口 berarti jumlah penduduk suatu tempat."
+            } }
         ]
       },
 
@@ -410,7 +426,7 @@
         ],
         test: [
           { id: 'L3-s4-t1', type: 'choice', q: '「目」の{訓読|くんよ}みは？', choices: ['め', 'もく', 'みみ', 'て'], answer: 'め' },
-          { id: 'L3-s4-t2', type: 'choice', q: '「上手」の{読|よ}み{方|かた}は？', choices: ['じょうず', 'うえて', 'じょうしゅ', 'うえしゅ'], answer: 'じょうず' },
+          { id: 'L3-s4-t2', type: 'choice', q: '「{歌|うた}が上手です」の「上手」の{読|よ}み{方|かた}は？', choices: ['じょうず', 'うえて', 'じょうしゅ', 'うえしゅ'], answer: 'じょうず' },
           { id: 'L3-s4-t3', type: 'fill', q: '＿＿が{痛|いた}いです。（🦶）', choices: ['足', '手', '目', '耳'], answer: '足' },
           { id: 'L3-s4-t4', type: 'choice', q: '「女性」の{読|よ}み{方|かた}は？', choices: ['じょせい', 'おんなせい', 'にょせい', 'じょしょう'], answer: 'じょせい' },
           { id: 'L3-s4-t5', type: 'choice', q: '「{男|おとこ}」と{反対|はんたい}の{意味|いみ}の{漢字|かんじ}は？', choices: ['女', '子', '人', '目'], answer: '女' },
@@ -606,8 +622,8 @@
           { id: 'L3-s6-p3', type: 'fill', q: '＿＿、{友|とも}だちに{会|あ}います。（{次|つぎ}の{週|しゅう}）', choices: ['来週', '今週', '毎週', '先週'], answer: '来週' }
         ],
         test: [
-          { id: 'L3-s6-t1', type: 'choice', q: '「今日」の{読|よ}み{方|かた}は？', choices: ['きょう', 'いまにち', 'いまび', 'こんひ'], answer: 'きょう' },
-          { id: 'L3-s6-t2', type: 'choice', q: '「五分」の{読|よ}み{方|かた}は？', choices: ['ごふん', 'ごぷん', 'いつふん', 'ごっぷん'], answer: 'ごふん' },
+          { id: 'L3-s6-t1', type: 'choice', q: '「{昨日|きのう}、今日、{明日|あした}」の「今日」の{読|よ}み{方|かた}は？', choices: ['きょう', 'いまにち', 'いまび', 'こんひ'], answer: 'きょう' },
+          { id: 'L3-s6-t2', type: 'choice', q: '「五分{待|ま}ちます」の「五分」の{読|よ}み{方|かた}は？', choices: ['ごふん', 'ごぷん', 'いつふん', 'ごっぷん'], answer: 'ごふん' },
           { id: 'L3-s6-t3', type: 'choice', q: '「今年」の{読|よ}み{方|かた}は？', choices: ['ことし', 'いまとし', 'こんねん', 'きょねん'], answer: 'ことし' },
           { id: 'L3-s6-t4', type: 'choice', q: '「半分」はどれですか。', choices: ['1/2', '2', '1/4', '1/3'], answer: '1/2' },
           { id: 'L3-s6-t5', type: 'fill', q: '2{時|じ}30{分|ぷん}は、2{時|じ}＿＿です。', choices: ['半', '分', '前', '後'], answer: '半' },
@@ -712,7 +728,15 @@
             id: 'L3-s7-t6', type: 'reply', context: '{友|とも}だち：「{日曜日|にちようび}、うちに{来|き}ませんか。」', q: '{何|なん}と{答|こた}えますか。',
             choices: ['ありがとう。ぜひ{行|い}きます。', 'ありがとう。ぜひ{来|き}ます。', 'はい、{見|み}ます。', 'いいえ、{食|た}べます。'],
             answer: 'ありがとう。ぜひ{行|い}きます。',
-            explain: '{相手|あいて}の{家|いえ}へは「{行|い}きます」と{言|い}います。'
+            explain: '{相手|あいて}の{家|いえ}へは「{行|い}きます」と{言|い}います。',
+              explainTranslations: {
+                en: "Use 行きます when going to the other person’s home.",
+                zh: "去对方家时说「行きます」。",
+                ko: "상대방의 집에 갈 때는 行きます라고 해요.",
+                vi: "Khi đến nhà người nghe, nói 行きます.",
+                ne: "अर्को व्यक्तिको घर जाँदा 行きます भनिन्छ।",
+                id: "Gunakan 行きます saat pergi ke rumah lawan bicara."
+              }
           }
         ]
       },
@@ -808,7 +832,15 @@
           { id: 'L3-s8-t1', type: 'choice', q: '「安心」の{読|よ}み{方|かた}は？', choices: ['あんしん', 'やすしん', 'あんこころ', 'あんじん'], answer: 'あんしん' },
           { id: 'L3-s8-t2', type: 'choice', q: '「中古」の{読|よ}み{方|かた}は？', choices: ['ちゅうこ', 'なかふる', 'ちゅうふる', 'なかこ'], answer: 'ちゅうこ' },
           { id: 'L3-s8-t3', type: 'choice', q: '「社長」の{読|よ}み{方|かた}は？', choices: ['しゃちょう', 'しゃなが', 'しゃちょ', 'やしろちょう'], answer: 'しゃちょう' },
-          { id: 'L3-s8-t4', type: 'fill', q: '{日本語|にほんご}が＿＿し{分|わ}かります。', choices: ['少', '小', '多', '古'], answer: '少', explain: '「{少|すこ}し」は{量|りょう}が{多|おお}くないこと、「{小|ちい}さい」は{大|おお}きさのことです。' },
+          { id: 'L3-s8-t4', type: 'fill', q: '{日本語|にほんご}が＿＿し{分|わ}かります。', choices: ['少', '小', '多', '古'], answer: '少', explain: '「{少|すこ}し」は{量|りょう}が{多|おお}くないこと、「{小|ちい}さい」は{大|おお}きさのことです。',
+            explainTranslations: {
+              en: "少し describes a small amount. 小さい describes size.",
+              zh: "「少し」表示数量少，「小さい」表示尺寸小。",
+              ko: "少し는 적은 양을, 小さい는 작은 크기를 나타내요.",
+              vi: "少し chỉ lượng ít, còn 小さい chỉ kích thước nhỏ.",
+              ne: "少し ले थोरै मात्रा र 小さい ले सानो आकार जनाउँछ।",
+              id: "少し menunjukkan jumlah yang sedikit. 小さい menunjukkan ukuran yang kecil."
+            } },
           { id: 'L3-s8-t5', type: 'choice', q: '「{古|ふる}い」の{反対|はんたい}は？', choices: ['{新|あたら}しい', '{安|やす}い', '{長|なが}い', '{高|たか}い'], answer: '{新|あたら}しい' },
           { id: 'L3-s8-t6', type: 'order', q: 'ならべて{文|ぶん}を{作|つく}りましょう。', answer: ['この', 'かばん', 'は', '{安|やす}くて', '{新|あたら}しいです'] }
         ]

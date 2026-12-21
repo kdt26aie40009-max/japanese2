@@ -234,9 +234,25 @@
           { id: 'L1-s7-t2', type: 'choice', q: '「wa」はどれ？', choices: ['わ', 'れ', 'ね', 'ろ'], answer: 'わ' },
           { id: 'L1-s7-t3', type: 'picture', image: '🚗', imageLabel: 'car', q: 'これは{何|なん}ですか。', choices: ['くるま', 'さら', 'ほん', 'りんご'], answer: 'くるま' },
           { id: 'L1-s7-t4', type: 'picture', image: '📖', imageLabel: 'book', q: 'これは{何|なん}ですか。', choices: ['ほん', 'はな', 'わたし', 'いろ'], answer: 'ほん' },
-          { id: 'L1-s7-t5', type: 'choice', q: '「を」の{読|よ}み{方|かた}は？', speak: 'を', choices: ['o', 'a', 'n', 'wa'], answer: 'o', explain: '「を」は「お」と{同|おな}じ{音|おと}です。' },
+          { id: 'L1-s7-t5', type: 'choice', q: '「を」の{読|よ}み{方|かた}は？', speak: 'を', choices: ['o', 'a', 'n', 'wa'], answer: 'o', explain: '「を」は「お」と{同|おな}じ{音|おと}です。',
+            explainTranslations: {
+              en: "The particle を sounds like お.",
+              zh: "助词「を」读作「お」。",
+              ko: "조사 「を」는 「お」와 소리가 같아요.",
+              vi: "Trợ từ を đọc giống お.",
+              ne: "विभक्ति を को उच्चारण お जस्तै हुन्छ।",
+              id: "Partikel を dibaca seperti お."
+            } },
           { id: 'L1-s7-t6', type: 'choice', q: '「わたし」の{読|よ}み{方|かた}は？', speak: 'わたし', choices: ['watashi', 'watasu', 'wanashi', 'hatashi'], answer: 'watashi' },
-          { id: 'L1-s7-t7', type: 'fill', q: 'ほん＿＿ よみます。', choices: ['を', 'お', 'ん', 'わ'], answer: 'を', explain: '{助詞|じょし}の「o」は「を」と{書|か}きます。' },
+          { id: 'L1-s7-t7', type: 'fill', q: 'ほん＿＿ よみます。', choices: ['を', 'お', 'ん', 'わ'], answer: 'を', explain: '{助詞|じょし}の「o」は「を」と{書|か}きます。',
+            explainTranslations: {
+              en: "Write the object marker pronounced “o” as を.",
+              zh: "表示宾语的助词读作“o”，写作「を」。",
+              ko: "목적어를 나타내는 조사 ‘오’는 「を」로 써요.",
+              vi: "Trợ từ chỉ tân ngữ đọc là “o” và viết là を.",
+              ne: "कर्म जनाउने ‘ओ’ लाई を लेखिन्छ।",
+              id: "Partikel penanda objek yang berbunyi “o” ditulis を."
+            } },
           { id: 'L1-s7-t8', type: 'order', q: 'ならべて「くるま」にしましょう。', answer: ['く', 'る', 'ま'] }
         ]
       },
@@ -272,13 +288,21 @@
           { id: 'L1-s3-t1', type: 'choice', q: '「は」に「゜」をつけると？', choices: ['ぱ', 'ば', 'わ', 'ほ'], answer: 'ぱ' },
           { id: 'L1-s3-t2', type: 'choice', q: '「きって」の{読|よ}み{方|かた}は？', speak: 'きって', choices: ['kitte', 'kite', 'kitsute', 'kiite'], answer: 'kitte' },
           { id: 'L1-s3-t3', type: 'picture', image: '👜', imageLabel: 'bag', q: 'これは{何|なん}ですか。', choices: ['かばん', 'ざっし', 'しゅくだい', 'さんぽ'], answer: 'かばん' },
-          { id: 'L1-s3-t4', type: 'choice', q: '「ちょっと」の{意味|いみ}は？', speak: 'ちょっと', choiceLabels: {
+          { id: 'L1-s3-t4', type: 'choice', q: '「ちょっと まってください」の「ちょっと」の{意味|いみ}は？', speak: 'ちょっと', choiceLabels: {
               "a little": { zh: '一点儿', ko: '조금', vi: 'một chút', ne: 'अलिकति', id: 'sedikit' },
               "very": { zh: '非常', ko: '매우', vi: 'rất', ne: 'धेरै', id: 'sangat' },
               "again": { zh: '再一次', ko: '다시', vi: 'lại một lần nữa', ne: 'फेरि', id: 'lagi' },
               "tomorrow": { zh: '明天', ko: '내일', vi: 'ngày mai', ne: 'भोलि', id: 'besok' }
             }, choices: ['a little', 'very', 'again', 'tomorrow'], answer: 'a little' },
-          { id: 'L1-s3-t5', type: 'order', q: 'ならべて「がっこう」にしましょう。', answer: ['が', 'っ', 'こ', 'う'], explain: '{学校|がっこう} = school' }
+          { id: 'L1-s3-t5', type: 'order', q: 'ならべて「がっこう」にしましょう。', answer: ['が', 'っ', 'こ', 'う'], explain: '「{学校|がっこう}」は「がっこう」と{書|か}きます。{小|ちい}さい「っ」を{使|つか}います。',
+            explainTranslations: {
+              en: "学校 means school. Use the small っ in がっこう.",
+              zh: "「学校」读作「がっこう」，要用小写的「っ」。",
+              ko: "学校는 학교예요. がっこう에는 작은 글자 っ가 들어가요.",
+              vi: "学校 nghĩa là trường học. Viết っ nhỏ trong がっこう.",
+              ne: "学校 भनेको विद्यालय हो। がっこう मा सानो っ लेखिन्छ।",
+              id: "学校 berarti sekolah. Gunakan っ kecil dalam がっこう."
+            } }
         ]
       },
 

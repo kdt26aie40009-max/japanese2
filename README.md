@@ -32,9 +32,11 @@ Confirm your language after START to receive **5,000 coins** once per save, incl
 - クイズ、かなタイムアタック、会話練習、復習、単語帳を使えます。学習カレンダーや目標で進み具合を確認できます。
 - **表示は7言語**（日本語・English・简体中文・한국어・Tiếng Việt・नेपाली・Bahasa Indonesia）。設定で言語、ふりがな、意味の表示を変更できます。
 
-全10レベルで問題文や選択肢を見直しました。たとえば、助数詞の読み方や敬語を使う場面を具体的に示し、読解の設問を本文に合わせました。意味を選ぶ問題では表示言語に合わせて選択肢を訳し、語順が複数通りある並べ替え問題では、登録された別の語順でも正解になります。
+全10レベルで問題文や選択肢を見直しました。読み方のヒントを補い、会話でどんな返答を求めているかを明確にしました。五段動詞と過去形の説明も改めました。助数詞の読み方や敬語を使う場面を具体的に示し、読解の設問を本文に合わせました。意味を選ぶ問題では表示言語に合わせて選択肢を訳し、語順が複数通りある並べ替え問題では、登録された別の語順でも正解になります。
 
-Across all 10 levels, the revised questions give more context for counters, polite speech and reading comprehension. Meaning questions show translated choices, and some sentence puzzles accept more than one correct word order.
+解説付きの36問では、回答直後と、間違えた問題を結果画面で復習するときに、選んだ表示言語の解説を読めます。日本語に加え、英語・中国語・韓国語・ベトナム語・ネパール語・インドネシア語に対応しています。問題の並びと正解は変わらず、これまでの学習記録を引き続き使えます。
+
+Across all 10 levels, the revised questions give more context for counters, polite speech and reading comprehension. Meaning questions show translated choices, and some sentence puzzles accept more than one correct word order. Reading hints and dialogue prompts are clearer, and the lessons explain how to form the past tense of Japanese verbs, including godan verbs. For 36 questions, you can read explanations in your chosen language after answering and when reviewing mistakes on the results screen. Your saved progress carries over.
 
 ## Culture and internet history / 日本文化図鑑とネット文化年表
 

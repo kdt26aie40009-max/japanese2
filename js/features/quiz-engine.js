@@ -135,7 +135,7 @@
         <div class="fb ${ok ? 'fb-ok' : 'fb-ng'}">
           <strong>${ok ? '✓ ' + ui.esc(t('quiz.correct')) : '✗ ' + ui.esc(t('quiz.wrong'))}</strong>
           ${ok ? '' : `<p>${ui.esc(t('quiz.answerIs'))} <b>${ui.ruby(answerText)}</b></p>`}
-          ${q.explain ? `<p>${ui.ruby(q.explain)}</p>` : ''}
+          ${q.explain ? `<p>${ui.ruby(IJC.Content.explanationText(q))}</p>` : ''}
         </div>
         <button type="button" class="btn btn-primary btn-block" data-act="next">${ui.esc(last ? t('quiz.finish') : t('quiz.next'))} →</button>`;
       if(IJC.Shiba) fb.insertAdjacentHTML('afterbegin',IJC.Shiba.line(ok?13:14,'happy'));

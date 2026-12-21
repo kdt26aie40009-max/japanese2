@@ -312,6 +312,9 @@
     choiceText(q, key) {
       return q.choiceLabels?.[key]?.[IJC.i18n.meaningLang] || key;
     },
+    explanationText(q) {
+      return q.explainTranslations?.[IJC.i18n.lang] || q.explain || '';
+    },
     answerText(q) {
       return Array.isArray(q.answer) ? q.answer.join('') : Content.choiceText(q, q.answer);
     }

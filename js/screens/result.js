@@ -40,7 +40,7 @@
               <li>
                 <div>${q.context ? ui.ruby(q.context) + ' — ' : ''}${q.image ? ui.esc(q.image) + ' ' : ''}${ui.ruby(q.q)}</div>
                 <div class="ans">✓ ${ui.ruby(IJC.Content.answerText(q))}</div>
-                ${q.explain ? `<div class="small muted">${ui.ruby(q.explain)}</div>` : ''}
+                ${q.explain ? `<div class="small muted">${ui.ruby(IJC.Content.explanationText(q))}</div>` : ''}
               </li>`).join('')}</ul>
           </div>`
         : '';
