@@ -1156,3 +1156,44 @@ html[data-font="xlarge"] .choices.two-col:not(.char-choices) { grid-template-col
 @media (max-width: 400px) {
   html:is([data-font="large"], [data-font="xlarge"]) .stepper { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+/* Noto Sans Myanmar, SIL OFL 1.1. Keep the existing fonts for Japanese. */
+@font-face {
+  font-family: "JD Myanmar";
+  src: url("../vendor/myanmar/NotoSansMyanmar.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+1000-109F, U+A9E0-A9FF, U+AA60-AA7F;
+}
+html:lang(my), .lang-btn[lang="my"], .lang-prompt[lang="my"] {
+  --font: "JD Myanmar", "Myanmar Text", "Noto Sans Myanmar", "Noto Sans JP", "Yu Gothic UI", system-ui, sans-serif;
+  font-family: var(--font);
+  line-height: 1.9;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+.lang-btn[lang="my"] .lang-name,
+html:lang(my) :is(button, .btn, .nav a, .meaning, .en, .small, .chip, .play-grid a, h1, h2, h3) {
+  line-height: 1.8;
+  letter-spacing: normal;
+}
+html:lang(my) :is(.btn, .chip, .nav a, .play-grid a, .setting-text) {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 720px) {
+  html:lang(my) { --nav-h: 86px; }
+  html:lang(my) .nav a { font-size: .68rem; }
+  html:lang(my) .lang-grid { grid-template-columns: minmax(0, 1fr); }
+}
+html:lang(my) .row:has(> .tile-icon + span + .tour-chip) { flex-wrap: wrap; }
+html:lang(my) .row > .tile-icon + span + .tour-chip { flex-basis: 100%; white-space: normal; }
+html:lang(my) .screen-home > a[href="#/play"] { margin-bottom: 12px; }
+html:lang(my) :is(.sk-start, .tt-start) { font-family: var(--font); line-height: 1.9; }
+html:lang(my) .tour-guide > span:last-child { white-space: normal; overflow-wrap: anywhere; line-height: 1.65; }
+html:lang(my) .tour-guide { gap: 5px; border-radius: 18px; }
+html:lang(my) .tour-help { line-height: 1.65; }
+@media (max-width: 480px) {
+  html:lang(my) .tour-view .tour-npc-talk { max-width: 43%; padding: 6px 8px; }
+  html:lang(my) .tour-guide { font-size: .78rem; padding: 5px 8px; }
+}

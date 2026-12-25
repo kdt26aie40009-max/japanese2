@@ -39,6 +39,7 @@
             <ul class="wrong-list">${r.wrong.map((q) => `
               <li>
                 <div>${q.context ? ui.ruby(q.context) + ' — ' : ''}${q.image ? ui.esc(q.image) + ' ' : ''}${ui.ruby(q.q)}</div>
+                ${ui.questionTranslation(q)}
                 <div class="ans">✓ ${ui.ruby(IJC.Content.answerText(q))}</div>
                 ${q.explain ? `<div class="small muted">${ui.ruby(IJC.Content.explanationText(q))}</div>` : ''}
               </li>`).join('')}</ul>

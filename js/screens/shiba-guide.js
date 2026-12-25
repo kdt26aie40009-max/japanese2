@@ -3,6 +3,7 @@
   'use strict';
   const {ui, Router, Store} = IJC;
   const copy = {
+    my:['ဂျပန်နိုင်ငံကို အတူလေ့လာကြမယ်','{name} ကို ပွတ်သပ်ရန်','ဂျပန်စာ စသင်ကြရအောင်။','ကိုယ့်အရှိန်နဲ့ကိုယ် ဖြည်းဖြည်းသင်ပါ။','ပြန်လည်ကြိုဆိုပါတယ်။ ရပ်ခဲ့တဲ့နေရာကနေ ဆက်ကြမယ်။','ဒီနေ့ ရည်မှန်းချက် ပြည့်ပြီ။','ခက်တဲ့မေးခွန်းကို အတူပြန်ကြည့်ကြမယ်။','နေလို့ကောင်းလိုက်တာ။','နောက်ထပ် ဘာစကားလုံး သင်ရမလဲ။','မိတ်ဆက်ကို အရင်ဖတ်ပါ။','အသံထွက်နားထောင်ရန် စပီကာကို နှိပ်ပါ။','ကြိုက်သလောက် လေ့ကျင့်နိုင်ပါတယ်။','တစ်ခါမှာ တစ်ခုပဲ ဖြေကြမယ်။','တော်တယ်။','ရပါတယ်။ အဖြေကို ကြည့်ပြီး ထပ်ကြိုးစားပါ။','လည်ပတ်ကြမယ်။ 3D မှာ ပတ်ကြည့်ဖို့ ဆွဲပါ။ ရွှေ့ဖို့ မြှား ဒါမှမဟုတ် ထိန်းချောင်းကို သုံးပါ။','ဘာသာစကား ရွေးရန်','ပွတ်သပ်ရန်','ပိတ်ရန်','{name} ကို လှည့်ရန် ဆွဲပါ','ဂျပန်ယဉ်ကျေးမှုကို လေ့လာကြမယ်။','ဘွဲ့အသစ် ရလို့ ဂုဏ်ယူပါတယ်။'],
     ja:['いっしょに、日本を旅しよう。','なでてみる','日本語の旅を始めるワン！','ゆっくり、きみのペースでいいコシ。','おかえり！ つづきから始めるワン。','今日の目標、達成だコシ！','前にまちがえた問題を、いっしょに見直すワン。','なでてくれてうれしいコシ！','次はどんな言葉に出会えるかな？','まずは説明を読んでみるワン。','音声ボタンで発音を聞いてみるコシ。','練習は何度でもできるワン。','落ち着いて、一問ずついこうコシ。','せいかい！ その調子だワン！','だいじょうぶ。答えを見て、もう一度やってみるコシ。','見どころをめぐろう！ 3Dではドラッグで見回して、矢印キーかスティックで歩けるワン。','言語を選択','なでる','閉じる','{name}を回してみよう','一緒に日本の文化を見に行くワン！','新しい称号、おめでとうコシ！'],
     en:['Explore Japan together','Pet {name}','Let’s start learning Japanese!','Take it at your own pace.','Welcome back! Pick up where you left off.','You met your goal today!','Let’s review a tricky question together.','That feels good!','What word will we discover next?','Read the introduction first.','Use the speaker button to hear the pronunciation.','Practise as often as you like.','One question at a time.','Nice work!','It’s OK. Check the answer and try again.','Explore the sights! In 3D, drag to look around and use the arrows or joystick to move.','Choose language','Pet','Close','Drag to turn {name}','Let’s explore Japanese culture!','Congratulations on your new title!'],
     zh:['一起畅游日本','摸摸我','一起学日语吧！','按自己的节奏慢慢来。','欢迎回来！继续学习吧。','今天的目标达成了！','一起复习错题吧。','好开心！','下一个词是什么呢？','先看看说明。','点喇叭听发音。','可以反复练习。','一道一道慢慢来。','答对了，真棒！','没关系，看看答案再试一次。','一起游览吧！在3D中拖动环视，用方向键或摇杆移动。','选择语言','摸摸','关闭','拖动旋转{name}','一起了解日本文化吧！','恭喜获得新称号！'],
@@ -36,7 +37,7 @@
   }
   // Title call: every tap makes a new Audio so repeated taps may overlap.
   const CALL_SRC = 'audio/title-call.mp3';
-  const callLabel = {ja:'タイトルコールを聞く',en:'Play the title call',zh:'播放标题语音',ko:'타이틀 콜 듣기',vi:'Nghe lời chào tiêu đề',ne:'शीर्षक आवाज सुन्नुहोस्',id:'Putar suara judul'};
+  const callLabel = {my:'ခေါင်းစဉ်အသံ နားထောင်ရန်',ja:'タイトルコールを聞く',en:'Play the title call',zh:'播放标题语音',ko:'타이틀 콜 듣기',vi:'Nghe lời chào tiêu đề',ne:'शीर्षक आवाज सुन्नुहोस्',id:'Putar suara judul'};
   function playCall() {
     try {
       const audio = new Audio(CALL_SRC);
@@ -55,7 +56,7 @@
         <div class="sk-center"><h1 class="sk-logo" lang="en" aria-label="${TITLE_NAME}"><span><span class="sk-its">It’s</span> Japanese</span> <span>culture!!</span></h1>
         <p class="sk-sub"></p>
         <button class="sk-pup" data-pat type="button">${image()}<output aria-live="polite"></output></button>
-        <button type="button" class="sk-start" lang="en">START</button>
+        <button type="button" class="sk-start" lang="${IJC.i18n.lang === 'my' ? 'my' : 'en'}">${IJC.i18n.lang === 'my' ? 'စတင်ရန်' : 'START'}</button>
         <p class="sk-caption">${ui.esc(petName())}</p>
         </div></div>`;
       const start=root.querySelector('.sk-start');

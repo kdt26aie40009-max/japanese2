@@ -38,6 +38,7 @@
           ${q.context ? `<div class="bubble">${q.speaker ? `<span class="bubble-who">${ui.ruby(q.speaker)}</span>` : ''}<span class="text">${ui.ruby(q.context)}</span>${ui.speakBtn(ui.kana(q.context))}</div>` : ''}
           ${q.image ? `<div class="quiz-image" role="img" aria-label="${ui.esc(q.imageLabel || t('quiz.picture'))}">${ui.esc(q.image)}</div>` : ''}
           <p class="quiz-q"><span>${ui.ruby(q.q)}</span>${q.speak ? ui.speakBtn(q.speak) : ''}</p>
+          ${ui.questionTranslation(q)}
           <div class="quiz-body"></div>
           <div class="feedback" aria-live="polite"></div>
         </div>`;

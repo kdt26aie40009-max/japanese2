@@ -1854,5 +1854,238 @@ IJC.registerData('netCultureTimeline', [
         "caution": "Mengatakan \"aku kaeruka\" langsung kepada orangnya bisa sangat menyakiti perasaannya."
       }
     }
+  },
+  {
+    "id": "tl-taifu-korokke",
+    "category": "meme",
+    "origin": 2001,
+    "peak": null,
+    "title": "「{台風|たいふう}コロッケ」",
+    "body": "2001{年|ねん}、{台風|たいふう}の{様子|ようす}を{実況|じっきょう}する2ちゃんねるのスレッドに「{念|ねん}のため、コロッケを16{個|こ}{買|か}ってきました」という{書|か}き{込|こ}みがありました。これがおもしろがられ、{台風|たいふう}が{近|ちか}づくとコロッケを{食|た}べるという、ネットから{生|う}まれた{風習|ふうしゅう}になりました。2017{年|ねん}には、{大手|おおて}スーパーがコロッケをいつもより{多|おお}く{用意|ようい}したことも{話題|わだい}になりました。",
+    "caution": "{台風|たいふう}が{来|き}ているときに、コロッケを{買|か}いに{外|そと}へ{出|で}るのは{危|あぶ}ないです。{買|か}い{物|もの}は{台風|たいふう}が{来|く}る{前|まえ}にすませ、{天気|てんき}の{情報|じょうほう}を{確|たし}かめましょう。",
+    "sources": [
+      {
+        "title": "ABEMA TIMES「ネットの謎風習“台風コロッケ”ツイート今年も相次ぐ、企業も在庫増やし対応」（2019-10-24）",
+        "url": "https://times.abema.tv/articles/-/7018873"
+      },
+      {
+        "title": "INTERNET Watch「ネットの風習にインスパイアされた？ 「台風コロッケ」をイオンがガチで販売中【やじうまWatch】」（2017-10-23）",
+        "url": "https://internet.watch.impress.co.jp/docs/yajiuma/1087457.html"
+      },
+      {
+        "title": "ねとらぼ「ねとらぼ知ったかぶり（6月16日〜6月22日）」（2012-06-22、台風コロッケの由来は2001年夏の2ちゃんねると紹介）",
+        "url": "https://nlab.itmedia.co.jp/cont/articles/3224909/"
+      }
+    ],
+    "checkedOn": "2026-12-26",
+    "meaning": {
+      "en": {
+        "title": "\"Typhoon croquettes\"",
+        "body": "In 2001, someone wrote \"Just in case, I bought 16 croquettes\" in a 2channel thread giving live updates on a typhoon. People found this funny, and eating croquettes when a typhoon approaches became a custom born on the internet. In 2017, a major supermarket preparing more croquettes than usual also became a topic of conversation.",
+        "caution": "Going outside to buy croquettes while a typhoon is coming is dangerous. Finish your shopping before the typhoon arrives, and check the weather information."
+      },
+      "zh": {
+        "title": "“台风可乐饼”",
+        "body": "2001年，在实时讨论台风情况的2channel帖子里，有人写道：“为了以防万一，我买了16个可乐饼。”大家觉得很有趣，于是台风临近时吃可乐饼就成了一种诞生于网络的习俗。2017年，一家大型超市准备了比平时更多的可乐饼，也成了话题。",
+        "caution": "台风来袭时出门买可乐饼很危险。请在台风到来之前买好东西，并确认天气信息。"
+      },
+      "ko": {
+        "title": "\"태풍 고로케\"",
+        "body": "2001년, 태풍 상황을 실황으로 전하던 2채널 스레드에 \"만약을 위해 고로케를 16개 사 왔습니다\"라는 글이 올라왔습니다. 이것이 재미있다는 반응을 얻으면서, 태풍이 다가오면 고로케를 먹는 인터넷에서 생긴 풍습이 되었습니다. 2017년에는 대형 슈퍼마켓이 고로케를 평소보다 많이 준비한 것도 화제가 되었습니다.",
+        "caution": "태풍이 오고 있을 때 고로케를 사러 밖에 나가는 것은 위험합니다. 장보기는 태풍이 오기 전에 마치고, 날씨 정보를 확인합시다."
+      },
+      "vi": {
+        "title": "\"Croquette ngày bão\"",
+        "body": "Năm 2001, trong một chủ đề trên 2channel tường thuật trực tiếp tình hình cơn bão, có người viết: \"Để phòng hờ, tôi đã mua 16 cái croquette.\" Mọi người thấy chuyện này buồn cười, và việc ăn croquette khi bão đến gần đã trở thành một phong tục sinh ra từ mạng. Năm 2017, việc một siêu thị lớn chuẩn bị nhiều croquette hơn bình thường cũng trở thành đề tài bàn tán.",
+        "caution": "Ra ngoài mua croquette khi bão đang đến là rất nguy hiểm. Hãy mua sắm xong trước khi bão đến và kiểm tra thông tin thời tiết."
+      },
+      "ne": {
+        "title": "\"आँधीको क्रोकेट\"",
+        "body": "सन् २००१ मा, आँधीको अवस्था प्रत्यक्ष रूपमा बताउने २च्यानलको एउटा थ्रेडमा कसैले \"सुरक्षाका लागि मैले १६ वटा क्रोकेट किनेर ल्याएँ\" भनेर लेखे। यो कुरा मानिसहरूलाई रमाइलो लाग्यो, र आँधी नजिकिँदा क्रोकेट खाने चलन इन्टरनेटबाट जन्मिएको परम्परा बन्यो। सन् २०१७ मा एउटा ठूलो सुपरमार्केटले सधैंभन्दा धेरै क्रोकेट तयार गरेको कुरा पनि चर्चामा आयो।",
+        "caution": "आँधी आइरहेको बेला क्रोकेट किन्न बाहिर जानु खतरनाक हुन्छ। आँधी आउनुअघि नै किनमेल सकौँ, र मौसमको जानकारी जाँचौँ।"
+      },
+      "id": {
+        "title": "\"Kroket topan\"",
+        "body": "Pada tahun 2001, seseorang menulis \"Untuk berjaga-jaga, saya membeli 16 kroket\" di sebuah utas 2channel yang melaporkan keadaan topan secara langsung. Orang-orang menganggapnya lucu, dan makan kroket saat topan mendekat menjadi kebiasaan yang lahir dari internet. Pada tahun 2017, sebuah supermarket besar yang menyiapkan kroket lebih banyak dari biasanya juga menjadi bahan perbincangan.",
+        "caution": "Keluar rumah untuk membeli kroket saat topan sedang datang itu berbahaya. Selesaikan belanja sebelum topan datang, dan periksa informasi cuaca."
+      }
+    }
+  },
+  {
+    "id": "tl-uchu-neko",
+    "category": "meme",
+    "origin": 2023,
+    "peak": null,
+    "originNote": "{宇宙|うちゅう}{猫|ねこ}が{生|う}まれた{年|とし}は{確認|かくにん}できませんでした。ここでは、ニュースサイトで{宇宙|うちゅう}{猫|ねこ}とその{使|つか}い{方|かた}が{紹介|しょうかい}された2023{年|ねん}を{目安|めやす}にしています。",
+    "title": "「{宇宙|うちゅう}{猫|ねこ}」",
+    "body": "{宇宙|うちゅう}{猫|ねこ}は、{宇宙|うちゅう}の{景色|けしき}に{猫|ねこ}を{合成|ごうせい}した{画像|がぞう}です。{目|め}を{丸|まる}くして{驚|おどろ}いたような{顔|かお}の{猫|ねこ}がよく{使|つか}われます。{理解|りかい}が{追|お}いつかないことが{起|お}きたとき、「{宇宙|うちゅう}{猫|ねこ}になる」「{宇宙|うちゅう}{猫|ねこ}{状態|じょうたい}」と{言|い}ったり、{言葉|ことば}の{代|か}わりにこの{画像|がぞう}を{送|おく}ったりします。",
+    "rights": "{合成|ごうせい}に{使|つか}う{猫|ねこ}や{宇宙|うちゅう}の{写真|しゃしん}にも、{撮|と}った{人|ひと}の{権利|けんり}があります。{自分|じぶん}で{作|つく}るときは、{使|つか}ってよい{素材|そざい}を{選|えら}びましょう。",
+    "sources": [
+      {
+        "title": "BCN+R「新しいコラボの形！ 「宇宙猫（スペースキャット）」に萌える人続出」（2023-06-09）",
+        "url": "https://www.bcnretail.com/market/detail/20230609_336252.html"
+      }
+    ],
+    "checkedOn": "2026-12-26",
+    "meaning": {
+      "en": {
+        "title": "\"Space cat\"",
+        "body": "A space cat is an image in which a cat is edited into a scene of outer space. Cats with wide, surprised-looking eyes are often used. When something happens that you cannot make sense of, people say \"I became a space cat\" or \"space cat mode\", or send this image instead of words.",
+        "originNote": "We could not confirm the year the space cat began. Here, 2023, when a news site introduced the space cat and how it is used, is used as a guide.",
+        "rights": "The photos of cats and space used in these edits also belong to the people who took them. When you make one yourself, choose materials you are allowed to use."
+      },
+      "zh": {
+        "title": "“宇宙猫”",
+        "body": "宇宙猫是把猫合成到宇宙景色里的图片，常用睁圆眼睛、好像很吃惊的猫。遇到自己理解不了的事情时，人们会说“变成宇宙猫了”“宇宙猫状态”，或者不用文字，直接发这张图片。",
+        "originNote": "无法确认宇宙猫诞生的年份。这里以新闻网站介绍宇宙猫及其用法的2023年为大致标准。",
+        "rights": "合成时使用的猫和宇宙的照片，也有拍摄者的权利。自己制作时，请选择可以使用的素材。"
+      },
+      "ko": {
+        "title": "\"우주 고양이\"",
+        "body": "우주 고양이는 우주 풍경에 고양이를 합성한 이미지입니다. 눈을 동그랗게 뜨고 놀란 듯한 얼굴의 고양이가 자주 쓰입니다. 이해가 따라가지 못하는 일이 생겼을 때 \"우주 고양이가 됐다\", \"우주 고양이 상태\"라고 말하거나, 말 대신 이 이미지를 보내기도 합니다.",
+        "originNote": "우주 고양이가 생겨난 해는 확인하지 못했습니다. 여기서는 뉴스 사이트에서 우주 고양이와 그 사용법이 소개된 2023년을 기준으로 삼았습니다.",
+        "rights": "합성에 쓰는 고양이나 우주 사진에도 찍은 사람의 권리가 있습니다. 직접 만들 때는 사용해도 되는 소재를 고릅시다."
+      },
+      "vi": {
+        "title": "\"Mèo vũ trụ\"",
+        "body": "Mèo vũ trụ là hình ảnh ghép một con mèo vào khung cảnh vũ trụ. Thường dùng những con mèo mở tròn mắt như đang ngạc nhiên. Khi gặp chuyện mình không thể hiểu kịp, người ta nói \"thành mèo vũ trụ rồi\", \"trạng thái mèo vũ trụ\", hoặc gửi hình này thay cho lời nói.",
+        "originNote": "Chưa xác nhận được năm mèo vũ trụ ra đời. Ở đây lấy năm 2023, khi một trang tin tức giới thiệu mèo vũ trụ và cách dùng, làm mốc.",
+        "rights": "Ảnh mèo và ảnh vũ trụ dùng để ghép cũng có quyền của người chụp. Khi tự làm, hãy chọn tư liệu được phép sử dụng."
+      },
+      "ne": {
+        "title": "\"अन्तरिक्ष बिरालो\"",
+        "body": "अन्तरिक्ष बिरालो भनेको अन्तरिक्षको दृश्यमा बिरालो जोडेर बनाइएको तस्बिर हो। आँखा ठूला पारेर छक्क परेजस्तो अनुहारको बिरालो धेरै प्रयोग हुन्छ। बुझ्नै नसकिने कुरा हुँदा मानिसहरू \"अन्तरिक्ष बिरालो भएँ\", \"अन्तरिक्ष बिरालो अवस्था\" भन्छन्, वा शब्दको सट्टा यो तस्बिर पठाउँछन्।",
+        "originNote": "अन्तरिक्ष बिरालो सुरु भएको वर्ष पुष्टि गर्न सकिएन। यहाँ समाचार साइटले अन्तरिक्ष बिरालो र यसको प्रयोग परिचय गराएको सन् २०२३ लाई आधार मानिएको छ।",
+        "rights": "जोड्न प्रयोग गरिने बिरालो र अन्तरिक्षका तस्बिरमा पनि खिच्ने व्यक्तिको अधिकार हुन्छ। आफैँ बनाउँदा प्रयोग गर्न मिल्ने सामग्री छानौँ।"
+      },
+      "id": {
+        "title": "\"Kucing luar angkasa\"",
+        "body": "Kucing luar angkasa adalah gambar kucing yang digabungkan ke pemandangan luar angkasa. Kucing dengan mata membulat seperti terkejut sering dipakai. Saat terjadi sesuatu yang tidak bisa dipahami, orang berkata \"jadi kucing luar angkasa\" atau \"mode kucing luar angkasa\", atau mengirim gambar ini sebagai ganti kata-kata.",
+        "originNote": "Tahun munculnya kucing luar angkasa tidak dapat dipastikan. Di sini, tahun 2023, saat sebuah situs berita memperkenalkan kucing luar angkasa dan cara memakainya, dipakai sebagai patokan.",
+        "rights": "Foto kucing dan luar angkasa yang dipakai untuk digabungkan juga merupakan hak orang yang memotretnya. Saat membuat sendiri, pilihlah bahan yang boleh dipakai."
+      }
+    }
+  },
+  {
+    "id": "tl-jinriki-vocaloid",
+    "category": "vocaloid",
+    "origin": 2011,
+    "event": true,
+    "originNote": "{人力|じんりき}VOCALOIDが{始|はじ}まった{年|とし}は{確認|かくにん}できませんでした。2011{年|ねん}より{前|まえ}から{作|つく}られていたと{言|い}われます。ここでは、{有名|ゆうめい}な{歌手|かしゅ}の{声|こえ}を{使|つか}った{作品|さくひん}が{話題|わだい}になった2011{年|ねん}を{目安|めやす}にしています。",
+    "title": "{人力|じんりき}VOCALOID",
+    "body": "{人力|じんりき}VOCALOIDは、{実在|じつざい}の{人|ひと}やキャラクターの{声|こえ}を{手作業|てさぎょう}で{切|き}り{貼|は}りして、VOCALOIDのように{別|べつ}の{歌|うた}を{歌|うた}わせる{作品|さくひん}です。2011{年|ねん}1{月|がつ}、{有名|ゆうめい}な{歌手|かしゅ}の{歌声|うたごえ}で{作|つく}られた{作品|さくひん}がニコニコ{動画|どうが}で{話題|わだい}になりました。{歌手|かしゅ}{本人|ほんにん}は{作品|さくひん}の{出来|でき}をほめながらも、{自分|じぶん}の{顔|かお}を{使|つか}った{合成|ごうせい}{写真|しゃしん}を{見|み}たときのような{気持|きも}ち{悪|わる}さがあるとコメントしました。",
+    "rights": "{声|こえ}は、その{人|ひと}らしさそのものです。{本人|ほんにん}の{許可|きょか}なく{声|こえ}を{使|つか}うと、{本人|ほんにん}をいやな{気持|きも}ちにさせることがあります。また、{元|もと}の{歌|うた}や{録音|ろくおん}には{著作権|ちょさくけん}などの{権利|けんり}があり、{許可|きょか}なく{使|つか}うと{権利|けんり}の{侵害|しんがい}になることがあります。",
+    "sources": [
+      {
+        "title": "ITmedia NEWS（ねとらぼ）「宇多田ヒカルさん、自分の声の“人力ボカロ”に「よく出来てるね～　しかし……」」（2011-01-24）",
+        "url": "https://www.itmedia.co.jp/news/articles/1101/24/news047.html"
+      },
+      {
+        "title": "imidas 時事用語事典「人力ボーカロイド」（2012-03）",
+        "url": "https://imidas.jp/ryuko/detail/N-101-1340.html"
+      },
+      {
+        "title": "ニコニコ大百科「人力VOCALOID」（ファン編集の百科）",
+        "url": "https://dic.nicovideo.jp/t/a/%E4%BA%BA%E5%8A%9Bvocaloid"
+      }
+    ],
+    "checkedOn": "2026-12-26",
+    "meaning": {
+      "en": {
+        "title": "\"Jinriki VOCALOID\" (hand-made VOCALOID)",
+        "body": "Jinriki VOCALOID works are made by cutting and pasting the voice of a real person or a character by hand, so that the voice sings a different song like a VOCALOID. In January 2011, a work made from the singing voice of a famous singer became a topic on Niconico Douga. The singer praised how well it was made, but also commented that it felt as unsettling as seeing an edited photo made with one's own face.",
+        "originNote": "We could not confirm the year Jinriki VOCALOID began. It is said such works were made before 2011. Here, 2011, when a work using a famous singer's voice became a topic, is used as a guide.",
+        "rights": "A voice is a part of who a person is. Using someone's voice without permission can upset that person. Also, the original songs and recordings are protected by copyright and other rights, and using them without permission can infringe those rights."
+      },
+      "zh": {
+        "title": "人力VOCALOID",
+        "body": "人力VOCALOID是用手工剪辑拼接真人或角色的声音，让声音像VOCALOID一样唱出别的歌曲的作品。2011年1月，一部用著名歌手的歌声制作的作品在NICONICO动画上引起话题。歌手本人一边称赞作品做得好，一边表示感到不舒服，就像看到用自己的脸合成的照片一样。",
+        "originNote": "无法确认人力VOCALOID开始的年份。据说2011年以前就有人制作。这里以使用著名歌手声音的作品引起话题的2011年为大致标准。",
+        "rights": "声音代表着一个人本身。未经本人许可使用其声音，可能会让本人感到不快。另外，原曲和录音有著作权等权利，未经许可使用可能构成侵权。"
+      },
+      "ko": {
+        "title": "인력 VOCALOID",
+        "body": "인력 VOCALOID는 실제 사람이나 캐릭터의 목소리를 손으로 잘라 붙여서, VOCALOID처럼 다른 노래를 부르게 만든 작품입니다. 2011년 1월, 유명 가수의 노랫소리로 만든 작품이 니코니코 동화에서 화제가 되었습니다. 가수 본인은 작품의 완성도를 칭찬하면서도, 자기 얼굴로 만든 합성 사진을 봤을 때 같은 불편한 느낌이 든다고 말했습니다.",
+        "originNote": "인력 VOCALOID가 시작된 해는 확인하지 못했습니다. 2011년 이전부터 만들어졌다고 합니다. 여기서는 유명 가수의 목소리를 쓴 작품이 화제가 된 2011년을 기준으로 삼았습니다.",
+        "rights": "목소리는 그 사람다움 그 자체입니다. 본인의 허락 없이 목소리를 사용하면 본인을 불쾌하게 만들 수 있습니다. 또한 원곡과 녹음에는 저작권 등의 권리가 있어, 허락 없이 사용하면 권리 침해가 될 수 있습니다."
+      },
+      "vi": {
+        "title": "Jinriki VOCALOID (VOCALOID làm thủ công)",
+        "body": "Jinriki VOCALOID là tác phẩm được làm bằng cách cắt ghép thủ công giọng của người thật hoặc nhân vật, để giọng đó hát một bài khác giống như VOCALOID. Tháng 1 năm 2011, một tác phẩm làm từ giọng hát của một ca sĩ nổi tiếng đã gây chú ý trên Niconico Douga. Chính ca sĩ đó khen tác phẩm làm tốt, nhưng cũng nói rằng cảm thấy khó chịu giống như khi thấy ảnh ghép dùng khuôn mặt của mình.",
+        "originNote": "Chưa xác nhận được năm Jinriki VOCALOID bắt đầu. Người ta nói rằng chúng đã được làm từ trước năm 2011. Ở đây lấy năm 2011, khi một tác phẩm dùng giọng của ca sĩ nổi tiếng gây chú ý, làm mốc.",
+        "rights": "Giọng nói là một phần làm nên con người đó. Dùng giọng của ai đó mà không được phép có thể khiến người đó khó chịu. Ngoài ra, bài hát và bản thu âm gốc có bản quyền và các quyền khác, dùng mà không được phép có thể vi phạm các quyền đó."
+      },
+      "ne": {
+        "title": "जिनरिकी VOCALOID (हातैले बनाइएको VOCALOID)",
+        "body": "जिनरिकी VOCALOID भनेको वास्तविक व्यक्ति वा पात्रको आवाजलाई हातैले काटेर जोडी, VOCALOID जस्तै अर्को गीत गाउन लगाइएको रचना हो। सन् २०११ को जनवरीमा एक प्रसिद्ध गायकको गायन आवाजबाट बनाइएको रचना निकोनिको दोउगामा चर्चामा आयो। गायक स्वयंले रचना राम्रो बनेको भनी प्रशंसा गरे, तर आफ्नै अनुहार प्रयोग गरेर बनाइएको जोडिएको फोटो देख्दा जस्तै असहज लाग्यो भनेर पनि टिप्पणी गरे।",
+        "originNote": "जिनरिकी VOCALOID सुरु भएको वर्ष पुष्टि गर्न सकिएन। सन् २०११ भन्दा अघिदेखि नै बनाइन्थ्यो भनिन्छ। यहाँ प्रसिद्ध गायकको आवाज प्रयोग गरिएको रचना चर्चामा आएको सन् २०११ लाई आधार मानिएको छ।",
+        "rights": "आवाज त्यो व्यक्तिको आफ्नै पहिचान हो। अनुमतिबिना कसैको आवाज प्रयोग गर्दा त्यो व्यक्तिलाई नराम्रो लाग्न सक्छ। साथै, मूल गीत र रेकर्डिङमा प्रतिलिपि अधिकार लगायतका अधिकार हुन्छन्, र अनुमतिबिना प्रयोग गर्दा ती अधिकारको उल्लङ्घन हुन सक्छ।"
+      },
+      "id": {
+        "title": "Jinriki VOCALOID (VOCALOID buatan tangan)",
+        "body": "Jinriki VOCALOID adalah karya yang dibuat dengan memotong dan menyambung suara orang sungguhan atau karakter secara manual, sehingga suara itu menyanyikan lagu lain seperti VOCALOID. Pada Januari 2011, sebuah karya yang dibuat dari suara nyanyian seorang penyanyi terkenal menjadi perbincangan di Niconico Douga. Penyanyi itu sendiri memuji karyanya dibuat dengan baik, tetapi juga berkomentar bahwa rasanya tidak nyaman seperti melihat foto editan yang memakai wajahnya sendiri.",
+        "originNote": "Tahun dimulainya Jinriki VOCALOID tidak dapat dipastikan. Konon karya seperti ini sudah dibuat sebelum 2011. Di sini, tahun 2011, saat karya yang memakai suara penyanyi terkenal menjadi perbincangan, dipakai sebagai patokan.",
+        "rights": "Suara adalah bagian dari jati diri seseorang. Memakai suara seseorang tanpa izin bisa membuat orang itu tidak senang. Selain itu, lagu dan rekaman aslinya memiliki hak cipta dan hak lainnya, sehingga memakainya tanpa izin bisa melanggar hak tersebut."
+      }
+    }
+  },
+  {
+    "id": "tl-ehho-ehho",
+    "category": "meme",
+    "origin": 2025,
+    "peak": {
+      "from": 2025,
+      "to": 2025
+    },
+    "title": "「エッホエッホ」",
+    "body": "2025{年|ねん}2{月|がつ}ごろ、{草|くさ}の{上|うえ}を{走|はし}るメンフクロウのヒナの{写真|しゃしん}が、Xで{大|おお}きな{話題|わだい}になりました。{走|はし}る{様子|ようす}を{表|あらわ}す「エッホエッホ」という{言葉|ことば}をつけた{画像|がぞう}やイラストがたくさん{作|つく}られ、{企業|きぎょう}や{公式|こうしき}アカウントもこのネタを{使|つか}いました。",
+    "rights": "もとの{写真|しゃしん}は、オランダの{写真家|しゃしんか}が2021{年|ねん}に{撮|と}ったもので、{著作権|ちょさくけん}は{写真家|しゃしんか}にあります。{写真家|しゃしんか}は、お{金|かね}もうけではないファンアートは{楽|たの}しいと{話|はな}す{一方|いっぽう}、{商売|しょうばい}に{使|つか}うときは{前|まえ}もって{知|し}らせてほしいと{話|はな}しています。{写真|しゃしん}を{使|つか}うときは、{撮|と}った{人|ひと}の{権利|けんり}と{気持|きも}ちを{大切|たいせつ}にしましょう。",
+    "sources": [
+      {
+        "title": "KAI-YOU「【ｴｯﾎｴｯﾎ】いらすとや、Xで流行する「走るフクロウのヒナ」イラストを公開」（2025-02-28）",
+        "url": "https://kai-you.net/article/91809"
+      },
+      {
+        "title": "弁護士ドットコムニュース「「エッホエッホ」でおなじみ「フクロウの赤ちゃん」、撮影したオランダの写真家が驚き「日本でこれほど人気とは…」」（2025-03-30）",
+        "url": "https://bengo4.com/c_23/n_18632/"
+      },
+      {
+        "title": "ITmedia AI+「「エッホエッホ」の画像をChatGPTで“ゴッホ化”　ギャラリーのX投稿が物議　元ネタへの許可取り巡り」（2025-05-16）",
+        "url": "https://www.itmedia.co.jp/aiplus/articles/2505/16/news140.html"
+      }
+    ],
+    "checkedOn": "2026-12-26",
+    "meaning": {
+      "en": {
+        "title": "\"Ehho Ehho\"",
+        "body": "Around February 2025, a photo of a barn owl chick running on the grass became a big topic on X. Many images and illustrations were made with the words \"Ehho Ehho\", which express the sound of running, and companies and official accounts also used the joke.",
+        "rights": "The original photo was taken in 2021 by a photographer in the Netherlands, and the photographer holds the copyright. The photographer says that non-commercial fan art is fun, but asks to be told in advance when it is used for business. When you use a photo, respect the rights and feelings of the person who took it."
+      },
+      "zh": {
+        "title": "“嘿哟嘿哟”（エッホエッホ）",
+        "body": "2025年2月前后，一张仓鸮雏鸟在草地上奔跑的照片在X上引起了很大话题。人们制作了许多配上表示奔跑样子的“嘿哟嘿哟（エッホエッホ）”字样的图片和插画，企业和官方账号也用了这个梗。",
+        "rights": "原照片是荷兰的一位摄影师在2021年拍摄的，著作权属于摄影师。摄影师表示，不以赚钱为目的的同人画很有趣，但用于商业时希望事先告知。使用照片时，请尊重拍摄者的权利和心情。"
+      },
+      "ko": {
+        "title": "\"엣호엣호\"",
+        "body": "2025년 2월 무렵, 풀밭 위를 달리는 원숭이올빼미 새끼의 사진이 X에서 큰 화제가 되었습니다. 달리는 모습을 나타내는 \"엣호엣호\"라는 말을 붙인 이미지와 일러스트가 많이 만들어졌고, 기업과 공식 계정도 이 소재를 사용했습니다.",
+        "rights": "원래 사진은 네덜란드의 사진작가가 2021년에 찍은 것으로, 저작권은 사진작가에게 있습니다. 사진작가는 돈벌이가 아닌 팬아트는 즐겁다고 말하는 한편, 장사에 사용할 때는 미리 알려 주었으면 한다고 말했습니다. 사진을 사용할 때는 찍은 사람의 권리와 마음을 소중히 합시다."
+      },
+      "vi": {
+        "title": "\"Ehho Ehho\"",
+        "body": "Khoảng tháng 2 năm 2025, bức ảnh một chú cú lợn con đang chạy trên bãi cỏ đã trở thành đề tài lớn trên X. Rất nhiều hình ảnh và tranh minh họa được làm kèm dòng chữ \"Ehho Ehho\" diễn tả dáng chạy, và các công ty cũng như tài khoản chính thức cũng dùng trò đùa này.",
+        "rights": "Bức ảnh gốc do một nhiếp ảnh gia ở Hà Lan chụp vào năm 2021, và bản quyền thuộc về nhiếp ảnh gia đó. Nhiếp ảnh gia nói rằng fan art không nhằm kiếm tiền thì rất vui, nhưng mong được báo trước khi dùng vào việc kinh doanh. Khi dùng ảnh, hãy tôn trọng quyền và cảm xúc của người đã chụp."
+      },
+      "ne": {
+        "title": "\"एह्हो एह्हो\"",
+        "body": "सन् २०२५ को फेब्रुअरीतिर, घाँसमाथि दौडिरहेको बार्न उल्लुको बच्चाको तस्बिर X मा निकै चर्चामा आयो। दौडिने अवस्था जनाउने \"एह्हो एह्हो\" भन्ने शब्द जोडिएका धेरै तस्बिर र चित्रहरू बनाइए, र कम्पनी तथा आधिकारिक खाताहरूले पनि यो रमाइलो प्रयोग गरे।",
+        "rights": "मूल तस्बिर नेदरल्यान्ड्सका एक फोटोग्राफरले सन् २०२१ मा खिचेका हुन्, र प्रतिलिपि अधिकार फोटोग्राफरसँग छ। फोटोग्राफरले पैसा कमाउनका लागि नभएको फ्यान आर्ट रमाइलो लाग्छ भनेका छन्, तर व्यापारमा प्रयोग गर्दा पहिले नै जानकारी दिन अनुरोध गरेका छन्। तस्बिर प्रयोग गर्दा खिच्ने व्यक्तिको अधिकार र भावनाको सम्मान गरौँ।"
+      },
+      "id": {
+        "title": "\"Ehho Ehho\"",
+        "body": "Sekitar Februari 2025, foto anak burung serak jawa yang berlari di atas rumput menjadi perbincangan besar di X. Banyak gambar dan ilustrasi dibuat dengan tulisan \"Ehho Ehho\" yang menggambarkan gerakan berlari, dan perusahaan serta akun resmi juga ikut memakai lelucon ini.",
+        "rights": "Foto aslinya diambil pada tahun 2021 oleh seorang fotografer di Belanda, dan hak ciptanya milik fotografer tersebut. Fotografer itu mengatakan fan art yang tidak untuk mencari uang itu menyenangkan, tetapi meminta agar diberi tahu lebih dulu bila dipakai untuk bisnis. Saat memakai foto, hormatilah hak dan perasaan orang yang memotretnya."
+      }
+    }
   }
 ]);

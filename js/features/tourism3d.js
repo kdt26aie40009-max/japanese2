@@ -32,8 +32,18 @@
 
   let loading = null;
 
-  /** three.js を読み込む（1 回だけ） */
-  function load() {
+  /**
+   * three.js を読み込む（1 回だけ）。stageId を渡すと、その観光地の地図の preload()（Blender のモデルなど）も待つ。
+   * preload が失敗しても 3D は止めない（地図の build がエンジンの造形に戻す）
+   */
+  function load(stageId) {
+    const layout = stageId && Object.prototype.hasOwnProperty.call(LAYOUTS, stageId) ? LAYOUTS[stageId] : null;
+    const extra = layout && typeof layout.preload === 'function' ? Promise.resolve().then(layout.preload).catch(() => null) : null;
+    const three = loadThree();
+    return extra ? Promise.all([three, extra]).then(([T]) => T) : three;
+  }
+
+  function loadThree() {
     if (window.THREE) return Promise.resolve(window.THREE);
     if (loading) return loading;
     loading = new Promise((resolve, reject) => {
@@ -1774,8 +1784,9 @@
       if ((e.code === 'KeyE' || (e.key === 'Enter' && !onControl)) && (near || npcNear)) {
         e.preventDefault();
         if (e.repeat) return;
-        if (npcNear && (!near || e.code === 'KeyE') && opts.onTalk) return opts.onTalk();
-        if (opts.onInteract) opts.onInteract(near);
+        // At a stop, E examines it. The separate talk button remains available.
+        if (near && opts.onInteract) return opts.onInteract(near);
+        if (npcNear && opts.onTalk) return opts.onTalk();
         return;
       }
       if (MOVE_KEYS.includes(e.code)) {
@@ -1964,7 +1975,7 @@
       }
       const n = nearest();
       if (n !== near || !bubble.textContent) {
-        const message = opts.guidance?.(n) || IJC.Shiba?.say(20) || 'いっしょに行こう！';
+        const message = opts.guidance?.(n) || IJC.Shiba?.say?.(20) || 'いっしょに行こう！';
         bubble.textContent = IJC.Shiba?.speech?.(message) ?? message;
         near = n;
         if (opts.onNear) opts.onNear(near);

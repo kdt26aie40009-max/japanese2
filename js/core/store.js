@@ -119,7 +119,16 @@
   function refuse(operation, reason) {
     const lang = state?.settings?.lang || 'ja';
     const i = ['ja', 'en', 'zh', 'ko', 'vi', 'ne', 'id'].indexOf(lang);
-    const message = key => messages[key][i] || messages[key][1];
+    const my = {
+      save: 'အပြောင်းအလဲများ မသိမ်းနိုင်ပါ။', unlock: 'ဖွင့်မရပါ။', reset: 'ပြန်လည်သတ်မှတ်မရပါ။',
+      unreadable: 'ဒေတာမဖတ်နိုင်၍ သိမ်းခြင်း ရပ်ထားသည်။ ပြန်ဖွင့်ပါ။',
+      conflict: 'အခြားနေရာမှ မှတ်တမ်းပြောင်းထားသည်။ ပြန်ဖွင့်ပါ။ မသိမ်းရသေးသည်များ ပျောက်မည်။',
+      retry: 'နေရာလွတ်နှင့် သိမ်းခွင့် စစ်ပြီး ပြန်ကြိုးစားပါ။',
+      busy: 'ရေးခွင့် မရသေးပါ။ အခြားတဘ်များ ပိတ်ပြီး ထပ်ကြိုးစားပါ။',
+      unsupported: 'Web Locks သုံးနိုင်သော ဘရောက်ဇာတွင် ထပ်ကြိုးစားပါ။',
+      lock: 'ရေးခွင့်မရပါ။ စာမျက်နှာ ပြန်ဖွင့်ပါ။'
+    };
+    const message = key => lang === 'my' && my[key] || messages[key][i] || messages[key][1];
     IJC.ui?.toast?.(message(operation) + ' ' + message(reason), 8000);
     return false;
   }
@@ -175,6 +184,7 @@
   function waitForWriter() {
     const message = {
       ja: '別のタブで学習記録を使用中です。そのタブを閉じると、ここで続けられます。',
+      my: 'အခြားတဘ်က သင်ယူမှုမှတ်တမ်းကို သုံးနေသည်။ ဤနေရာတွင် ဆက်ရန် ထိုတဘ်ကို ပိတ်ပါ။',
       en: 'Another tab is using your learning record. Close that tab to continue here.',
       zh: '另一个标签页正在使用学习记录。关闭该标签页后可在此继续。',
       ko: '다른 탭에서 학습 기록을 사용 중입니다. 해당 탭을 닫으면 여기서 계속할 수 있습니다.',

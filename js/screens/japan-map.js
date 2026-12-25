@@ -30,6 +30,7 @@
     '46':[0.15,14.5,1.1], '47':[0,15.85,1.5]
   };
   const copy = {
+    my: ['ဂျပန်မြေပုံ', 'မြေပုံ သို့မဟုတ် ဒေသစာရင်းမှ စီရင်စုကို ရွေးပါ။', 'လည်ပတ်စရာနေရာ', 'ဒေသသုံးစကား', 'ဒေသထွက် အစားအစာ', 'ဒေသနှင့် အသက်အရွယ်အလိုက် အသုံးအနှုန်း ကွဲပြားသည်။', 'အကြမ်းဖျဉ်း မြေပုံ', 'ဒေသ ၉ ခု · စီရင်စု ၄၇ ခု'],
     ja: ['日本地図', '地図や地方別の一覧から都道府県を選んでください。', '観光地', '方言の一例', '名物', '地域や世代によって言い方は異なります。', '簡略図', '9地方・47都道府県'],
     en: ['Japan map', 'Select a prefecture on the map or from a regional list.', 'Place to visit', 'Local expression', 'Local specialty', 'Usage varies by area and generation.', 'Schematic map', '9 regions · 47 prefectures'],
     zh: ['日本地图', '先选地区，再选都道府县。', '景点', '方言示例', '特产', '说法因地区和年龄而异。', '示意图', '9个地区 · 47个都道府县'],
@@ -39,6 +40,7 @@
     id: ['Peta Jepang', 'Pilih wilayah, lalu pilih prefektur.', 'Tempat wisata', 'Contoh dialek', 'Produk khas', 'Ungkapan berbeda menurut daerah dan generasi.', 'Peta sederhana', '9 wilayah · 47 prefektur']
   };
   const lessonLabels = {
+    my:['အသံထွက်နှင့် ဥပမာဝါကျများ','စစ်ဆေးဆဲ'],
     ja:['読み方と例文','確認中'], en:['Readings and examples','Under review'],
     zh:['读音和例句','审核中'], ko:['읽는 법과 예문','검토 중'],
     vi:['Cách đọc và câu ví dụ','Đang kiểm tra'], ne:['पढ्ने तरिका र उदाहरण','समीक्षामा'],
@@ -52,6 +54,8 @@
     if (!host || !data?.length) return;
     const {esc} = IJC.ui;
     const {lang, pickUi} = IJC.i18n;
+    const regionMy = ['ဟော့ကိုင်းဒိုး','တိုဟိုကု','ကန်တို','ချူးဘု','ကင်ကိ','ချူးဂိုကု','ရှိကိုကု','ကျူးရှူး','အိုကီနာဝါ'];
+    const regionName = r => lang === 'my' ? regionMy[regions.indexOf(r)] : r[index];
     const index = ['ja','en','zh','ko','vi','ne','id'].indexOf(lang) + 1 || 2;
     const [title, hint, spot, dialect, specialty, note, scale, total] = copy[lang] || copy.en;
     const label = value => esc(pickUi(value));
@@ -74,7 +78,7 @@
       <svg class="jp-map" viewBox="0 0 528 708" role="group" aria-label="${esc(title)}">
         ${data.map(tile).join('')}
       </svg>
-      <div class="jp-regions">${regions.map(r => button(r[0], r[index], 'region')).join('')}</div>
+      <div class="jp-regions">${regions.map(r => button(r[0], regionName(r), 'region')).join('')}</div>
       <small class="jp-scale">${esc(scale)}</small>
     </div><div class="jp-info"><div class="jp-list" role="group"></div>
       <article aria-live="polite" aria-atomic="true"></article></div>`;
@@ -106,7 +110,7 @@
       selected = pref.id;
       if (list.dataset.group !== pref.region) {
         list.dataset.group = pref.region;
-        list.setAttribute('aria-label', regions.find(r => r[0] === pref.region)[index]);
+        list.setAttribute('aria-label', regionName(regions.find(r => r[0] === pref.region)));
         for (const b of host.querySelectorAll('[data-region]')) b.setAttribute('aria-pressed', String(b.dataset.region === pref.region));
         list.innerHTML = data.filter(p => p.region === pref.region).map(p => button(p.id, pickUi(p.name), 'pref')).join('');
       }

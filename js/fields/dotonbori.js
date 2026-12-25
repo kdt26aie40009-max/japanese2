@@ -10,6 +10,12 @@
  * - 実在の看板・立体看板・ネオンの意匠・店名・ロゴ・キャラクター・劇場の外観は作らない
  * - 川への飛び込みなどの危ない行動、道をふさぐ撮影は見せない
  * - 位置・大きさは学習用の例で、実際の地図ではない
+ *
+ * Blender のモデル（dotonbori.model.js。元は tools/blender/fields/dotonbori.py）
+ * - 3D を開くときだけ読み込む（地図の preload）。js/fields/field-model.js のあとに読み込む。
+ * - モデルがあるときは、地面・川・護岸・植え込みをモデルに任せ（下の JS の平らな板は作らない）、
+ *   柳の並木・奥の高いビル・通りの東西の続き・夕方の光を足す。店先・看板・橋・人はこのファイルのまま。
+ * - 読み込めなかったときは、今までどおりこのファイルだけで描く。
  */
 (function () {
   'use strict';
@@ -73,6 +79,9 @@
       const low = ctx.quality === 'low';
       const rand = rng(1612);
       const pick = (list) => list[Math.floor(rand() * list.length)];
+      const F = window.IJC.FieldModel;
+      const model = F && window.IJC.FieldModels && window.IJC.FieldModels.dotonbori;
+      if (model) F.draw(T, scene, ctx, model, { seed: 16, touchKeep: { 'willow-s': 2 } });
 
       // 動かない街並みは、地域ごとに 1 つの形に結合して描く（箱を 1 個ずつ置く InstancedMesh は、ソフト描画で
       // 部品の数だけ重くなった。docs/field-07）。光の計算はせず、面の向きごとの明るさを掛けた色を頂点に持たせる
@@ -171,17 +180,20 @@
       };
 
       // ---------- 地面・川・護岸 ----------
-      floors.push([170, 40, 0, 0, -33.4, 0x6c6870], [170, 40, 0, 0, 17.4, 0x6c6870], [170, 10.8, 0, -0.9, -8, 0x2c5870]);
-      layout.walk.forEach(({ rect: [x0, z0, x1, z1] }, i) =>
-        floors.push([x1 - x0, z1 - z0, (x0 + x1) / 2, 0.01 + i * 0.002, (z0 + z1) / 2, 0x9a918f]));
-      // 石だたみの帯（商店街と通り）と、通りの端の線
-      for (let i = 0; i < 6; i++) floors.push([6.6, 0.5, 0, 0.03, 19 - i * 2, 0x847b7a]);
-      for (let i = 0; i < 17; i++) if (i !== 8) floors.push([0.5, 5.6, -32 + i * 4, 0.03, 5, 0x847b7a]);
+      // （モデルがあるときは、地面・水面・石だたみ・護岸・植え込みはモデルの物を使う）
+      if (!model) {
+        floors.push([170, 40, 0, 0, -33.4, 0x6c6870], [170, 40, 0, 0, 17.4, 0x6c6870], [170, 10.8, 0, -0.9, -8, 0x2c5870]);
+        layout.walk.forEach(({ rect: [x0, z0, x1, z1] }, i) =>
+          floors.push([x1 - x0, z1 - z0, (x0 + x1) / 2, 0.01 + i * 0.002, (z0 + z1) / 2, 0x9a918f]));
+        // 石だたみの帯（商店街と通り）と、通りの端の線
+        for (let i = 0; i < 6; i++) floors.push([6.6, 0.5, 0, 0.03, 19 - i * 2, 0x847b7a]);
+        for (let i = 0; i < 17; i++) if (i !== 8) floors.push([0.5, 5.6, -32 + i * 4, 0.03, 5, 0x847b7a]);
+      }
       floors.push([66, 0.12, 0, 0.035, 2.3, 0xb9a77a]);
 
       const STONE = 0x9c9488;
       const RAIL = 0x4b5058;
-      [-2.75, -13.25].forEach((z) => bx(STONE, 170, 1.2, 0.3, 0, -0.6, z));
+      if (!model) [-2.75, -13.25].forEach((z) => bx(STONE, 170, 1.2, 0.3, 0, -0.6, z));
       // 川沿いの柵：横の棒と柱だけにして、遊歩道から水面が見えるようにする
       [-2.7, -13.3].forEach((z) => [-1, 1].forEach((k) => {
         bx(RAIL, 40, 0.09, 0.09, k * 23.1, 1.0, z);
@@ -189,7 +201,7 @@
         for (let i = 0; i <= (low ? 10 : 20); i++) bx(RAIL, 0.08, 1.0, 0.08, k * (3.1 + i * (low ? 4 : 2)), 0.5, z);
       }));
       // 通りと遊歩道のあいだの植え込み（下りる所はあける）と、下りる所の手すり・段の線
-      [[-48.75, 72.5], [-6.75, 7.5], [6.75, 7.5], [48.75, 72.5]].forEach(([x, w]) => {
+      if (!model) [[-48.75, 72.5], [-6.75, 7.5], [6.75, 7.5], [48.75, 72.5]].forEach(([x, w]) => {
         bx(STONE, w - 0.06, 0.5, 2.14, x, 0.25, 0.9);
         bx(0x3f6b3a, w - 0.4, 0.4, 1.8, x, 0.68, 0.9);
       });
@@ -447,7 +459,20 @@
 
       // ---------- 人：脚・体・頭・髪の 4 回の描画。写真を撮る観光客はカメラを持つ ----------
       const extra = (p) => p.role === 'visitor' || p.role === 'vendor';
-      K.people(FIELD.people.filter((p, i) => !low || !extra(p) || i % 2 === 0));
+      const people = FIELD.people.filter((p, i) => !low || !extra(p) || i % 2 === 0);
+      // 共通の K.person と同じ形を部位ごとにまとめる。
+      const tint = new T.Color();
+      function personPart(geometry, y, color, clothing) {
+        const mesh = inst(geometry, mat(color), people.length);
+        people.forEach((p, i) => {
+          put(mesh, i, p.x, y, p.z, p.ry);
+          if (clothing) mesh.setColorAt(i, tint.setHex(p[clothing]));
+        });
+      }
+      personPart(new T.CylinderGeometry(0.26, 0.3, 0.9, 8), 0.45, 0xffffff, 'bottom');
+      personPart(new T.CylinderGeometry(0.22, 0.27, 0.7, 8), 1.25, 0xffffff, 'top');
+      personPart(new T.SphereGeometry(0.17, 10, 8), 1.78, 0xe8c9a4);
+      personPart(new T.SphereGeometry(0.18, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2), 1.8, 0x2e2622);
       const cam = FIELD.people.find((p) => p.role === 'tourist');
       bx(0x2b2b2b, 0.3, 0.2, 0.15, cam.x + Math.sin(cam.ry) * 0.3, 1.4, cam.z + Math.cos(cam.ry) * 0.3, cam.ry);
 
@@ -539,6 +564,7 @@
         { rect: [-20, -16.5, 20, -13.4] }      // 北の岸の遊歩道
       ],
       solid,
+      preload: () => (window.IJC.FieldModel ? window.IJC.FieldModel.load('dotonbori') : Promise.resolve(null)),
       points: {
         ebisubashi: { x: 0, z: -8, view: { yaw: Math.PI / 2, back: 1.6, pitch: -0.05 } },
         riverwalk: { x: -17, z: -1.4, view: { yaw: -Math.PI / 2, back: 2, pitch: -0.05 } },

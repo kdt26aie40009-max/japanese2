@@ -2,11 +2,12 @@
  * 伏見稲荷大社の造形（Blender で作ったモデルを表示する）。担当：Claude 3
  *
  * - js/features/tourism3d.js のあとに読み込み、registerLayout で登録する。
- * - モデル（fushimi-inari.model.js）は重いので、3D を開くときに three.js といっしょに読み込む。
+ * - モデル（fushimi-inari.model.js）は重いので、伏見稲荷の 3D を開くときに three.js といっしょに読み込む（地図の preload）。
  *   読み込めなかったときは、エンジンの中の伏見稲荷の造形のまま動く。
  * - 出発点・歩ける場所・地点・会話の相手の位置はエンジンの地図と同じ。足したのは、階段と手水舎の柱の通れない場所だけ。
  * - 光と影は Blender で頂点の色に焼き込んである。画面では光の計算をしない。
- * - 元の形は tools/blender/fushimi.py（開発用のリポジトリ）。
+ * - 元の形は tools/blender/fields/fushimi_inari.py（Blender で作り、fushimi-inari.blend に保存）。
+ * - 森・下草・小物は区画ごとに 1 つの形へまとめ、遠くの区画は描かない（描く回数と三角形を減らす）。
  */
 (function () {
   'use strict';
@@ -32,8 +33,6 @@
     }
     return loading;
   }
-  const loadEngine = E.load;
-  E.load = () => Promise.all([loadEngine(), loadModel()]).then(([three]) => three);
 
   let bytes = null;
   const LIN = new Uint16Array(256).map((_, i) => { // 頂点の色は線形の値で渡す
@@ -65,6 +64,49 @@
     g.setAttribute('color', new T.BufferAttribute(col, 3, true));
     g.setIndex(new T.BufferAttribute(new Uint16Array(bytes.buffer.slice(at, at + i * 2)), 1));
     return g;
+  }
+
+  const protoCache = new Map();
+  /**
+   * 同じ区画の物を 1 つの BufferGeometry にまとめる。items: [[型の名前, [x, y, z, ry, s], [r, g, b]（色の倍率）]]
+   * 頂点が 65535 を超えるときは 32 ビットの添字を使う
+   */
+  function mergeRows(T, items) {
+    const protos = items.map(([name]) => {
+      if (!protoCache.has(name)) protoCache.set(name, geometry(T, name));
+      return protoCache.get(name);
+    });
+    let nv = 0, ni = 0;
+    protos.forEach((g) => { nv += g.attributes.position.count; ni += g.index.count; });
+    const pos = new Float32Array(nv * 3);
+    const col = new Uint16Array(nv * 3);
+    const idx = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni);
+    let vo = 0, io = 0;
+    items.forEach(([, [x, y, z, ry, s], tintRGB], k) => {
+      const g = protos[k];
+      const p = g.attributes.position.array, c = g.attributes.color.array, ix = g.index.array;
+      const cs = Math.cos(ry), sn = Math.sin(ry);
+      const n = p.length / 3;
+      for (let v = 0; v < n; v++) {
+        const px = p[v * 3] * s, py = p[v * 3 + 1] * s, pz = p[v * 3 + 2] * s;
+        const o = (vo + v) * 3;
+        pos[o] = x + px * cs + pz * sn;
+        pos[o + 1] = y + py;
+        pos[o + 2] = z - px * sn + pz * cs;
+        col[o] = Math.min(65535, c[v * 3] * tintRGB[0]);
+        col[o + 1] = Math.min(65535, c[v * 3 + 1] * tintRGB[1]);
+        col[o + 2] = Math.min(65535, c[v * 3 + 2] * tintRGB[2]);
+      }
+      for (let i = 0; i < ix.length; i++) idx[io + i] = ix[i] + vo;
+      vo += n;
+      io += ix.length;
+    });
+    const out = new T.BufferGeometry();
+    out.setAttribute('position', new T.BufferAttribute(pos, 3));
+    out.setAttribute('color', new T.BufferAttribute(col, 3, true));
+    out.setIndex(new T.BufferAttribute(idx, 1));
+    out.computeBoundingSphere();
+    return out;
   }
 
   E.registerLayout(ID, ({ rng, makeKit }) => {
@@ -114,6 +156,57 @@
         return tint.setRGB(g * (0.95 + rand() * 0.2), g, g);
       });
 
+      // 森・下草・石灯籠など（Blender で配置した一覧）。32m 四方の区画ごとに「木」「下草」「小物」を
+      // 1 つの形にまとめる（スマホで描く回数を減らす。画面の外の区画は描かない）
+      const KEEP_LOW = { fern: 3, grass: 3, 'bush-a': 2, 'bush-b': 2, rock: 2, 'cedar-a': 2, 'cedar-b': 2, 'cedar-c': 2, 'broad-a': 2, 'broad-b': 2, maple: 2, bamboo: 2 };
+      const GROUP = { lantern: 'prop', ema: 'prop', otsuka: 'prop', torii: 'prop', rock: 'under', fern: 'under', grass: 'under', 'bush-a': 'under', 'bush-b': 'under' };
+      const groups = new Map();
+      // スマホ（指で操作する画面）では、足元の草とシダだけ半分にする
+      const touch = !low && !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+      const KEEP_TOUCH = { fern: 2, grass: 2 };
+      const addRows = (name, rows, colorOf) => {
+        const every = low ? KEEP_LOW[name] || 1 : touch ? KEEP_TOUCH[name] || 1 : 1;
+        rows.forEach((r, i) => {
+          if (i % every) return;
+          const kind = GROUP[name] || 'tree';
+          const cell = kind === 'tree' ? 24 : 16;
+          const key = kind + ':' + Math.floor(r[0] / cell) + ',' + Math.floor(r[2] / cell);
+          if (!groups.has(key)) groups.set(key, []);
+          groups.get(key).push([name, r, colorOf(name)]);
+        });
+      };
+      const STONE = { lantern: 1, ema: 1, otsuka: 1, rock: 1 };
+      Object.entries(model.forest || {}).forEach(([name, rows]) => addRows(name, rows, () => {
+        if (STONE[name]) { const k = 0.92 + rand() * 0.12; return [k, k, k]; }
+        const g = 0.86 + rand() * 0.26; // 葉の色の個体差
+        return [g * (0.94 + rand() * 0.12), g, g * (0.9 + rand() * 0.12)];
+      }));
+      // 奉納された小さな鳥居（千本鳥居と同じ形を小さくしたもの）
+      addRows('torii', (model.minitorii || []).filter((_, i) => !low || i % 2 === 0), () => {
+        const k = 0.8 + rand() * 0.25;
+        return [k, k * (0.92 + rand() * 0.1), k * (0.9 + rand() * 0.1)];
+      });
+      // 遠くの区画は描かない：木は霧の終わりまで、下草と小物は近くだけ。
+      // three.js は scene.onBeforeRender のあとで画面の外の物を省くので、ここで毎回 visible を決める
+      const far = [];
+      groups.forEach((items, key) => {
+        const m = new T.Mesh(mergeRows(T, items), paint);
+        m.renderOrder = 4;
+        ctx.add(m);
+        const s = m.geometry.boundingSphere;
+        far.push([m, s.center, s.radius, key.startsWith('tree') ? 6 : key.startsWith('prop') ? -14 : -40]);
+      });
+      const prev = scene.onBeforeRender;
+      scene.onBeforeRender = function (renderer, sc, camera, target) {
+        const p = camera.position;
+        const fogEnd = (scene.fog && scene.fog.far) || 80;
+        for (const [m, c, r, extra] of far) {
+          const d = Math.hypot(c.x - p.x, c.z - p.z) - r;
+          m.visible = d < fogEnd + extra;
+        }
+        if (prev) prev.call(this, renderer, sc, camera, target);
+      };
+
       // 人：姿ごとに、上着・ズボン（袴）・顔などの 3 回で描く
       const poses = { stand: [], pray: [], miko: [] };
       base.field.people.filter((p, i) => !low || p.role !== 'visitor' || i % 2 === 0).forEach((p) => {
@@ -151,6 +244,6 @@
       { rect: [-22.1, -87.3, -17.9, -86.7] }, // 奥社の階段
       ...[2.45, 6.75].flatMap((x) => [-8.15, -4.2].map((z) => ({ rect: [x - 0.18, z - 0.18, x + 0.18, z + 0.18] }))) // 手水舎の柱
     ];
-    return { ...base, solid, build, backdrop };
+    return { ...base, solid, build, backdrop, preload: loadModel }; // モデルは伏見稲荷の 3D を開くときだけ読み込む
   });
 })();

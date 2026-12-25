@@ -99,7 +99,7 @@
           <p class="tt-kicker" lang="en">3D JAPAN TOUR</p>
           <h1 class="tt-logo" lang="ja"><span>${NAME[0]}</span><span>${NAME[1]}</span></h1>
           <p class="tt-sub">${ui.esc(t('tour.lead'))}</p>
-          <button type="button" class="tt-start" lang="en">START</button>
+          <button type="button" class="tt-start" lang="${IJC.i18n.lang === 'my' ? 'my' : 'en'}">${IJC.i18n.lang === 'my' ? 'စတင်ရန်' : 'START'}</button>
         </div>
         ${ART}
       </div>`;

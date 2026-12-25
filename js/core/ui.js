@@ -37,6 +37,11 @@
     },
 
     /** 意味の表示（設定でオフにできる） */
+    questionTranslation(q) {
+      if (IJC.i18n.lang !== 'my' || !IJC.myQuestion) return '';
+      return ui.meaningHtml(IJC.myQuestion(q), 'p');
+    },
+
     meaningHtml(field, tag) {
       const m = ui.meaning(field);
       if (!m) return '';

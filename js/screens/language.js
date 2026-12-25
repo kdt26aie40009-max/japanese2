@@ -35,7 +35,7 @@
         <div class="card lang-intro ${first ? 'first' : ''}">
           ${first ? `<span class="brand-mark big" aria-hidden="true">日</span>
           <h1>${ui.esc(IJC.appName)}</h1>` : ''}
-          <p class="lang-ask">🌏 Choose your language<br><span lang="ja">表示する言語を選んでください</span></p>
+          <p class="lang-ask">🌏 Choose your language<br><span lang="my" class="lang-prompt">ဘာသာစကား ရွေးပါ</span><br><span lang="ja">表示する言語を選んでください</span></p>
           <p class="small muted">${ui.esc(t('lang.note'))}</p>
         </div>
         <div class="lang-grid section" role="list">

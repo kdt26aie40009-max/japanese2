@@ -10430,5 +10430,3705 @@ IJC.registerData('netCulture', [
         "note": "Kata ini mengandung “gaki” (bocah) dan merupakan kata yang merendahkan orang. Usahakan tidak memakainya kepada orang lain. Kalau kamu merasa tidak enak karena disebut dengan kata ini, jaga jarak dari orang itu, atau bicarakan dengan orang yang kamu percaya, seperti keluarga atau guru."
       }
     }
+  },
+  {
+    "id": "net-kakiko",
+    "category": "basic",
+    "title": "カキコ（{書|か}き{込|こ}み）",
+    "reading": "かきこ",
+    "body": "{掲示板|けいじばん}やブログに{文|ぶん}を{書|か}き{込|こ}むこと、またはその{書|か}き{込|こ}みです。「{初|はつ}カキコ」は{初|はじ}めての{書|か}き{込|こ}み、「{記念|きねん}カキコ」は{話題|わだい}のスレを{見|み}た{記念|きねん}に{残|のこ}す{書|か}き{込|こ}みです。",
+    "origin": "「{書|か}き{込|こ}み」を{短|みじか}くした{言|い}い{方|かた}です。2000{年代|ねんだい}の{掲示板|けいじばん}でよく{使|つか}われましたが、いつ{始|はじ}まったかははっきりしていません。",
+    "era": "2000{年代|ねんだい}〜",
+    "period": {
+      "from": 2000,
+      "to": null
+    },
+    "examples": [
+      "{部活|ぶかつ}の{掲示板|けいじばん}に{初|はつ}カキコします。よろしくお{願|ねが}いします。",
+      "{大好|だいす}きなゲームの{発表|はっぴょう}スレに{記念|きねん}カキコしておこう。"
+    ],
+    "note": "{古|ふる}いネットのことばで、SNSが{広|ひろ}まってからはあまり{使|つか}われません。{若|わか}い{人|ひと}には{通|つう}じないことがあります。{作文|さくぶん}や{仕事|しごと}では「{書|か}き{込|こ}み」「{投稿|とうこう}」と{言|い}いましょう。",
+    "sources": [
+      {
+        "title": "Weblio「カキコ」（実用日本語表現辞典・デジタル大辞泉）",
+        "url": "https://www.weblio.jp/content/%E3%82%AB%E3%82%AD%E3%82%B3"
+      },
+      {
+        "title": "ウィクショナリー日本語版「カキコ」（版 2110702）",
+        "url": "https://ja.wiktionary.org/w/index.php?oldid=2110702"
+      },
+      {
+        "title": "ウィクショナリー日本語版「記念カキコ」（版 2099313）",
+        "url": "https://ja.wiktionary.org/w/index.php?oldid=2099313"
+      }
+    ],
+    "reviewedOn": null,
+    "review": {
+      "source": false,
+      "text": false,
+      "translation": false
+    },
+    "meaning": {
+      "en": {
+        "title": "Kakiko (a post)",
+        "body": "Writing something on a bulletin board or blog, or the post itself. \"Hatsu-kakiko\" means your first post, and \"kinen-kakiko\" means a post left as a souvenir of having seen a famous thread.",
+        "origin": "A shortened form of \"kakikomi\" (writing in, posting). It was common on 2000s bulletin boards, but exactly when it started is unclear.",
+        "era": "2000s–",
+        "examples": [
+          "This is my first post on the club's board. Nice to meet you all.",
+          "I'll leave a souvenir post in the announcement thread for my favorite game."
+        ],
+        "note": "Old net language that has become less common since social media spread. Younger people may not understand it. In essays or at work, say \"kakikomi\" or \"tōkō\" (post) instead."
+      },
+      "zh": {
+        "title": "カキコ（发帖）",
+        "body": "在论坛或博客上写东西，或者指所写的帖子。“初カキコ”是第一次发帖，“記念カキコ”是看到热门帖子后留下的纪念帖。",
+        "origin": "是“書き込み”（写入、发帖）的简称。在2000年代的论坛上很常用，但具体从什么时候开始使用并不清楚。",
+        "era": "2000年代～",
+        "examples": [
+          "第一次在社团的留言板上发帖，请大家多多关照。",
+          "在我最喜欢的游戏的发布帖里留个纪念帖吧。"
+        ],
+        "note": "这是比较老的网络用语，社交媒体普及后已不太常用，年轻人可能听不懂。写作文或工作时，请说“書き込み”或“投稿”。"
+      },
+      "ko": {
+        "title": "카키코 (글쓰기, 게시글)",
+        "body": "게시판이나 블로그에 글을 쓰는 것, 또는 그 글입니다. '하쓰카키코'는 처음 쓰는 글, '기넨카키코'는 화제의 스레드를 본 기념으로 남기는 글입니다.",
+        "origin": "'가키코미(書き込み, 글쓰기)'를 줄인 말입니다. 2000년대 게시판에서 자주 쓰였지만, 언제 시작되었는지는 확실하지 않습니다.",
+        "era": "2000년대~",
+        "examples": [
+          "동아리 게시판에 처음 글을 씁니다. 잘 부탁드립니다.",
+          "정말 좋아하는 게임의 발표 스레드에 기념 글을 남겨 두자."
+        ],
+        "note": "오래된 인터넷 용어라서 SNS가 퍼진 뒤로는 잘 쓰이지 않습니다. 젊은 사람에게는 통하지 않을 수 있습니다. 작문이나 업무에서는 '가키코미'나 '도코(투고)'라고 말합시다."
+      },
+      "vi": {
+        "title": "Kakiko – Bài viết trên diễn đàn",
+        "body": "Việc viết bài lên diễn đàn hay blog, hoặc chính bài viết đó. “Hatsu-kakiko” là bài viết đầu tiên, còn “kinen-kakiko” là bài viết để lại làm kỷ niệm khi đã xem một chủ đề đang hot.",
+        "origin": "Là cách nói rút gọn của “kakikomi” (viết vào, đăng bài). Từ này được dùng nhiều trên các diễn đàn thập niên 2000, nhưng không rõ chính xác bắt đầu từ khi nào.",
+        "era": "Từ thập niên 2000",
+        "examples": [
+          "Lần đầu mình viết bài trên diễn đàn của câu lạc bộ. Mong mọi người giúp đỡ.",
+          "Để lại một bài kỷ niệm trong chủ đề công bố trò chơi mình thích nhất thôi."
+        ],
+        "note": "Đây là từ mạng cũ, từ khi mạng xã hội phổ biến thì ít được dùng. Người trẻ có thể không hiểu. Khi viết văn hay trong công việc, hãy nói “kakikomi” hoặc “tōkō” (bài đăng)."
+      },
+      "ne": {
+        "title": "काकिको (पोस्ट लेख्नु)",
+        "body": "बुलेटिन बोर्ड वा ब्लगमा केही लेख्नु, वा त्यो लेखिएको पोस्ट हो। \"हात्सु-काकिको\" भनेको पहिलो पोस्ट, र \"किनेन-काकिको\" भनेको चर्चित थ्रेड हेरेको सम्झनामा छोडिने पोस्ट हो।",
+        "origin": "\"काकिकोमि\" (लेख्नु, पोस्ट गर्नु) लाई छोटो पारिएको शब्द हो। सन् २००० को दशकका बुलेटिन बोर्डहरूमा धेरै प्रयोग हुन्थ्यो, तर कहिलेबाट सुरु भयो भन्ने स्पष्ट छैन।",
+        "era": "सन् २००० को दशक–",
+        "examples": [
+          "क्लबको बोर्डमा पहिलो पटक पोस्ट गर्दैछु। सबैलाई नमस्कार।",
+          "मलाई मन पर्ने खेलको घोषणा थ्रेडमा सम्झनाको पोस्ट छोडौँ।"
+        ],
+        "note": "पुरानो इन्टरनेट शब्द हो, सामाजिक सञ्जाल फैलिएपछि कम प्रयोग हुन्छ। युवाहरूले नबुझ्न सक्छन्। निबन्ध वा कामको ठाउँमा \"काकिकोमि\" वा \"तोउकोउ\" (पोस्ट) भन्नुहोस्।"
+      },
+      "id": {
+        "title": "Kakiko (postingan)",
+        "body": "Menulis sesuatu di papan diskusi atau blog, atau tulisan itu sendiri. “Hatsu-kakiko” berarti postingan pertama, dan “kinen-kakiko” berarti postingan kenang-kenangan setelah melihat utas yang sedang ramai.",
+        "origin": "Bentuk singkat dari “kakikomi” (menulis, mengirim postingan). Sering dipakai di papan diskusi tahun 2000-an, tetapi tidak jelas kapan tepatnya mulai digunakan.",
+        "era": "2000-an sampai sekarang",
+        "examples": [
+          "Ini postingan pertamaku di papan diskusi klub. Salam kenal semuanya.",
+          "Aku mau meninggalkan postingan kenang-kenangan di utas pengumuman game favoritku."
+        ],
+        "note": "Ini bahasa internet lama yang jarang dipakai sejak media sosial menyebar. Anak muda mungkin tidak paham. Dalam karangan atau pekerjaan, gunakan “kakikomi” atau “tōkō” (postingan)."
+      }
+    }
+  },
+  {
+    "id": "net-kotehan",
+    "category": "history",
+    "title": "コテハン（{固定|こてい}ハンドル）",
+    "reading": "こてはん",
+    "body": "{掲示板|けいじばん}などで、いつも{同|おな}じ{名前|なまえ}を{使|つか}って{書|か}き{込|こ}むこと、またはその{名前|なまえ}や{人|ひと}のことです。「コテ」とも{言|い}います。",
+    "origin": "「{固定|こてい}ハンドルネーム」を{短|みじか}くした{言|い}い{方|かた}です。{名前|なまえ}を{書|か}かない{人|ひと}が{多|おお}い2ちゃんねるなどの{匿名|とくめい}{掲示板|けいじばん}で、{決|き}まった{名前|なまえ}で{書|か}く{人|ひと}を{呼|よ}ぶことばとして{広|ひろ}まりました。",
+    "era": "2000{年代|ねんだい}〜",
+    "period": {
+      "from": 2000,
+      "to": null
+    },
+    "examples": [
+      "あのコテハンの{人|ひと}は、いつもゲームの{攻略|こうりゃく}を{教|おし}えてくれる。",
+      "このサイトでは、コテハンを{決|き}めてから{書|か}き{込|こ}もう。"
+    ],
+    "note": "{匿名|とくめい}の{場所|ばしょ}では、{目立|めだ}つコテハンをきらう{人|ひと}もいます。コテハンに{本名|ほんみょう}や{学校|がっこう}の{名前|なまえ}を{使|つか}うのはやめましょう。だれなのかがわかってしまう{危険|きけん}があります。",
+    "sources": [
+      {
+        "title": "Weblio「コテハン」（実用日本語表現辞典・デジタル大辞泉）",
+        "url": "https://www.weblio.jp/content/%E3%82%B3%E3%83%86%E3%83%8F%E3%83%B3"
+      },
+      {
+        "title": "ウィクショナリー日本語版「固定」（インターネットスラングの語義、版 2382648）",
+        "url": "https://ja.wiktionary.org/w/index.php?oldid=2382648"
+      }
+    ],
+    "reviewedOn": null,
+    "review": {
+      "source": false,
+      "text": false,
+      "translation": false
+    },
+    "meaning": {
+      "en": {
+        "title": "Kotehan (fixed handle name)",
+        "body": "Always posting under the same name on a bulletin board, or that name or the person using it. Also shortened to \"kote\".",
+        "origin": "Short for \"kotei handoru nēmu\" (fixed handle name). It spread as a word for people who post under a set name on anonymous boards such as 2channel, where most people don't give a name.",
+        "era": "2000s–",
+        "examples": [
+          "That kotehan always teaches us game strategies.",
+          "On this site, let's choose a fixed handle name before posting."
+        ],
+        "note": "In anonymous places, some people dislike kotehan who stand out. Don't use your real name or your school's name as a handle, because people could find out who you are."
+      },
+      "zh": {
+        "title": "コテハン（固定网名）",
+        "body": "在论坛等地方一直用同一个名字发帖，或者指这个名字和使用它的人。也简称为“コテ”。",
+        "origin": "是“固定ハンドルネーム”（固定网名）的简称。在2ちゃんねる等大多数人不写名字的匿名论坛上，作为称呼用固定名字发帖的人的词语而流传开来。",
+        "era": "2000年代～",
+        "examples": [
+          "那个固定网名的人总是教我们游戏攻略。",
+          "在这个网站上，先定好固定网名再发帖吧。"
+        ],
+        "note": "在匿名的地方，也有人讨厌引人注目的固定网名用户。不要用真名或学校的名字作为网名，否则可能会被人知道你是谁。"
+      },
+      "ko": {
+        "title": "고테한 (고정 닉네임)",
+        "body": "게시판 등에서 항상 같은 이름을 쓰는 것, 또는 그 이름이나 그 사람을 말합니다. '고테'라고도 합니다.",
+        "origin": "'고정 핸들네임'을 줄인 말입니다. 이름을 쓰지 않는 사람이 많은 2채널 같은 익명 게시판에서, 정해진 이름으로 글을 쓰는 사람을 부르는 말로 퍼졌습니다.",
+        "era": "2000년대~",
+        "examples": [
+          "저 고정닉 분은 항상 게임 공략을 알려 준다.",
+          "이 사이트에서는 고정 닉네임을 정하고 나서 글을 쓰자."
+        ],
+        "note": "익명 공간에서는 눈에 띄는 고정닉을 싫어하는 사람도 있습니다. 고정닉에 본명이나 학교 이름을 쓰지 맙시다. 누구인지 알려질 위험이 있습니다."
+      },
+      "vi": {
+        "title": "Kotehan – Tên cố định",
+        "body": "Việc luôn dùng cùng một cái tên khi viết bài trên diễn đàn, hoặc chỉ cái tên đó hay người dùng nó. Cũng được gọi tắt là “kote”.",
+        "origin": "Là cách nói rút gọn của “kotei handoru nēmu” (tên hiệu cố định). Từ này lan rộng để gọi những người viết bằng một tên cố định trên các diễn đàn ẩn danh như 2channel, nơi phần lớn mọi người không ghi tên.",
+        "era": "Từ thập niên 2000",
+        "examples": [
+          "Người dùng tên cố định đó lúc nào cũng chỉ cách chơi game cho chúng ta.",
+          "Trên trang này, hãy chọn tên cố định rồi hãy viết bài."
+        ],
+        "note": "Ở nơi ẩn danh, có người không thích những người dùng tên cố định nổi bật. Đừng dùng tên thật hay tên trường làm tên hiệu, vì người khác có thể biết bạn là ai."
+      },
+      "ne": {
+        "title": "कोतेहान (स्थायी उपनाम)",
+        "body": "बुलेटिन बोर्ड आदिमा सधैँ एउटै नाम प्रयोग गरेर लेख्नु, वा त्यो नाम वा त्यस्तो व्यक्ति हो। \"कोते\" पनि भनिन्छ।",
+        "origin": "\"कोतेई ह्यान्डल नेम\" (स्थायी उपनाम) को छोटो रूप हो। धेरैजसो मानिसले नाम नलेख्ने 2channel जस्ता गुमनाम बोर्डहरूमा, एउटै नामले लेख्ने मानिसलाई बोलाउने शब्दको रूपमा फैलियो।",
+        "era": "सन् २००० को दशक–",
+        "examples": [
+          "त्यो स्थायी उपनाम भएको मानिसले सधैँ खेल जित्ने तरिका सिकाउँछ।",
+          "यो साइटमा पहिले स्थायी उपनाम छानेर मात्र लेखौँ।"
+        ],
+        "note": "गुमनाम ठाउँमा, धेरै देखिने स्थायी उपनाम मन नपराउने मानिस पनि हुन्छन्। आफ्नो वास्तविक नाम वा विद्यालयको नाम उपनामको रूपमा प्रयोग नगर्नुहोस्, किनकि तपाईं को हो भन्ने थाहा हुन सक्छ।"
+      },
+      "id": {
+        "title": "Kotehan (nama panggilan tetap)",
+        "body": "Selalu memakai nama yang sama saat menulis di papan diskusi, atau nama itu dan orang yang memakainya. Juga disingkat “kote”.",
+        "origin": "Singkatan dari “kotei handoru nēmu” (nama panggilan tetap). Kata ini menyebar sebagai sebutan bagi orang yang menulis dengan nama tetap di papan diskusi anonim seperti 2channel, tempat kebanyakan orang tidak menulis nama.",
+        "era": "2000-an sampai sekarang",
+        "examples": [
+          "Orang dengan nama tetap itu selalu mengajari kami cara menamatkan game.",
+          "Di situs ini, tentukan dulu nama panggilan tetap sebelum menulis."
+        ],
+        "note": "Di tempat anonim, ada orang yang tidak suka pengguna nama tetap yang menonjol. Jangan memakai nama asli atau nama sekolah sebagai nama panggilan, karena orang bisa tahu siapa dirimu."
+      }
+    }
+  },
+  {
+    "id": "net-res",
+    "category": "basic",
+    "title": "レス（{即|そく}レス・{遅|おそ}レス・{亀|かめ}レス）",
+    "reading": "れす",
+    "body": "{掲示板|けいじばん}やメールなどで、{書|か}き{込|こ}みに{返事|へんじ}をすること、またはその{返事|へんじ}です。すぐに{返|かえ}す{返事|へんじ}を「{即|そく}レス」、{時間|じかん}がたってからの{返事|へんじ}を「{遅|おそ}レス」「{亀|かめ}レス」と{言|い}います。",
+    "origin": "{英語|えいご}の「レスポンス（response）」から{来|き}たと{言|い}われていますが、はっきりしていません。インターネットが{広|ひろ}まる{前|まえ}のパソコン{通信|つうしん}のころから{使|つか}われていました。「{亀|かめ}」は{遅|おそ}いことのたとえです。",
+    "era": "1990{年代|ねんだい}〜",
+    "period": {
+      "from": 1990,
+      "to": null
+    },
+    "examples": [
+      "{宿題|しゅくだい}について{質問|しつもん}したら、すぐに{即|そく}レスが{来|き}た。",
+      "{亀|かめ}レスでごめん。{昨日|きのう}は{早|はや}く{寝|ね}ちゃった。"
+    ],
+    "note": "{友達|ともだち}どうしで{使|つか}うくだけた{言|い}い{方|かた}です。{先生|せんせい}や{目上|めうえ}の{人|ひと}には「お{返事|へんじ}が{遅|おそ}くなってすみません」と{言|い}いましょう。SNSでは「リプ」と{言|い}うことも{多|おお}いです。",
+    "sources": [
+      {
+        "title": "Weblio「レス」（デジタル大辞泉・IT用語辞典バイナリ）",
+        "url": "https://www.weblio.jp/content/%E3%83%AC%E3%82%B9"
+      },
+      {
+        "title": "Weblio「亀レス」（実用日本語表現辞典・デジタル大辞泉）",
+        "url": "https://www.weblio.jp/content/%E4%BA%80%E3%83%AC%E3%82%B9"
+      },
+      {
+        "title": "BCN+R「亀レス失礼します… の『亀レス』って何の略？」（2022-03-11）",
+        "url": "https://www.bcnretail.com/market/detail/20220311_270298.html"
+      }
+    ],
+    "reviewedOn": null,
+    "review": {
+      "source": false,
+      "text": false,
+      "translation": false
+    },
+    "meaning": {
+      "en": {
+        "title": "Resu (reply): soku-resu, oso-resu, kame-resu",
+        "body": "Replying to a post on a bulletin board or by email, or the reply itself. A quick reply is \"soku-resu\", and a reply sent after a long time is \"oso-resu\" or \"kame-resu\" (turtle reply).",
+        "origin": "It is said to come from the English word \"response\", but this is not certain. It was already used in the era of PC communication services, before the internet spread. \"Kame\" (turtle) stands for slowness.",
+        "era": "1990s–",
+        "examples": [
+          "When I asked about the homework, I got a reply right away.",
+          "Sorry for the slow reply. I went to bed early yesterday."
+        ],
+        "note": "A casual word used between friends. To teachers or older people, say \"Sorry for my late reply\" in polite Japanese. On social media, people often say \"ripu\" (reply) instead."
+      },
+      "zh": {
+        "title": "レス（回复：秒回・迟回・龟速回复）",
+        "body": "在论坛或邮件中回复别人的帖子，或者指这条回复。马上回复叫“即レス”，过了很久才回复叫“遅レス”或“亀レス”（乌龟回复）。",
+        "origin": "据说来自英语的“response”，但并不确定。在互联网普及之前的电脑通信时代就已经在使用。“亀”（乌龟）比喻慢。",
+        "era": "1990年代～",
+        "examples": [
+          "问了作业的事，马上就收到了回复。",
+          "抱歉回复晚了。昨天我睡得早。"
+        ],
+        "note": "这是朋友之间使用的随意说法。对老师或长辈，要说“お返事が遅くなってすみません”（抱歉回复晚了）。在社交媒体上也常说“リプ”。"
+      },
+      "ko": {
+        "title": "레스 (답글: 즉레스・늦레스・거북레스)",
+        "body": "게시판이나 메일 등에서 글에 답하는 것, 또는 그 답글입니다. 바로 하는 답을 '소쿠레스(즉답)', 시간이 지난 뒤의 답을 '오소레스', '가메레스(거북이 답글)'라고 합니다.",
+        "origin": "영어 'response'에서 왔다고 하지만 확실하지 않습니다. 인터넷이 퍼지기 전 PC 통신 시절부터 쓰였습니다. '가메(거북이)'는 느린 것을 비유합니다.",
+        "era": "1990년대~",
+        "examples": [
+          "숙제에 대해 질문했더니 바로 답글이 왔다.",
+          "답이 늦어서 미안. 어제는 일찍 잤어."
+        ],
+        "note": "친구끼리 쓰는 편한 말입니다. 선생님이나 윗사람에게는 '답장이 늦어서 죄송합니다'라고 정중하게 말합시다. SNS에서는 '리프'라고 하는 경우도 많습니다."
+      },
+      "vi": {
+        "title": "Resu – Trả lời (trả lời ngay, trả lời muộn, trả lời “rùa”)",
+        "body": "Việc trả lời một bài viết trên diễn đàn hay qua email, hoặc chính câu trả lời đó. Trả lời ngay gọi là “soku-resu”, còn trả lời sau một thời gian dài gọi là “oso-resu” hoặc “kame-resu” (trả lời kiểu rùa).",
+        "origin": "Người ta cho rằng nó đến từ từ tiếng Anh “response”, nhưng không chắc chắn. Từ này đã được dùng từ thời mạng máy tính PC (pasokon tsūshin), trước khi Internet phổ biến. “Kame” (con rùa) tượng trưng cho sự chậm chạp.",
+        "era": "Từ thập niên 1990",
+        "examples": [
+          "Mình hỏi về bài tập thì được trả lời ngay.",
+          "Xin lỗi vì trả lời muộn nhé. Hôm qua mình đi ngủ sớm."
+        ],
+        "note": "Đây là cách nói thân mật giữa bạn bè. Với thầy cô hay người lớn tuổi hơn, hãy nói lịch sự “Xin lỗi vì trả lời muộn”. Trên mạng xã hội, người ta cũng hay nói “ripu” (reply)."
+      },
+      "ne": {
+        "title": "रेसु (जवाफ: तुरुन्त, ढिलो, कछुवा जवाफ)",
+        "body": "बुलेटिन बोर्ड वा इमेलमा कसैको पोस्टको जवाफ दिनु, वा त्यो जवाफ हो। तुरुन्तै दिने जवाफलाई \"सोकु-रेसु\", र धेरै समयपछि दिने जवाफलाई \"ओसो-रेसु\" वा \"कामे-रेसु\" (कछुवा जवाफ) भनिन्छ।",
+        "origin": "अङ्ग्रेजी शब्द \"response\" बाट आएको भनिन्छ, तर निश्चित छैन। इन्टरनेट फैलिनुअघिको पर्सनल कम्प्युटर सञ्चार (पासोकोन चुउशिन) को समयदेखि नै प्रयोग हुन्थ्यो। \"कामे\" (कछुवा) ले ढिलोपनलाई जनाउँछ।",
+        "era": "सन् १९९० को दशक–",
+        "examples": [
+          "गृहकार्यबारे सोधेँ, तुरुन्तै जवाफ आयो।",
+          "ढिलो जवाफका लागि माफ गर। हिजो चाँडै सुतेँ।"
+        ],
+        "note": "साथीहरूबीच प्रयोग हुने अनौपचारिक शब्द हो। शिक्षक वा ठूलाहरूलाई \"जवाफ ढिलो भएकोमा माफ गर्नुहोस्\" भनेर विनम्र रूपमा भन्नुहोस्। सामाजिक सञ्जालमा \"रिपु\" (reply) पनि धेरै भनिन्छ।"
+      },
+      "id": {
+        "title": "Resu (balasan): soku-resu, oso-resu, kame-resu",
+        "body": "Membalas tulisan di papan diskusi atau email, atau balasan itu sendiri. Balasan cepat disebut “soku-resu”, sedangkan balasan yang dikirim setelah lama disebut “oso-resu” atau “kame-resu” (balasan kura-kura).",
+        "origin": "Konon berasal dari kata bahasa Inggris “response”, tetapi belum pasti. Kata ini sudah dipakai sejak zaman layanan komunikasi PC (pasokon tsūshin), sebelum internet menyebar. “Kame” (kura-kura) melambangkan kelambatan.",
+        "era": "1990-an sampai sekarang",
+        "examples": [
+          "Waktu aku bertanya soal PR, langsung ada balasan.",
+          "Maaf balasnya lambat. Kemarin aku tidur lebih awal."
+        ],
+        "note": "Ini cara bicara santai antarteman. Kepada guru atau orang yang lebih tua, katakan dengan sopan “Maaf balasan saya terlambat”. Di media sosial, orang juga sering menyebut “ripu” (reply)."
+      }
+    }
+  },
+  {
+    "id": "net-sure",
+    "category": "basic",
+    "title": "スレ・スレ{主|ぬし}・スレタイ",
+    "reading": "すれ",
+    "body": "「スレ」は、{掲示板|けいじばん}でひとつの{話題|わだい}ごとに{作|つく}られる{書|か}き{込|こ}みの{場所|ばしょ}（スレッド）です。スレを{作|つく}った{人|ひと}を「スレ{主|ぬし}」、スレの{題名|だいめい}を「スレタイ」と{言|い}います。",
+    "origin": "{英語|えいご}の「thread（{糸|いと}、{話|はなし}のすじ）」から{来|き}た「スレッド」を{短|みじか}くした{言|い}い{方|かた}です。スレを{作|つく}ることは「スレを{立|た}てる」と{言|い}います。2ちゃんねるなどの{掲示板|けいじばん}で{広|ひろ}く{使|つか}われました。",
+    "era": "2000{年代|ねんだい}〜",
+    "period": {
+      "from": 2000,
+      "to": null
+    },
+    "examples": [
+      "{好|す}きなアニメについて{話|はな}すスレを{見|み}つけた。",
+      "スレタイを{見|み}れば、{何|なん}の{話|はなし}かすぐにわかる。"
+    ],
+    "note": "スレ{主|ぬし}は、ほかの{人|ひと}が{話|はな}しやすいように{気|き}を{配|くば}ることも{大切|たいせつ}です。{話題|わだい}に{合|あ}わない{書|か}き{込|こ}みは{嫌|いや}がられることがあります。{知|し}らない{人|ひと}が{見|み}る{場所|ばしょ}なので、{個人|こじん}{情報|じょうほう}は{書|か}かないようにしましょう。",
+    "sources": [
+      {
+        "title": "Weblio「スレ」（実用日本語表現辞典・デジタル大辞泉）",
+        "url": "https://www.weblio.jp/content/%E3%82%B9%E3%83%AC"
+      },
+      {
+        "title": "Weblio「スレ主」（実用日本語表現辞典）",
+        "url": "https://www.weblio.jp/content/%E3%82%B9%E3%83%AC%E4%B8%BB"
+      },
+      {
+        "title": "ウィクショナリー日本語版「スレタイ」（版 2116253）",
+        "url": "https://ja.wiktionary.org/w/index.php?oldid=2116253"
+      }
+    ],
+    "reviewedOn": null,
+    "review": {
+      "source": false,
+      "text": false,
+      "translation": false
+    },
+    "meaning": {
+      "en": {
+        "title": "Sure (thread), sure-nushi, suretai",
+        "body": "A \"sure\" is a place on a bulletin board where posts about one topic are collected (a thread). The person who made the thread is the \"sure-nushi\", and the thread's title is the \"suretai\".",
+        "origin": "A shortened form of \"sureddo\", from the English \"thread\" (a string, or the line of a story). Making a thread is called \"sure wo tateru\" (setting up a thread). It was widely used on boards such as 2channel.",
+        "era": "2000s–",
+        "examples": [
+          "I found a thread for talking about my favorite anime.",
+          "If you look at the thread title, you can tell right away what it's about."
+        ],
+        "note": "It is important for the thread starter to make it easy for others to talk. Posts that don't match the topic may be disliked. Strangers read these places, so don't write personal information."
+      },
+      "zh": {
+        "title": "スレ（帖子）・スレ主（楼主）・スレタイ（帖子标题）",
+        "body": "“スレ”是论坛上按一个话题建立的发帖区（主题帖）。建立帖子的人叫“スレ主”（楼主），帖子的标题叫“スレタイ”。",
+        "origin": "是“スレッド”的简称，来自英语“thread”（线、话题的脉络）。建立帖子叫“スレを立てる”（开帖）。在2ちゃんねる等论坛上被广泛使用。",
+        "era": "2000年代～",
+        "examples": [
+          "我找到了一个聊我喜欢的动画的帖子。",
+          "看一下帖子标题，马上就知道在聊什么。"
+        ],
+        "note": "楼主也要注意让别人方便发言。与话题无关的回复可能会招人讨厌。因为是陌生人也会看的地方，不要写个人信息。"
+      },
+      "ko": {
+        "title": "스레 (스레드)・스레 주인・스레 제목",
+        "body": "'스레'는 게시판에서 하나의 주제마다 만들어지는 글 공간(스레드)입니다. 스레를 만든 사람을 '스레누시(스레 주인)', 스레의 제목을 '스레타이'라고 합니다.",
+        "origin": "영어 'thread(실, 이야기의 줄기)'에서 온 '스렛도'를 줄인 말입니다. 스레를 만드는 것은 '스레를 세운다'라고 합니다. 2채널 같은 게시판에서 널리 쓰였습니다.",
+        "era": "2000년대~",
+        "examples": [
+          "좋아하는 애니메이션에 대해 이야기하는 스레를 찾았다.",
+          "스레 제목을 보면 무슨 이야기인지 바로 알 수 있다."
+        ],
+        "note": "스레 주인은 다른 사람이 이야기하기 쉽도록 신경 쓰는 것도 중요합니다. 주제에 맞지 않는 글은 미움받을 수 있습니다. 모르는 사람이 보는 곳이니 개인 정보는 쓰지 맙시다."
+      },
+      "vi": {
+        "title": "Sure (chủ đề), sure-nushi, suretai",
+        "body": "“Sure” là nơi gom các bài viết theo một chủ đề trên diễn đàn (thread). Người tạo chủ đề gọi là “sure-nushi”, còn tiêu đề của chủ đề gọi là “suretai”.",
+        "origin": "Là cách nói rút gọn của “sureddo”, từ tiếng Anh “thread” (sợi chỉ, mạch câu chuyện). Việc tạo chủ đề được gọi là “sure wo tateru” (dựng chủ đề). Từ này được dùng rộng rãi trên các diễn đàn như 2channel.",
+        "era": "Từ thập niên 2000",
+        "examples": [
+          "Mình tìm được một chủ đề nói về bộ anime mình thích.",
+          "Chỉ cần nhìn tiêu đề chủ đề là biết ngay đang nói về chuyện gì."
+        ],
+        "note": "Người tạo chủ đề cũng cần chú ý để người khác dễ trò chuyện. Bài viết lạc đề có thể bị ghét. Vì người lạ cũng đọc, đừng viết thông tin cá nhân."
+      },
+      "ne": {
+        "title": "सुरे (थ्रेड), सुरे-नुशि, सुरेताई",
+        "body": "\"सुरे\" भनेको बुलेटिन बोर्डमा एउटा विषयका पोस्टहरू जम्मा हुने ठाउँ (थ्रेड) हो। थ्रेड बनाउने व्यक्तिलाई \"सुरे-नुशि\", र थ्रेडको शीर्षकलाई \"सुरेताई\" भनिन्छ।",
+        "origin": "अङ्ग्रेजी \"thread\" (धागो, कुराको क्रम) बाट आएको \"सुरेड्डो\" को छोटो रूप हो। थ्रेड बनाउनुलाई \"सुरे वो तातेरु\" (थ्रेड खडा गर्नु) भनिन्छ। 2channel जस्ता बोर्डहरूमा व्यापक रूपमा प्रयोग भयो।",
+        "era": "सन् २००० को दशक–",
+        "examples": [
+          "मलाई मन पर्ने एनिमेबारे कुरा गर्ने थ्रेड भेटेँ।",
+          "थ्रेडको शीर्षक हेर्दा के कुरा हो भनेर तुरुन्तै थाहा हुन्छ।"
+        ],
+        "note": "थ्रेड बनाउनेले अरूलाई कुरा गर्न सजिलो होस् भनेर ध्यान दिनु पनि महत्त्वपूर्ण छ। विषयसँग नमिल्ने पोस्ट मन नपराइन सक्छ। अपरिचितले हेर्ने ठाउँ भएकाले व्यक्तिगत जानकारी नलेख्नुहोस्।"
+      },
+      "id": {
+        "title": "Sure (utas), sure-nushi, suretai",
+        "body": "“Sure” adalah tempat di papan diskusi yang mengumpulkan tulisan tentang satu topik (utas/thread). Orang yang membuat utas disebut “sure-nushi”, dan judul utas disebut “suretai”.",
+        "origin": "Bentuk singkat dari “sureddo”, dari kata bahasa Inggris “thread” (benang, alur cerita). Membuat utas disebut “sure wo tateru” (mendirikan utas). Kata ini dipakai luas di papan diskusi seperti 2channel.",
+        "era": "2000-an sampai sekarang",
+        "examples": [
+          "Aku menemukan utas untuk membahas anime favoritku.",
+          "Kalau melihat judul utasnya, langsung ketahuan sedang membahas apa."
+        ],
+        "note": "Pembuat utas juga perlu menjaga agar orang lain mudah berbicara. Tulisan yang tidak sesuai topik bisa tidak disukai. Karena dibaca orang yang tidak dikenal, jangan menulis informasi pribadi."
+      }
+    }
+  },
+  {
+    "id": "net-anka",
+    "category": "meme2000",
+    "title": "{安価|あんか}・{安価|あんか}スレ",
+    "reading": "あんか",
+    "body": "{掲示板|けいじばん}で「>>5」のように、ほかの{書|か}き{込|こ}みの{番号|ばんごう}を{指|さ}すしるし（アンカー）のことです。「{安価|あんか}スレ」は、{指|さ}された{番号|ばんごう}の{人|ひと}が{書|か}いたとおりに、{物語|ものがたり}や{遊|あそ}びを{進|すす}めていくスレです。",
+    "origin": "「アンカー」を{漢字|かんじ}に{変換|へんかん}して「{安価|あんか}」と{書|か}いたのが{始|はじ}まりと{言|い}われています。2000{年代|ねんだい}の{掲示板|けいじばん}で、みんなで{物語|ものがたり}を{作|つく}る{遊|あそ}びなどに{使|つか}われて{広|ひろ}まりました。",
+    "era": "2000{年代|ねんだい}〜",
+    "period": {
+      "from": 2000,
+      "to": null
+    },
+    "examples": [
+      "{安価|あんか}スレで、みんなでゲームのキャラクターの{名前|なまえ}を{決|き}めた。",
+      "{物語|ものがたり}の{主人公|しゅじんこう}が{次|つぎ}に{食|た}べるものは>>10に{決|き}めてもらおう。"
+    ],
+    "note": "もともとの「{安価|あんか}」は「{値段|ねだん}が{安|やす}いこと」なので、ふつうの{会話|かいわ}では{通|つう}じません。{知|し}らない{人|ひと}の{指示|しじ}どおりに{動|うご}くのは{危険|きけん}です。{現実|げんじつ}の{行動|こうどう}や{個人|こじん}{情報|じょうほう}にかかわる{指示|しじ}には、{絶対|ぜったい}に{従|したが}わないでください。",
+    "sources": [
+      {
+        "title": "ウィクショナリー日本語版「安価スレ」（版 2110691）",
+        "url": "https://ja.wiktionary.org/w/index.php?oldid=2110691"
+      },
+      {
+        "title": "ウィクショナリー日本語版「安価を踏む」（版 2110692）",
+        "url": "https://ja.wiktionary.org/w/index.php?oldid=2110692"
+      },
+      {
+        "title": "ねとらぼ「「安価で靴を作る」→ 一部のネット民には別の意味に見える企画が話題」（2023-04-30）",
+        "url": "https://nlab.itmedia.co.jp/cont/articles/3355643/2/"
+      }
+    ],
+    "reviewedOn": null,
+    "review": {
+      "source": false,
+      "text": false,
+      "translation": false
+    },
+    "meaning": {
+      "en": {
+        "title": "Anka (anchor) and anka threads",
+        "body": "On a bulletin board, a mark such as \">>5\" that points to another post by its number (an anchor). An \"anka thread\" is a thread where a story or game moves forward by doing what the post with the chosen number says.",
+        "origin": "It is said to have started when \"ankā\" (anchor) was converted into the kanji \"anka\", which normally means \"cheap\". It spread on 2000s bulletin boards through games such as making stories together.",
+        "era": "2000s–",
+        "examples": [
+          "In an anka thread, we all decided the name of a game character.",
+          "Let's have post >>10 decide what the story's hero eats next."
+        ],
+        "note": "The normal meaning of \"anka\" is \"low price\", so it won't be understood in everyday conversation. Following instructions from strangers is dangerous. Never follow instructions that involve real-life actions or personal information."
+      },
+      "zh": {
+        "title": "安価（锚点）・安価スレ（按楼层指令推进的帖子）",
+        "body": "在论坛上像“>>5”这样用编号指向其他帖子的符号（锚点）。“安価スレ”是按照被指定编号的人所写的内容来推进故事或游戏的帖子。",
+        "origin": "据说是把“アンカー”（锚点）转换成汉字时写成了“安価”（原意为便宜），从此流传开来。在2000年代的论坛上，因大家一起编故事等玩法而流行。",
+        "era": "2000年代～",
+        "examples": [
+          "在安価帖里，大家一起决定了游戏角色的名字。",
+          "故事主角接下来吃什么，就让>>10来决定吧。"
+        ],
+        "note": "“安価”本来的意思是“价格便宜”，所以在日常对话中听不懂。按照陌生人的指令行动是危险的。涉及现实行动或个人信息的指令，绝对不要服从。"
+      },
+      "ko": {
+        "title": "안카 (앵커)・안카 스레",
+        "body": "게시판에서 '>>5'처럼 다른 글의 번호를 가리키는 표시(앵커)입니다. '안카 스레'는 지정된 번호의 사람이 쓴 대로 이야기나 놀이를 진행해 가는 스레입니다.",
+        "origin": "'앵커(アンカー)'를 한자로 변환하면서 '안카(安価, 원래 뜻은 싼 값)'로 쓴 것이 시작이라고 합니다. 2000년대 게시판에서 다 함께 이야기를 만드는 놀이 등에 쓰이며 퍼졌습니다.",
+        "era": "2000년대~",
+        "examples": [
+          "안카 스레에서 다 같이 게임 캐릭터 이름을 정했다.",
+          "이야기 주인공이 다음에 먹을 음식은 >>10에게 정하게 하자."
+        ],
+        "note": "원래 '안카'는 '값이 싸다'는 뜻이라 일상 대화에서는 통하지 않습니다. 모르는 사람의 지시대로 움직이는 것은 위험합니다. 현실의 행동이나 개인 정보와 관련된 지시는 절대 따르지 마세요."
+      },
+      "vi": {
+        "title": "Anka (neo) và chủ đề anka",
+        "body": "Trên diễn đàn, đó là ký hiệu như “>>5” để chỉ đến một bài viết khác bằng số thứ tự (neo – anchor). “Chủ đề anka” là chủ đề mà câu chuyện hay trò chơi tiến triển theo đúng những gì người viết bài có số được chỉ định viết.",
+        "origin": "Người ta cho rằng nó bắt đầu khi “ankā” (anchor) bị chuyển sang chữ Hán thành “anka” (vốn nghĩa là “rẻ”). Từ này lan rộng trên các diễn đàn thập niên 2000 qua những trò chơi như cùng nhau sáng tác truyện.",
+        "era": "Từ thập niên 2000",
+        "examples": [
+          "Trong chủ đề anka, mọi người cùng đặt tên cho nhân vật game.",
+          "Món nhân vật chính trong truyện ăn tiếp theo, hãy để >>10 quyết định."
+        ],
+        "note": "Nghĩa gốc của “anka” là “giá rẻ”, nên trong hội thoại bình thường sẽ không ai hiểu. Làm theo chỉ thị của người lạ là nguy hiểm. Tuyệt đối không làm theo những chỉ thị liên quan đến hành động ngoài đời thật hoặc thông tin cá nhân."
+      },
+      "ne": {
+        "title": "आन्का (एंकर) र आन्का थ्रेड",
+        "body": "बुलेटिन बोर्डमा \">>5\" जस्तै, अर्को पोस्टलाई त्यसको नम्बरले देखाउने चिन्ह (एंकर) हो। \"आन्का थ्रेड\" भनेको तोकिएको नम्बरको पोस्टमा लेखिए अनुसार कथा वा खेल अगाडि बढाइने थ्रेड हो।",
+        "origin": "\"आन्कार\" (anchor) लाई खान्जी अक्षरमा बदल्दा \"आन्का\" (सामान्य अर्थ: सस्तो) लेखिएबाट सुरु भएको भनिन्छ। सन् २००० को दशकका बोर्डहरूमा सबै मिलेर कथा बनाउने जस्ता खेलमा प्रयोग भएर फैलियो।",
+        "era": "सन् २००० को दशक–",
+        "examples": [
+          "आन्का थ्रेडमा सबैले मिलेर खेलको पात्रको नाम तय गर्‍यौँ।",
+          "कथाको मुख्य पात्रले अब के खाने भनेर >>10 लाई तय गर्न दिऔँ।"
+        ],
+        "note": "\"आन्का\" को मूल अर्थ \"सस्तो मूल्य\" भएकाले सामान्य कुराकानीमा बुझिँदैन। अपरिचितको निर्देशन अनुसार चल्नु खतरनाक हुन्छ। वास्तविक जीवनका काम वा व्यक्तिगत जानकारीसँग सम्बन्धित निर्देशन कहिल्यै नमान्नुहोस्।"
+      },
+      "id": {
+        "title": "Anka (jangkar) dan utas anka",
+        "body": "Di papan diskusi, tanda seperti “>>5” yang menunjuk tulisan lain dengan nomornya (jangkar/anchor). “Utas anka” adalah utas yang cerita atau permainannya berjalan sesuai apa yang ditulis oleh orang di nomor yang ditunjuk.",
+        "origin": "Konon bermula ketika “ankā” (anchor) diubah ke kanji menjadi “anka”, yang biasanya berarti “murah”. Kata ini menyebar di papan diskusi tahun 2000-an lewat permainan seperti membuat cerita bersama.",
+        "era": "2000-an sampai sekarang",
+        "examples": [
+          "Di utas anka, kami bersama-sama menentukan nama karakter game.",
+          "Makanan yang dimakan tokoh utama cerita berikutnya, biar >>10 yang menentukan."
+        ],
+        "note": "Arti asli “anka” adalah “harga murah”, jadi tidak akan dipahami dalam percakapan biasa. Mengikuti perintah orang yang tidak dikenal itu berbahaya. Jangan pernah mengikuti perintah yang berkaitan dengan tindakan di dunia nyata atau informasi pribadi."
+      }
+    }
+  },
+  {
+    "id": "net-kibonnu",
+    "category": "meme2000",
+    "title": "キボンヌ",
+    "reading": "きぼんぬ",
+    "body": "「{欲|ほ}しい」「{希望|きぼう}します」という{意味|いみ}の、{古|ふる}いネットのことばです。「{詳|くわ}しい{話|はなし}キボンヌ」のように、{文|ぶん}の{最後|さいご}につけて{何|なに}かを{頼|たの}むときに{使|つか}われました。",
+    "origin": "「{希望|きぼう}」をくずした{言|い}い{方|かた}で、2000{年|ねん}ごろの2ちゃんねるで{広|ひろ}まったと{言|い}われています。2000{年|ねん}のシドニーオリンピックに{出|で}た{陸上|りくじょう}{選手|せんしゅ}の{名前|なまえ}とかけた、という{説|せつ}がよく{知|し}られています。",
+    "era": "2000{年|ねん}ごろ〜2000{年代|ねんだい}",
+    "period": {
+      "from": 2000,
+      "to": 2010
+    },
+    "examples": [
+      "{明日|あした}の{時間割|じかんわり}、だれか{教|おし}えてキボンヌ。",
+      "おいしいカレーの{作|つく}り{方|かた}キボンヌ。"
+    ],
+    "note": "{今|いま}ではほとんど{使|つか}われない「{死語|しご}」とされています。ふざけているように{聞|き}こえるので、{本当|ほんとう}に{頼|たの}みたいときは「{教|おし}えてください」と{言|い}いましょう。",
+    "sources": [
+      {
+        "title": "Weblio「キボンヌ」（実用日本語表現辞典）",
+        "url": "https://www.weblio.jp/content/%E3%82%AD%E3%83%9C%E3%83%B3%E3%83%8C"
+      },
+      {
+        "title": "Oggi.jp「「キボンヌ」の正しい意味と使い方・例文を解説！」（2020-03-16）",
+        "url": "https://oggi.jp/6179735"
+      },
+      {
+        "title": "ウィクショナリー日本語版「キボンヌ」（版 2026027）",
+        "url": "https://ja.wiktionary.org/w/index.php?oldid=2026027"
+      }
+    ],
+    "reviewedOn": null,
+    "review": {
+      "source": false,
+      "text": false,
+      "translation": false
+    },
+    "meaning": {
+      "en": {
+        "title": "Kibonnu (\"I'd like…\")",
+        "body": "Old net language meaning \"I want\" or \"I'd like\". It was added to the end of a sentence to ask for something, as in \"More details kibonnu.\"",
+        "origin": "A playful form of \"kibō\" (hope, wish), said to have spread on 2channel around 2000. A well-known theory says it was a pun on the name of a track athlete who competed at the 2000 Sydney Olympics.",
+        "era": "Around 2000 to the 2000s",
+        "examples": [
+          "Can someone tell me tomorrow's class schedule? Kibonnu.",
+          "Tasty curry recipe kibonnu."
+        ],
+        "note": "It is now considered a \"dead word\" that is hardly used. It sounds like joking, so when you really want to ask for something, say \"Please tell me\" instead."
+      },
+      "zh": {
+        "title": "キボンヌ（求～、希望～）",
+        "body": "意思是“想要”“希望”的老网络用语。像“詳しい話キボンヌ”（求详情）一样，加在句尾用来请求别人。",
+        "origin": "是把“希望”说得俏皮一些的说法，据说2000年前后在2ちゃんねる流行起来。有一种广为人知的说法，认为它和参加2000年悉尼奥运会的一位田径运动员的名字形成了谐音。",
+        "era": "2000年前后～2000年代",
+        "examples": [
+          "谁能告诉我明天的课程表？求。",
+          "求好吃的咖喱做法。"
+        ],
+        "note": "现在被认为是几乎不再使用的“死语”（过时用语）。听起来像在开玩笑，真正想请求时，请说“教えてください”（请告诉我）。"
+      },
+      "ko": {
+        "title": "키본누 ('~ 원함', '~ 희망')",
+        "body": "'갖고 싶다', '희망합니다'라는 뜻의 오래된 인터넷 용어입니다. '자세한 이야기 키본누'처럼 문장 끝에 붙여 무언가를 부탁할 때 쓰였습니다.",
+        "origin": "'기보(希望, 희망)'를 장난스럽게 바꾼 말로, 2000년 무렵 2채널에서 퍼졌다고 합니다. 2000년 시드니 올림픽에 출전한 육상 선수의 이름과 말장난을 했다는 설이 잘 알려져 있습니다.",
+        "era": "2000년 무렵~2000년대",
+        "examples": [
+          "내일 시간표, 누가 알려 주기 키본누.",
+          "맛있는 카레 만드는 법 키본누."
+        ],
+        "note": "지금은 거의 쓰이지 않는 '사어'로 여겨집니다. 장난처럼 들리므로 정말 부탁하고 싶을 때는 '알려 주세요'라고 말합시다."
+      },
+      "vi": {
+        "title": "Kibonnu – “Xin…”, “Muốn có…”",
+        "body": "Từ mạng cũ có nghĩa là “muốn có”, “mong muốn”. Nó được thêm vào cuối câu để nhờ ai đó điều gì, như “Kể chi tiết đi kibonnu”.",
+        "origin": "Là cách nói biến tấu từ “kibō” (hy vọng, mong muốn), được cho là lan rộng trên 2channel vào khoảng năm 2000. Có một giả thuyết nổi tiếng cho rằng nó chơi chữ với tên của một vận động viên điền kinh từng thi đấu tại Thế vận hội Sydney năm 2000.",
+        "era": "Khoảng năm 2000 đến thập niên 2000",
+        "examples": [
+          "Ai chỉ mình thời khóa biểu ngày mai với, kibonnu.",
+          "Xin cách nấu cà ri ngon, kibonnu."
+        ],
+        "note": "Hiện nay nó được xem là “từ chết”, hầu như không còn dùng. Nghe giống như đang đùa, nên khi thật sự muốn nhờ, hãy nói “Làm ơn chỉ cho mình”."
+      },
+      "ne": {
+        "title": "किबोन्नु (\"…चाहियो\")",
+        "body": "\"चाहन्छु\", \"इच्छा छ\" भन्ने अर्थको पुरानो इन्टरनेट शब्द हो। \"विस्तृत कुरा किबोन्नु\" जस्तै, वाक्यको अन्त्यमा जोडेर केही माग्दा प्रयोग गरिन्थ्यो।",
+        "origin": "\"किबोउ\" (इच्छा, आशा) लाई रमाइलो पारामा बिगारेर बनाइएको शब्द हो, जुन सन् २००० तिर 2channel मा फैलिएको भनिन्छ। सन् २००० को सिड्नी ओलम्पिकमा भाग लिएका एक एथलेटिक्स खेलाडीको नामसँग मिलाइएको भन्ने मत चर्चित छ।",
+        "era": "सन् २००० तिर – सन् २००० को दशक",
+        "examples": [
+          "भोलिको कक्षा तालिका कसैले बताइदिनु, किबोन्नु।",
+          "मिठो करी बनाउने तरिका किबोन्नु।"
+        ],
+        "note": "अहिले यसलाई प्रायः प्रयोग नहुने \"मृत शब्द\" मानिन्छ। ठट्टा गरेजस्तो सुनिने भएकाले साँच्चै केही माग्दा \"कृपया बताइदिनुहोस्\" भन्नुहोस्।"
+      },
+      "id": {
+        "title": "Kibonnu (“minta…”, “mau…”)",
+        "body": "Bahasa internet lama yang berarti “mau” atau “berharap”. Dipakai di akhir kalimat untuk meminta sesuatu, seperti “Cerita lengkapnya kibonnu.”",
+        "origin": "Bentuk plesetan dari “kibō” (harapan), konon menyebar di 2channel sekitar tahun 2000. Ada teori terkenal bahwa kata ini adalah plesetan dari nama seorang atlet lari yang tampil di Olimpiade Sydney 2000.",
+        "era": "Sekitar 2000 sampai 2000-an",
+        "examples": [
+          "Ada yang bisa kasih tahu jadwal pelajaran besok? Kibonnu.",
+          "Resep kari yang enak, kibonnu."
+        ],
+        "note": "Sekarang dianggap sebagai “kata mati” yang hampir tidak dipakai lagi. Kedengarannya seperti bercanda, jadi kalau benar-benar ingin meminta, katakan “Tolong beri tahu saya.”"
+      }
+    }
+  },
+  {
+    "id": "net-kigasu",
+    "category": "meme2000",
+    "title": "{希|き}ガス",
+    "reading": "きがす",
+    "body": "「{気|き}がする」という{意味|いみ}のネットのことばです。「そんな{気|き}がする」を、わざと「{希|き}ガス」と{書|か}きます。",
+    "origin": "「きがす（る）」の{音|おと}が、{理科|りか}のことば「{希|き}ガス」と{同|おな}じことから{生|う}まれた{言葉|ことば}{遊|あそ}びです。{変換|へんかん}ミスから{広|ひろ}まったとも{言|い}われます。2000{年代|ねんだい}の{掲示板|けいじばん}でよく{使|つか}われました。",
+    "era": "2000{年代|ねんだい}〜",
+    "period": {
+      "from": 2000,
+      "to": null
+    },
+    "examples": [
+      "{明日|あした}は{雨|あめ}が{降|ふ}る{希|き}ガス。",
+      "このゲーム、{前|まえ}にもやったことがある{希|き}ガス。"
+    ],
+    "note": "{理科|りか}で{習|なら}う「{希|き}ガス」（{今|いま}は「{貴|き}ガス」と{書|か}くことが{多|おお}い）とは{別|べつ}の{意味|いみ}です。{古|ふる}いネットのことばなので、{若|わか}い{人|ひと}には{通|つう}じないことがあります。{作文|さくぶん}やテストでは{使|つか}わないでください。",
+    "sources": [
+      {
+        "title": "ウィクショナリー日本語版「希ガス」（インターネットスラングの語義、版 2089145）",
+        "url": "https://ja.wiktionary.org/w/index.php?oldid=2089145"
+      },
+      {
+        "title": "BCN+R「若者には通じない？ 謎のやりとり「ぬるぽ」「ガッ」はどうやって使う？」（2024-04-12）",
+        "url": "https://www.bcnretail.com/market/detail/20240412_416638.html"
+      }
+    ],
+    "reviewedOn": null,
+    "review": {
+      "source": false,
+      "text": false,
+      "translation": false
+    },
+    "meaning": {
+      "en": {
+        "title": "Kigasu (\"I have a feeling\")",
+        "body": "Net language meaning \"ki ga suru\" (I have a feeling). \"I feel like it\" is written on purpose as \"kigasu\", the word for a noble gas.",
+        "origin": "A pun based on how \"ki ga su(ru)\" sounds the same as \"kigasu\", an old science word for noble gases. Some say it spread from a typing conversion mistake. It was often used on 2000s bulletin boards.",
+        "era": "2000s–",
+        "examples": [
+          "I have a feeling it will rain tomorrow.",
+          "I feel like I've played this game before."
+        ],
+        "note": "It has nothing to do with the \"kigasu\" (noble gas, now usually written with a different kanji) you learn in science class. It is old net language, so younger people may not understand it. Don't use it in essays or tests."
+      },
+      "zh": {
+        "title": "希ガス（我觉得～）",
+        "body": "意思是“気がする”（我觉得、感觉）的网络用语。故意把“那样的感觉”写成“希ガス”（稀有气体）。",
+        "origin": "因为“きがす（る）”的发音和理科用语“希ガス”（稀有气体）相同而产生的文字游戏。也有说法认为是从输入法转换错误开始流传的。在2000年代的论坛上很常用。",
+        "era": "2000年代～",
+        "examples": [
+          "我觉得明天会下雨。",
+          "这个游戏，感觉以前玩过。"
+        ],
+        "note": "和理科课上学的“希ガス”（稀有气体，现在多写作“貴ガス”）意思完全不同。这是老网络用语，年轻人可能听不懂。写作文或考试时请不要使用。"
+      },
+      "ko": {
+        "title": "키가스 ('~한 느낌이 든다')",
+        "body": "'기가 스루(気がする, ~한 느낌이 든다)'라는 뜻의 인터넷 용어입니다. '그런 느낌이 든다'를 일부러 '希ガス(희유 기체)'라고 씁니다.",
+        "origin": "'키가스(루)'의 발음이 과학 용어 '希ガス(희유 기체)'와 같아서 생긴 말장난입니다. 입력 변환 실수에서 퍼졌다는 이야기도 있습니다. 2000년대 게시판에서 자주 쓰였습니다.",
+        "era": "2000년대~",
+        "examples": [
+          "내일은 비가 올 것 같은 키가스.",
+          "이 게임, 전에도 해 본 것 같은 키가스."
+        ],
+        "note": "과학 시간에 배우는 '希ガス(희유 기체, 지금은 '貴ガス'로 쓰는 경우가 많음)'와는 다른 뜻입니다. 오래된 인터넷 용어라서 젊은 사람에게는 통하지 않을 수 있습니다. 작문이나 시험에서는 쓰지 마세요."
+      },
+      "vi": {
+        "title": "Kigasu – “Mình có cảm giác…”",
+        "body": "Từ mạng có nghĩa là “ki ga suru” (có cảm giác là). Cụm “có cảm giác như vậy” được cố ý viết thành “kigasu” (chữ chỉ khí hiếm).",
+        "origin": "Là trò chơi chữ vì âm “ki ga su(ru)” giống với “kigasu”, một từ khoa học chỉ khí hiếm. Cũng có ý kiến cho rằng nó lan rộng từ lỗi chuyển đổi khi gõ chữ. Từ này được dùng nhiều trên các diễn đàn thập niên 2000.",
+        "era": "Từ thập niên 2000",
+        "examples": [
+          "Mình có cảm giác mai trời sẽ mưa.",
+          "Trò chơi này hình như mình chơi rồi thì phải."
+        ],
+        "note": "Nó khác nghĩa hoàn toàn với “kigasu” (khí hiếm, nay thường viết bằng chữ Hán khác) học trong môn khoa học. Đây là từ mạng cũ nên người trẻ có thể không hiểu. Đừng dùng trong bài văn hay bài kiểm tra."
+      },
+      "ne": {
+        "title": "किगासु (\"मलाई यस्तो लाग्छ\")",
+        "body": "\"कि गा सुरु\" (यस्तो लाग्छ) भन्ने अर्थको इन्टरनेट शब्द हो। \"त्यस्तो लाग्छ\" लाई जानाजान \"किगासु\" (दुर्लभ ग्यास जनाउने शब्द) लेखिन्छ।",
+        "origin": "\"कि गा सु(रु)\" को आवाज विज्ञानको शब्द \"किगासु\" (दुर्लभ ग्यास) सँग उस्तै भएकाले बनेको शब्दखेल हो। टाइप गर्दा अक्षर रूपान्तरणको गल्तीबाट फैलिएको भन्ने कुरा पनि छ। सन् २००० को दशकका बोर्डहरूमा धेरै प्रयोग हुन्थ्यो।",
+        "era": "सन् २००० को दशक–",
+        "examples": [
+          "भोलि पानी पर्छ जस्तो लाग्छ।",
+          "यो खेल पहिले पनि खेलेजस्तो लाग्छ।"
+        ],
+        "note": "विज्ञान कक्षामा सिकिने \"किगासु\" (दुर्लभ ग्यास, अहिले प्रायः अर्कै खान्जीमा लेखिने) सँग यसको अर्थ फरक छ। पुरानो इन्टरनेट शब्द भएकाले युवाहरूले नबुझ्न सक्छन्। निबन्ध वा परीक्षामा प्रयोग नगर्नुहोस्।"
+      },
+      "id": {
+        "title": "Kigasu (“kayaknya…”)",
+        "body": "Bahasa internet yang berarti “ki ga suru” (rasanya, kayaknya). Ungkapan “rasanya begitu” sengaja ditulis sebagai “kigasu”, kata untuk gas mulia.",
+        "origin": "Permainan kata karena bunyi “ki ga su(ru)” sama dengan “kigasu”, istilah sains lama untuk gas mulia. Ada juga yang bilang kata ini menyebar dari salah konversi saat mengetik. Sering dipakai di papan diskusi tahun 2000-an.",
+        "era": "2000-an sampai sekarang",
+        "examples": [
+          "Kayaknya besok bakal hujan.",
+          "Rasanya aku pernah main game ini sebelumnya."
+        ],
+        "note": "Artinya berbeda dengan “kigasu” (gas mulia, sekarang biasanya ditulis dengan kanji lain) yang dipelajari di pelajaran IPA. Ini bahasa internet lama, jadi anak muda mungkin tidak paham. Jangan dipakai dalam karangan atau ujian."
+      }
+    }
+  },
+  {
+    "id": "net-fujikolp",
+    "category": "laugh",
+    "title": "くぁwせdrftgyふじこlp",
+    "reading": "ふじこ",
+    "body": "{驚|おどろ}いたりあわてたりして、ことばにならない{様子|ようす}を{表|あらわ}す{文字|もじ}の{並|なら}びです。{文字|もじ}そのものに{意味|いみ}はありません。「ふじこ」と{短|みじか}くすることもあります。",
+    "origin": "キーボードの{上|うえ}から3{段目|だんめ}と4{段目|だんめ}を、2{本|ほん}の{指|ゆび}で{左|ひだり}から{右|みぎ}へなぞると、ローマ{字|じ}{入力|にゅうりょく}でこの{文字|もじ}が{出|で}ます。2003{年|ねん}ごろ、2ちゃんねるのスレから{生|う}まれたと{言|い}われています。",
+    "era": "2000{年代|ねんだい}{前半|ぜんはん}〜",
+    "period": {
+      "from": 2003,
+      "to": null
+    },
+    "examples": [
+      "{宿題|しゅくだい}を{家|いえ}に{忘|わす}れてきた！くぁwせdrftgyふじこlp",
+      "{好|す}きなゲームの{続編|ぞくへん}が{出|で}るって！くぁwせdrftgyふじこlp"
+    ],
+    "note": "ふざけた{表現|ひょうげん}なので、{仕事|しごと}や{学校|がっこう}の{連絡|れんらく}では{使|つか}えません。{読|よ}み{方|かた}は{決|き}まっていないので、{声|こえ}に{出|だ}すときは「ふじこ」と{言|い}うことが{多|おお}いです。キーボードによっては{同|おな}じ{文字|もじ}になりません。",
+    "sources": [
+      {
+        "title": "BCN+R「愛されて20年、意味不明すぎる「くぁwせdrftgyふじこlp」の正体」（2022-07-29）",
+        "url": "https://www.bcnretail.com/market/detail/20220729_290017.html"
+      },
+      {
+        "title": "ウィクショナリー日本語版「くぁwせdrftgyふじこlp」（版 2183390）",
+        "url": "https://ja.wiktionary.org/w/index.php?oldid=2183390"
+      }
+    ],
+    "reviewedOn": null,
+    "review": {
+      "source": false,
+      "text": false,
+      "translation": false
+    },
+    "meaning": {
+      "en": {
+        "title": "qawsedrftgyfujikolp (keyboard mash)",
+        "body": "A string of characters that shows someone is so surprised or flustered they can't put it into words. The characters themselves have no meaning. It is sometimes shortened to \"fujiko\".",
+        "origin": "If you slide two fingers from left to right across the third and fourth rows from the top of a keyboard, Japanese romaji input produces this string. It is said to have come from a 2channel thread around 2003.",
+        "era": "Early 2000s–",
+        "examples": [
+          "I left my homework at home! qawsedrftgyfujikolp",
+          "They're making a sequel to my favorite game! qawsedrftgyfujikolp"
+        ],
+        "note": "It is a joking expression, so you can't use it in work or school messages. It has no fixed pronunciation, so people usually say \"fujiko\" out loud. On some keyboards you won't get the same characters."
+      },
+      "zh": {
+        "title": "くぁwせdrftgyふじこlp（键盘乱码）",
+        "body": "表示因为吃惊或慌张而说不出话的样子的一串字符。字符本身没有意义。有时也简称为“ふじこ”。",
+        "origin": "用两根手指从左到右划过键盘从上数第3排和第4排，在罗马字输入法下就会打出这串字。据说是2003年前后从2ちゃんねる的一个帖子中诞生的。",
+        "era": "2000年代前半～",
+        "examples": [
+          "作业忘在家里了！くぁwせdrftgyふじこlp",
+          "我最喜欢的游戏要出续作了！くぁwせdrftgyふじこlp"
+        ],
+        "note": "这是开玩笑的表达，不能用在工作或学校的联络中。它没有固定读法，读出来时一般说“ふじこ”。有些键盘打不出同样的字。"
+      },
+      "ko": {
+        "title": "くぁwせdrftgyふじこlp (키보드 막 누르기)",
+        "body": "놀라거나 당황해서 말이 안 나오는 모습을 나타내는 문자 배열입니다. 문자 자체에는 뜻이 없습니다. '후지코'라고 줄이기도 합니다.",
+        "origin": "키보드의 위에서 세 번째와 네 번째 줄을 손가락 두 개로 왼쪽에서 오른쪽으로 훑으면, 로마자 입력으로 이 글자가 나옵니다. 2003년 무렵 2채널의 스레드에서 생겨났다고 합니다.",
+        "era": "2000년대 전반~",
+        "examples": [
+          "숙제를 집에 두고 왔다! くぁwせdrftgyふじこlp",
+          "좋아하는 게임 후속작이 나온대! くぁwせdrftgyふじこlp"
+        ],
+        "note": "장난스러운 표현이라서 업무나 학교 연락에는 쓸 수 없습니다. 읽는 법이 정해져 있지 않아서 소리 내어 말할 때는 보통 '후지코'라고 합니다. 키보드에 따라 같은 글자가 나오지 않기도 합니다."
+      },
+      "vi": {
+        "title": "qawsedrftgyfujikolp – Gõ phím loạn xạ",
+        "body": "Chuỗi ký tự thể hiện trạng thái quá ngạc nhiên hoặc hoảng hốt đến mức không nói thành lời. Bản thân các ký tự không có nghĩa. Đôi khi được rút gọn thành “fujiko”.",
+        "origin": "Nếu dùng hai ngón tay vuốt từ trái sang phải trên hàng phím thứ ba và thứ tư tính từ trên xuống, kiểu gõ romaji tiếng Nhật sẽ cho ra chuỗi chữ này. Người ta cho rằng nó ra đời từ một chủ đề trên 2channel vào khoảng năm 2003.",
+        "era": "Từ đầu thập niên 2000",
+        "examples": [
+          "Mình để quên bài tập ở nhà rồi! qawsedrftgyfujikolp",
+          "Game mình thích sắp có phần tiếp theo! qawsedrftgyfujikolp"
+        ],
+        "note": "Đây là cách diễn đạt đùa cợt nên không dùng trong liên lạc ở công việc hay trường học. Nó không có cách đọc cố định, khi nói thành tiếng thường đọc là “fujiko”. Với một số bàn phím sẽ không ra đúng các chữ này."
+      },
+      "ne": {
+        "title": "qawsedrftgyfujikolp (किबोर्डमा जथाभावी थिच्नु)",
+        "body": "अचम्म वा आत्तिएर शब्दमा भन्न नसकिने अवस्था देखाउने अक्षरहरूको क्रम हो। अक्षरहरूको आफ्नै कुनै अर्थ छैन। कहिलेकाहीँ \"फुजिको\" भनेर छोटो पारिन्छ।",
+        "origin": "किबोर्डको माथिबाट तेस्रो र चौथो पङ्क्तिमा दुई औँलाले बायाँबाट दायाँ घिसार्दा, जापानी रोमाजी इनपुटमा यो अक्षरहरू आउँछन्। सन् २००३ तिर 2channel को एउटा थ्रेडबाट जन्मिएको भनिन्छ।",
+        "era": "सन् २००० को दशकको पूर्वार्ध–",
+        "examples": [
+          "गृहकार्य घरमै बिर्सेर आएँ! qawsedrftgyfujikolp",
+          "मन पर्ने खेलको अर्को भाग आउँदैछ रे! qawsedrftgyfujikolp"
+        ],
+        "note": "ठट्टाको अभिव्यक्ति भएकाले काम वा विद्यालयको सन्देशमा प्रयोग गर्न मिल्दैन। यसको निश्चित उच्चारण छैन, बोल्दा प्रायः \"फुजिको\" भनिन्छ। केही किबोर्डमा उस्तै अक्षर आउँदैनन्।"
+      },
+      "id": {
+        "title": "qawsedrftgyfujikolp (ketikan asal tekan)",
+        "body": "Deretan huruf yang menunjukkan seseorang begitu kaget atau panik sampai tidak bisa berkata-kata. Hurufnya sendiri tidak punya arti. Kadang disingkat menjadi “fujiko”.",
+        "origin": "Jika dua jari digeser dari kiri ke kanan di baris ketiga dan keempat dari atas pada keyboard, input romaji bahasa Jepang akan menghasilkan deretan huruf ini. Konon lahir dari sebuah utas di 2channel sekitar tahun 2003.",
+        "era": "Awal 2000-an sampai sekarang",
+        "examples": [
+          "PR-ku ketinggalan di rumah! qawsedrftgyfujikolp",
+          "Game favoritku bakal ada sekuelnya! qawsedrftgyfujikolp"
+        ],
+        "note": "Ini ungkapan bercanda, jadi tidak bisa dipakai dalam pesan untuk pekerjaan atau sekolah. Cara bacanya tidak tetap, jadi saat diucapkan biasanya disebut “fujiko”. Di beberapa keyboard hurufnya tidak akan sama."
+      }
+    }
+  },
+  {
+    "id": "net-noshi",
+    "category": "laugh",
+    "title": "ノシ",
+    "reading": "のし",
+    "body": "{手|て}を{振|ふ}っている{様子|ようす}を{表|あらわ}す{記号|きごう}で、「じゃあね」「またね」という{別|わか}れのあいさつに{使|つか}います。「（・ω・）ノシ」のように{顔文字|かおもじ}といっしょに{書|か}くこともあります。",
+    "origin": "カタカナの「ノシ」の{形|かたち}が、{手|て}を{振|ふ}る{腕|うで}に{見|み}えることから{生|う}まれた、{顔文字|かおもじ}{由来|ゆらい}の{表現|ひょうげん}です。2000{年代|ねんだい}の{掲示板|けいじばん}やチャットで{広|ひろ}まったと{言|い}われています。",
+    "era": "2000{年代|ねんだい}〜",
+    "period": {
+      "from": 2000,
+      "to": null
+    },
+    "examples": [
+      "そろそろ{夕|ゆう}ごはんなので、またね。ノシ",
+      "{今日|きょう}のゲーム、{楽|たの}しかった！おやすみ ノシ"
+    ],
+    "note": "{古|ふる}いネットのあいさつで、{知|し}らない{人|ひと}には{意味|いみ}が{通|つう}じないことがあります。{先生|せんせい}や{目上|めうえ}の{人|ひと}へのメールでは、「{失礼|しつれい}します」などのふつうのあいさつを{使|つか}いましょう。",
+    "sources": [
+      {
+        "title": "Weblio「ノシ」（実用日本語表現辞典）",
+        "url": "https://www.weblio.jp/content/%E3%83%8E%E3%82%B7"
+      },
+      {
+        "title": "Wiktionary（英語版）「ノシ」",
+        "url": "https://en.wiktionary.org/wiki/%E3%83%8E%E3%82%B7"
+      }
+    ],
+    "reviewedOn": null,
+    "review": {
+      "source": false,
+      "text": false,
+      "translation": false
+    },
+    "meaning": {
+      "en": {
+        "title": "Noshi (waving goodbye)",
+        "body": "A symbol showing a hand waving, used as a goodbye greeting like \"bye\" or \"see you\". It is sometimes written with a kaomoji, as in \"(・ω・)ノシ\".",
+        "origin": "An expression that came from kaomoji, because the katakana \"ノシ\" looks like an arm waving. It is said to have spread on bulletin boards and chats in the 2000s.",
+        "era": "2000s–",
+        "examples": [
+          "It's almost dinner time, so see you. ノシ",
+          "Today's game was fun! Good night ノシ"
+        ],
+        "note": "An old net greeting that some people may not understand. In emails to teachers or older people, use normal greetings such as \"shitsurei shimasu\"."
+      },
+      "zh": {
+        "title": "ノシ（挥手告别）",
+        "body": "表示挥手样子的符号，用作“拜拜”“再见”等告别的问候。有时会和颜文字一起写，比如“（・ω・）ノシ”。",
+        "origin": "源自颜文字的表达，因为片假名“ノシ”的形状看起来像挥动的手臂。据说是在2000年代的论坛和聊天室中流传开来的。",
+        "era": "2000年代～",
+        "examples": [
+          "快吃晚饭了，下次见。ノシ",
+          "今天的游戏好开心！晚安 ノシ"
+        ],
+        "note": "这是老式的网络问候语，不了解的人可能看不懂。给老师或长辈发邮件时，请使用“失礼します”等普通的问候语。"
+      },
+      "ko": {
+        "title": "노시 (손 흔들며 작별)",
+        "body": "손을 흔드는 모습을 나타내는 기호로, '안녕', '또 봐' 같은 작별 인사에 씁니다. '(・ω・)ノシ'처럼 이모티콘과 함께 쓰기도 합니다.",
+        "origin": "가타카나 'ノシ'의 모양이 손을 흔드는 팔처럼 보이는 데서 생긴, 이모티콘에서 온 표현입니다. 2000년대 게시판이나 채팅에서 퍼졌다고 합니다.",
+        "era": "2000년대~",
+        "examples": [
+          "곧 저녁 먹을 시간이라 또 봐. ノシ",
+          "오늘 게임 재밌었어! 잘 자 ノシ"
+        ],
+        "note": "오래된 인터넷 인사라서 모르는 사람에게는 뜻이 통하지 않을 수 있습니다. 선생님이나 윗사람에게 보내는 메일에서는 '실례하겠습니다' 같은 보통 인사를 씁시다."
+      },
+      "vi": {
+        "title": "Noshi – Vẫy tay tạm biệt",
+        "body": "Ký hiệu thể hiện bàn tay đang vẫy, dùng để chào tạm biệt như “bye nhé”, “hẹn gặp lại”. Đôi khi được viết kèm biểu tượng cảm xúc như “(・ω・)ノシ”.",
+        "origin": "Là cách diễn đạt bắt nguồn từ kaomoji (biểu tượng khuôn mặt bằng ký tự), vì hình dạng chữ katakana “ノシ” trông giống cánh tay đang vẫy. Người ta cho rằng nó lan rộng trên các diễn đàn và phòng chat thập niên 2000.",
+        "era": "Từ thập niên 2000",
+        "examples": [
+          "Sắp đến giờ ăn tối rồi, hẹn gặp lại nhé. ノシ",
+          "Hôm nay chơi game vui quá! Chúc ngủ ngon ノシ"
+        ],
+        "note": "Đây là kiểu chào hỏi trên mạng cũ, người không biết có thể không hiểu. Khi gửi email cho thầy cô hay người lớn tuổi, hãy dùng câu chào thông thường như “shitsurei shimasu”."
+      },
+      "ne": {
+        "title": "नोशि (हात हल्लाएर बिदाइ)",
+        "body": "हात हल्लाइरहेको दृश्य देखाउने चिन्ह हो, \"बाइ\", \"फेरि भेटौँला\" जस्ता बिदाइको अभिवादनमा प्रयोग हुन्छ। कहिलेकाहीँ \"(・ω・)ノシ\" जस्तै काओमोजीसँग लेखिन्छ।",
+        "origin": "काताकाना \"ノシ\" को आकार हल्लाइरहेको हात जस्तो देखिने भएकाले काओमोजीबाट आएको अभिव्यक्ति हो। सन् २००० को दशकका बोर्ड र च्याटहरूमा फैलिएको भनिन्छ।",
+        "era": "सन् २००० को दशक–",
+        "examples": [
+          "बेलुकीको खाना खाने बेला भयो, फेरि भेटौँला। ノシ",
+          "आजको खेल रमाइलो भयो! शुभरात्रि ノシ"
+        ],
+        "note": "पुरानो इन्टरनेट अभिवादन भएकाले नजान्ने मानिसले नबुझ्न सक्छन्। शिक्षक वा ठूलाहरूलाई इमेल पठाउँदा \"शित्सुरेइ शिमासु\" जस्ता सामान्य अभिवादन प्रयोग गर्नुहोस्।"
+      },
+      "id": {
+        "title": "Noshi (melambaikan tangan)",
+        "body": "Simbol yang menggambarkan tangan melambai, dipakai sebagai salam perpisahan seperti “dah” atau “sampai jumpa”. Kadang ditulis bersama kaomoji, seperti “(・ω・)ノシ”.",
+        "origin": "Ungkapan yang berasal dari kaomoji, karena bentuk katakana “ノシ” terlihat seperti lengan yang melambai. Konon menyebar di papan diskusi dan ruang obrolan pada tahun 2000-an.",
+        "era": "2000-an sampai sekarang",
+        "examples": [
+          "Sudah hampir waktunya makan malam, sampai jumpa. ノシ",
+          "Main game hari ini seru! Selamat tidur ノシ"
+        ],
+        "note": "Ini salam internet lama yang mungkin tidak dipahami orang yang belum tahu. Dalam email kepada guru atau orang yang lebih tua, gunakan salam biasa seperti “shitsurei shimasu”."
+      }
+    }
+  },
+  {
+    "id": "net-jokou",
+    "category": "syntax",
+    "title": "{常考|じょうこう}・JK",
+    "reading": "じょうこう・じぇーけー",
+    "body": "「{常識的|じょうしきてき}に{考|かんが}えて」を{短|みじか}くした{言葉|ことば}です。「ふつうに{考|かんが}えれば、こうでしょう」と{言|い}いたいときに、{文|ぶん}の{終|お}わりにつけます。",
+    "origin": "2ちゃんねるなどの{掲示板|けいじばん}で{使|つか}われるようになりました。いつ{生|う}まれたかははっきりしていませんが、2009{年|ねん}のネット{用語|ようご}の{記事|きじ}では、よく{見|み}る{言葉|ことば}として{紹介|しょうかい}されています。ローマ{字|じ}の{頭|あたま}の{文字|もじ}をとって「JK」とも{書|か}きます。",
+    "era": "2000{年代|ねんだい}{後半|こうはん}〜",
+    "period": {
+      "from": 2007,
+      "to": null
+    },
+    "examples": [
+      "{雨|あめ}の{日|ひ}に{外|そと}でサッカーは{無理|むり}だろ、{常考|じょうこう}",
+      "{宿題|しゅくだい}を{先|さき}にやったほうが{楽|らく}だよね、JK"
+    ],
+    "note": "「{常識|じょうしき}でしょ」と{相手|あいて}を{下|した}に{見|み}ているように{聞|き}こえることがあります。{話|はな}し{合|あ}いで{使|つか}うと、{相手|あいて}を{怒|おこ}らせることもあります。「JK」は「{女子高生|じょしこうせい}」の{意味|いみ}にもなるので、{誤解|ごかい}されやすいです。{学校|がっこう}や{仕事|しごと}では{使|つか}わないようにしましょう。",
+    "sources": [
+      {
+        "title": "GIGAZINE「最低限これだけ押さえておけばヘッドラインもスラスラ読める、日本の頻出現代ネット用語20選＋α」（2009-05-26）",
+        "url": "https://gigazine.net/news/20090526_web_lingo_jp"
+      },
+      {
+        "title": "Weblio実用日本語表現辞典「常考」",
+        "url": "https://www.weblio.jp/content/%E5%B8%B8%E8%80%83"
+      }
+    ],
+    "reviewedOn": null,
+    "review": {
+      "source": false,
+      "text": false,
+      "translation": false
+    },
+    "meaning": {
+      "en": {
+        "title": "Jōkō / JK ('if you think with common sense')",
+        "body": "A shortened form of 'jōshiki-teki ni kangaete' (thinking with common sense). It is added at the end of a sentence to say 'obviously, this is how it is.'",
+        "origin": "It came into use on message boards such as 2channel. Its exact start is unclear, but a 2009 article on internet slang introduced it as a common word. It is also written 'JK', from the first letters of the romanized words.",
+        "era": "Late 2000s–",
+        "examples": [
+          "No way we're playing soccer outside on a rainy day, jōkō.",
+          "It's easier to do your homework first, JK."
+        ],
+        "note": "It can sound like you are looking down on the other person, as if saying 'that's just common sense.' Using it in a discussion may make people angry. 'JK' can also mean 'high school girl', so it is easily misunderstood. Avoid it at school and at work."
+      },
+      "zh": {
+        "title": "常考・JK（按常识来想）",
+        "body": "“按常识来想”的缩略说法。想表达“正常想想就是这样吧”时，加在句子末尾。",
+        "origin": "在2channel等网络论坛上开始使用。具体何时出现并不清楚，但2009年一篇介绍网络用语的文章已把它当作常见词来介绍。取罗马字的首字母，也写作“JK”。",
+        "era": "2000年代后半～",
+        "examples": [
+          "下雨天还在外面踢足球，不可能吧，常考。",
+          "先做完作业会更轻松吧，JK。"
+        ],
+        "note": "听起来可能像是在说“这是常识吧”，有看不起对方的感觉。在讨论中使用可能会让对方生气。“JK”也有“女高中生”的意思，容易引起误会。在学校和工作中最好不要使用。"
+      },
+      "ko": {
+        "title": "조코・JK (상식적으로 생각해서)",
+        "body": "'상식적으로 생각해서'를 줄인 말입니다. '보통 생각하면 이렇잖아'라고 말하고 싶을 때 문장 끝에 붙입니다.",
+        "origin": "2channel 등의 게시판에서 쓰이기 시작했습니다. 언제 생겼는지는 확실하지 않지만, 2009년 인터넷 용어 기사에서 자주 보이는 말로 소개되었습니다. 로마자의 머리글자를 따서 'JK'라고도 씁니다.",
+        "era": "2000년대 후반~",
+        "examples": [
+          "비 오는 날 밖에서 축구는 무리잖아, 조코.",
+          "숙제를 먼저 하는 게 편하지, JK."
+        ],
+        "note": "'그건 상식이잖아'라며 상대를 깔보는 것처럼 들릴 수 있습니다. 토론에서 쓰면 상대를 화나게 할 수도 있습니다. 'JK'는 '여고생'이라는 뜻도 있어서 오해받기 쉽습니다. 학교나 직장에서는 쓰지 않도록 합시다."
+      },
+      "vi": {
+        "title": "Jōkō / JK (nghĩ theo lẽ thường)",
+        "body": "Cách nói rút gọn của “nghĩ theo lẽ thường”. Thêm vào cuối câu khi muốn nói “cứ nghĩ bình thường thì phải thế này chứ”.",
+        "origin": "Bắt đầu được dùng trên các diễn đàn như 2channel. Không rõ chính xác xuất hiện khi nào, nhưng một bài viết năm 2009 về tiếng lóng mạng đã giới thiệu nó như một từ thường gặp. Lấy chữ cái đầu theo romaji, nó cũng được viết là “JK”.",
+        "era": "Từ cuối thập niên 2000",
+        "examples": [
+          "Trời mưa mà đá bóng ngoài sân thì không được đâu, jōkō.",
+          "Làm bài tập trước thì nhẹ nhàng hơn chứ, JK."
+        ],
+        "note": "Có thể nghe như đang coi thường người khác kiểu “đó là lẽ thường mà”. Dùng khi tranh luận có thể làm người khác tức giận. “JK” còn có nghĩa là “nữ sinh cấp ba” nên dễ bị hiểu lầm. Không nên dùng ở trường học hay nơi làm việc."
+      },
+      "ne": {
+        "title": "जोकोउ・JK (सामान्य ज्ञानले सोच्दा)",
+        "body": "\"सामान्य ज्ञानले सोच्दा\" भन्ने वाक्यांशको छोटो रूप हो। \"सामान्य रूपमा सोचे यस्तै हो नि\" भन्न चाहँदा वाक्यको अन्त्यमा जोडिन्छ।",
+        "origin": "2channel जस्ता अनलाइन फोरमहरूमा प्रयोग हुन थाल्यो। कहिले सुरु भयो भन्ने स्पष्ट छैन, तर सन् २००९ को इन्टरनेट शब्दसम्बन्धी एउटा लेखमा यसलाई धेरै देखिने शब्दका रूपमा परिचय गराइएको थियो। रोमन अक्षरका पहिलो अक्षर लिएर \"JK\" पनि लेखिन्छ।",
+        "era": "सन् २००० को दशकको उत्तरार्ध–",
+        "examples": [
+          "पानी परेको दिन बाहिर फुटबल खेल्न त सम्भव छैन, जोकोउ।",
+          "गृहकार्य पहिले नै गर्दा सजिलो हुन्छ नि, JK।"
+        ],
+        "note": "\"यो त सामान्य ज्ञान हो\" भनेर अरूलाई होच्याएको जस्तो सुनिन सक्छ। छलफलमा प्रयोग गर्दा अर्को व्यक्ति रिसाउन सक्छ। \"JK\" को अर्थ \"हाई स्कूलकी छात्रा\" पनि हुने भएकाले गलतफहमी हुन सजिलो छ। विद्यालय र काममा प्रयोग नगर्नुहोस्।"
+      },
+      "id": {
+        "title": "Jōkō / JK (kalau dipikir secara akal sehat)",
+        "body": "Bentuk singkat dari “kalau dipikir secara akal sehat”. Ditambahkan di akhir kalimat untuk mengatakan “kalau dipikir biasa saja, ya begini, kan”.",
+        "origin": "Mulai dipakai di forum seperti 2channel. Kapan tepatnya muncul tidak jelas, tetapi artikel tentang bahasa internet tahun 2009 sudah memperkenalkannya sebagai kata yang sering terlihat. Diambil dari huruf awal romaji, kata ini juga ditulis “JK”.",
+        "era": "Akhir 2000-an sampai sekarang",
+        "examples": [
+          "Main sepak bola di luar waktu hujan ya mustahil, jōkō.",
+          "Lebih enak mengerjakan PR duluan, kan, JK."
+        ],
+        "note": "Bisa terdengar meremehkan lawan bicara, seolah berkata “itu kan akal sehat”. Kalau dipakai saat berdiskusi, orang lain bisa marah. “JK” juga bisa berarti “siswi SMA”, jadi mudah disalahpahami. Sebaiknya jangan dipakai di sekolah atau tempat kerja."
+      }
+    }
+  },
+  {
+    "id": "net-onunume",
+    "category": "syntax",
+    "title": "オヌヌメ",
+    "reading": "おぬぬめ",
+    "body": "「おすすめ」のことです。ふざけた{感|かん}じで、{人|ひと}に{何|なに}かをすすめるときに{使|つか}います。",
+    "origin": "カタカナの「オススメ」の「ス」を、{形|かたち}の{似|に}ている「ヌ」に{変|か}えた{書|か}き{方|かた}です。{掲示板|けいじばん}などで{使|つか}われてきましたが、いつ{始|はじ}まったかははっきりしていません。",
+    "era": "2000{年代|ねんだい}〜",
+    "period": {
+      "from": 2000,
+      "to": null
+    },
+    "examples": [
+      "このパン{屋|や}のメロンパン、まじでオヌヌメ",
+      "{初心者|しょしんしゃ}にオヌヌメのゲームを{教|おし}えて"
+    ],
+    "note": "{文字|もじ}で{書|か}くネットの{言葉|ことば}で、{話|はな}すときにはあまり{使|つか}いません。ふざけた{言|い}い{方|かた}なので、{先生|せんせい}や{目上|めうえ}の{人|ひと}へのメールや{作文|さくぶん}では「おすすめ」と{書|か}きましょう。{知|し}らない{人|ひと}には、{書|か}き{間違|まちが}いだと{思|おも}われることもあります。",
+    "sources": [
+      {
+        "title": "Weblio実用日本語表現辞典「オヌヌメ」",
+        "url": "https://www.weblio.jp/content/%E3%82%AA%E3%83%8C%E3%83%8C%E3%83%A1"
+      },
+      {
+        "title": "ウィクショナリー日本語版「オヌヌメ」",
+        "url": "https://ja.wiktionary.org/wiki/%E3%82%AA%E3%83%8C%E3%83%8C%E3%83%A1"
+      }
+    ],
+    "reviewedOn": null,
+    "review": {
+      "source": false,
+      "text": false,
+      "translation": false
+    },
+    "meaning": {
+      "en": {
+        "title": "Onunume (recommended)",
+        "body": "It means 'osusume' (recommended). It is used in a playful way when recommending something to someone.",
+        "origin": "It is 'osusume' written in katakana (オススメ), with ス replaced by the similar-looking ヌ. It has been used on message boards and elsewhere, but when it started is unclear.",
+        "era": "2000s–",
+        "examples": [
+          "The melon bread at this bakery is seriously onunume.",
+          "Tell me an onunume game for beginners."
+        ],
+        "note": "It is written net language and is rarely used in speech. Because it is a joking style, write 'osusume' in emails to teachers or seniors and in school essays. People who don't know it may think it is a typo."
+      },
+      "zh": {
+        "title": "オヌヌメ（推荐）",
+        "body": "就是“推荐（おすすめ）”的意思。以开玩笑的语气向别人推荐东西时使用。",
+        "origin": "把片假名“オススメ”中的“ス”换成形状相似的“ヌ”而成的写法。一直在论坛等地方使用，但从什么时候开始并不清楚。",
+        "era": "2000年代～",
+        "examples": [
+          "这家面包店的菠萝包，真心オヌヌメ。",
+          "告诉我适合新手的オヌヌメ游戏吧。"
+        ],
+        "note": "这是书面的网络用语，说话时不太使用。因为是开玩笑的说法，给老师或长辈写邮件、写作文时要写“おすすめ”。不知道的人可能会以为是写错了。"
+      },
+      "ko": {
+        "title": "오누누메 (추천)",
+        "body": "'오스스메(추천)'를 말합니다. 장난스러운 느낌으로 누군가에게 무언가를 추천할 때 씁니다.",
+        "origin": "가타카나 'オススメ'의 'ス'를 모양이 비슷한 'ヌ'로 바꾼 표기입니다. 게시판 등에서 쓰여 왔지만 언제 시작되었는지는 확실하지 않습니다.",
+        "era": "2000년대~",
+        "examples": [
+          "이 빵집 메론빵, 진짜 오누누메.",
+          "초보자에게 오누누메인 게임 알려 줘."
+        ],
+        "note": "글로 쓰는 인터넷 용어라 말할 때는 잘 쓰지 않습니다. 장난스러운 표현이므로 선생님이나 윗사람에게 보내는 메일, 작문에서는 'おすすめ'라고 씁시다. 모르는 사람은 오타라고 생각할 수도 있습니다."
+      },
+      "vi": {
+        "title": "Onunume (đề xuất, nên thử)",
+        "body": "Có nghĩa là “osusume” (gợi ý, nên thử). Dùng với giọng đùa khi giới thiệu thứ gì đó cho người khác.",
+        "origin": "Đây là cách viết thay chữ “ス” trong “オススメ” bằng chữ “ヌ” có hình dáng giống nhau. Nó đã được dùng trên các diễn đàn, nhưng không rõ bắt đầu từ khi nào.",
+        "era": "Từ thập niên 2000",
+        "examples": [
+          "Bánh mì dưa lưới của tiệm này đúng là onunume.",
+          "Chỉ cho mình game onunume cho người mới chơi đi."
+        ],
+        "note": "Đây là từ mạng dùng khi viết, ít dùng khi nói. Vì là cách nói đùa nên khi viết email cho thầy cô, người trên hoặc viết bài văn, hãy viết “osusume”. Người không biết có thể nghĩ là viết sai chính tả."
+      },
+      "ne": {
+        "title": "ओनुनुमे (सिफारिस)",
+        "body": "\"ओसुसुमे\" (सिफारिस) को अर्थ हो। कसैलाई केही सिफारिस गर्दा ठट्टाको भावमा प्रयोग गरिन्छ।",
+        "origin": "काताकानामा लेखिएको \"オススメ\" को \"ス\" लाई आकार मिल्ने \"ヌ\" ले बदलेर बनेको लेखाइ हो। फोरम आदिमा प्रयोग हुँदै आएको छ, तर कहिले सुरु भयो भन्ने स्पष्ट छैन।",
+        "era": "सन् २००० को दशक–",
+        "examples": [
+          "यो बेकरीको मेलन ब्रेड साँच्चै ओनुनुमे।",
+          "सुरुवात गर्नेहरूका लागि ओनुनुमे गेम बताइदेऊ।"
+        ],
+        "note": "यो लेख्दा प्रयोग हुने इन्टरनेट शब्द हो, बोल्दा कमै प्रयोग हुन्छ। ठट्टाको शैली भएकाले शिक्षक वा ठूलाहरूलाई इमेल लेख्दा र निबन्धमा \"おすすめ\" लेख्नुहोस्। नजान्नेहरूले टाइप गल्ती ठान्न सक्छन्।"
+      },
+      "id": {
+        "title": "Onunume (rekomendasi)",
+        "body": "Artinya “osusume” (rekomendasi). Dipakai dengan nada bercanda saat merekomendasikan sesuatu kepada orang lain.",
+        "origin": "Ini adalah tulisan “オススメ” dalam katakana dengan huruf “ス” diganti “ヌ” yang bentuknya mirip. Sudah lama dipakai di forum dan tempat lain, tetapi kapan mulai dipakai tidak jelas.",
+        "era": "2000-an sampai sekarang",
+        "examples": [
+          "Roti melon di toko roti ini benar-benar onunume.",
+          "Kasih tahu game yang onunume untuk pemula, dong."
+        ],
+        "note": "Ini bahasa internet untuk tulisan dan jarang diucapkan. Karena gayanya bercanda, tulislah “osusume” di email untuk guru atau orang yang lebih senior dan di karangan sekolah. Orang yang tidak tahu bisa mengira itu salah ketik."
+      }
+    }
+  },
+  {
+    "id": "net-omaiu",
+    "category": "syntax",
+    "title": "おまいう",
+    "reading": "おまいう",
+    "body": "「お{前|まえ}が{言|い}うな」を{短|みじか}くした{言葉|ことば}です。{自分|じぶん}も{同|おな}じことをしているのに{人|ひと}に{注意|ちゅうい}する{相手|あいて}への、つっこみとして{使|つか}います。",
+    "origin": "「お{前|まえ}が{言|い}うな」は、2ちゃんねるなどでよく{使|つか}われたつっこみの{言葉|ことば}です。それを{短|みじか}くしたのが「おまいう」で、2011{年|ねん}にはネットの{辞書|じしょ}サイトにものっていました。{始|はじ}まった{年|とし}ははっきりしていません。",
+    "era": "2010{年代|ねんだい}〜",
+    "period": {
+      "from": 2010,
+      "to": null
+    },
+    "examples": [
+      "「{寝坊|ねぼう}するなよ」って、{昨日|きのう}{寝坊|ねぼう}した{兄|あに}に{言|い}われた。おまいう",
+      "「お{菓子|かし}{食|た}べすぎ」って、{袋|ふくろ}を{二|ふた}つも{開|あ}けてる{君|きみ}が{言|い}う？おまいう〜"
+    ],
+    "note": "「お{前|まえ}」という{乱暴|らんぼう}な{言葉|ことば}が{入|はい}っているので、{失礼|しつれい}な{言|い}い{方|かた}です。{冗談|じょうだん}が{通|つう}じる{仲|なか}のいい{友|とも}だちの{間|あいだ}だけにしましょう。{先生|せんせい}や{目上|めうえ}の{人|ひと}には{使|つか}わないでください。{本気|ほんき}でけんかしているときに{言|い}うと、{相手|あいて}をもっと{怒|おこ}らせてしまいます。",
+    "sources": [
+      {
+        "title": "Weblio実用日本語表現辞典「おまいう」（2011-12-17更新）",
+        "url": "https://www.weblio.jp/content/%E3%81%8A%E3%81%BE%E3%81%84%E3%81%86"
+      }
+    ],
+    "reviewedOn": null,
+    "review": {
+      "source": false,
+      "text": false,
+      "translation": false
+    },
+    "meaning": {
+      "en": {
+        "title": "Omaiu ('look who's talking')",
+        "body": "A shortened form of 'omae ga iu na' (you're one to talk). It is used as a comeback to someone who criticizes others for something they do themselves.",
+        "origin": "'Omae ga iu na' was a common comeback on boards such as 2channel. 'Omaiu' is its short form, and it was already listed on an online dictionary site in 2011. The exact year it started is unclear.",
+        "era": "2010s–",
+        "examples": [
+          "My older brother, who overslept yesterday, told me 'don't oversleep.' Omaiu.",
+          "You say I eat too many snacks, when you've opened two bags? Omaiu~"
+        ],
+        "note": "It contains the rough word 'omae' (you), so it is rude. Use it only with close friends who will take it as a joke. Never use it with teachers or seniors. Saying it during a real argument will make the other person even angrier."
+      },
+      "zh": {
+        "title": "おまいう（你还好意思说）",
+        "body": "“你没资格说（お前が言うな）”的缩略说法。对方自己也在做同样的事，却去指责别人时，用来吐槽对方。",
+        "origin": "“お前が言うな”是在2channel等论坛上常用的吐槽语。它的缩写就是“おまいう”，2011年时已被收录在网络词典网站上。具体从哪一年开始并不清楚。",
+        "era": "2010年代～",
+        "examples": [
+          "昨天睡过头的哥哥居然对我说“别睡过头”。おまいう。",
+          "你自己都拆了两袋零食，还说我零食吃太多？おまいう～"
+        ],
+        "note": "里面有“お前（你）”这个粗鲁的词，所以是不礼貌的说法。只能在开得起玩笑的好朋友之间使用。不要对老师或长辈使用。在真的吵架时说出来，会让对方更生气。"
+      },
+      "ko": {
+        "title": "오마이우 (너나 잘해)",
+        "body": "'네가 할 말은 아니지(お前が言うな)'를 줄인 말입니다. 자기도 같은 일을 하면서 남에게 주의를 주는 상대에게 하는 태클로 씁니다.",
+        "origin": "'お前が言うな'는 2channel 등에서 자주 쓰인 태클 표현입니다. 그것을 줄인 것이 'おまいう'이며, 2011년에는 인터넷 사전 사이트에도 실려 있었습니다. 시작된 해는 확실하지 않습니다.",
+        "era": "2010년대~",
+        "examples": [
+          "어제 늦잠 잔 형이 나한테 '늦잠 자지 마'라고 했다. 오마이우.",
+          "과자 봉지를 두 개나 뜯은 네가 나더러 과자 너무 먹는대? 오마이우~"
+        ],
+        "note": "'오마에(너)'라는 거친 말이 들어 있어서 무례한 표현입니다. 농담이 통하는 친한 친구 사이에서만 씁시다. 선생님이나 윗사람에게는 쓰지 마세요. 진짜로 싸울 때 말하면 상대를 더 화나게 합니다."
+      },
+      "vi": {
+        "title": "Omaiu (nói người mà chẳng nghĩ đến mình)",
+        "body": "Cách nói rút gọn của “omae ga iu na” (cậu thì không có tư cách nói câu đó). Dùng để “cà khịa” người tự mình cũng làm điều tương tự mà lại đi nhắc nhở người khác.",
+        "origin": "“Omae ga iu na” là câu “cà khịa” thường dùng trên các diễn đàn như 2channel. Dạng rút gọn của nó là “omaiu”, và năm 2011 đã có trên một trang từ điển trên mạng. Không rõ chính xác bắt đầu từ năm nào.",
+        "era": "Từ thập niên 2010",
+        "examples": [
+          "Ông anh hôm qua ngủ quên lại bảo mình “đừng ngủ quên đấy”. Omaiu.",
+          "Cậu bóc tận hai gói bánh rồi mà còn bảo mình ăn vặt nhiều à? Omaiu~"
+        ],
+        "note": "Trong câu có từ “omae” (mày/cậu) thô lỗ nên đây là cách nói bất lịch sự. Chỉ dùng với bạn thân hiểu được câu đùa. Đừng dùng với thầy cô hay người trên. Nếu nói khi đang cãi nhau thật sự, người kia sẽ càng giận hơn."
+      },
+      "ne": {
+        "title": "ओमाइउ (तिमीले भन्न सुहाउँदैन)",
+        "body": "\"ओमाए गा इउ ना\" (तिमीले यो भन्नु सुहाउँदैन) को छोटो रूप हो। आफैँ पनि त्यही काम गर्दै अरूलाई सम्झाउने व्यक्तिलाई जिस्क्याउँदै जवाफ दिन प्रयोग गरिन्छ।",
+        "origin": "\"ओमाए गा इउ ना\" 2channel जस्ता फोरममा धेरै प्रयोग हुने जवाफ थियो। यसको छोटो रूप \"ओमाइउ\" हो, र सन् २०११ मै एउटा अनलाइन शब्दकोश साइटमा राखिएको थियो। कुन वर्ष सुरु भयो भन्ने स्पष्ट छैन।",
+        "era": "सन् २०१० को दशक–",
+        "examples": [
+          "हिजो ढिलो उठेका दाइले मलाई \"ढिलो नउठ है\" भने। ओमाइउ।",
+          "आफैँले दुई प्याकेट खाजा खोलेर म धेरै खाजा खान्छु भन्छौ? ओमाइउ~"
+        ],
+        "note": "यसमा \"ओमाए\" (तँ/तिमी) भन्ने रूखो शब्द भएकाले यो अशिष्ट अभिव्यक्ति हो। ठट्टा बुझ्ने नजिकका साथीहरूबीच मात्र प्रयोग गर्नुहोस्। शिक्षक वा ठूलाहरूसँग प्रयोग नगर्नुहोस्। साँच्चै झगडा गर्दा भन्यो भने अर्को व्यक्ति झन् रिसाउँछ।"
+      },
+      "id": {
+        "title": "Omaiu (ngaca dulu, dong)",
+        "body": "Bentuk singkat dari “omae ga iu na” (kamu nggak pantas bilang begitu). Dipakai sebagai balasan untuk orang yang menegur orang lain padahal dia sendiri melakukan hal yang sama.",
+        "origin": "“Omae ga iu na” adalah balasan yang sering dipakai di forum seperti 2channel. Bentuk singkatnya adalah “omaiu”, dan pada 2011 sudah tercantum di sebuah situs kamus daring. Tahun mulainya tidak jelas.",
+        "era": "2010-an sampai sekarang",
+        "examples": [
+          "Kakak laki-lakiku yang kemarin kesiangan bilang padaku, “Jangan kesiangan.” Omaiu.",
+          "Kamu sendiri sudah buka dua bungkus camilan, terus bilang aku kebanyakan ngemil? Omaiu~"
+        ],
+        "note": "Ada kata kasar “omae” (kamu/lu) di dalamnya, jadi ini ungkapan yang tidak sopan. Pakai hanya dengan teman dekat yang mengerti candaan. Jangan dipakai kepada guru atau orang yang lebih senior. Kalau diucapkan saat benar-benar bertengkar, lawan bicara akan makin marah."
+      }
+    }
+  },
+  {
+    "id": "net-bireson",
+    "category": "syntax",
+    "title": "{微|び}レ{存|ぞん}",
+    "reading": "びれぞん",
+    "body": "「{微粒子|びりゅうし}レベルで{存在|そんざい}する」を{短|みじか}くした{言葉|ことば}です。「{可能性|かのうせい}はとても{小|ちい}さいけれど、ゼロではない」という{意味|いみ}です。",
+    "origin": "2ちゃんねるの{書|か}き{込|こ}みから{生|う}まれたという{説|せつ}が{有力|ゆうりょく}で、2008{年|ねん}ごろから{使|つか}われ{始|はじ}めたと{言|い}われています。2014{年|ねん}には、{中高生|ちゅうこうせい}の{流行語|りゅうこうご}ランキングにも{選|えら}ばれました。",
+    "era": "2008{年|ねん}ごろ〜",
+    "period": {
+      "from": 2008,
+      "to": null
+    },
+    "examples": [
+      "{明日|あした}{雪|ゆき}で{休|やす}みになる{可能性|かのうせい}、{微|び}レ{存|ぞん}？",
+      "{商店街|しょうてんがい}のくじで{一等|いっとう}が{当|あ}たる{可能性|かのうせい}は{微|び}レ{存|ぞん}"
+    ],
+    "note": "{略語|りゃくご}なので、{知|し}らない{人|ひと}には{意味|いみ}が{伝|つた}わりません。{元|もと}になった{書|か}き{込|こ}みには、{子|こ}ども{向|む}けではない{内容|ないよう}もあったと{言|い}われます。{友|とも}だちとの{軽|かる}い{会話|かいわ}だけにして、{学校|がっこう}の{発表|はっぴょう}や{仕事|しごと}では「{可能性|かのうせい}は{低|ひく}い」と{言|い}いましょう。",
+    "sources": [
+      {
+        "title": "BCN+R「ネット用語『微レ存』の由来とは？ 正しい意味と使い方」（2022-12-30）",
+        "url": "https://www.bcnretail.com/market/detail/20221230_309643.html"
+      },
+      {
+        "title": "ウィクショナリー日本語版「微レ存」",
+        "url": "https://ja.wiktionary.org/wiki/%E5%BE%AE%E3%83%AC%E5%AD%98"
+      }
+    ],
+    "reviewedOn": null,
+    "review": {
+      "source": false,
+      "text": false,
+      "translation": false
+    },
+    "meaning": {
+      "en": {
+        "title": "Bireson ('exists at the particle level')",
+        "body": "A shortened form of 'biryūshi reberu de sonzai suru' (exists at the level of tiny particles). It means 'the chance is very small, but not zero.'",
+        "origin": "The most common theory is that it came from posts on 2channel, and it is said to have been used from around 2008. In 2014 it was even chosen in a ranking of buzzwords among junior high and high school students.",
+        "era": "Around 2008–",
+        "examples": [
+          "Is there a bireson chance school will be canceled tomorrow because of snow?",
+          "The chance of winning first prize in the shopping street lottery is bireson."
+        ],
+        "note": "Because it is an abbreviation, people who don't know it won't understand. The original posts are said to have included content not meant for children. Keep it to casual chats with friends; in school presentations or at work, say 'the chance is low.'"
+      },
+      "zh": {
+        "title": "微レ存（以微粒子级别存在）",
+        "body": "“以微粒子级别存在”的缩略说法。意思是“可能性非常小，但不是零”。",
+        "origin": "最有力的说法是源自2channel上的帖子，据说从2008年前后开始使用。2014年还入选了初高中生的流行语排行榜。",
+        "era": "2008年前后～",
+        "examples": [
+          "明天因为下雪停课的可能性，微レ存？",
+          "商店街抽奖抽中一等奖的可能性是微レ存。"
+        ],
+        "note": "因为是缩略语，不知道的人看不懂。据说最初的帖子里也有不适合儿童的内容。只在和朋友轻松聊天时使用，在学校发表或工作中要说“可能性很低”。"
+      },
+      "ko": {
+        "title": "비레존 (미립자 레벨로 존재)",
+        "body": "'미립자 레벨로 존재한다'를 줄인 말입니다. '가능성은 아주 작지만 0은 아니다'라는 뜻입니다.",
+        "origin": "2channel의 글에서 생겼다는 설이 유력하며, 2008년 무렵부터 쓰이기 시작했다고 합니다. 2014년에는 중고생 유행어 순위에도 뽑혔습니다.",
+        "era": "2008년 무렵~",
+        "examples": [
+          "내일 눈 때문에 휴교할 가능성, 비레존?",
+          "상점가 추첨에서 1등이 당첨될 가능성은 비레존."
+        ],
+        "note": "줄임말이라 모르는 사람에게는 뜻이 전달되지 않습니다. 원래의 글에는 아이들에게 맞지 않는 내용도 있었다고 합니다. 친구와의 가벼운 대화에서만 쓰고, 학교 발표나 직장에서는 '가능성이 낮다'라고 말합시다."
+      },
+      "vi": {
+        "title": "Bireson (tồn tại ở cấp độ vi hạt)",
+        "body": "Cách nói rút gọn của “tồn tại ở cấp độ vi hạt”. Có nghĩa là “khả năng rất nhỏ nhưng không phải bằng không”.",
+        "origin": "Thuyết phổ biến nhất cho rằng nó bắt nguồn từ các bài đăng trên 2channel, và được dùng từ khoảng năm 2008. Năm 2014, nó còn lọt vào bảng xếp hạng từ thịnh hành của học sinh cấp hai, cấp ba.",
+        "era": "Từ khoảng năm 2008",
+        "examples": [
+          "Khả năng mai được nghỉ học vì tuyết, bireson không?",
+          "Khả năng trúng giải nhất xổ số ở khu phố mua sắm là bireson."
+        ],
+        "note": "Vì là từ viết tắt nên người không biết sẽ không hiểu. Người ta nói rằng các bài đăng gốc có cả nội dung không dành cho trẻ em. Chỉ nên dùng khi trò chuyện vui với bạn bè; khi thuyết trình ở trường hay khi làm việc, hãy nói “khả năng thấp”."
+      },
+      "ne": {
+        "title": "बिरेजोन (सूक्ष्म कणको स्तरमा अस्तित्वमा)",
+        "body": "\"सूक्ष्म कणको स्तरमा अस्तित्वमा छ\" भन्ने वाक्यांशको छोटो रूप हो। \"सम्भावना धेरै सानो छ, तर शून्य भने होइन\" भन्ने अर्थ हो।",
+        "origin": "2channel का पोस्टहरूबाट जन्मिएको भन्ने मत सबैभन्दा बलियो छ, र सन् २००८ तिरबाट प्रयोग हुन थालेको भनिन्छ। सन् २०१४ मा निम्न माध्यमिक र माध्यमिक विद्यार्थीहरूको लोकप्रिय शब्द सूचीमा पनि छानिएको थियो।",
+        "era": "सन् २००८ तिर–",
+        "examples": [
+          "भोलि हिउँले गर्दा बिदा हुने सम्भावना, बिरेजोन?",
+          "बजारको चिट्ठामा पहिलो पुरस्कार पर्ने सम्भावना बिरेजोन।"
+        ],
+        "note": "छोटकरी शब्द भएकाले नजान्नेहरूले अर्थ बुझ्दैनन्। मूल पोस्टहरूमा बालबालिकाका लागि उपयुक्त नभएको सामग्री पनि थियो भनिन्छ। साथीहरूसँगको हल्का कुराकानीमा मात्र प्रयोग गर्नुहोस्; विद्यालयको प्रस्तुति वा काममा \"सम्भावना कम छ\" भन्नुहोस्।"
+      },
+      "id": {
+        "title": "Bireson (ada di tingkat partikel)",
+        "body": "Bentuk singkat dari “ada di tingkat partikel halus”. Artinya “kemungkinannya sangat kecil, tetapi bukan nol”.",
+        "origin": "Teori yang paling kuat menyebut kata ini berasal dari tulisan di 2channel, dan konon mulai dipakai sekitar tahun 2008. Pada 2014, kata ini bahkan masuk peringkat kata populer di kalangan siswa SMP dan SMA.",
+        "era": "Sekitar 2008 sampai sekarang",
+        "examples": [
+          "Kemungkinan besok libur karena salju, bireson?",
+          "Kemungkinan menang hadiah pertama di undian pertokoan itu bireson."
+        ],
+        "note": "Karena singkatan, orang yang tidak tahu tidak akan mengerti. Konon tulisan aslinya juga berisi hal yang tidak cocok untuk anak-anak. Pakai hanya saat mengobrol santai dengan teman; saat presentasi di sekolah atau di tempat kerja, katakan “kemungkinannya kecil”."
+      }
+    }
+  },
+  {
+    "id": "net-dareto",
+    "category": "abbr",
+    "title": "{誰得|だれとく}",
+    "reading": "だれとく",
+    "body": "「{誰|だれ}が{得|とく}するの？」を{短|みじか}くした{言葉|ことば}です。{誰|だれ}がほしがるのかわからないものや、{役|やく}に{立|た}たなそうなものを{見|み}たときに{使|つか}います。",
+    "origin": "ネットの{掲示板|けいじばん}などで{広|ひろ}まりました。いつ{生|う}まれたかははっきりしていませんが、2009{年|ねん}のネット{用語|ようご}の{記事|きじ}では、よく{見|み}る{言葉|ことば}として{紹介|しょうかい}されています。{今|いま}では{国語|こくご}{辞典|じてん}にものっています。{反対|はんたい}に、「{自分|じぶん}にはうれしい」という{意味|いみ}の「{俺得|おれとく}」という{言葉|ことば}もあります。",
+    "era": "2000{年代|ねんだい}の{終|お}わりごろ〜",
+    "period": {
+      "from": 2009,
+      "to": null
+    },
+    "examples": [
+      "{夏休|なつやす}みの{宿題|しゅくだい}が{倍|ばい}になる{新|しん}ルール？{誰得|だれとく}すぎる",
+      "このゲームの{新|あたら}しいアイテム、{使|つか}い{道|みち}がなくて{誰得|だれとく}"
+    ],
+    "note": "{人|ひと}が{作|つく}ったものや{好|す}きなものに{言|い}うと、「{価値|かち}がない」と{言|い}っているように{聞|き}こえ、{相手|あいて}を{傷|きず}つけることがあります。{冗談|じょうだん}で{使|つか}うときも、{相手|あいて}と{場面|ばめん}を{選|えら}びましょう。{仕事|しごと}の{会議|かいぎ}などでは{使|つか}いません。",
+    "sources": [
+      {
+        "title": "コトバンク（デジタル大辞泉）「誰得」",
+        "url": "https://kotobank.jp/word/%E8%AA%B0%E5%BE%97"
+      },
+      {
+        "title": "GIGAZINE「最低限これだけ押さえておけばヘッドラインもスラスラ読める、日本の頻出現代ネット用語20選＋α」（2009-05-26）",
+        "url": "https://gigazine.net/news/20090526_web_lingo_jp"
+      }
+    ],
+    "reviewedOn": null,
+    "review": {
+      "source": false,
+      "text": false,
+      "translation": false
+    },
+    "meaning": {
+      "en": {
+        "title": "Daretoku ('who benefits from this?')",
+        "body": "A shortened form of 'dare ga toku suru no?' (who benefits from this?). It is used when you see something nobody seems to want or that looks useless.",
+        "origin": "It spread on internet message boards. Its exact start is unclear, but a 2009 article on internet slang introduced it as a common word. It is now listed in Japanese dictionaries. There is also the opposite word 'oretoku', meaning 'it's a treat for me.'",
+        "era": "Late 2000s–",
+        "examples": [
+          "A new rule that doubles our summer homework? Talk about daretoku.",
+          "This new item in the game has no use at all. Daretoku."
+        ],
+        "note": "If you say it about something someone made or likes, it can sound like you are calling it worthless and may hurt them. Even as a joke, choose the person and the situation carefully. It is not used in work meetings."
+      },
+      "zh": {
+        "title": "誰得（谁会得益啊）",
+        "body": "“谁会得益啊？”的缩略说法。看到不知道谁会想要、似乎没什么用的东西时使用。",
+        "origin": "在网络论坛等地方流行起来。具体何时出现并不清楚，但2009年一篇介绍网络用语的文章已把它当作常见词来介绍。现在已被收入日语词典。相反，也有表示“对我来说正合心意”的“俺得”一词。",
+        "era": "2000年代末～",
+        "examples": [
+          "暑假作业翻倍的新规定？也太誰得了吧。",
+          "这款游戏的新道具完全没用，誰得。"
+        ],
+        "note": "如果用来说别人做的东西或喜欢的东西，听起来像在说“没有价值”，可能会伤害对方。即使是开玩笑，也要看对象和场合。在工作会议等场合不使用。"
+      },
+      "ko": {
+        "title": "다레토쿠 (누구 좋으라고)",
+        "body": "'누가 이득을 보는데?'를 줄인 말입니다. 누가 원하는지 모를 것, 쓸모없어 보이는 것을 봤을 때 씁니다.",
+        "origin": "인터넷 게시판 등에서 퍼졌습니다. 언제 생겼는지는 확실하지 않지만, 2009년 인터넷 용어 기사에서 자주 보이는 말로 소개되었습니다. 지금은 일본어 사전에도 실려 있습니다. 반대로 '나한테는 좋다'라는 뜻의 '오레토쿠(俺得)'라는 말도 있습니다.",
+        "era": "2000년대 말~",
+        "examples": [
+          "여름방학 숙제가 두 배가 되는 새 규칙? 완전 다레토쿠.",
+          "이 게임의 새 아이템, 쓸 데가 없어서 다레토쿠."
+        ],
+        "note": "남이 만든 것이나 좋아하는 것에 대해 말하면 '가치가 없다'고 말하는 것처럼 들려 상대에게 상처를 줄 수 있습니다. 농담으로 쓸 때도 상대와 상황을 가립시다. 회사 회의 등에서는 쓰지 않습니다."
+      },
+      "vi": {
+        "title": "Daretoku (ai được lợi chứ?)",
+        "body": "Cách nói rút gọn của “ai được lợi chứ?”. Dùng khi thấy thứ gì đó chẳng biết ai cần hoặc có vẻ vô dụng.",
+        "origin": "Lan rộng trên các diễn đàn mạng. Không rõ xuất hiện khi nào, nhưng một bài viết năm 2009 về tiếng lóng mạng đã giới thiệu nó như một từ thường gặp. Hiện nay từ này đã có trong từ điển tiếng Nhật. Ngược lại, còn có từ “oretoku” nghĩa là “với mình thì quá hời”.",
+        "era": "Từ cuối thập niên 2000",
+        "examples": [
+          "Quy định mới làm bài tập hè tăng gấp đôi á? Daretoku quá.",
+          "Vật phẩm mới trong game này chẳng dùng được vào việc gì, daretoku."
+        ],
+        "note": "Nếu nói về thứ người khác làm ra hoặc yêu thích, nghe như bạn đang bảo nó “vô giá trị” và có thể làm họ tổn thương. Dù nói đùa cũng hãy chọn người và hoàn cảnh. Không dùng trong cuộc họp ở công ty."
+      },
+      "ne": {
+        "title": "दारेतोकु (यसबाट कसलाई फाइदा?)",
+        "body": "\"यसबाट कसलाई फाइदा हुन्छ?\" भन्ने वाक्यको छोटो रूप हो। कसले चाहन्छ थाहा नभएको वा काम नलाग्ने जस्तो देखिने कुरा देख्दा प्रयोग गरिन्छ।",
+        "origin": "इन्टरनेटका फोरम आदिमा फैलियो। कहिले जन्मियो भन्ने स्पष्ट छैन, तर सन् २००९ को इन्टरनेट शब्दसम्बन्धी लेखमा यसलाई धेरै देखिने शब्दका रूपमा परिचय गराइएको थियो। अहिले यो जापानी शब्दकोशमा पनि छ। उल्टो अर्थमा \"मलाई त मज्जा\" भन्ने \"ओरेतोकु\" शब्द पनि छ।",
+        "era": "सन् २००० को दशकको अन्त्यतिर–",
+        "examples": [
+          "गर्मी बिदाको गृहकार्य दोब्बर हुने नयाँ नियम? एकदमै दारेतोकु।",
+          "यो गेमको नयाँ सामान कुनै काममा आउँदैन, दारेतोकु।"
+        ],
+        "note": "अरूले बनाएको वा मन पराएको कुराबारे भन्दा \"यसको कुनै मूल्य छैन\" भनेको जस्तो सुनिन्छ र उनीहरूलाई चोट पुग्न सक्छ। ठट्टामा प्रयोग गर्दा पनि व्यक्ति र अवस्था हेर्नुहोस्। कामको बैठक आदिमा प्रयोग गरिँदैन।"
+      },
+      "id": {
+        "title": "Daretoku (siapa yang untung?)",
+        "body": "Bentuk singkat dari “siapa yang untung dari ini?”. Dipakai saat melihat sesuatu yang entah siapa yang mau atau tampak tidak berguna.",
+        "origin": "Menyebar di forum internet dan tempat lain. Kapan munculnya tidak jelas, tetapi artikel tentang bahasa internet tahun 2009 sudah memperkenalkannya sebagai kata yang sering terlihat. Sekarang kata ini sudah ada di kamus bahasa Jepang. Sebaliknya, ada juga kata “oretoku” yang berarti “buatku sih untung”.",
+        "era": "Akhir 2000-an sampai sekarang",
+        "examples": [
+          "Aturan baru yang bikin PR liburan musim panas jadi dua kali lipat? Daretoku banget.",
+          "Item baru di game ini nggak ada gunanya, daretoku."
+        ],
+        "note": "Kalau dikatakan tentang sesuatu yang dibuat atau disukai orang lain, bisa terdengar seperti bilang “tidak ada nilainya” dan menyakiti mereka. Meskipun bercanda, pilih orang dan situasinya. Tidak dipakai dalam rapat kerja."
+      }
+    }
+  },
+  {
+    "id": "net-kamige",
+    "category": "abbr",
+    "title": "{神|かみ}ゲー・{無理|むり}ゲー",
+    "reading": "かみげー・むりげー",
+    "body": "「{神|かみ}ゲー」は、とても{面白|おもしろ}くてよくできたゲームをほめる{言葉|ことば}です。「{無理|むり}ゲー」は、{難|むずか}しすぎてクリアできないようなゲームのことで、{現実|げんじつ}のとても{難|むずか}しいことのたとえにも{使|つか}います。",
+    "origin": "どちらも「ゲーム」を「ゲー」と{短|みじか}くした{言葉|ことば}で、「{神|かみ}」は「すばらしい」という{意味|いみ}です。「{無理|むり}ゲー」は、ファミコンのころの{難|むずか}しいゲームから{使|つか}われるようになったとも{言|い}われますが、いつ{始|はじ}まったかははっきりしていません。「{無理|むり}ゲー」は{今|いま}では{国語|こくご}{辞典|じてん}にものっています。",
+    "era": "2000{年代|ねんだい}〜",
+    "period": {
+      "from": 2000,
+      "to": null
+    },
+    "examples": [
+      "このパズルゲーム、{音楽|おんがく}も{話|はなし}も{最高|さいこう}で{神|かみ}ゲーだった",
+      "{明日|あした}までに{漢字|かんじ}を100{個|こ}{覚|おぼ}えるなんて{無理|むり}ゲーだよ"
+    ],
+    "note": "{友|とも}だちとの{会話|かいわ}では{広|ひろ}く{通|つう}じますが、くだけた{言葉|ことば}です。{人|ひと}が{好|す}きなゲームを{悪|わる}く{言|い}うと、けんかの{原因|げんいん}になります。「{無理|むり}ゲー」を{仕事|しごと}で{使|つか}うと、やる{気|き}がないように{聞|き}こえることがあるので{気|き}をつけましょう。",
+    "sources": [
+      {
+        "title": "Weblio実用日本語表現辞典「神ゲー」",
+        "url": "https://www.weblio.jp/content/%E7%A5%9E%E3%82%B2%E3%83%BC"
+      },
+      {
+        "title": "Weblio（デジタル大辞泉・実用日本語表現辞典）「無理ゲー」",
+        "url": "https://www.weblio.jp/content/%E7%84%A1%E7%90%86%E3%82%B2%E3%83%BC"
+      },
+      {
+        "title": "@DIME「SNSなどでよく見かける言葉『無理ゲー』ってどういう意味？」（2021-11-14）",
+        "url": "https://dime.jp/genre/1234298/"
+      }
+    ],
+    "reviewedOn": null,
+    "review": {
+      "source": false,
+      "text": false,
+      "translation": false
+    },
+    "meaning": {
+      "en": {
+        "title": "Kami-gē / Muri-gē (god-tier game / impossible game)",
+        "body": "'Kami-gē' praises a game that is extremely fun and well made. 'Muri-gē' is a game so hard it seems impossible to clear, and it is also used for very difficult things in real life.",
+        "origin": "Both shorten 'gēmu' (game) to 'gē', and 'kami' (god) here means 'wonderful.' 'Muri-gē' is said by some to have come from the hard games of the Famicom era, but when it started is unclear. 'Muri-gē' is now listed in Japanese dictionaries.",
+        "era": "2000s–",
+        "examples": [
+          "This puzzle game had great music and a great story. A real kami-gē.",
+          "Memorizing 100 kanji by tomorrow? That's a muri-gē."
+        ],
+        "note": "Widely understood among friends, but it is casual language. Speaking badly about a game someone loves can start an argument. Saying 'muri-gē' at work may make you sound unmotivated, so be careful."
+      },
+      "zh": {
+        "title": "神ゲー・無理ゲー（神作游戏・不可能通关的游戏）",
+        "body": "“神ゲー”是称赞非常有趣、制作精良的游戏的词。“無理ゲー”指难到几乎无法通关的游戏，也用来比喻现实中非常困难的事情。",
+        "origin": "两者都是把“ゲーム（游戏）”缩短为“ゲー”的说法，“神”是“了不起”的意思。也有人说“無理ゲー”是从红白机时代的高难度游戏开始使用的，但具体何时开始并不清楚。“無理ゲー”现在已被收入日语词典。",
+        "era": "2000年代～",
+        "examples": [
+          "这款益智游戏音乐和剧情都超棒，是神ゲー。",
+          "明天之前要记住100个汉字，简直是無理ゲー。"
+        ],
+        "note": "在朋友之间的对话中普遍能听懂，但属于随意的说法。说别人喜欢的游戏的坏话，可能会引起争吵。在工作中说“無理ゲー”，可能听起来像没有干劲，要注意。"
+      },
+      "ko": {
+        "title": "가미게・무리게 (갓겜・무리겜)",
+        "body": "'가미게'는 아주 재미있고 잘 만든 게임을 칭찬하는 말입니다. '무리게'는 너무 어려워서 깰 수 없을 것 같은 게임으로, 현실의 아주 어려운 일을 비유할 때도 씁니다.",
+        "origin": "둘 다 '게임'을 '게'로 줄인 말이고, '가미(신)'는 '훌륭하다'라는 뜻입니다. '무리게'는 패미컴 시절의 어려운 게임에서 쓰이기 시작했다는 말도 있지만, 언제 시작되었는지는 확실하지 않습니다. '무리게'는 지금은 일본어 사전에도 실려 있습니다.",
+        "era": "2000년대~",
+        "examples": [
+          "이 퍼즐 게임, 음악도 스토리도 최고라서 가미게였어.",
+          "내일까지 한자 100개를 외우라니 무리게야."
+        ],
+        "note": "친구끼리의 대화에서는 널리 통하지만 격식 없는 말입니다. 남이 좋아하는 게임을 나쁘게 말하면 싸움의 원인이 됩니다. 직장에서 '무리게'라고 하면 의욕이 없는 것처럼 들릴 수 있으니 조심합시다."
+      },
+      "vi": {
+        "title": "Kami-gē / Muri-gē (game thần thánh / game bất khả thi)",
+        "body": "“Kami-gē” là từ khen một trò chơi rất hay và được làm tốt. “Muri-gē” là trò chơi khó đến mức như không thể phá đảo, và cũng được dùng để ví những việc rất khó trong đời thực.",
+        "origin": "Cả hai đều rút gọn “gēmu” (game) thành “gē”, và “kami” (thần) ở đây có nghĩa là “tuyệt vời”. Có ý kiến cho rằng “muri-gē” bắt đầu được dùng từ những trò chơi khó thời máy Famicom, nhưng không rõ chính xác từ khi nào. “Muri-gē” hiện nay đã có trong từ điển tiếng Nhật.",
+        "era": "Từ thập niên 2000",
+        "examples": [
+          "Trò chơi giải đố này nhạc hay, cốt truyện cũng tuyệt, đúng là kami-gē.",
+          "Học thuộc 100 chữ Hán trước ngày mai á? Muri-gē đấy."
+        ],
+        "note": "Được hiểu rộng rãi khi nói chuyện với bạn bè, nhưng là cách nói suồng sã. Chê bai trò chơi người khác yêu thích có thể gây cãi nhau. Nói “muri-gē” ở nơi làm việc có thể nghe như bạn không có động lực, nên hãy cẩn thận."
+      },
+      "ne": {
+        "title": "कामिगे・मुरिगे (उत्कृष्ट गेम・असम्भव गेम)",
+        "body": "\"कामिगे\" भनेको धेरै रमाइलो र राम्ररी बनाइएको गेमको प्रशंसा गर्ने शब्द हो। \"मुरिगे\" भनेको पार गर्नै नसकिने जस्तो अत्यन्त गाह्रो गेम हो, र वास्तविक जीवनका धेरै कठिन कुराको उपमाका रूपमा पनि प्रयोग हुन्छ।",
+        "origin": "दुवैमा \"गेम\" लाई छोटो पारेर \"गे\" भनिएको छ, र \"कामि\" (भगवान्) को अर्थ यहाँ \"उत्कृष्ट\" हो। \"मुरिगे\" फामिकम युगका कठिन गेमहरूबाट प्रयोग हुन थालेको भन्ने पनि छ, तर कहिले सुरु भयो भन्ने स्पष्ट छैन। \"मुरिगे\" अहिले जापानी शब्दकोशमा पनि छ।",
+        "era": "सन् २००० को दशक–",
+        "examples": [
+          "यो पजल गेमको सङ्गीत र कथा दुवै उत्कृष्ट थियो, कामिगे नै हो।",
+          "भोलिसम्म १०० वटा खान्जी कण्ठ गर्नु त मुरिगे हो।"
+        ],
+        "note": "साथीहरूसँगको कुराकानीमा व्यापक रूपमा बुझिन्छ, तर यो अनौपचारिक शब्द हो। अरूले मन पराएको गेमको नराम्रो कुरा गर्दा झगडा हुन सक्छ। काममा \"मुरिगे\" भन्दा जाँगर नभएको जस्तो सुनिन सक्छ, त्यसैले ध्यान दिनुहोस्।"
+      },
+      "id": {
+        "title": "Kami-gē / Muri-gē (game dewa / game mustahil)",
+        "body": "“Kami-gē” adalah kata pujian untuk game yang sangat seru dan dibuat dengan baik. “Muri-gē” adalah game yang terlalu sulit sampai seolah tidak bisa ditamatkan, dan juga dipakai sebagai kiasan untuk hal yang sangat sulit di dunia nyata.",
+        "origin": "Keduanya menyingkat “gēmu” (game) menjadi “gē”, dan “kami” (dewa) di sini berarti “luar biasa”. Ada yang mengatakan “muri-gē” mulai dipakai dari game-game sulit di era Famicom, tetapi kapan tepatnya tidak jelas. “Muri-gē” sekarang sudah tercantum di kamus bahasa Jepang.",
+        "era": "2000-an sampai sekarang",
+        "examples": [
+          "Game puzzle ini musik dan ceritanya keren banget, benar-benar kami-gē.",
+          "Menghafal 100 kanji sampai besok? Itu muri-gē."
+        ],
+        "note": "Mudah dipahami saat mengobrol dengan teman, tetapi ini bahasa santai. Menjelek-jelekkan game yang disukai orang lain bisa memicu pertengkaran. Mengatakan “muri-gē” di tempat kerja bisa terdengar seperti tidak bersemangat, jadi hati-hati."
+      }
+    }
+  },
+  {
+    "id": "net-toki-sushi",
+    "category": "laugh",
+    "title": "{時|とき}すでにお{寿司|すし}",
+    "reading": "ときすでにおすし",
+    "body": "「{時|とき}すでに{遅|おそ}し（もう{手遅|ておく}れ）」をもじった、ふざけた{言|い}い{方|かた}です。「{遅|おそ}し」と「お{寿司|すし}」の{音|おと}が{似|に}ていることを{使|つか}ったしゃれです。",
+    "origin": "2007{年|ねん}の2ちゃんねるの{書|か}き{込|こ}みが{始|はじ}まりだという{説|せつ}があります。ほかの{説|せつ}もあり、はっきりとはわかっていません。",
+    "era": "2000{年代|ねんだい}{後半|こうはん}〜",
+    "period": {
+      "from": 2007,
+      "to": null
+    },
+    "examples": [
+      "{気|き}づいたらセールが{終|お}わっていた。{時|とき}すでにお{寿司|すし}",
+      "{体操服|たいそうふく}を{忘|わす}れたことに{気|き}づいたのは{学校|がっこう}に{着|つ}いてから…{時|とき}すでにお{寿司|すし}"
+    ],
+    "note": "{冗談|じょうだん}の{言葉|ことば}なので、{本当|ほんとう}に{困|こま}っている{人|ひと}の{前|まえ}や{深刻|しんこく}な{場面|ばめん}では{使|つか}わないでください。ふざけているように{聞|き}こえます。{謝|あやま}るときにも{使|つか}えません。",
+    "sources": [
+      {
+        "title": "Weblio実用日本語表現辞典「時すでにお寿司」",
+        "url": "https://www.weblio.jp/content/%E6%99%82%E3%81%99%E3%81%A7%E3%81%AB%E3%81%8A%E5%AF%BF%E5%8F%B8"
+      },
+      {
+        "title": "ウィクショナリー日本語版「時すでにお寿司」",
+        "url": "https://ja.wiktionary.org/wiki/%E6%99%82%E3%81%99%E3%81%A7%E3%81%AB%E3%81%8A%E5%AF%BF%E5%8F%B8"
+      }
+    ],
+    "reviewedOn": null,
+    "review": {
+      "source": false,
+      "text": false,
+      "translation": false
+    },
+    "meaning": {
+      "en": {
+        "title": "Toki sude ni osushi ('it's already sushi' = too late)",
+        "body": "A playful twist on 'toki sude ni ososhi' (it's already too late). It is a pun based on how 'ososhi' (late) sounds like 'osushi' (sushi).",
+        "origin": "One theory says it started with a 2channel post in 2007. There are other theories, and it is not clear.",
+        "era": "Late 2000s–",
+        "examples": [
+          "By the time I noticed, the sale was over. Toki sude ni osushi.",
+          "I only realized I forgot my gym clothes after I got to school... toki sude ni osushi."
+        ],
+        "note": "It's a joke, so don't use it in front of someone who is really in trouble or in serious situations. It sounds like you are fooling around. You can't use it when apologizing either."
+      },
+      "zh": {
+        "title": "時すでにお寿司（为时已“寿司”＝为时已晚）",
+        "body": "模仿“時すでに遅し（为时已晚）”的搞笑说法。利用“遅し（ososhi）”和“お寿司（osushi）”发音相似的谐音梗。",
+        "origin": "有一种说法认为它始于2007年2channel上的一条帖子。也有其他说法，并不确定。",
+        "era": "2000年代后半～",
+        "examples": [
+          "等我发现时，打折已经结束了。時すでにお寿司。",
+          "到了学校才发现忘带体育服……時すでにお寿司。"
+        ],
+        "note": "这是开玩笑的话，所以不要在真正有困难的人面前或严肃的场合使用。听起来像在胡闹。道歉时也不能用。"
+      },
+      "ko": {
+        "title": "도키스데니 오스시 (이미 늦었다의 말장난)",
+        "body": "'도키스데니 오소시(이미 늦었다)'를 비튼 장난스러운 표현입니다. '오소시(늦다)'와 '오스시(초밥)'의 소리가 비슷한 것을 이용한 말장난입니다.",
+        "origin": "2007년 2channel의 글이 시작이라는 설이 있습니다. 다른 설도 있어서 확실하지는 않습니다.",
+        "era": "2000년대 후반~",
+        "examples": [
+          "정신 차려 보니 세일이 끝나 있었다. 도키스데니 오스시.",
+          "체육복을 안 가져온 걸 학교에 도착하고서야 알았다… 도키스데니 오스시."
+        ],
+        "note": "농담이므로 정말 곤란한 사람 앞이나 심각한 상황에서는 쓰지 마세요. 장난치는 것처럼 들립니다. 사과할 때도 쓸 수 없습니다."
+      },
+      "vi": {
+        "title": "Toki sude ni osushi (đã muộn… sushi rồi)",
+        "body": "Cách nói đùa nhại câu “toki sude ni ososhi” (đã quá muộn rồi). Đây là cách chơi chữ dựa trên việc “ososhi” (muộn) phát âm giống “osushi” (sushi).",
+        "origin": "Có thuyết cho rằng nó bắt đầu từ một bài đăng trên 2channel năm 2007. Cũng có các thuyết khác nên không rõ ràng.",
+        "era": "Từ cuối thập niên 2000",
+        "examples": [
+          "Lúc nhận ra thì đợt giảm giá đã kết thúc. Toki sude ni osushi.",
+          "Đến trường rồi mới nhận ra quên quần áo thể dục… toki sude ni osushi."
+        ],
+        "note": "Đây là câu nói đùa, nên đừng dùng trước mặt người đang thật sự gặp khó khăn hay trong tình huống nghiêm túc. Nghe như đang đùa cợt. Cũng không dùng được khi xin lỗi."
+      },
+      "ne": {
+        "title": "तोकि सुदेनि ओसुसि (ढिलो भइसक्यो भन्ने ठट्टा)",
+        "body": "\"तोकि सुदेनि ओसोसि\" (अब ढिलो भइसक्यो) लाई बिगारेर बनाइएको ठट्टाको अभिव्यक्ति हो। \"ओसोसि\" (ढिलो) र \"ओसुसि\" (सुसी) को आवाज मिल्ने कुरामा आधारित श्लेष हो।",
+        "origin": "सन् २००७ को 2channel को एउटा पोस्टबाट सुरु भएको भन्ने मत छ। अरू मतहरू पनि छन्, र स्पष्ट थाहा छैन।",
+        "era": "सन् २००० को दशकको उत्तरार्ध–",
+        "examples": [
+          "थाहा पाउँदा त सेल सकिइसकेको थियो। तोकि सुदेनि ओसुसि।",
+          "खेलकुदको लुगा बिर्सेको कुरा विद्यालय पुगेपछि मात्र थाहा भयो… तोकि सुदेनि ओसुसि।"
+        ],
+        "note": "यो ठट्टाको शब्द भएकाले साँच्चै समस्यामा परेका मानिसको अगाडि वा गम्भीर अवस्थामा प्रयोग नगर्नुहोस्। ठट्टा गरेको जस्तो सुनिन्छ। माफी माग्दा पनि प्रयोग गर्न मिल्दैन।"
+      },
+      "id": {
+        "title": "Toki sude ni osushi (sudah terlambat, versi plesetan)",
+        "body": "Plesetan lucu dari “toki sude ni ososhi” (sudah terlambat). Ini permainan kata karena “ososhi” (terlambat) bunyinya mirip “osushi” (sushi).",
+        "origin": "Ada teori yang mengatakan asalnya dari sebuah tulisan di 2channel tahun 2007. Ada juga teori lain, jadi belum jelas.",
+        "era": "Akhir 2000-an sampai sekarang",
+        "examples": [
+          "Waktu sadar, diskonnya sudah selesai. Toki sude ni osushi.",
+          "Baru sadar lupa bawa baju olahraga setelah sampai di sekolah... toki sude ni osushi."
+        ],
+        "note": "Ini kata candaan, jadi jangan dipakai di depan orang yang benar-benar sedang kesulitan atau dalam situasi serius. Terdengar seperti main-main. Juga tidak bisa dipakai saat meminta maaf."
+      }
+    }
+  },
+  {
+    "id": "net-sangatsu",
+    "category": "syntax",
+    "title": "サンガツ・クレメンス",
+    "reading": "さんがつ・くれめんす",
+    "body": "「サンガツ」は「ありがとう」、「〜してクレメンス」は「〜してくれ」「〜してください」という{意味|いみ}の、ふざけた{言|い}い{方|かた}です。",
+    "origin": "どちらも、2ちゃんねるの{野球|やきゅう}{好|ず}きが{集|あつ}まる「なんJ」という{掲示板|けいじばん}で{広|ひろ}まったと{言|い}われています。「サンガツ」は{英語|えいご}の「サンキュー」と、あるプロ{野球|やきゅう}{選手|せんしゅ}のあだ{名|な}「ガッツ」を{合|あ}わせた「サンキューガッツ」が{元|もと}とされます。「クレメンス」は「くれ」に、アメリカの{有名|ゆうめい}な{投手|とうしゅ}の{名前|なまえ}をかけたしゃれだと{言|い}われています。{始|はじ}まった{年|とし}ははっきりしていません。",
+    "era": "2010{年代|ねんだい}〜",
+    "period": {
+      "from": 2010,
+      "to": null
+    },
+    "examples": [
+      "ノート{見|み}せてくれてサンガツ！",
+      "このゲームの{攻略法|こうりゃくほう}、{教|おし}えてクレメンス"
+    ],
+    "note": "{仲間|なかま}うちのノリが{強|つよ}い、とてもくだけた{言葉|ことば}です。{先生|せんせい}や{目上|めうえ}の{人|ひと}へのお{礼|れい}やお{願|ねが}いには{使|つか}わず、「ありがとうございます」「お{願|ねが}いします」と{言|い}いましょう。「サンガツ」は「{三月|さんがつ}」と{間違|まちが}えられることもあります。",
+    "sources": [
+      {
+        "title": "マイナビウーマン「『サンガツ』ってどういう意味？ 語源と使い方を解説」（2022-03-09更新）",
+        "url": "https://woman.mynavi.jp/article/211005-11/"
+      },
+      {
+        "title": "Oggi.jp「ネットスラング『クレメンス』とは？ 意味や由来となった人物、例文も交えて解説」（2024-06-29）",
+        "url": "https://oggi.jp/7697391"
+      },
+      {
+        "title": "Weblio実用日本語表現辞典「クレメンス」",
+        "url": "https://www.weblio.jp/content/%E3%82%AF%E3%83%AC%E3%83%A1%E3%83%B3%E3%82%B9"
+      }
+    ],
+    "reviewedOn": null,
+    "review": {
+      "source": false,
+      "text": false,
+      "translation": false
+    },
+    "meaning": {
+      "en": {
+        "title": "Sangatsu / Kuremensu (joking 'thanks' / 'please')",
+        "body": "'Sangatsu' is a joking way to say 'thank you', and '~te kuremensu' is a joking way to say '~te kure' or '~te kudasai' (please do ~).",
+        "origin": "Both are said to have spread on 'Nan-J', a 2channel board where baseball fans gather. 'Sangatsu' is said to come from 'Thank you, Guts', combining the English 'thank you' with 'Guts', the nickname of a professional baseball player. 'Kuremensu' is said to be a pun joining 'kure' (give me) with the name of a famous American pitcher. The year they started is unclear.",
+        "era": "2010s–",
+        "examples": [
+          "Sangatsu for showing me your notes!",
+          "Teach me how to beat this game, kuremensu."
+        ],
+        "note": "This is very casual language with a strong in-group feel. Don't use it to thank or ask teachers or seniors; say 'arigatō gozaimasu' or 'onegai shimasu' instead. 'Sangatsu' can also be confused with 'sangatsu' (March)."
+      },
+      "zh": {
+        "title": "サンガツ・クレメンス（搞笑版“谢谢”“拜托了”）",
+        "body": "“サンガツ”是“谢谢”，“〜してクレメンス”是“帮我〜”“请〜”的搞笑说法。",
+        "origin": "据说两者都是在2channel上棒球迷聚集的论坛“なんJ”流行起来的。“サンガツ”据说来自英语“Thank you”和某位职业棒球选手的绰号“Guts”组合而成的“サンキューガッツ”。“クレメンス”据说是把“くれ（给我）”和美国一位著名投手的名字结合起来的谐音梗。具体从哪一年开始并不清楚。",
+        "era": "2010年代～",
+        "examples": [
+          "谢谢你借我看笔记，サンガツ！",
+          "这款游戏的攻略方法，教教我クレメンス。"
+        ],
+        "note": "这是圈内气氛很浓、非常随意的说法。向老师或长辈道谢、请求时不要使用，要说“ありがとうございます”“お願いします”。“サンガツ”也可能被误认为“三月”。"
+      },
+      "ko": {
+        "title": "산가츠・쿠레멘스 (장난스러운 '고마워'・'해 줘')",
+        "body": "'산가츠'는 '고마워', '~시테 쿠레멘스'는 '~해 줘', '~해 주세요'라는 뜻의 장난스러운 표현입니다.",
+        "origin": "둘 다 2channel에서 야구 팬이 모이는 '난J'라는 게시판에서 퍼졌다고 합니다. '산가츠'는 영어 '생큐'와 어느 프로야구 선수의 별명 '갓츠'를 합친 '생큐 갓츠'가 원래 말이라고 합니다. '쿠레멘스'는 '쿠레(줘)'에 미국의 유명한 투수 이름을 건 말장난이라고 합니다. 시작된 해는 확실하지 않습니다.",
+        "era": "2010년대~",
+        "examples": [
+          "노트 보여 줘서 산가츠!",
+          "이 게임 공략법, 가르쳐 쿠레멘스."
+        ],
+        "note": "끼리끼리 분위기가 강한 아주 격식 없는 말입니다. 선생님이나 윗사람에게 감사나 부탁을 할 때는 쓰지 말고 '감사합니다', '부탁드립니다'라고 말합시다. '산가츠'는 '3월(산가츠)'과 헷갈릴 수도 있습니다."
+      },
+      "vi": {
+        "title": "Sangatsu / Kuremensu (“cảm ơn” / “làm ơn” kiểu đùa)",
+        "body": "“Sangatsu” là cách nói đùa của “cảm ơn”, còn “~te kuremensu” là cách nói đùa của “~ cho tôi”, “làm ơn ~”.",
+        "origin": "Người ta nói cả hai đều lan rộng trên “Nan-J”, một diễn đàn của 2channel nơi người hâm mộ bóng chày tụ tập. “Sangatsu” được cho là bắt nguồn từ “Thank you Guts”, ghép tiếng Anh “thank you” với “Guts”, biệt danh của một cầu thủ bóng chày chuyên nghiệp. “Kuremensu” được cho là cách chơi chữ ghép “kure” (cho tôi) với tên một vận động viên ném bóng nổi tiếng của Mỹ. Không rõ bắt đầu từ năm nào.",
+        "era": "Từ thập niên 2010",
+        "examples": [
+          "Sangatsu vì cho mình xem vở nhé!",
+          "Chỉ mình cách phá đảo game này đi, kuremensu."
+        ],
+        "note": "Đây là cách nói rất suồng sã, mang đậm không khí “người trong nhóm”. Đừng dùng khi cảm ơn hay nhờ thầy cô, người trên; hãy nói “arigatō gozaimasu”, “onegai shimasu”. “Sangatsu” còn có thể bị nhầm với “sangatsu” (tháng Ba)."
+      },
+      "ne": {
+        "title": "सान्गात्सु・कुरेमेन्सु (ठट्टाको \"धन्यवाद\"・\"गरिदेऊ\")",
+        "body": "\"सान्गात्सु\" भनेको \"धन्यवाद\" को, र \"~ते कुरेमेन्सु\" भनेको \"~गरिदेऊ\", \"~गरिदिनुहोस्\" को ठट्टाको अभिव्यक्ति हो।",
+        "origin": "दुवै 2channel मा बेसबल प्रेमीहरू भेला हुने \"नान J\" भन्ने फोरममा फैलिएको भनिन्छ। \"सान्गात्सु\" अङ्ग्रेजीको \"थ्याङ्क यु\" र एक व्यावसायिक बेसबल खेलाडीको उपनाम \"गट्स\" जोडेर बनेको \"थ्याङ्क यु गट्स\" बाट आएको मानिन्छ। \"कुरेमेन्सु\" चाहिँ \"कुरे\" (देऊ) लाई अमेरिकाका एक प्रसिद्ध पिचरको नामसँग जोडेको श्लेष भनिन्छ। कुन वर्ष सुरु भयो भन्ने स्पष्ट छैन।",
+        "era": "सन् २०१० को दशक–",
+        "examples": [
+          "कापी देखाइदिएकोमा सान्गात्सु!",
+          "यो गेम पार गर्ने तरिका सिकाइदेऊ, कुरेमेन्सु।"
+        ],
+        "note": "यो आफ्नै समूहभित्रको रमाइलो भाव बलियो भएको, धेरै अनौपचारिक शब्द हो। शिक्षक वा ठूलाहरूलाई धन्यवाद दिँदा वा अनुरोध गर्दा प्रयोग नगरी \"अरिगातो गोजाइमासु\", \"ओनेगाइ शिमासु\" भन्नुहोस्। \"सान्गात्सु\" लाई \"मार्च महिना (सान्गात्सु)\" सँग पनि अलमल्याउन सकिन्छ।"
+      },
+      "id": {
+        "title": "Sangatsu / Kuremensu (“makasih” / “tolong” versi bercanda)",
+        "body": "“Sangatsu” adalah cara bercanda untuk bilang “terima kasih”, dan “~te kuremensu” adalah cara bercanda untuk “~in dong” atau “tolong ~”.",
+        "origin": "Keduanya konon menyebar di “Nan-J”, forum 2channel tempat para penggemar bisbol berkumpul. “Sangatsu” dianggap berasal dari “Thank you Guts”, gabungan kata Inggris “thank you” dengan “Guts”, julukan seorang pemain bisbol profesional. “Kuremensu” dianggap plesetan yang menggabungkan “kure” (berikan) dengan nama seorang pitcher terkenal dari Amerika. Tahun mulainya tidak jelas.",
+        "era": "2010-an sampai sekarang",
+        "examples": [
+          "Sangatsu sudah mau nunjukin catatanmu!",
+          "Ajarin cara menamatkan game ini, kuremensu."
+        ],
+        "note": "Ini bahasa yang sangat santai dengan nuansa “orang dalam” yang kuat. Jangan dipakai untuk berterima kasih atau meminta tolong kepada guru atau orang yang lebih senior; katakan “arigatō gozaimasu” atau “onegai shimasu”. “Sangatsu” juga bisa tertukar dengan “sangatsu” (bulan Maret)."
+      }
+    }
+  },
+  {
+    "id": "net-ff-gai",
+    "category": "distance",
+    "title": "FF{外|がい}",
+    "reading": "えふえふがい",
+    "body": "SNSで、{自分|じぶん}がフォローしておらず、{相手|あいて}からもフォローされていない{人|ひと}のことです。「FF{外|がい}から{失礼|しつれい}します」は、そういう{相手|あいて}に{初|はじ}めて{返信|へんしん}するときのあいさつです。",
+    "origin": "「FF」はフォローとフォロワーの{頭文字|かしらもじ}です。Twitter（{今|いま}のX）で、{知|し}らない{人|ひと}に{話|はな}しかけるときの{気|き}づかいとして{広|ひろ}まりました。2009{年|ねん}ごろには「フォロー{外|がい}から{失礼|しつれい}」という{書|か}き{方|かた}が{見|み}られたと{言|い}われていますが、いつ{今|いま}の{形|かたち}になったかははっきりしていません。",
+    "era": "2010{年代|ねんだい}〜",
+    "period": {
+      "from": 2010,
+      "to": null
+    },
+    "examples": [
+      "FF{外|がい}から{失礼|しつれい}します。その{本|ほん}、わたしも{大好|だいす}きです！",
+      "FF{外|がい}の{人|ひと}から、ゲームの{攻略|こうりゃく}について{質問|しつもん}が{来|き}た。"
+    ],
+    "note": "SNSの{公式|こうしき}のルールではなく、{使|つか}わない{人|ひと}も{多|おお}いです。「FF{外|がい}から{失礼|しつれい}します」と{書|か}かなかった{人|ひと}を{責|せ}めるのはやめましょう。{知|し}らない{人|ひと}とのやりとりでは、{名前|なまえ}や{学校|がっこう}などの{個人|こじん}{情報|じょうほう}を{教|おし}えないようにしましょう。",
+    "sources": [
+      {
+        "title": "ITmedia NEWS「『FF外から失礼します』　Twitterの“謎ルール”いつから定着？」（2017-10-01）",
+        "url": "https://www.itmedia.co.jp/news/article/1710/01/1171001010/"
+      }
+    ],
+    "reviewedOn": null,
+    "review": {
+      "source": false,
+      "text": false,
+      "translation": false
+    },
+    "meaning": {
+      "en": {
+        "title": "FF-gai (outside your follows and followers)",
+        "body": "On social media, someone you don't follow and who doesn't follow you. “FF-gai kara shitsurei shimasu” (Excuse me for butting in from outside your FF) is a greeting used when replying to such a person for the first time.",
+        "origin": "“FF” stands for follow and follower. It spread on Twitter (now X) as a polite way to start talking to a stranger. Similar wording such as “Excuse me from outside your follows” is said to have been seen around 2009, but it is unclear when today's form became fixed.",
+        "era": "2010s–",
+        "examples": [
+          "Excuse me for jumping in from outside your FF. I love that book too!",
+          "Someone outside my FF asked me a question about beating the game."
+        ],
+        "note": "It is not an official rule of the service, and many people don't use it. Don't blame people who didn't write “FF-gai kara shitsurei shimasu.” When talking with strangers, don't share personal information such as your name or school."
+      },
+      "zh": {
+        "title": "FF外（互不关注的人）",
+        "body": "在社交媒体上，指自己没有关注、对方也没有关注自己的人。“FF外から失礼します”（从FF外打扰一下）是第一次回复这样的人时的问候语。",
+        "origin": "“FF”是“关注”（follow）和“粉丝”（follower）的首字母。在Twitter（现在的X）上，作为向陌生人搭话时的礼貌说法流行开来。据说2009年前后已经有“フォロー外から失礼”这样的写法，但现在的固定说法是什么时候形成的并不清楚。",
+        "era": "2010年代～",
+        "examples": [
+          "从FF外打扰一下。那本书我也很喜欢！",
+          "一个FF外的人问了我关于游戏攻略的问题。"
+        ],
+        "note": "这不是社交媒体的官方规则，很多人也不用。不要责怪没有写“FF外から失礼します”的人。和陌生人交流时，不要告诉对方自己的名字、学校等个人信息。"
+      },
+      "ko": {
+        "title": "FF외 (서로 팔로우하지 않은 사람)",
+        "body": "SNS에서 내가 팔로우하지 않고, 상대도 나를 팔로우하지 않는 사람을 말합니다. 'FF외에서 실례합니다(FF外から失礼します)'는 그런 상대에게 처음 답글을 달 때 쓰는 인사입니다.",
+        "origin": "'FF'는 팔로우(follow)와 팔로워(follower)의 머리글자입니다. 트위터(지금의 X)에서 모르는 사람에게 말을 걸 때의 배려로 퍼졌습니다. 2009년 무렵에는 '팔로우 외에서 실례'라는 표현이 보였다고 하지만, 언제 지금의 형태가 되었는지는 확실하지 않습니다.",
+        "era": "2010년대~",
+        "examples": [
+          "FF외에서 실례합니다. 그 책, 저도 정말 좋아해요!",
+          "FF외인 사람에게서 게임 공략에 대한 질문이 왔다."
+        ],
+        "note": "SNS의 공식 규칙이 아니며, 쓰지 않는 사람도 많습니다. 'FF외에서 실례합니다'라고 쓰지 않은 사람을 탓하지 맙시다. 모르는 사람과 대화할 때는 이름이나 학교 같은 개인 정보를 알려 주지 맙시다."
+      },
+      "vi": {
+        "title": "FF-gai – Người ngoài danh sách theo dõi",
+        "body": "Trên mạng xã hội, chỉ người mà mình không theo dõi và người đó cũng không theo dõi mình. “FF-gai kara shitsurei shimasu” (Xin lỗi vì làm phiền từ ngoài FF) là câu chào khi lần đầu trả lời người như vậy.",
+        "origin": "“FF” là chữ cái đầu của follow (theo dõi) và follower (người theo dõi). Cách nói này lan rộng trên Twitter (nay là X) như một sự lịch sự khi bắt chuyện với người lạ. Người ta nói rằng khoảng năm 2009 đã có cách viết “Xin lỗi từ ngoài danh sách theo dõi”, nhưng không rõ khi nào nó thành hình thức như hiện nay.",
+        "era": "Từ thập niên 2010",
+        "examples": [
+          "Xin lỗi vì làm phiền từ ngoài FF. Mình cũng rất thích cuốn sách đó!",
+          "Một người ngoài FF hỏi mình về cách vượt màn trong game."
+        ],
+        "note": "Đây không phải là quy định chính thức của mạng xã hội, nhiều người không dùng. Đừng trách người không viết “FF-gai kara shitsurei shimasu”. Khi trò chuyện với người lạ, đừng cho biết thông tin cá nhân như tên hay trường học."
+      },
+      "ne": {
+        "title": "FF-गाइ (फलो र फलोअरभन्दा बाहिरको मानिस)",
+        "body": "सामाजिक सञ्जालमा आफूले फलो नगरेको र उसले पनि आफूलाई फलो नगरेको मानिसलाई भनिन्छ। \"FF-गाइ कारा सित्सुरेइ सिमासु\" (FF बाहिरबाट माफ गर्नुहोस्) त्यस्तो मानिसलाई पहिलो पटक जवाफ दिँदा भनिने अभिवादन हो।",
+        "origin": "\"FF\" फलो (follow) र फलोअर (follower) को पहिलो अक्षर हो। ट्विटर (अहिलेको X) मा अपरिचित मानिससँग कुरा सुरु गर्दा देखाइने शिष्टताका रूपमा फैलियो। सन् २००९ तिर \"फलो बाहिरबाट माफ गर्नुहोस्\" जस्तो लेखाइ देखिएको भनिन्छ, तर अहिलेको रूप कहिले बन्यो भन्ने स्पष्ट छैन।",
+        "era": "सन् २०१० को दशकदेखि–",
+        "examples": [
+          "FF बाहिरबाट माफ गर्नुहोस्। त्यो किताब मलाई पनि धेरै मन पर्छ!",
+          "FF बाहिरको एक जनाले खेल कसरी पार गर्ने भनेर प्रश्न सोधे।"
+        ],
+        "note": "यो सामाजिक सञ्जालको आधिकारिक नियम होइन, र धेरैले प्रयोग गर्दैनन्। \"FF-गाइ कारा सित्सुरेइ सिमासु\" नलेख्ने मानिसलाई दोष नदिऔं। अपरिचितसँग कुरा गर्दा नाम वा विद्यालय जस्ता व्यक्तिगत जानकारी नदिऔं।"
+      },
+      "id": {
+        "title": "FF-gai (di luar daftar ikuti dan pengikut)",
+        "body": "Di media sosial, orang yang tidak kamu ikuti dan juga tidak mengikutimu. “FF-gai kara shitsurei shimasu” (Permisi, saya dari luar FF) adalah salam saat pertama kali membalas orang seperti itu.",
+        "origin": "“FF” adalah huruf awal dari follow (mengikuti) dan follower (pengikut). Ungkapan ini menyebar di Twitter (sekarang X) sebagai bentuk sopan santun saat menyapa orang yang tidak dikenal. Konon sekitar tahun 2009 sudah ada tulisan seperti “Permisi dari luar daftar ikuti”, tetapi tidak jelas kapan bentuk sekarang menjadi baku.",
+        "era": "2010-an sampai sekarang",
+        "examples": [
+          "Permisi, saya dari luar FF. Aku juga suka sekali buku itu!",
+          "Ada orang dari luar FF yang bertanya soal cara menamatkan game."
+        ],
+        "note": "Ini bukan aturan resmi media sosial, dan banyak orang tidak memakainya. Jangan menyalahkan orang yang tidak menulis “FF-gai kara shitsurei shimasu”. Saat berbicara dengan orang yang tidak dikenal, jangan memberi tahu informasi pribadi seperti nama atau sekolahmu."
+      }
+    }
+  },
+  {
+    "id": "net-rimuru",
+    "category": "distance",
+    "title": "リムる",
+    "reading": "りむる",
+    "body": "SNSで、フォローしていた{相手|あいて}のフォローを{外|はず}すことです。「リムーブ」とも{言|い}います。",
+    "origin": "{英語|えいご}の「remove（{外|はず}す）」を{短|みじか}くして、{最後|さいご}に「る」をつけて{動詞|どうし}にしたことばです。SNSで{生|う}まれたと{言|い}われていますが、いつから{使|つか}われたかははっきりしていません。",
+    "era": "2010{年代|ねんだい}〜",
+    "period": {
+      "from": 2010,
+      "to": null
+    },
+    "examples": [
+      "{投稿|とうこう}が{多|おお}すぎて{読|よ}みきれないアカウントをリムった。",
+      "{部活|ぶかつ}の{連絡|れんらく}{用|よう}のアカウントは、{卒業|そつぎょう}したあともリムらずにいる。"
+    ],
+    "note": "リムっても、{相手|あいて}に{通知|つうち}は{届|とど}かないことが{多|おお}いです。でも、{相手|あいて}が{気|き}づいて{悲|かな}しく{思|おも}うこともあります。リムられた{理由|りゆう}をしつこく{聞|き}いたり、{責|せ}めたりするのはやめましょう。ブロ{解|かい}とは{違|ちが}い、{自分|じぶん}のフォローを{外|はず}すだけです。",
+    "sources": [
+      {
+        "title": "BCN+R「SNSで広がる『リムる』の意味と使い方、『ブロ解』との違いも詳しく解説」（2024-03-08）",
+        "url": "https://www.bcnretail.com/market/detail/20240308_407569.html"
+      }
+    ],
+    "reviewedOn": null,
+    "review": {
+      "source": false,
+      "text": false,
+      "translation": false
+    },
+    "meaning": {
+      "en": {
+        "title": "Rimuru (to unfollow)",
+        "body": "On social media, to stop following an account you were following. It is also called “rimūbu” (remove).",
+        "origin": "It shortens the English word “remove” and adds “-ru” at the end to make a Japanese verb. It is said to have started on social media, but it is unclear when people began using it.",
+        "era": "2010s–",
+        "examples": [
+          "I unfollowed an account that posts too much for me to keep up with.",
+          "I still haven't unfollowed my club's contact account, even after graduating."
+        ],
+        "note": "Usually the other person isn't notified when you unfollow them, but they may notice and feel sad. Don't keep asking someone why they unfollowed you or blame them for it. Unlike “burokai,” it only removes your own follow."
+      },
+      "zh": {
+        "title": "リムる（取消关注）",
+        "body": "在社交媒体上，取消对原本关注的账号的关注。也叫“リムーブ”（remove）。",
+        "origin": "把英语的“remove”（移除）缩短，再在后面加上“る”变成日语动词。据说诞生于社交媒体，但从什么时候开始使用并不清楚。",
+        "era": "2010年代～",
+        "examples": [
+          "有个账号发得太多看不过来，我就取关了。",
+          "社团联络用的账号，毕业后我也一直没有取关。"
+        ],
+        "note": "取消关注时，对方通常不会收到通知，但对方也可能发现并感到难过。不要一直追问别人为什么取关自己，也不要责怪对方。和“ブロ解”（拉黑再解除）不同，它只是取消自己的关注。"
+      },
+      "ko": {
+        "title": "리무루 (언팔로우하다)",
+        "body": "SNS에서 팔로우하던 상대의 팔로우를 끊는 것입니다. '리무브(remove)'라고도 합니다.",
+        "origin": "영어 'remove(제거하다)'를 줄이고 끝에 '루(る)'를 붙여 동사로 만든 말입니다. SNS에서 생겨났다고 하지만, 언제부터 쓰였는지는 확실하지 않습니다.",
+        "era": "2010년대~",
+        "examples": [
+          "게시물이 너무 많아서 다 읽을 수 없는 계정을 언팔했다.",
+          "동아리 연락용 계정은 졸업한 뒤에도 언팔하지 않고 있다."
+        ],
+        "note": "언팔해도 상대에게 알림이 가지 않는 경우가 많습니다. 하지만 상대가 알아차리고 슬퍼할 수도 있습니다. 언팔당한 이유를 끈질기게 묻거나 탓하지 맙시다. '브로카이(블록 후 해제)'와 달리 내 팔로우만 끊는 것입니다."
+      },
+      "vi": {
+        "title": "Rimuru – Bỏ theo dõi",
+        "body": "Trên mạng xã hội, bỏ theo dõi một tài khoản mà mình đang theo dõi. Còn gọi là “rimūbu” (remove).",
+        "origin": "Từ này rút gọn chữ tiếng Anh “remove” (gỡ bỏ) rồi thêm “-ru” ở cuối để thành động từ tiếng Nhật. Người ta cho rằng nó xuất hiện trên mạng xã hội, nhưng không rõ bắt đầu được dùng từ khi nào.",
+        "era": "Từ thập niên 2010",
+        "examples": [
+          "Mình đã bỏ theo dõi một tài khoản đăng bài nhiều quá đọc không xuể.",
+          "Tài khoản liên lạc của câu lạc bộ thì mình vẫn chưa bỏ theo dõi dù đã tốt nghiệp."
+        ],
+        "note": "Khi bỏ theo dõi, thường người kia sẽ không nhận được thông báo, nhưng họ có thể nhận ra và buồn. Đừng hỏi dồn lý do hay trách móc người đã bỏ theo dõi mình. Khác với “burokai”, đây chỉ là bỏ theo dõi của chính mình."
+      },
+      "ne": {
+        "title": "रिमुरु (अनफलो गर्नु)",
+        "body": "सामाजिक सञ्जालमा आफूले फलो गरिरहेको खातालाई अनफलो गर्नु हो। यसलाई \"रिमुबु\" (remove) पनि भनिन्छ।",
+        "origin": "अंग्रेजी शब्द \"remove\" (हटाउनु) लाई छोटो बनाएर अन्त्यमा \"रु\" जोडी जापानी क्रियापद बनाइएको शब्द हो। सामाजिक सञ्जालमा जन्मिएको भनिन्छ, तर कहिलेदेखि प्रयोग हुन थाल्यो भन्ने स्पष्ट छैन।",
+        "era": "सन् २०१० को दशकदेखि–",
+        "examples": [
+          "धेरै पोस्ट गर्ने र पढिनसक्ने खातालाई अनफलो गरें।",
+          "क्लबको सूचना खातालाई स्नातक भएपछि पनि अनफलो गरेको छैन।"
+        ],
+        "note": "अनफलो गर्दा प्रायः अर्को व्यक्तिलाई सूचना जाँदैन, तर उसले थाहा पाएर दुःखी हुन सक्छ। किन अनफलो गर्‍यो भनेर बारम्बार सोध्ने वा दोष दिने नगरौं। \"बुरोकाइ\" भन्दा फरक, यसमा आफ्नो फलो मात्र हटाइन्छ।"
+      },
+      "id": {
+        "title": "Rimuru (berhenti mengikuti)",
+        "body": "Di media sosial, berhenti mengikuti akun yang sebelumnya kamu ikuti. Disebut juga “rimūbu” (remove).",
+        "origin": "Kata ini menyingkat kata bahasa Inggris “remove” (menghapus) lalu menambahkan “-ru” di akhir agar menjadi kata kerja bahasa Jepang. Konon lahir di media sosial, tetapi tidak jelas sejak kapan mulai dipakai.",
+        "era": "2010-an sampai sekarang",
+        "examples": [
+          "Aku berhenti mengikuti akun yang terlalu sering posting sampai tidak sempat dibaca.",
+          "Akun info klub masih tidak kuunfollow walaupun aku sudah lulus."
+        ],
+        "note": "Biasanya orang itu tidak mendapat notifikasi saat kamu berhenti mengikutinya, tetapi ia bisa saja sadar dan merasa sedih. Jangan terus menanyakan alasan atau menyalahkan orang yang berhenti mengikutimu. Berbeda dengan “burokai”, ini hanya menghapus ikutanmu sendiri."
+      }
+    }
+  },
+  {
+    "id": "net-fujo",
+    "category": "sns",
+    "title": "{浮上|ふじょう}・{低浮上|ていふじょう}",
+    "reading": "ふじょう・ていふじょう",
+    "body": "SNSに{来|き}て、{投稿|とうこう}や{返信|へんしん}をすることを「{浮上|ふじょう}」と{言|い}います。あまりSNSに{来|こ}ない{状態|じょうたい}は「{低浮上|ていふじょう}」と{言|い}います。",
+    "origin": "{水|みず}の{中|なか}から{水面|すいめん}に{浮|う}かび{上|あ}がる「{浮上|ふじょう}」を、SNSに{顔|かお}を{出|だ}すことにたとえた{言|い}い{方|かた}だと{考|かんが}えられています。いつから{使|つか}われたかははっきりしていません。",
+    "era": "2010{年代|ねんだい}〜",
+    "period": {
+      "from": 2010,
+      "to": null
+    },
+    "examples": [
+      "{部活|ぶかつ}の{大会|たいかい}が{近|ちか}いので、しばらく{低浮上|ていふじょう}です。",
+      "{宿題|しゅくだい}が{終|お}わったら、{夜|よる}に{少|すこ}しだけ{浮上|ふじょう}します。"
+    ],
+    "note": "「{低浮上|ていふじょう}になります」と{前|まえ}もって{書|か}くのは、フォロワーに{心配|しんぱい}をかけないための{気|き}づかいとして{使|つか}われます。{返信|へんしん}が{遅|おそ}い{人|ひと}を「{浮上|ふじょう}しているのに」と{責|せ}めるのはやめましょう。{学校|がっこう}や{仕事|しごと}の{連絡|れんらく}では「しばらく{返事|へんじ}が{遅|おく}れます」のように{書|か}きましょう。",
+    "sources": [
+      {
+        "title": "Oggi.jp「『フロリダる』は風呂離脱の合図？ 使い方と返し方」（2026-02-21）（「低浮上」の解説を含む）",
+        "url": "https://oggi.jp/7253531"
+      }
+    ],
+    "reviewedOn": null,
+    "review": {
+      "source": false,
+      "text": false,
+      "translation": false
+    },
+    "meaning": {
+      "en": {
+        "title": "Fujō / teifujō (showing up on social media / rarely showing up)",
+        "body": "“Fujō” (surfacing) means coming onto social media and posting or replying. Rarely showing up on social media is called “teifujō” (low surfacing).",
+        "origin": "It is thought to compare appearing on social media to “fujō,” rising from under the water to the surface. It is unclear when people began using it.",
+        "era": "2010s–",
+        "examples": [
+          "My club's tournament is coming up, so I'll be rarely online for a while.",
+          "After I finish my homework, I'll pop up for a little while tonight."
+        ],
+        "note": "Writing “I'll be teifujō” in advance is a considerate way to keep followers from worrying. Don't blame someone who replies slowly by saying “but you're online.” For school or work contacts, write something like “My replies will be late for a while.”"
+      },
+      "zh": {
+        "title": "浮上・低浮上（上线发言／很少上线）",
+        "body": "来到社交媒体发帖或回复，叫做“浮上”。很少来社交媒体的状态叫做“低浮上”。",
+        "origin": "一般认为是把从水里浮到水面的“浮上”，比作在社交媒体上露面。从什么时候开始使用并不清楚。",
+        "era": "2010年代～",
+        "examples": [
+          "社团比赛快到了，所以暂时会很少上线。",
+          "写完作业后，晚上我会上来一小会儿。"
+        ],
+        "note": "提前写“要低浮上了”，是为了不让关注者担心而表示的体贴。不要用“明明在线却不回”来责怪回复慢的人。联系学校或工作时，请写“暂时回复会比较慢”这样的句子。"
+      },
+      "ko": {
+        "title": "부상・저부상 (SNS에 접속함/잘 접속하지 않음)",
+        "body": "SNS에 와서 글을 올리거나 답글을 다는 것을 '후조(浮上, 부상)'라고 합니다. SNS에 잘 오지 않는 상태는 '테이후조(低浮上, 저부상)'라고 합니다.",
+        "origin": "물속에서 수면으로 떠오르는 '부상'을 SNS에 얼굴을 내미는 것에 비유한 표현이라고 여겨집니다. 언제부터 쓰였는지는 확실하지 않습니다.",
+        "era": "2010년대~",
+        "examples": [
+          "동아리 대회가 다가와서 당분간 저부상입니다.",
+          "숙제가 끝나면 밤에 잠깐만 부상할게요."
+        ],
+        "note": "'저부상이 됩니다'라고 미리 쓰는 것은 팔로워가 걱정하지 않도록 하는 배려로 쓰입니다. 답장이 늦은 사람을 '접속해 있으면서'라며 탓하지 맙시다. 학교나 직장 연락에서는 '당분간 답장이 늦어집니다'처럼 씁시다."
+      },
+      "vi": {
+        "title": "Fujō / teifujō – Lên mạng / ít lên mạng",
+        "body": "Vào mạng xã hội để đăng bài hay trả lời được gọi là “fujō” (nổi lên). Trạng thái ít khi vào mạng xã hội được gọi là “teifujō” (nổi lên ít).",
+        "origin": "Người ta cho rằng cách nói này ví việc xuất hiện trên mạng xã hội với “fujō”, tức là nổi từ dưới nước lên mặt nước. Không rõ bắt đầu được dùng từ khi nào.",
+        "era": "Từ thập niên 2010",
+        "examples": [
+          "Sắp đến giải đấu của câu lạc bộ nên mình sẽ ít lên mạng một thời gian.",
+          "Làm xong bài tập, tối nay mình sẽ lên mạng một chút."
+        ],
+        "note": "Viết trước “mình sẽ ít lên mạng” là một cách quan tâm để người theo dõi không lo lắng. Đừng trách người trả lời chậm rằng “đang online mà không trả lời”. Khi liên lạc với trường học hay nơi làm việc, hãy viết như “Một thời gian tới tôi sẽ trả lời chậm”."
+      },
+      "ne": {
+        "title": "फुजो・तेइफुजो (सामाजिक सञ्जालमा देखा पर्नु / कमै देखा पर्नु)",
+        "body": "सामाजिक सञ्जालमा आएर पोस्ट गर्नु वा जवाफ दिनुलाई \"फुजो\" (माथि आउनु) भनिन्छ। सामाजिक सञ्जालमा कमै आउने अवस्थालाई \"तेइफुजो\" भनिन्छ।",
+        "origin": "पानीभित्रबाट सतहमा माथि आउने \"फुजो\" लाई सामाजिक सञ्जालमा देखा पर्नुसँग तुलना गरिएको भनिन्छ। कहिलेदेखि प्रयोग हुन थाल्यो भन्ने स्पष्ट छैन।",
+        "era": "सन् २०१० को दशकदेखि–",
+        "examples": [
+          "क्लबको प्रतियोगिता नजिकिँदैछ, त्यसैले केही समय कमै अनलाइन आउनेछु।",
+          "गृहकार्य सकेपछि राति अलिकति अनलाइन आउँछु।"
+        ],
+        "note": "\"तेइफुजो हुनेछु\" भनेर पहिल्यै लेख्नु फलोअरहरूलाई चिन्ता नपरोस् भन्ने ख्याल गर्ने तरिका हो। ढिलो जवाफ दिने मानिसलाई \"अनलाइन भएर पनि\" भनेर दोष नदिऔं। विद्यालय वा कामको सम्पर्कमा \"केही समय जवाफ ढिलो हुनेछ\" जस्तो लेखौं।"
+      },
+      "id": {
+        "title": "Fujō / teifujō (muncul di medsos / jarang muncul)",
+        "body": "Datang ke media sosial lalu memposting atau membalas disebut “fujō” (muncul ke permukaan). Keadaan jarang datang ke media sosial disebut “teifujō”.",
+        "origin": "Ungkapan ini dianggap mengibaratkan muncul di media sosial dengan “fujō”, yaitu naik dari dalam air ke permukaan. Tidak jelas sejak kapan mulai dipakai.",
+        "era": "2010-an sampai sekarang",
+        "examples": [
+          "Pertandingan klubku sudah dekat, jadi untuk sementara aku jarang muncul.",
+          "Setelah PR selesai, nanti malam aku muncul sebentar."
+        ],
+        "note": "Menulis “aku akan jarang muncul” sebelumnya adalah bentuk perhatian agar pengikut tidak khawatir. Jangan menyalahkan orang yang lambat membalas dengan berkata “padahal sedang online”. Untuk urusan sekolah atau kerja, tulislah misalnya “Untuk sementara balasan saya akan terlambat”."
+      }
+    }
+  },
+  {
+    "id": "net-meshi-tero",
+    "category": "sns",
+    "title": "{飯|めし}テロ・{夜食|やしょく}テロ",
+    "reading": "めしてろ・やしょくてろ",
+    "body": "おいしそうな{料理|りょうり}の{写真|しゃしん}や{動画|どうが}を、おなかがすいている{人|ひと}に{見|み}せてしまうことです。{夜|よる}おそくに{見|み}せるものは「{夜食|やしょく}テロ」とも{言|い}います。",
+    "origin": "「{飯|めし}」と「テロ」を{合|あ}わせた{冗談|じょうだん}のことばです。SNSやブログに{食|た}べ{物|もの}の{写真|しゃしん}を{投稿|とうこう}する{人|ひと}が{増|ふ}えて{広|ひろ}まりました。2014{年|ねん}には、{名前|なまえ}に「{飯|めし}テロ」がつく{画像|がぞう}のサービスも{登場|とうじょう}しています。いつ{生|う}まれたことばかは、はっきりしていません。",
+    "era": "2010{年代|ねんだい}〜",
+    "period": {
+      "from": 2010,
+      "to": null
+    },
+    "examples": [
+      "{夜|よる}11{時|じ}にラーメンの{写真|しゃしん}を{見|み}てしまった。これは{飯|めし}テロだ…。",
+      "{旅行|りょこう}で{食|た}べたケーキの{写真|しゃしん}を{送|おく}って、{友|とも}だちに{飯|めし}テロをした。"
+    ],
+    "note": "「テロ」は、もともと{暴力|ぼうりょく}で{人|ひと}をおどすという{重|おも}い{意味|いみ}のことばです。{冗談|じょうだん}として{使|つか}われていますが、{大|おお}きな{事件|じけん}や{災害|さいがい}のニュースがあるときは{使|つか}わないほうがよいです。{作文|さくぶん}や{仕事|しごと}の{文書|ぶんしょ}では「おいしそうな{写真|しゃしん}」などと{書|か}きましょう。",
+    "sources": [
+      {
+        "title": "ねとらぼ「『被災飯テロ』が元気と空腹をお届け　熊本の被災地で作った料理をネットに投稿する人たちが前向きでたくましい」（2016-04-21）",
+        "url": "https://nlab.itmedia.co.jp/cont/articles/3254150/"
+      },
+      {
+        "title": "GIGAZINE「ひたすら並んだご飯画像をお腹がすいた人宛に投下できる画像共有サービス『飯テロ.in』」（2014-02-19）",
+        "url": "https://gigazine.net/news/20140219-meshitero-share/"
+      }
+    ],
+    "reviewedOn": null,
+    "review": {
+      "source": false,
+      "text": false,
+      "translation": false
+    },
+    "meaning": {
+      "en": {
+        "title": "Meshi-tero / yashoku-tero (food “attack” / late-night snack “attack”)",
+        "body": "Showing photos or videos of delicious-looking food to people who are hungry. When it happens late at night, it is also called “yashoku-tero” (late-night snack attack).",
+        "origin": "A joking word made from “meshi” (meal) and “tero” (terrorism). It spread as more people posted food photos on social media and blogs. By 2014, an image service with “meshi-tero” in its name had even appeared. It is unclear when the word was born.",
+        "era": "2010s–",
+        "examples": [
+          "I saw a photo of ramen at 11 p.m. That's a total food attack...",
+          "I sent my friend a photo of the cake I ate on my trip as a food attack."
+        ],
+        "note": "“Tero” originally has the heavy meaning of threatening people with violence. It is used as a joke, but it's better not to use it when there is news of a major incident or disaster. In essays or work documents, write something like “a delicious-looking photo.”"
+      },
+      "zh": {
+        "title": "飯テロ・夜食テロ（美食“袭击”／夜宵“袭击”）",
+        "body": "把看起来很好吃的料理照片或视频给肚子饿的人看。深夜让人看到的也叫“夜食テロ”（夜宵袭击）。",
+        "origin": "由“飯”（饭）和“テロ”（恐怖袭击）组成的玩笑用语。随着在社交媒体和博客上发食物照片的人增多而流行开来。2014年还出现了名字里带“飯テロ”的图片服务。这个词是什么时候出现的并不清楚。",
+        "era": "2010年代～",
+        "examples": [
+          "晚上11点看到了拉面的照片。这简直是美食袭击……",
+          "我把旅行时吃的蛋糕照片发给朋友，对他进行了美食袭击。"
+        ],
+        "note": "“テロ”原本是用暴力威胁他人的沉重词语。虽然被当作玩笑使用，但在有重大事件或灾害新闻时最好不要用。在作文或工作文件中，请写“看起来很好吃的照片”等说法。"
+      },
+      "ko": {
+        "title": "메시테로・야식테로 (음식 테러/야식 테러)",
+        "body": "맛있어 보이는 요리 사진이나 동영상을 배고픈 사람에게 보여 주는 것입니다. 밤늦게 보여 주는 것은 '야식 테러'라고도 합니다.",
+        "origin": "'메시(飯, 밥)'와 '테로(테러)'를 합친 농담 섞인 말입니다. SNS나 블로그에 음식 사진을 올리는 사람이 늘면서 퍼졌습니다. 2014년에는 이름에 '메시테로'가 들어간 이미지 서비스도 등장했습니다. 언제 생긴 말인지는 확실하지 않습니다.",
+        "era": "2010년대~",
+        "examples": [
+          "밤 11시에 라면 사진을 봐 버렸다. 이건 음식 테러다….",
+          "여행에서 먹은 케이크 사진을 보내서 친구에게 음식 테러를 했다."
+        ],
+        "note": "'테러'는 원래 폭력으로 사람을 위협한다는 무거운 뜻의 말입니다. 농담으로 쓰이지만, 큰 사건이나 재해 뉴스가 있을 때는 쓰지 않는 것이 좋습니다. 작문이나 업무 문서에서는 '맛있어 보이는 사진' 등으로 씁시다."
+      },
+      "vi": {
+        "title": "Meshi-tero / yashoku-tero – “Khủng bố” đồ ăn / đồ ăn khuya",
+        "body": "Cho người đang đói xem ảnh hay video món ăn trông rất ngon. Nếu xảy ra vào đêm khuya thì còn gọi là “yashoku-tero” (khủng bố đồ ăn khuya).",
+        "origin": "Từ đùa ghép “meshi” (bữa ăn) và “tero” (khủng bố). Nó lan rộng khi ngày càng nhiều người đăng ảnh đồ ăn lên mạng xã hội và blog. Năm 2014 còn xuất hiện một dịch vụ hình ảnh có tên chứa “meshi-tero”. Không rõ từ này ra đời khi nào.",
+        "era": "Từ thập niên 2010",
+        "examples": [
+          "11 giờ đêm lỡ xem ảnh mì ramen. Đúng là khủng bố đồ ăn…",
+          "Mình gửi ảnh chiếc bánh đã ăn trong chuyến du lịch để “khủng bố” bạn."
+        ],
+        "note": "“Tero” vốn là từ có nghĩa nặng nề, chỉ việc dùng bạo lực để đe dọa người khác. Nó được dùng để đùa, nhưng khi có tin về sự kiện lớn hay thảm họa thì không nên dùng. Trong bài văn hay văn bản công việc, hãy viết như “bức ảnh trông rất ngon”."
+      },
+      "ne": {
+        "title": "मेसी-तेरो・याशोकु-तेरो (खानाको \"आक्रमण\" / राति खाजाको \"आक्रमण\")",
+        "body": "भोकाएको मानिसलाई मीठो देखिने खानाको फोटो वा भिडियो देखाउनु हो। राति अबेर देखाइने कुरालाई \"याशोकु-तेरो\" (राति खाजाको आक्रमण) पनि भनिन्छ।",
+        "origin": "\"मेसी\" (खाना) र \"तेरो\" (आतंकवाद) जोडेर बनाइएको ठट्टाको शब्द हो। सामाजिक सञ्जाल र ब्लगमा खानाको फोटो पोस्ट गर्ने मानिस बढेसँगै फैलियो। सन् २०१४ मा नाममै \"मेसी-तेरो\" भएको फोटो सेवा पनि देखा पर्‍यो। यो शब्द कहिले जन्मियो भन्ने स्पष्ट छैन।",
+        "era": "सन् २०१० को दशकदेखि–",
+        "examples": [
+          "राति ११ बजे रामेनको फोटो देखें। यो त खानाको आक्रमण हो…",
+          "यात्रामा खाएको केकको फोटो पठाएर साथीलाई खानाको आक्रमण गरें।"
+        ],
+        "note": "\"तेरो\" को मूल अर्थ हिंसाद्वारा मानिसलाई डर देखाउनु भन्ने गम्भीर हो। ठट्टाका रूपमा प्रयोग हुन्छ, तर ठूला घटना वा प्रकोपको समाचार आएको बेला प्रयोग नगर्नु राम्रो। निबन्ध वा कामको कागजातमा \"मीठो देखिने फोटो\" जस्तो लेखौं।"
+      },
+      "id": {
+        "title": "Meshi-tero / yashoku-tero (“serangan” makanan / camilan malam)",
+        "body": "Memperlihatkan foto atau video makanan yang tampak lezat kepada orang yang sedang lapar. Kalau terjadi larut malam, disebut juga “yashoku-tero” (serangan camilan malam).",
+        "origin": "Kata candaan dari gabungan “meshi” (makanan) dan “tero” (teror). Menyebar karena makin banyak orang mengunggah foto makanan di media sosial dan blog. Pada 2014 bahkan muncul layanan gambar yang namanya memakai “meshi-tero”. Tidak jelas kapan kata ini lahir.",
+        "era": "2010-an sampai sekarang",
+        "examples": [
+          "Jam 11 malam aku melihat foto ramen. Ini benar-benar serangan makanan...",
+          "Aku mengirim foto kue yang kumakan saat liburan untuk “menyerang” temanku."
+        ],
+        "note": "“Tero” aslinya berarti berat, yaitu mengancam orang dengan kekerasan. Kata ini dipakai sebagai candaan, tetapi sebaiknya tidak dipakai saat ada berita kejadian besar atau bencana. Dalam karangan atau dokumen kerja, tulislah misalnya “foto yang tampak lezat”."
+      }
+    }
+  },
+  {
+    "id": "net-egosa",
+    "category": "sns",
+    "title": "エゴサ（エゴサーチ）",
+    "reading": "えごさ",
+    "body": "{自分|じぶん}の{名前|なまえ}やハンドルネーム、{自分|じぶん}が{作|つく}ったものなどをネットで{検索|けんさく}して、どう{言|い}われているかを{調|しら}べることです。「エゴサーチ」を{短|みじか}くしたことばです。",
+    "origin": "{英語|えいご}の「ego（{自分|じぶん}）」と「search（{検索|けんさく}）」を{組|く}み{合|あ}わせた{和製|わせい}{英語|えいご}です。{英語|えいご}ではegosurfingなどと{言|い}います。SNSが{広|ひろ}まるとともに、よく{使|つか}われるようになりましたが、いつから{使|つか}われたかははっきりしていません。",
+    "era": "2010{年代|ねんだい}〜",
+    "period": {
+      "from": 2010,
+      "to": null
+    },
+    "examples": [
+      "{文化祭|ぶんかさい}の{劇|げき}の{感想|かんそう}が{気|き}になって、エゴサしてみた。",
+      "{自分|じぶん}が{作|つく}ったゲームの{評判|ひょうばん}をエゴサするのが{楽|たの}しみだ。"
+    ],
+    "note": "{自分|じぶん}と{関係|かんけい}のないことを{調|しら}べる{意味|いみ}で{使|つか}うのは{間違|まちが}いです。エゴサをすると、きびしい{意見|いけん}を{見|み}て{傷|きず}つくこともあります。ひどい{書|か}き{込|こ}みを{見|み}つけたら、ひとりで{悩|なや}まずに{家族|かぞく}や{先生|せんせい}など{信頼|しんらい}できる{大人|おとな}に{相談|そうだん}しましょう。",
+    "sources": [
+      {
+        "title": "All About「エゴサーチの正しい意味とは？やり方と注意点」（2018-05-12更新）",
+        "url": "https://allabout.co.jp/gm/gc/474675/"
+      },
+      {
+        "title": "@DIME「どんなメリットがある？『エゴサ』をしてわかること」（2021-11-09）",
+        "url": "https://dime.jp/genre/1244277/"
+      }
+    ],
+    "reviewedOn": null,
+    "review": {
+      "source": false,
+      "text": false,
+      "translation": false
+    },
+    "meaning": {
+      "en": {
+        "title": "Egosa (ego-searching)",
+        "body": "Searching the internet for your own name, handle name, or things you made, to see what people say about them. It is short for “egosāchi” (ego search).",
+        "origin": "A Japanese coinage combining the English words “ego” (self) and “search.” In English it is called egosurfing, among other names. It came into common use as social media spread, but it is unclear when it started.",
+        "era": "2010s–",
+        "examples": [
+          "I wondered what people thought of our school festival play, so I did an ego-search.",
+          "I look forward to ego-searching for reviews of the game I made."
+        ],
+        "note": "Using it to mean searching for things unrelated to yourself is a mistake. Ego-searching can also hurt when you see harsh opinions. If you find cruel posts, don't worry alone—talk to a trusted adult such as a family member or teacher."
+      },
+      "zh": {
+        "title": "エゴサ（自我搜索）",
+        "body": "在网上搜索自己的名字、网名或自己做的东西，看看别人是怎么评价的。是“エゴサーチ”（ego search）的缩略。",
+        "origin": "由英语的“ego”（自我）和“search”（搜索）组合而成的日式英语。英语中叫egosurfing等。随着社交媒体的普及而常用起来，但从什么时候开始使用并不清楚。",
+        "era": "2010年代～",
+        "examples": [
+          "我很在意大家对文化节话剧的感想，就自我搜索了一下。",
+          "我很期待搜一搜大家对我做的游戏的评价。"
+        ],
+        "note": "把它用来表示搜索与自己无关的事情是错误的。自我搜索时，也可能因为看到严厉的意见而受伤。如果发现了恶意的留言，不要一个人烦恼，请和家人、老师等值得信赖的大人商量。"
+      },
+      "ko": {
+        "title": "에고사 (에고서치)",
+        "body": "자신의 이름이나 닉네임, 자신이 만든 것 등을 인터넷에서 검색해서 어떤 말을 듣고 있는지 알아보는 것입니다. '에고서치'를 줄인 말입니다.",
+        "origin": "영어 'ego(자신)'와 'search(검색)'를 조합한 일본식 영어입니다. 영어로는 egosurfing 등이라고 합니다. SNS가 퍼지면서 자주 쓰이게 되었지만, 언제부터 쓰였는지는 확실하지 않습니다.",
+        "era": "2010년대~",
+        "examples": [
+          "학교 축제 연극의 감상이 궁금해서 에고서치해 봤다.",
+          "내가 만든 게임의 평판을 에고서치하는 게 기대된다."
+        ],
+        "note": "자신과 관계없는 것을 검색한다는 뜻으로 쓰는 것은 잘못입니다. 에고서치를 하면 심한 의견을 보고 상처받을 수도 있습니다. 악의적인 글을 발견하면 혼자 고민하지 말고 가족이나 선생님 등 믿을 수 있는 어른과 상담합시다."
+      },
+      "vi": {
+        "title": "Egosa – Tự tìm kiếm bản thân",
+        "body": "Tìm kiếm trên mạng tên mình, tên mạng hoặc những thứ mình làm ra để xem người khác nói gì. Đây là cách nói tắt của “egosāchi” (ego search).",
+        "origin": "Là từ tiếng Anh kiểu Nhật ghép “ego” (bản thân) và “search” (tìm kiếm). Trong tiếng Anh gọi là egosurfing v.v. Từ này được dùng nhiều khi mạng xã hội phổ biến, nhưng không rõ bắt đầu từ khi nào.",
+        "era": "Từ thập niên 2010",
+        "examples": [
+          "Tò mò mọi người nghĩ gì về vở kịch ở lễ hội trường, mình đã thử egosa.",
+          "Mình rất mong được egosa xem mọi người đánh giá trò chơi mình làm thế nào."
+        ],
+        "note": "Dùng từ này với nghĩa tìm kiếm những thứ không liên quan đến bản thân là sai. Khi egosa, bạn có thể bị tổn thương vì đọc những ý kiến gay gắt. Nếu thấy bài viết ác ý, đừng buồn một mình, hãy nói chuyện với người lớn đáng tin như gia đình hay thầy cô."
+      },
+      "ne": {
+        "title": "एगोसा (आफ्नै खोजी)",
+        "body": "इन्टरनेटमा आफ्नो नाम, ह्यान्डल नाम वा आफूले बनाएका कुरा खोजेर मानिसहरूले के भन्छन् भनेर हेर्नु हो। \"एगोसाचि\" (ego search) को छोटो रूप हो।",
+        "origin": "अंग्रेजीका \"ego\" (आफू) र \"search\" (खोज) जोडेर बनाइएको जापानी शैलीको अंग्रेजी शब्द हो। अंग्रेजीमा यसलाई egosurfing आदि भनिन्छ। सामाजिक सञ्जाल फैलिएसँगै धेरै प्रयोग हुन थाल्यो, तर कहिलेदेखि भन्ने स्पष्ट छैन।",
+        "era": "सन् २०१० को दशकदेखि–",
+        "examples": [
+          "विद्यालय महोत्सवको नाटकबारे मानिसहरूको प्रतिक्रिया थाहा पाउन एगोसा गरें।",
+          "आफूले बनाएको खेलको समीक्षा एगोसा गरेर हेर्न रमाइलो लाग्छ।"
+        ],
+        "note": "आफूसँग सम्बन्ध नभएका कुरा खोज्ने अर्थमा प्रयोग गर्नु गलत हो। एगोसा गर्दा कडा विचार देखेर मन दुख्न सक्छ। नराम्रा पोस्ट भेटिए एक्लै चिन्ता नगरी परिवार वा शिक्षक जस्ता भरपर्दो वयस्कसँग सल्लाह गरौं।"
+      },
+      "id": {
+        "title": "Egosa (mencari diri sendiri di internet)",
+        "body": "Mencari nama sendiri, nama pengguna, atau karya buatan sendiri di internet untuk melihat apa kata orang. Ini singkatan dari “egosāchi” (ego search).",
+        "origin": "Kata bahasa Inggris buatan Jepang dari gabungan “ego” (diri sendiri) dan “search” (pencarian). Dalam bahasa Inggris disebut egosurfing dan lain-lain. Kata ini sering dipakai seiring menyebarnya media sosial, tetapi tidak jelas sejak kapan.",
+        "era": "2010-an sampai sekarang",
+        "examples": [
+          "Aku penasaran pendapat orang tentang drama festival sekolah, jadi aku coba egosa.",
+          "Aku menantikan egosa untuk melihat ulasan game buatanku."
+        ],
+        "note": "Memakainya untuk arti mencari hal yang tidak berhubungan dengan dirimu adalah salah. Saat egosa, kamu bisa sakit hati karena membaca pendapat yang keras. Kalau menemukan tulisan yang kejam, jangan dipendam sendiri; bicarakan dengan orang dewasa yang kamu percaya, seperti keluarga atau guru."
+      }
+    }
+  },
+  {
+    "id": "net-shio-taio",
+    "category": "sns",
+    "title": "{塩|しお}{対応|たいおう}・{神|かみ}{対応|たいおう}",
+    "reading": "しおたいおう・かみたいおう",
+    "body": "「{塩|しお}{対応|たいおう}」は、{人|ひと}に{冷|つめ}たく、そっけなく{接|せっ}することです。「{神|かみ}{対応|たいおう}」はその{反対|はんたい}で、{思|おも}っていたよりずっと{親切|しんせつ}でていねいな{対応|たいおう}のことです。",
+    "origin": "アイドルのファンへの{態度|たいど}を{表|あらわ}すことばとして{話題|わだい}になったと{言|い}われています。「{塩|しお}{対応|たいおう}」は2014{年|ねん}の{新語|しんご}・{流行語|りゅうこうご}{大賞|たいしょう}の{候補|こうほ}に{選|えら}ばれました。{今|いま}は、お{店|みせ}や{会社|かいしゃ}の{対応|たいおう}にも{使|つか}われます。",
+    "era": "2010{年代|ねんだい}{半|なか}ば〜",
+    "period": {
+      "from": 2014,
+      "to": null
+    },
+    "examples": [
+      "{雨|あめ}の{日|ひ}に、お{店|みせ}の{人|ひと}が{傘|かさ}を{貸|か}してくれた。{神|かみ}{対応|たいおう}だ！",
+      "{兄|あに}にゲームの{話|はなし}をしたら、{塩|しお}{対応|たいおう}された。"
+    ],
+    "note": "{本人|ほんにん}に「{塩|しお}{対応|たいおう}だね」と{言|い}うと、{悪口|わるぐち}のように{聞|き}こえて{傷|きず}つけることがあります。「{神|かみ}{対応|たいおう}」はほめことばですが、くだけた{言|い}い{方|かた}です。{仕事|しごと}のメールやお{礼|れい}の{手紙|てがみ}では「ていねいに{対応|たいおう}していただき、ありがとうございました」のように{書|か}きましょう。",
+    "sources": [
+      {
+        "title": "コトバンク「塩対応」（デジタル大辞泉）",
+        "url": "https://kotobank.jp/word/%E5%A1%A9%E5%AF%BE%E5%BF%9C"
+      },
+      {
+        "title": "コトバンク「神対応」（デジタル大辞泉）",
+        "url": "https://kotobank.jp/word/%E7%A5%9E%E5%AF%BE%E5%BF%9C"
+      },
+      {
+        "title": "J-CASTニュース「『塩レモン』『J婚』『絶景』... 流行語大賞候補は『知らない言葉だらけ』」（2014-11-20）",
+        "url": "https://www.j-cast.com/2014/11/20221415.html"
+      }
+    ],
+    "reviewedOn": null,
+    "review": {
+      "source": false,
+      "text": false,
+      "translation": false
+    },
+    "meaning": {
+      "en": {
+        "title": "Shio-taiō / kami-taiō (cold response / wonderful response)",
+        "body": "“Shio-taiō” (salty response) means treating someone coldly and curtly. “Kami-taiō” (god-like response) is the opposite: a response that is much kinder and more polite than expected.",
+        "origin": "It is said to have become a topic as a way to describe how idols treated their fans. “Shio-taiō” was nominated for Japan's 2014 Buzzword of the Year awards. Today it is also used for how shops and companies respond to customers.",
+        "era": "Mid-2010s–",
+        "examples": [
+          "On a rainy day, the shop staff lent me an umbrella. What a kami-taiō!",
+          "I told my older brother about a game, and he gave me a shio-taiō."
+        ],
+        "note": "Telling someone “You're so shio-taiō” can sound like an insult and hurt them. “Kami-taiō” is praise but casual. In work emails or thank-you letters, write something like “Thank you very much for your kind assistance.”"
+      },
+      "zh": {
+        "title": "塩対応・神対応（冷淡应对／超赞应对）",
+        "body": "“塩対応”（盐对应）是指对人冷淡、敷衍。“神対応”（神对应）正相反，指比预想中更亲切、更周到的应对。",
+        "origin": "据说是作为形容偶像对粉丝态度的词语而引起关注的。“塩対応”入围了2014年日本新语・流行语大奖的候选。现在也用来形容商店或公司的应对。",
+        "era": "2010年代中期～",
+        "examples": [
+          "下雨天，店员借了我一把伞。真是神对应！",
+          "我跟哥哥聊游戏，结果被他冷淡对待了。"
+        ],
+        "note": "当面对别人说“你好冷淡（塩対応）”，听起来像在说坏话，可能会伤害对方。“神対応”是夸奖的话，但比较随意。在工作邮件或感谢信中，请写“承蒙您周到的帮助，非常感谢”这样的句子。"
+      },
+      "ko": {
+        "title": "소금 대응・신 대응 (차가운 대응/최고의 대응)",
+        "body": "'시오타이오(塩対応, 소금 대응)'는 사람을 차갑고 무뚝뚝하게 대하는 것입니다. '카미타이오(神対応, 신 대응)'는 그 반대로, 생각했던 것보다 훨씬 친절하고 정중한 대응을 말합니다.",
+        "origin": "아이돌이 팬을 대하는 태도를 나타내는 말로 화제가 되었다고 합니다. '소금 대응'은 2014년 일본 신어・유행어 대상 후보로 뽑혔습니다. 지금은 가게나 회사의 대응에도 쓰입니다.",
+        "era": "2010년대 중반~",
+        "examples": [
+          "비 오는 날 가게 직원이 우산을 빌려줬다. 신 대응이다!",
+          "형에게 게임 이야기를 했더니 소금 대응을 당했다."
+        ],
+        "note": "본인에게 '소금 대응이네'라고 말하면 험담처럼 들려 상처를 줄 수 있습니다. '신 대응'은 칭찬이지만 가벼운 표현입니다. 업무 메일이나 감사 편지에서는 '정중하게 대응해 주셔서 감사합니다'처럼 씁시다."
+      },
+      "vi": {
+        "title": "Shio-taiō / kami-taiō – Đối xử lạnh nhạt / đối xử tuyệt vời",
+        "body": "“Shio-taiō” (đối xử kiểu muối) là đối xử với người khác lạnh lùng, hờ hững. “Kami-taiō” (đối xử như thần) thì ngược lại, là cách đối xử tử tế, chu đáo hơn nhiều so với mong đợi.",
+        "origin": "Người ta nói rằng từ này được chú ý như cách miêu tả thái độ của thần tượng với người hâm mộ. “Shio-taiō” từng lọt vào danh sách đề cử giải Từ mới – Từ thịnh hành của Nhật năm 2014. Ngày nay nó còn được dùng cho cách phục vụ của cửa hàng hay công ty.",
+        "era": "Từ giữa thập niên 2010",
+        "examples": [
+          "Hôm trời mưa, nhân viên cửa hàng cho mình mượn ô. Đúng là kami-taiō!",
+          "Mình kể chuyện game cho anh trai thì bị anh đối xử lạnh nhạt."
+        ],
+        "note": "Nói thẳng với ai đó “cậu shio-taiō quá” có thể nghe như nói xấu và làm họ tổn thương. “Kami-taiō” là lời khen nhưng mang tính suồng sã. Trong email công việc hay thư cảm ơn, hãy viết như “Cảm ơn anh/chị đã hỗ trợ rất chu đáo”."
+      },
+      "ne": {
+        "title": "सियो-ताइओ・कामी-ताइओ (चिसो व्यवहार / उत्कृष्ट व्यवहार)",
+        "body": "\"सियो-ताइओ\" (नुनिलो व्यवहार) भनेको कसैसँग चिसो र रुखो व्यवहार गर्नु हो। \"कामी-ताइओ\" (देवता जस्तो व्यवहार) यसको उल्टो हो, अपेक्षाभन्दा धेरै दयालु र शिष्ट व्यवहार।",
+        "origin": "आइडलहरूले फ्यानहरूसँग गर्ने व्यवहार वर्णन गर्ने शब्दका रूपमा चर्चामा आएको भनिन्छ। \"सियो-ताइओ\" सन् २०१४ को जापानको नयाँ शब्द・लोकप्रिय शब्द पुरस्कारको उम्मेदवारमा परेको थियो। अहिले पसल वा कम्पनीको व्यवहारका लागि पनि प्रयोग हुन्छ।",
+        "era": "सन् २०१० को दशकको मध्यदेखि–",
+        "examples": [
+          "पानी परेको दिन पसलका कर्मचारीले छाता सापट दिए। कामी-ताइओ!",
+          "दाइलाई खेलको कुरा गर्दा उनले चिसो व्यवहार गरे।"
+        ],
+        "note": "कसैलाई सिधै \"तिमी सियो-ताइओ छौ\" भन्दा गाली जस्तो सुनिएर उसको मन दुख्न सक्छ। \"कामी-ताइओ\" प्रशंसा हो, तर अनौपचारिक शब्द हो। कामको इमेल वा धन्यवाद पत्रमा \"ध्यानपूर्वक सहयोग गर्नुभएकोमा धन्यवाद\" जस्तो लेखौं।"
+      },
+      "id": {
+        "title": "Shio-taiō / kami-taiō (sikap dingin / pelayanan luar biasa)",
+        "body": "“Shio-taiō” (sikap asin) berarti bersikap dingin dan cuek kepada orang lain. “Kami-taiō” (sikap dewa) adalah kebalikannya, yaitu sikap yang jauh lebih ramah dan sopan daripada yang diharapkan.",
+        "origin": "Konon ungkapan ini ramai dibicarakan sebagai cara menggambarkan sikap idola kepada penggemar. “Shio-taiō” masuk nominasi Penghargaan Kata Baru dan Kata Populer Jepang tahun 2014. Sekarang juga dipakai untuk pelayanan toko atau perusahaan.",
+        "era": "Pertengahan 2010-an sampai sekarang",
+        "examples": [
+          "Waktu hujan, pegawai toko meminjamkan payung. Benar-benar kami-taiō!",
+          "Aku cerita soal game ke kakakku, tapi dia cuek sekali."
+        ],
+        "note": "Kalau bilang langsung “Kamu shio-taiō banget” kepada seseorang, bisa terdengar seperti ejekan dan menyakiti hatinya. “Kami-taiō” adalah pujian, tetapi santai. Dalam email kerja atau surat terima kasih, tulislah misalnya “Terima kasih atas bantuan Anda yang sangat baik.”"
+      }
+    }
+  },
+  {
+    "id": "net-suko",
+    "category": "laugh",
+    "title": "すこ・すこる",
+    "reading": "すこ・すこる",
+    "body": "「すこ」は「{好|す}き」をくだけて{言|い}ったことばです。「すこる」は「{好|す}きになる」という{意味|いみ}の{動詞|どうし}です。",
+    "origin": "2012{年|ねん}ごろ、{動画|どうが}の{生|なま}{配信|はいしん}のコメントで「ここすき」を「ここすこ」と{打|う}ち{間違|まちが}えたのが{始|はじ}まりだと{言|い}われていますが、はっきりしていません。「ねこ」を「ぬこ」と{書|か}くように、ことばの{音|おと}を{少|すこ}し{変|か}えて{遊|あそ}ぶネットの{文化|ぶんか}に{合|あ}っていたため、{広|ひろ}まったと{考|かんが}えられています。",
+    "era": "2010{年代|ねんだい}〜",
+    "period": {
+      "from": 2012,
+      "to": null
+    },
+    "examples": [
+      "このゲームの{音楽|おんがく}、すこ。",
+      "{新|あたら}しいキャラクターのデザインを{見|み}て、すこった。"
+    ],
+    "note": "{仲|なか}のよい{友|とも}だちどうしやネットで{使|つか}う、くだけたことばです。{知|し}らない{人|ひと}には{意味|いみ}が{通|つう}じないことがあります。{先生|せんせい}や{目上|めうえ}の{人|ひと}への{連絡|れんらく}、{作文|さくぶん}では「{好|す}き」と{書|か}きましょう。",
+    "sources": [
+      {
+        "title": "Oggi.jp「『すこ』ってどういう意味？ ネットでよく見るこの言葉の元ネタ・例文・派生語を紐解きます」（2024-03-21）",
+        "url": "https://oggi.jp/6358036"
+      },
+      {
+        "title": "Weblio辞書「すこ」（実用日本語表現辞典）",
+        "url": "https://www.weblio.jp/content/%E3%81%99%E3%81%93"
+      }
+    ],
+    "reviewedOn": null,
+    "review": {
+      "source": false,
+      "text": false,
+      "translation": false
+    },
+    "meaning": {
+      "en": {
+        "title": "Suko / sukoru (like / to come to like)",
+        "body": "“Suko” is a casual way of saying “suki” (I like it). “Sukoru” is a verb meaning “to come to like.”",
+        "origin": "It is said to have started around 2012, when someone commenting on a live video stream mistyped “koko suki” (I like this part) as “koko suko,” but this is not certain. It is thought to have spread because it fit the internet habit of playfully changing the sounds of words, like writing “nuko” for “neko” (cat).",
+        "era": "2010s–",
+        "examples": [
+          "The music in this game? Suko.",
+          "I saw the new character's design and fell for it (sukotta)."
+        ],
+        "note": "A casual word used between close friends and online. People who don't know it may not understand. In messages to teachers or older people, and in essays, write “suki.”"
+      },
+      "zh": {
+        "title": "すこ・すこる（喜欢／喜欢上）",
+        "body": "“すこ”是“好き”（喜欢）的随意说法。“すこる”是表示“喜欢上”的动词。",
+        "origin": "据说起源于2012年前后，有人在视频直播的评论里把“ここすき”（喜欢这里）打错成了“ここすこ”，但这并不确定。一般认为，它符合网络上稍微改变词语发音来玩的文化（比如把“ねこ”写成“ぬこ”），因此流行开来。",
+        "era": "2010年代～",
+        "examples": [
+          "这个游戏的音乐，すこ（喜欢）。",
+          "看到新角色的设计，我就喜欢上了。"
+        ],
+        "note": "这是好朋友之间或网上使用的随意说法，不知道的人可能听不懂。给老师或长辈发消息、写作文时，请写“好き”。"
+      },
+      "ko": {
+        "title": "스코・스코루 (좋아/좋아하게 되다)",
+        "body": "'스코'는 '스키(好き, 좋아)'를 가볍게 말한 것입니다. '스코루'는 '좋아하게 되다'라는 뜻의 동사입니다.",
+        "origin": "2012년 무렵 동영상 생방송 댓글에서 '코코스키(여기 좋아)'를 '코코스코'로 잘못 입력한 것이 시작이라고 하지만, 확실하지 않습니다. '네코(고양이)'를 '누코'라고 쓰는 것처럼 말소리를 조금 바꿔서 노는 인터넷 문화와 맞아서 퍼졌다고 여겨집니다.",
+        "era": "2010년대~",
+        "examples": [
+          "이 게임 음악, 스코(좋아).",
+          "새 캐릭터 디자인을 보고 반해 버렸다."
+        ],
+        "note": "친한 친구끼리나 인터넷에서 쓰는 가벼운 말입니다. 모르는 사람에게는 뜻이 통하지 않을 수 있습니다. 선생님이나 윗사람에게 연락할 때, 작문에서는 '스키(好き)'라고 씁시다."
+      },
+      "vi": {
+        "title": "Suko / sukoru – Thích / thích mất rồi",
+        "body": "“Suko” là cách nói suồng sã của “suki” (thích). “Sukoru” là động từ có nghĩa là “trở nên thích”.",
+        "origin": "Người ta nói rằng khoảng năm 2012, có người gõ nhầm “koko suki” (thích đoạn này) thành “koko suko” trong phần bình luận của một buổi phát trực tiếp video, nhưng điều này không chắc chắn. Người ta cho rằng nó lan rộng vì hợp với thói quen trên mạng là đổi âm của từ một chút cho vui, như viết “nuko” thay cho “neko” (mèo).",
+        "era": "Từ thập niên 2010",
+        "examples": [
+          "Nhạc của game này, suko (thích ghê).",
+          "Nhìn thiết kế nhân vật mới là mình thích mất rồi."
+        ],
+        "note": "Đây là từ suồng sã dùng giữa bạn thân hoặc trên mạng. Người không biết có thể không hiểu. Khi nhắn cho thầy cô hay người lớn tuổi, và khi viết bài văn, hãy viết “suki”."
+      },
+      "ne": {
+        "title": "सुको・सुकोरु (मन पर्छ / मन पर्न थाल्नु)",
+        "body": "\"सुको\" भनेको \"सुकि\" (मन पर्छ) को अनौपचारिक रूप हो। \"सुकोरु\" को अर्थ \"मन पर्न थाल्नु\" भन्ने क्रियापद हो।",
+        "origin": "सन् २०१२ तिर भिडियोको प्रत्यक्ष प्रसारणको कमेन्टमा \"कोको सुकि\" (यो भाग मन पर्‍यो) लाई गल्तीले \"कोको सुको\" टाइप गरेबाट सुरु भएको भनिन्छ, तर यो निश्चित छैन। \"नेको\" (बिरालो) लाई \"नुको\" लेखे जस्तै शब्दको आवाज अलिकति बदलेर खेल्ने इन्टरनेट संस्कृतिसँग मेल खाएकाले फैलिएको मानिन्छ।",
+        "era": "सन् २०१० को दशकदेखि–",
+        "examples": [
+          "यो खेलको संगीत, सुको (मन पर्‍यो)।",
+          "नयाँ पात्रको डिजाइन देखेर मन परिहाल्यो।"
+        ],
+        "note": "नजिकका साथीबीच वा इन्टरनेटमा प्रयोग हुने अनौपचारिक शब्द हो। नजान्ने मानिसले नबुझ्न सक्छन्। शिक्षक वा ठूलालाई सन्देश पठाउँदा र निबन्धमा \"सुकि\" लेखौं।"
+      },
+      "id": {
+        "title": "Suko / sukoru (suka / jadi suka)",
+        "body": "“Suko” adalah cara santai untuk mengatakan “suki” (suka). “Sukoru” adalah kata kerja yang berarti “jadi suka”.",
+        "origin": "Konon berawal sekitar tahun 2012, saat seseorang salah mengetik “koko suki” (aku suka bagian ini) menjadi “koko suko” di kolom komentar siaran langsung video, tetapi hal ini tidak pasti. Kata ini dianggap menyebar karena cocok dengan kebiasaan internet mengubah sedikit bunyi kata untuk bercanda, seperti menulis “nuko” untuk “neko” (kucing).",
+        "era": "2010-an sampai sekarang",
+        "examples": [
+          "Musik game ini, suko (suka banget).",
+          "Begitu melihat desain karakter baru, aku langsung jadi suka."
+        ],
+        "note": "Kata santai yang dipakai antara teman akrab atau di internet. Orang yang belum tahu mungkin tidak mengerti. Saat mengirim pesan kepada guru atau orang yang lebih tua, dan dalam karangan, tulislah “suki”."
+      }
+    }
+  },
+  {
+    "id": "net-meroi",
+    "category": "sns",
+    "title": "メロい",
+    "reading": "めろい",
+    "body": "{人|ひと}やキャラクターが、{夢中|むちゅう}になってしまうほどかっこいい、またはかわいいという{意味|いみ}です。",
+    "origin": "「メロメロ」に「い」をつけて{形容詞|けいようし}にしたことばです。「メロメロ」のような{様子|ようす}を{表|あらわ}すことばから{形容詞|けいようし}ができるのはめずらしいと{言|い}われています。2024{年|ねん}には、{辞書|じしょ}の{会社|かいしゃ}が{選|えら}ぶ「{今年|ことし}の{新語|しんご}」で6{位|い}に{選|えら}ばれました。いつから{使|つか}われ{始|はじ}めたかははっきりしていません。",
+    "era": "2024{年|ねん}ごろ〜",
+    "period": {
+      "from": 2024,
+      "to": null
+    },
+    "examples": [
+      "この{漫画|まんが}の{主人公|しゅじんこう}、{笑|わら}った{顔|かお}がメロい。",
+      "{子|こ}ねこがあくびをしていて、メロすぎる。"
+    ],
+    "note": "{新|あたら}しいことばなので、{知|し}らない{人|ひと}も{多|おお}いです。{好|す}きなアイドルなどに{使|つか}うことが{多|おお}いですが、{身近|みぢか}な{人|ひと}の{見|み}た{目|め}についてみんなの{前|まえ}で{言|い}うと、{相手|あいて}がいやな{気持|きも}ちになることもあります。{作文|さくぶん}や{目上|めうえ}の{人|ひと}との{会話|かいわ}では{使|つか}わないようにしましょう。",
+    "sources": [
+      {
+        "title": "マイナビニュース「三省堂『今年の新語2024』発表！『言語化』『横転』『インプレ』『しごでき』『メロい』……」（2024-12-09）",
+        "url": "https://news.mynavi.jp/article/20241209-3078035/"
+      },
+      {
+        "title": "文藝春秋 飯間浩明「『メロい・メロつく』夢中になるときの言い方」（2026-02-20）",
+        "url": "https://bunshun.jp/bungeishunju/articles/h11601"
+      }
+    ],
+    "reviewedOn": null,
+    "review": {
+      "source": false,
+      "text": false,
+      "translation": false
+    },
+    "meaning": {
+      "en": {
+        "title": "Meroi (so charming you melt)",
+        "body": "Describes a person or character who is so cool or cute that you become completely smitten.",
+        "origin": "It is made by adding “-i” to “meromero” (head over heels) to form an adjective. Adjectives made from words like “meromero” that describe a state are said to be rare. In 2024 it was ranked 6th in a dictionary publisher's “New Words of the Year.” It is unclear when people first started using it.",
+        "era": "Around 2024–",
+        "examples": [
+          "The main character of this manga has such a meroi smile.",
+          "The kitten is yawning—it's way too meroi."
+        ],
+        "note": "Because it is a new word, many people don't know it. It is often used about idols you like, but commenting on the looks of someone close to you in front of others can make them uncomfortable. Avoid using it in essays or when talking with older people or superiors."
+      },
+      "zh": {
+        "title": "メロい（让人着迷的）",
+        "body": "形容人或角色帅气或可爱到让人着迷的程度。",
+        "origin": "在“メロメロ”（神魂颠倒）后面加上“い”变成的形容词。据说由“メロメロ”这类表示状态的词变成形容词的情况很少见。2024年，它在辞典出版社评选的“年度新词”中排名第6。从什么时候开始使用并不清楚。",
+        "era": "2024年前后～",
+        "examples": [
+          "这部漫画的主人公，笑起来真让人着迷。",
+          "小猫在打哈欠，太让人着迷了。"
+        ],
+        "note": "这是一个新词，很多人还不知道。多用于自己喜欢的偶像等，但在大家面前评论身边人的长相，可能会让对方不舒服。写作文或和长辈、上级交谈时不要使用。"
+      },
+      "ko": {
+        "title": "메로이 (푹 빠질 만큼 매력적인)",
+        "body": "사람이나 캐릭터가 푹 빠질 정도로 멋있거나 귀엽다는 뜻입니다.",
+        "origin": "'메로메로(홀딱 반한 모양)'에 '이(い)'를 붙여 형용사로 만든 말입니다. '메로메로' 같은 모양을 나타내는 말에서 형용사가 생기는 것은 드물다고 합니다. 2024년에는 사전 출판사가 뽑는 '올해의 신어'에서 6위로 선정되었습니다. 언제부터 쓰이기 시작했는지는 확실하지 않습니다.",
+        "era": "2024년경~",
+        "examples": [
+          "이 만화 주인공, 웃는 얼굴이 메로이해.",
+          "아기 고양이가 하품을 하는데 너무 메로이해."
+        ],
+        "note": "새로운 말이라서 모르는 사람도 많습니다. 좋아하는 아이돌 등에게 쓰는 경우가 많지만, 가까운 사람의 외모에 대해 여러 사람 앞에서 말하면 상대가 불쾌해할 수도 있습니다. 작문이나 윗사람과의 대화에서는 쓰지 않도록 합시다."
+      },
+      "vi": {
+        "title": "Meroi – Cuốn hút đến mức mê mẩn",
+        "body": "Chỉ một người hay nhân vật ngầu hoặc dễ thương đến mức khiến mình mê mẩn.",
+        "origin": "Đây là tính từ được tạo bằng cách thêm “-i” vào “meromero” (mê mẩn). Người ta nói rằng việc tạo tính từ từ những từ miêu tả trạng thái như “meromero” là hiếm. Năm 2024, từ này đứng thứ 6 trong danh sách “Từ mới của năm” do một nhà xuất bản từ điển chọn. Không rõ từ này bắt đầu được dùng từ khi nào.",
+        "era": "Từ khoảng năm 2024",
+        "examples": [
+          "Nhân vật chính của bộ manga này cười lên trông meroi ghê.",
+          "Chú mèo con đang ngáp, meroi quá đi."
+        ],
+        "note": "Vì là từ mới nên nhiều người chưa biết. Từ này thường dùng cho thần tượng mình thích, nhưng nhận xét về ngoại hình của người quen trước mặt mọi người có thể khiến họ khó chịu. Không nên dùng trong bài văn hay khi nói chuyện với người lớn tuổi, cấp trên."
+      },
+      "ne": {
+        "title": "मेरोइ (मोहित हुने गरी आकर्षक)",
+        "body": "कुनै मानिस वा पात्र यति स्मार्ट वा प्यारो छ कि मोहित भइन्छ भन्ने अर्थ हो।",
+        "origin": "\"मेरोमेरो\" (पूरै मोहित) मा \"इ\" जोडेर बनाइएको विशेषण हो। \"मेरोमेरो\" जस्तो अवस्था जनाउने शब्दबाट विशेषण बन्नु दुर्लभ हो भनिन्छ। सन् २०२४ मा एउटा शब्दकोश प्रकाशकले छान्ने \"वर्षको नयाँ शब्द\" मा छैटौं स्थानमा पर्‍यो। कहिलेदेखि प्रयोग हुन थाल्यो भन्ने स्पष्ट छैन।",
+        "era": "सन् २०२४ तिरदेखि–",
+        "examples": [
+          "यो मांगाको मुख्य पात्र हाँस्दा साह्रै मेरोइ देखिन्छ।",
+          "बिरालोको बच्चा हाई काढ्दैछ, धेरै नै मेरोइ।"
+        ],
+        "note": "नयाँ शब्द भएकाले धेरैलाई थाहा छैन। मन पर्ने आइडल आदिका लागि धेरै प्रयोग हुन्छ, तर नजिकको मानिसको रूपबारे सबैको अगाडि बोल्दा उसलाई नराम्रो लाग्न सक्छ। निबन्धमा वा ठूला मानिससँगको कुराकानीमा प्रयोग नगरौं।"
+      },
+      "id": {
+        "title": "Meroi (begitu memikat sampai terpesona)",
+        "body": "Menggambarkan orang atau karakter yang begitu keren atau imut sampai membuatmu terpesona.",
+        "origin": "Kata sifat yang dibuat dengan menambahkan “-i” pada “meromero” (tergila-gila). Konon jarang ada kata sifat yang terbentuk dari kata yang menggambarkan keadaan seperti “meromero”. Pada 2024, kata ini menempati peringkat ke-6 dalam “Kata Baru Tahun Ini” pilihan sebuah penerbit kamus. Tidak jelas sejak kapan mulai dipakai.",
+        "era": "Sekitar 2024 sampai sekarang",
+        "examples": [
+          "Senyum tokoh utama manga ini meroi banget.",
+          "Anak kucing itu sedang menguap, terlalu meroi."
+        ],
+        "note": "Karena kata baru, banyak orang belum tahu. Kata ini sering dipakai untuk idola yang disukai, tetapi mengomentari penampilan orang dekat di depan orang lain bisa membuatnya tidak nyaman. Jangan dipakai dalam karangan atau saat berbicara dengan orang yang lebih tua atau atasan."
+      }
+    }
+  },
+  {
+    "id": "net-otsuari",
+    "category": "distance",
+    "title": "おつあり・おかあり",
+    "reading": "おつあり・おかあり",
+    "body": "「おつあり」は「お{疲|つか}れさま」と「ありがとう」を{合|あ}わせて、とても{短|みじか}くしたことばです。{相手|あいて}が「お{疲|つか}れさま」と{言|い}ってくれたときや、{手伝|てつだ}ってくれたときのお{礼|れい}に{使|つか}います。「おかあり」は「おかえり」と{言|い}ってくれた{人|ひと}へのお{礼|れい}です。",
+    "origin": "Twitter（{今|いま}のX）などの{短|みじか}い{文|ぶん}を{投稿|とうこう}するSNSで{使|つか}われるようになったと{言|い}われています。{同|おな}じ{作|つく}り{方|かた}で、「おはよう」に{返|かえ}す「おはあり」などもあります。いつから{使|つか}われたかははっきりしていません。",
+    "era": "2010{年代|ねんだい}〜",
+    "period": {
+      "from": 2010,
+      "to": null
+    },
+    "examples": [
+      "「{今日|きょう}の{配信|はいしん}、お{疲|つか}れさま！」「おつあり～！」",
+      "「おかえり！」「おかあり！{今|いま}、{塾|じゅく}から{帰|かえ}ったよ」"
+    ],
+    "note": "とてもくだけたことばで、{仲|なか}のよい{人|ひと}どうしやネットで{使|つか}います。{知|し}らない{人|ひと}には{通|つう}じないことがあります。{先生|せんせい}や{目上|めうえ}の{人|ひと}には「ありがとうございます」と{言|い}いましょう。",
+    "sources": [
+      {
+        "title": "Weblio辞書「おつあり」（実用日本語表現辞典）",
+        "url": "https://www.weblio.jp/content/%E3%81%8A%E3%81%A4%E3%81%82%E3%82%8A"
+      },
+      {
+        "title": "JLect「おつあり (otsuari)」",
+        "url": "https://jlect.com/entry/167/otsuari"
+      }
+    ],
+    "reviewedOn": null,
+    "review": {
+      "source": false,
+      "text": false,
+      "translation": false
+    },
+    "meaning": {
+      "en": {
+        "title": "Otsuari / okaari (thanks for the “good work” / thanks for the “welcome back”)",
+        "body": "“Otsuari” is a very shortened blend of “otsukaresama” (good work / thanks for your effort) and “arigatō” (thank you). It is used to thank someone who said “otsukaresama” to you or who helped you. “Okaari” thanks someone who said “okaeri” (welcome back).",
+        "origin": "It is said to have come into use on social media for short posts, such as Twitter (now X). Similar words are made the same way, such as “ohaari,” a reply to “ohayō” (good morning). It is unclear when people began using it.",
+        "era": "2010s–",
+        "examples": [
+          "“Great stream today, good work!” “Otsuari~!”",
+          "“Welcome back!” “Okaari! I just got home from cram school.”"
+        ],
+        "note": "A very casual word used between close friends and online. People who don't know it may not understand. To teachers or older people, say “Arigatō gozaimasu.”"
+      },
+      "zh": {
+        "title": "おつあり・おかあり（谢谢你的“辛苦了”／谢谢你的“欢迎回来”）",
+        "body": "“おつあり”是把“お疲れさま”（辛苦了）和“ありがとう”（谢谢）合在一起、极度缩短的说法。在别人对你说“辛苦了”或帮了你的忙时用来道谢。“おかあり”是对说“おかえり”（欢迎回来）的人表示感谢。",
+        "origin": "据说是在Twitter（现在的X）等发布短文的社交媒体上开始使用的。用同样的方法造出的词还有回应“おはよう”（早上好）的“おはあり”等。从什么时候开始使用并不清楚。",
+        "era": "2010年代～",
+        "examples": [
+          "“今天的直播辛苦了！”“おつあり～（谢谢，辛苦了）！”",
+          "“欢迎回来！”“おかあり（谢谢）！我刚从补习班回来。”"
+        ],
+        "note": "这是非常随意的说法，用于好朋友之间或网上。不知道的人可能听不懂。对老师或长辈请说“ありがとうございます”。"
+      },
+      "ko": {
+        "title": "오쓰아리・오카아리 ('수고했어'에 대한 감사/'어서 와'에 대한 감사)",
+        "body": "'오쓰아리'는 '오쓰카레사마(수고하셨습니다)'와 '아리가토(고마워)'를 합쳐 아주 짧게 줄인 말입니다. 상대가 '수고했어'라고 말해 주었을 때나 도와주었을 때 감사 인사로 씁니다. '오카아리'는 '오카에리(어서 와)'라고 말해 준 사람에게 하는 감사 인사입니다.",
+        "origin": "트위터(지금의 X) 등 짧은 글을 올리는 SNS에서 쓰이게 되었다고 합니다. 같은 방식으로 '오하요(좋은 아침)'에 답하는 '오하아리' 등도 있습니다. 언제부터 쓰였는지는 확실하지 않습니다.",
+        "era": "2010년대~",
+        "examples": [
+          "\"오늘 방송 수고했어!\" \"오쓰아리~!\"",
+          "\"어서 와!\" \"오카아리! 지금 학원에서 돌아왔어.\""
+        ],
+        "note": "아주 가벼운 말로, 친한 사람끼리나 인터넷에서 씁니다. 모르는 사람에게는 통하지 않을 수 있습니다. 선생님이나 윗사람에게는 '아리가토 고자이마스(감사합니다)'라고 말합시다."
+      },
+      "vi": {
+        "title": "Otsuari / okaari – Cảm ơn lời “vất vả rồi” / lời “mừng về nhà”",
+        "body": "“Otsuari” là cách ghép và rút gọn tối đa “otsukaresama” (vất vả rồi) và “arigatō” (cảm ơn). Dùng để cảm ơn khi ai đó nói “vất vả rồi” với mình hoặc giúp đỡ mình. “Okaari” là lời cảm ơn người đã nói “okaeri” (mừng bạn về).",
+        "origin": "Người ta nói rằng từ này bắt đầu được dùng trên các mạng xã hội đăng bài ngắn như Twitter (nay là X). Cũng có những từ tạo theo cách tương tự như “ohaari”, đáp lại “ohayō” (chào buổi sáng). Không rõ bắt đầu được dùng từ khi nào.",
+        "era": "Từ thập niên 2010",
+        "examples": [
+          "“Buổi phát sóng hôm nay vất vả rồi!” “Otsuari~!”",
+          "“Mừng về nhà!” “Okaari! Mình vừa đi học thêm về.”"
+        ],
+        "note": "Đây là từ rất suồng sã, dùng giữa bạn thân hoặc trên mạng. Người không biết có thể không hiểu. Với thầy cô hay người lớn tuổi, hãy nói “Arigatō gozaimasu”."
+      },
+      "ne": {
+        "title": "ओत्सुआरी・ओकाआरी (\"मेहनत गर्नुभयो\" को धन्यवाद / \"स्वागत छ\" को धन्यवाद)",
+        "body": "\"ओत्सुआरी\" भनेको \"ओत्सुकारेसामा\" (मेहनत गर्नुभयो) र \"आरिगातो\" (धन्यवाद) जोडेर निकै छोटो बनाइएको शब्द हो। कसैले \"मेहनत गर्नुभयो\" भन्दा वा सहयोग गर्दा धन्यवाद दिन प्रयोग गरिन्छ। \"ओकाआरी\" भनेको \"ओकाएरी\" (घर फर्किनुभयो, स्वागत छ) भन्ने मानिसलाई दिइने धन्यवाद हो।",
+        "origin": "ट्विटर (अहिलेको X) जस्ता छोटो पोस्ट गर्ने सामाजिक सञ्जालमा प्रयोग हुन थालेको भनिन्छ। यस्तै तरिकाले बनेका \"ओहायो\" (शुभ प्रभात) को जवाफमा भनिने \"ओहाआरी\" जस्ता शब्द पनि छन्। कहिलेदेखि प्रयोग हुन थाल्यो भन्ने स्पष्ट छैन।",
+        "era": "सन् २०१० को दशकदेखि–",
+        "examples": [
+          "\"आजको प्रसारणमा मेहनत गर्नुभयो!\" \"ओत्सुआरी~!\"",
+          "\"घर फर्कियौ, स्वागत छ!\" \"ओकाआरी! भर्खर ट्युसनबाट आएँ।\""
+        ],
+        "note": "निकै अनौपचारिक शब्द हो, नजिकका साथीबीच वा इन्टरनेटमा प्रयोग गरिन्छ। नजान्ने मानिसले नबुझ्न सक्छन्। शिक्षक वा ठूलालाई \"आरिगातो गोजाइमासु\" (धन्यवाद) भनौं।"
+      },
+      "id": {
+        "title": "Otsuari / okaari (terima kasih untuk “otsukare” / untuk “selamat datang”)",
+        "body": "“Otsuari” adalah gabungan yang sangat disingkat dari “otsukaresama” (terima kasih atas kerja kerasnya) dan “arigatō” (terima kasih). Dipakai untuk berterima kasih saat seseorang mengucapkan “otsukaresama” kepadamu atau membantumu. “Okaari” adalah ucapan terima kasih kepada orang yang berkata “okaeri” (selamat datang kembali).",
+        "origin": "Konon mulai dipakai di media sosial untuk unggahan pendek seperti Twitter (sekarang X). Ada juga kata yang dibuat dengan cara yang sama, seperti “ohaari” untuk membalas “ohayō” (selamat pagi). Tidak jelas sejak kapan mulai dipakai.",
+        "era": "2010-an sampai sekarang",
+        "examples": [
+          "“Siaran hari ini mantap, otsukare!” “Otsuari~!”",
+          "“Selamat datang kembali!” “Okaari! Aku baru pulang dari bimbel.”"
+        ],
+        "note": "Kata yang sangat santai, dipakai antara teman akrab atau di internet. Orang yang belum tahu mungkin tidak mengerti. Kepada guru atau orang yang lebih tua, ucapkan “Arigatō gozaimasu”."
+      }
+    }
+  },
+  {
+    "id": "net-dosetsu",
+    "category": "video",
+    "title": "{同接|どうせつ}",
+    "reading": "どうせつ",
+    "body": "「{同時|どうじ}{接続|せつぞく}{数|すう}」の{略|りゃく}です。ライブ{配信|はいしん}やオンラインゲームに、いま{同|おな}じ{時間|じかん}に{来|き}ている{人|ひと}の{数|かず}のことです。",
+    "origin": "もとはネットに{同時|どうじ}につながっている{数|かず}を{表|あらわ}すことばです。ライブ{配信|はいしん}が{広|ひろ}まり、「{同接|どうせつ}{何人|なんにん}」のように{人気|にんき}の{目安|めやす}として{使|つか}われるようになりました。いつから{略|りゃく}して{言|い}うようになったかは、はっきりしていません。",
+    "era": "2010{年代|ねんだい}〜",
+    "period": {
+      "from": 2010,
+      "to": null
+    },
+    "examples": [
+      "{今日|きょう}の{配信|はいしん}、{同接|どうせつ}が100{人|にん}を{超|こ}えた！",
+      "{同接|どうせつ}が{多|おお}いと、コメントが{速|はや}すぎて{読|よ}めないね。"
+    ],
+    "note": "{見|み}ている{人|ひと}が{少|すく}ない{配信|はいしん}を「{同接|どうせつ}が{少|すく}ない」と{笑|わら}うのは{失礼|しつれい}です。{数字|すうじ}は{時間|じかん}やサービスによって{変|か}わるので、{数|かず}だけで{配信|はいしん}のよさを{決|き}めないようにしましょう。",
+    "sources": [
+      {
+        "title": "KAI-YOU「ホロライブさくらみこ、プロレスゲーム実況で同接8万人超え　VTuberが大乱闘」（2022-05-24）",
+        "url": "https://kai-you.net/article/83732"
+      },
+      {
+        "title": "ウィクショナリー日本語版「同接」（版2295616）",
+        "url": "https://ja.wiktionary.org/w/index.php?oldid=2295616"
+      }
+    ],
+    "reviewedOn": null,
+    "review": {
+      "source": false,
+      "text": false,
+      "translation": false
+    },
+    "meaning": {
+      "en": {
+        "title": "Dōsetsu (concurrent viewers)",
+        "body": "Short for \"number of simultaneous connections\". It means how many people are watching a live stream or playing an online game at the same moment.",
+        "origin": "Originally a word for how many connections are online at once. As live streaming spread, people began using it as a measure of popularity, as in \"how many concurrent viewers?\". When the short form started is not clear.",
+        "era": "2010s–",
+        "examples": [
+          "Today's stream passed 100 concurrent viewers!",
+          "When there are lots of concurrent viewers, the comments move too fast to read."
+        ],
+        "note": "Laughing at a stream for having few concurrent viewers is rude. The numbers change with the time of day and the service, so don't judge a stream only by its numbers."
+      },
+      "zh": {
+        "title": "同接（同时在线人数）",
+        "body": "“同时连接数”的缩写。指此刻正在同时观看直播或玩同一款网络游戏的人数。",
+        "origin": "原本是表示同时连接到网络的数量的词。随着直播的普及，人们开始用“同接多少人”来衡量人气。从什么时候开始用缩写，并不清楚。",
+        "era": "2010年代～",
+        "examples": [
+          "今天的直播，同时在线人数超过100人了！",
+          "同时在线的人一多，弹幕刷得太快都看不过来。"
+        ],
+        "note": "嘲笑观众少的直播“同接太少”是不礼貌的。人数会因时间段和平台而变化，不要只凭数字判断直播的好坏。"
+      },
+      "ko": {
+        "title": "도세쓰 (동시 접속자 수)",
+        "body": "'동시 접속 수'의 줄임말입니다. 라이브 방송이나 온라인 게임에 지금 같은 시간에 들어와 있는 사람의 수를 말합니다.",
+        "origin": "원래는 인터넷에 동시에 연결된 수를 나타내는 말입니다. 라이브 방송이 퍼지면서 '동접 몇 명'처럼 인기의 기준으로 쓰이게 되었습니다. 언제부터 줄여서 말하게 되었는지는 확실하지 않습니다.",
+        "era": "2010년대~",
+        "examples": [
+          "오늘 방송, 동시 접속자가 100명을 넘었어!",
+          "동시 접속자가 많으면 댓글이 너무 빨라서 읽을 수가 없네."
+        ],
+        "note": "보는 사람이 적은 방송을 '동접이 적다'고 비웃는 것은 실례입니다. 숫자는 시간대나 서비스에 따라 달라지므로 숫자만으로 방송의 좋고 나쁨을 정하지 맙시다."
+      },
+      "vi": {
+        "title": "Dōsetsu – Số người xem cùng lúc",
+        "body": "Viết tắt của “số kết nối đồng thời”. Chỉ số người đang xem livestream hoặc chơi trò chơi trực tuyến vào cùng một thời điểm.",
+        "origin": "Ban đầu là từ chỉ số lượng kết nối mạng cùng lúc. Khi livestream phổ biến, người ta dùng nó làm thước đo độ nổi tiếng, kiểu “bao nhiêu người xem cùng lúc?”. Không rõ cách nói tắt bắt đầu từ khi nào.",
+        "era": "Từ thập niên 2010",
+        "examples": [
+          "Buổi stream hôm nay có hơn 100 người xem cùng lúc!",
+          "Khi nhiều người xem cùng lúc, bình luận chạy nhanh quá không đọc kịp."
+        ],
+        "note": "Chê cười một buổi stream vì “ít người xem cùng lúc” là bất lịch sự. Con số thay đổi theo giờ và nền tảng, nên đừng chỉ dựa vào con số để đánh giá buổi stream."
+      },
+      "ne": {
+        "title": "दोसेत्सु (एकै समयका दर्शक संख्या)",
+        "body": "\"एकै समयमा जोडिएको संख्या\" को छोटो रूप हो। लाइभ स्ट्रिम हेरिरहेका वा अनलाइन गेम खेलिरहेका मानिसहरूको अहिलेको संख्यालाई जनाउँछ।",
+        "origin": "सुरुमा इन्टरनेटमा एकै समयमा जोडिएका संख्या जनाउने शब्द थियो। लाइभ स्ट्रिम फैलिएपछि \"कति जना एकै समयमा?\" भनेर लोकप्रियताको मापनका रूपमा प्रयोग हुन थाल्यो। छोटो रूप कहिलेदेखि सुरु भयो भन्ने स्पष्ट छैन।",
+        "era": "सन् २०१० को दशक–",
+        "examples": [
+          "आजको स्ट्रिममा एकै समयका दर्शक १०० भन्दा बढी भए!",
+          "एकै समयका दर्शक धेरै हुँदा कमेन्ट यति छिटो जान्छ कि पढ्नै सकिँदैन।"
+        ],
+        "note": "कम दर्शक भएको स्ट्रिमलाई \"दर्शक कम\" भनेर हाँसो उडाउनु असभ्य हो। संख्या समय र सेवाअनुसार फरक पर्छ, त्यसैले संख्याले मात्र स्ट्रिम राम्रो वा नराम्रो भनेर नठान्नुहोस्।"
+      },
+      "id": {
+        "title": "Dōsetsu (penonton bersamaan)",
+        "body": "Singkatan dari \"jumlah koneksi bersamaan\". Artinya jumlah orang yang sedang menonton siaran langsung atau bermain game online pada saat yang sama.",
+        "origin": "Awalnya kata untuk jumlah koneksi internet pada saat yang sama. Setelah siaran langsung populer, kata ini dipakai sebagai ukuran popularitas, seperti \"berapa penonton bersamaan?\". Kapan bentuk singkatnya mulai dipakai tidak jelas.",
+        "era": "Tahun 2010-an–",
+        "examples": [
+          "Siaran hari ini penonton bersamaannya lebih dari 100 orang!",
+          "Kalau penonton bersamaannya banyak, komentarnya terlalu cepat untuk dibaca."
+        ],
+        "note": "Menertawakan siaran karena \"penonton bersamaannya sedikit\" itu tidak sopan. Angkanya berubah tergantung waktu dan layanan, jadi jangan menilai siaran hanya dari angka."
+      }
+    }
+  },
+  {
+    "id": "net-ichikome",
+    "category": "video",
+    "title": "1コメ",
+    "reading": "いちこめ",
+    "body": "コメント{欄|らん}で、いちばん{最初|さいしょ}に{書|か}かれたコメントのことです。「1コメ！」と{書|か}いて、{一番乗|いちばんの}りしたことを{伝|つた}えることもあります。",
+    "origin": "「コメ」は「コメント」の{略|りゃく}です。{動画|どうが}サイトやブログのコメント{欄|らん}で{使|つか}われるようになったと{考|かんが}えられますが、いつ{始|はじ}まったかははっきりしていません。",
+    "era": "2010{年代|ねんだい}〜",
+    "period": {
+      "from": 2010,
+      "to": null
+    },
+    "examples": [
+      "{新|あたら}しい{動画|どうが}が{出|で}てすぐ{見|み}に{行|い}ったら、1コメだった。",
+      "1コメとだけ{書|か}くより、{動画|どうが}の{感想|かんそう}を{書|か}いたほうがうれしいよね。"
+    ],
+    "note": "{内容|ないよう}のない「1コメ」だけの{書|か}き{込|こ}みや、1コメの{取|と}り{合|あ}いは、{動画|どうが}を{作|つく}った{人|ひと}やほかの{人|ひと}に{迷惑|めいわく}だと{思|おも}われることがあります。コメントのルールがある{場所|ばしょ}では、ルールを{守|まも}りましょう。",
+    "sources": [
+      {
+        "title": "Weblio辞書（実用日本語表現辞典）「1コメ」",
+        "url": "https://www.weblio.jp/content/1%E3%82%B3%E3%83%A1"
+      },
+      {
+        "title": "ウィクショナリー日本語版「1コメ」（版2502993）",
+        "url": "https://ja.wiktionary.org/w/index.php?oldid=2502993"
+      }
+    ],
+    "reviewedOn": null,
+    "review": {
+      "source": false,
+      "text": false,
+      "translation": false
+    },
+    "meaning": {
+      "en": {
+        "title": "Ichikome (first comment)",
+        "body": "The very first comment posted in a comment section. People sometimes write \"First!\" to show they got there first.",
+        "origin": "\"Kome\" is short for \"comment\". It is thought to have come into use in the comment sections of video sites and blogs, but when it started is not clear.",
+        "era": "2010s–",
+        "examples": [
+          "I went to watch the new video right away and got the first comment.",
+          "Writing your thoughts on the video is nicer than just writing \"First!\"."
+        ],
+        "note": "Posting only \"First!\" with no content, or competing to be first, can annoy the creator and other viewers. Follow the rules where comment rules exist."
+      },
+      "zh": {
+        "title": "1コメ（第一条评论）",
+        "body": "评论区里最先发出的那条评论。有时也会写“1コメ！”来表示自己抢到了第一。",
+        "origin": "“コメ”是“评论（コメント）”的缩写。一般认为是在视频网站和博客的评论区里开始使用的，但具体从什么时候开始并不清楚。",
+        "era": "2010年代～",
+        "examples": [
+          "新视频一出我就去看，结果抢到了第一条评论。",
+          "比起只写“第一”，写写视频的感想更让人高兴吧。"
+        ],
+        "note": "只写“第一”而没有内容的评论，或者抢第一的行为，可能会让视频作者和其他人觉得困扰。在有评论规则的地方，请遵守规则。"
+      },
+      "ko": {
+        "title": "1코메 (첫 댓글)",
+        "body": "댓글란에서 가장 먼저 쓰인 댓글을 말합니다. '1코메!'라고 써서 가장 먼저 왔다는 것을 알리기도 합니다.",
+        "origin": "'코메'는 '코멘트(댓글)'의 줄임말입니다. 동영상 사이트나 블로그의 댓글란에서 쓰이게 된 것으로 보이지만, 언제 시작되었는지는 확실하지 않습니다.",
+        "era": "2010년대~",
+        "examples": [
+          "새 영상이 올라오자마자 보러 갔더니 첫 댓글이었다.",
+          "'1등'이라고만 쓰는 것보다 영상 감상을 쓰는 게 더 기쁘겠지."
+        ],
+        "note": "내용 없이 '1등'만 쓰는 댓글이나 첫 댓글 경쟁은 영상을 만든 사람이나 다른 사람에게 민폐로 여겨질 수 있습니다. 댓글 규칙이 있는 곳에서는 규칙을 지킵시다."
+      },
+      "vi": {
+        "title": "Ichikome – Bình luận đầu tiên",
+        "body": "Bình luận được viết đầu tiên trong phần bình luận. Đôi khi người ta viết “1コメ!” để báo rằng mình là người đến đầu tiên.",
+        "origin": "“Kome” là viết tắt của “comment” (bình luận). Người ta cho rằng nó bắt đầu được dùng trong phần bình luận của các trang video và blog, nhưng không rõ bắt đầu từ khi nào.",
+        "era": "Từ thập niên 2010",
+        "examples": [
+          "Video mới vừa ra là mình vào xem ngay, thế là được bình luận đầu tiên.",
+          "So với chỉ viết “đầu tiên”, viết cảm nhận về video sẽ khiến người làm video vui hơn."
+        ],
+        "note": "Bình luận chỉ có “đầu tiên” mà không có nội dung, hoặc tranh giành vị trí đầu tiên, có thể làm phiền người làm video và người khác. Ở nơi có quy định về bình luận, hãy tuân thủ."
+      },
+      "ne": {
+        "title": "इचिकोमे (पहिलो कमेन्ट)",
+        "body": "कमेन्ट खण्डमा सबैभन्दा पहिले लेखिएको कमेन्ट हो। \"1コメ!\" लेखेर आफू सबैभन्दा पहिले आएको जनाउने पनि गरिन्छ।",
+        "origin": "\"कोमे\" भनेको \"कमेन्ट\" को छोटो रूप हो। भिडियो साइट र ब्लगका कमेन्ट खण्डमा प्रयोग हुन थालेको मानिन्छ, तर कहिले सुरु भयो भन्ने स्पष्ट छैन।",
+        "era": "सन् २०१० को दशक–",
+        "examples": [
+          "नयाँ भिडियो आउनेबित्तिकै हेर्न गएँ, पहिलो कमेन्ट मेरै भयो।",
+          "\"पहिलो\" मात्र लेख्नुभन्दा भिडियोबारे आफ्नो विचार लेख्दा बढी खुसी लाग्छ होला।"
+        ],
+        "note": "कुनै सामग्री बिना \"पहिलो\" मात्र लेख्नु वा पहिलो हुन होड गर्नु भिडियो बनाउने र अरूलाई झन्झट लाग्न सक्छ। कमेन्टका नियम भएको ठाउँमा नियम पालना गर्नुहोस्।"
+      },
+      "id": {
+        "title": "Ichikome (komentar pertama)",
+        "body": "Komentar yang paling pertama ditulis di kolom komentar. Kadang orang menulis \"1コメ!\" untuk menunjukkan bahwa dia yang pertama.",
+        "origin": "\"Kome\" adalah singkatan dari \"komentar\". Diperkirakan mulai dipakai di kolom komentar situs video dan blog, tetapi kapan mulainya tidak jelas.",
+        "era": "Tahun 2010-an–",
+        "examples": [
+          "Begitu video baru keluar aku langsung menonton, dan dapat komentar pertama.",
+          "Daripada cuma menulis \"pertama\", menulis kesan tentang videonya pasti lebih menyenangkan."
+        ],
+        "note": "Komentar \"pertama\" tanpa isi atau berebut jadi yang pertama bisa dianggap mengganggu pembuat video dan orang lain. Di tempat yang punya aturan komentar, patuhilah aturannya."
+      }
+    }
+  },
+  {
+    "id": "net-taiyoro",
+    "category": "video",
+    "title": "{対|たい}よろ・{対|たい}あり",
+    "reading": "たいよろ・たいあり",
+    "body": "{対戦|たいせん}ゲームのあいさつです。「{対|たい}よろ」は{始|はじ}める{前|まえ}の「{対戦|たいせん}よろしくお{願|ねが}いします」、「{対|たい}あり」は{終|お}わったあとの「{対戦|たいせん}ありがとうございました」を{短|みじか}くしたことばです。",
+    "origin": "{対戦|たいせん}{型|がた}のネットゲームのチャットや、ゲーム{実況|じっきょう}の{動画|どうが}で{使|つか}われてきました。2012{年|ねん}ごろにはもう{使|つか}われていて、2018〜2019{年|ねん}ごろから{広|ひろ}く{使|つか}われるようになったと{言|い}われています。",
+    "era": "2010{年代|ねんだい}〜",
+    "period": {
+      "from": 2012,
+      "to": null
+    },
+    "examples": [
+      "{対|たい}よろ！{今日|きょう}は{負|ま}けないよ。",
+      "{対|たい}ありでした！{最後|さいご}の{技|わざ}、すごかったね。"
+    ],
+    "note": "{相手|あいて}への{礼儀|れいぎ}を{表|あらわ}す、{感|かん}じのよいことばです。ただ、ゲームをしない{人|ひと}には{通|つう}じません。{負|ま}けたあとに{投|な}げやりな{言|い}い{方|かた}で{使|つか}うと、{皮肉|ひにく}に{聞|き}こえることがあります。{目上|めうえ}の{人|ひと}には{略|りゃく}さずに{言|い}いましょう。",
+    "sources": [
+      {
+        "title": "ヒューマンインタフェース学会 リレーエッセイ「第22回 うまれつづけるあたらしいことば」（2022-01-01）",
+        "url": "https://jp.his.gr.jp/relay-essay/022/"
+      },
+      {
+        "title": "ウィクショナリー日本語版「対よろ」（版2379266）",
+        "url": "https://ja.wiktionary.org/w/index.php?oldid=2379266"
+      },
+      {
+        "title": "ウィクショナリー日本語版「対あり」（版2379267）",
+        "url": "https://ja.wiktionary.org/w/index.php?oldid=2379267"
+      }
+    ],
+    "reviewedOn": null,
+    "review": {
+      "source": false,
+      "text": false,
+      "translation": false
+    },
+    "meaning": {
+      "en": {
+        "title": "Taiyoro / Taiari (game greetings)",
+        "body": "Greetings used in competitive games. \"Taiyoro\" is short for \"Taisen yoroshiku onegaishimasu\" (let's have a good match), said before playing, and \"Taiari\" is short for \"Taisen arigatō gozaimashita\" (thanks for the match), said afterwards.",
+        "origin": "They have been used in the chat of online competitive games and in game commentary videos. They were already in use around 2012 and are said to have spread widely from around 2018–2019.",
+        "era": "2010s–",
+        "examples": [
+          "Taiyoro! I won't lose today.",
+          "Taiari! That last move was amazing."
+        ],
+        "note": "A polite, friendly phrase that shows respect for your opponent. But people who don't play games won't understand it. Said in a careless tone after losing, it can sound sarcastic. With older people or superiors, say the full phrase."
+      },
+      "zh": {
+        "title": "対よろ・対あり（对战游戏的问候语）",
+        "body": "对战游戏中的问候语。“対よろ”是开始前说的“对战请多关照”的缩写，“対あり”是结束后说的“谢谢对战”的缩写。",
+        "origin": "一直在对战型网络游戏的聊天和游戏实况视频中使用。据说2012年前后就已经有人使用，从2018～2019年前后开始广泛流行。",
+        "era": "2010年代～",
+        "examples": [
+          "请多关照！今天我可不会输哦。",
+          "谢谢对战！最后那一招太厉害了。"
+        ],
+        "note": "这是表达对对手礼貌的、给人好感的词。不过不玩游戏的人听不懂。输了之后用敷衍的语气说，可能听起来像讽刺。对长辈或上级请不要省略，说完整的句子。"
+      },
+      "ko": {
+        "title": "다이요로・다이아리 (대전 게임 인사)",
+        "body": "대전 게임에서 하는 인사입니다. '다이요로'는 시작하기 전의 '대전 잘 부탁드립니다', '다이아리'는 끝난 뒤의 '대전 감사했습니다'를 줄인 말입니다.",
+        "origin": "대전형 온라인 게임의 채팅이나 게임 실황 영상에서 쓰여 왔습니다. 2012년 무렵에는 이미 쓰였고, 2018~2019년 무렵부터 널리 쓰이게 되었다고 합니다.",
+        "era": "2010년대~",
+        "examples": [
+          "잘 부탁해! 오늘은 안 질 거야.",
+          "대전 고마웠어! 마지막 기술 정말 대단했어."
+        ],
+        "note": "상대에 대한 예의를 나타내는 좋은 말입니다. 다만 게임을 하지 않는 사람에게는 통하지 않습니다. 진 뒤에 성의 없는 말투로 쓰면 비꼬는 것처럼 들릴 수 있습니다. 윗사람에게는 줄이지 말고 말합시다."
+      },
+      "vi": {
+        "title": "Taiyoro / Taiari – Lời chào trong game đối kháng",
+        "body": "Lời chào trong game đối kháng. “Taiyoro” là viết tắt của “Mong được đấu cùng bạn” nói trước khi bắt đầu, còn “Taiari” là viết tắt của “Cảm ơn trận đấu” nói sau khi kết thúc.",
+        "origin": "Được dùng trong phần chat của game đối kháng trực tuyến và video bình luận game. Người ta nói rằng khoảng năm 2012 đã có người dùng, và từ khoảng 2018–2019 thì trở nên phổ biến rộng rãi.",
+        "era": "Từ thập niên 2010",
+        "examples": [
+          "Taiyoro! Hôm nay mình không thua đâu.",
+          "Taiari! Chiêu cuối của bạn đỉnh thật đấy."
+        ],
+        "note": "Đây là từ thể hiện phép lịch sự với đối thủ, tạo cảm giác dễ chịu. Tuy nhiên người không chơi game sẽ không hiểu. Nếu nói với giọng hờ hững sau khi thua, nghe có thể như mỉa mai. Với người lớn tuổi hoặc cấp trên, hãy nói đầy đủ, không viết tắt."
+      },
+      "ne": {
+        "title": "ताइयोरो・ताइआरी (प्रतिस्पर्धी गेमको अभिवादन)",
+        "body": "प्रतिस्पर्धी गेममा गरिने अभिवादन हो। \"ताइयोरो\" खेल सुरु गर्नुअघि भनिने \"राम्रो खेल होस्\" (対戦よろしくお願いします) को, र \"ताइआरी\" खेल सकिएपछि भनिने \"खेलका लागि धन्यवाद\" (対戦ありがとうございました) को छोटो रूप हो।",
+        "origin": "प्रतिस्पर्धी अनलाइन गेमको च्याट र गेम कमेन्ट्री भिडियोमा प्रयोग हुँदै आएको छ। सन् २०१२ तिर नै प्रयोग भइसकेको थियो, र २०१८–२०१९ तिरबाट व्यापक रूपमा फैलियो भनिन्छ।",
+        "era": "सन् २०१० को दशक–",
+        "examples": [
+          "ताइयोरो! आज म हार्दिनँ है।",
+          "ताइआरी! अन्तिम चाल त गजबको थियो।"
+        ],
+        "note": "प्रतिद्वन्द्वीप्रति शिष्टता देखाउने राम्रो शब्द हो। तर गेम नखेल्ने मानिसले बुझ्दैनन्। हारेपछि बेवास्ता गर्ने स्वरमा भन्दा व्यङ्ग्य जस्तो सुनिन सक्छ। ठूलाबडासँग छोटो नगरी पूरा वाक्य भन्नुहोस्।"
+      },
+      "id": {
+        "title": "Taiyoro / Taiari (salam game tanding)",
+        "body": "Salam dalam game pertandingan. \"Taiyoro\" adalah singkatan dari \"Mohon kerja samanya dalam pertandingan\" yang diucapkan sebelum mulai, dan \"Taiari\" singkatan dari \"Terima kasih atas pertandingannya\" yang diucapkan setelah selesai.",
+        "origin": "Dipakai di obrolan game tanding online dan video komentar game. Katanya sudah dipakai sekitar tahun 2012, dan mulai tersebar luas sekitar 2018–2019.",
+        "era": "Tahun 2010-an–",
+        "examples": [
+          "Taiyoro! Hari ini aku tidak akan kalah.",
+          "Taiari! Jurus terakhirmu keren sekali."
+        ],
+        "note": "Kata yang sopan dan menyenangkan untuk menghormati lawan. Tetapi orang yang tidak main game tidak akan mengerti. Kalau diucapkan dengan nada asal-asalan setelah kalah, bisa terdengar menyindir. Kepada orang yang lebih tua atau atasan, ucapkan kalimat lengkapnya."
+      }
+    }
+  },
+  {
+    "id": "net-kakin",
+    "category": "safety",
+    "title": "{無課金|むかきん}・{微課金|びかきん}・{重課金|じゅうかきん}",
+    "reading": "むかきん・びかきん・じゅうかきん",
+    "body": "ゲームなどでお{金|かね}を{払|はら}う{程度|ていど}を{表|あらわ}すことばです。「{無課金|むかきん}」はまったく{払|はら}わない、「{微課金|びかきん}」は{少|すこ}しだけ{払|はら}う、「{重課金|じゅうかきん}」はたくさん{払|はら}い{続|つづ}けることです。",
+    "origin": "「{課金|かきん}」はもともと、{料金|りょうきん}をかけるという{意味|いみ}です。スマートフォンのゲームなどが{広|ひろ}まるにつれて、{遊|あそ}ぶ{人|ひと}が「お{金|かね}を{払|はら}う」という{意味|いみ}で{使|つか}うようになったと{言|い}われています。いつから{今|いま}の{言|い}い{方|かた}になったかは、はっきりしていません。",
+    "era": "2010{年代|ねんだい}〜",
+    "period": {
+      "from": 2010,
+      "to": null
+    },
+    "examples": [
+      "{無課金|むかきん}でも、{毎日|まいにち}ログインすれば{強|つよ}くなれるよ。",
+      "{無課金|むかきん}で{遊|あそ}ぶと{決|き}めて、お{家|うち}の{人|ひと}と{約束|やくそく}した。"
+    ],
+    "note": "{未成年|みせいねん}の{人|ひと}は、{課金|かきん}する{前|まえ}にかならず{保護者|ほごしゃ}に{相談|そうだん}してください。{保護者|ほごしゃ}のスマートフォンなどで{勝手|かって}に{課金|かきん}して、{高|たか}い{請求|せいきゅう}が{来|く}るトラブルがたくさん{報告|ほうこく}されています。{使|つか}ってよいお{金|かね}の{上限|じょうげん}を{家族|かぞく}で{決|き}めておきましょう。{重課金|じゅうかきん}を{自慢|じまん}したり、{無課金|むかきん}の{人|ひと}をばかにしたりするのもやめましょう。",
+    "sources": [
+      {
+        "title": "Weblio辞書（実用日本語表現辞典）「無課金」",
+        "url": "https://www.weblio.jp/content/%E7%84%A1%E8%AA%B2%E9%87%91"
+      },
+      {
+        "title": "国民生活センター「子どものオンラインゲーム　無断課金につながるあぶない場面に注意！！」（2024-03-13）",
+        "url": "https://www.kokusen.go.jp/news/data/n-20240313_1.html"
+      },
+      {
+        "title": "ウィクショナリー日本語版「重課金」（版2103112）",
+        "url": "https://ja.wiktionary.org/w/index.php?oldid=2103112"
+      }
+    ],
+    "reviewedOn": null,
+    "review": {
+      "source": false,
+      "text": false,
+      "translation": false
+    },
+    "meaning": {
+      "en": {
+        "title": "Mukakin / Bikakin / Jūkakin (in-game spending)",
+        "body": "Words for how much money you pay in games. \"Mukakin\" means paying nothing, \"bikakin\" means paying only a little, and \"jūkakin\" means paying a lot again and again.",
+        "origin": "\"Kakin\" originally means charging a fee. As smartphone games and similar services spread, players are said to have started using it to mean \"paying money\". When the current usage began is not clear.",
+        "era": "2010s–",
+        "examples": [
+          "Even without paying, you can get stronger if you log in every day.",
+          "I decided to play without paying and promised my family."
+        ],
+        "note": "If you are under 18, always talk to a parent or guardian before paying. Many cases have been reported of children paying without permission on a parent's smartphone and getting large bills. Decide a spending limit together as a family. Don't brag about spending a lot, and don't look down on people who don't pay."
+      },
+      "zh": {
+        "title": "無課金・微課金・重課金（游戏氪金程度）",
+        "body": "表示在游戏等中花钱程度的词。“無課金”是完全不花钱，“微課金”是只花一点点，“重課金”是持续花很多钱。",
+        "origin": "“課金”原本是收取费用的意思。据说随着手机游戏等的普及，玩家开始用它来表示“花钱”。现在的用法从什么时候开始并不清楚。",
+        "era": "2010年代～",
+        "examples": [
+          "就算不氪金，每天登录也能变强哦。",
+          "我决定不花钱玩，并和家人约定好了。"
+        ],
+        "note": "未成年人在充值前一定要先和监护人商量。已有很多报告称，孩子擅自用监护人的手机等充值，结果收到高额账单。请和家人一起定好可以花的钱的上限。也不要炫耀自己氪了很多，或者看不起不花钱的人。"
+      },
+      "ko": {
+        "title": "무과금・미과금・중과금 (게임 과금)",
+        "body": "게임 등에서 돈을 내는 정도를 나타내는 말입니다. '무과금'은 전혀 내지 않음, '미과금'은 조금만 냄, '중과금'은 많이 계속 내는 것입니다.",
+        "origin": "'과금'은 원래 요금을 매긴다는 뜻입니다. 스마트폰 게임 등이 퍼지면서 이용자가 '돈을 낸다'는 뜻으로 쓰게 되었다고 합니다. 언제부터 지금의 쓰임이 되었는지는 확실하지 않습니다.",
+        "era": "2010년대~",
+        "examples": [
+          "무과금이라도 매일 로그인하면 강해질 수 있어.",
+          "무과금으로 하기로 정하고 가족과 약속했다."
+        ],
+        "note": "미성년자는 과금하기 전에 반드시 보호자와 상담하세요. 보호자의 스마트폰 등으로 몰래 과금해서 큰 금액이 청구되는 문제가 많이 보고되고 있습니다. 쓸 수 있는 돈의 한도를 가족과 함께 정해 둡시다. 중과금을 자랑하거나 무과금인 사람을 무시하는 것도 하지 맙시다."
+      },
+      "vi": {
+        "title": "Mukakin / Bikakin / Jūkakin – Mức nạp tiền trong game",
+        "body": "Các từ chỉ mức độ trả tiền trong game. “Mukakin” là hoàn toàn không trả, “bikakin” là trả rất ít, còn “jūkakin” là liên tục trả rất nhiều.",
+        "origin": "“Kakin” vốn có nghĩa là tính phí. Người ta nói rằng khi game điện thoại thông minh phổ biến, người chơi bắt đầu dùng nó với nghĩa “trả tiền”. Không rõ cách dùng hiện nay bắt đầu từ khi nào.",
+        "era": "Từ thập niên 2010",
+        "examples": [
+          "Dù không nạp tiền, đăng nhập mỗi ngày cũng có thể mạnh lên đấy.",
+          "Mình đã quyết định chơi không nạp tiền và hứa với gia đình."
+        ],
+        "note": "Nếu chưa đủ tuổi thành niên, hãy luôn hỏi ý kiến phụ huynh trước khi nạp tiền. Có rất nhiều trường hợp trẻ em tự ý nạp tiền bằng điện thoại của phụ huynh và nhận hóa đơn rất lớn. Hãy cùng gia đình quyết định giới hạn số tiền được dùng. Đừng khoe nạp nhiều tiền, cũng đừng coi thường người không nạp."
+      },
+      "ne": {
+        "title": "मुकाकिन・बिकाकिन・जुकाकिन (गेममा पैसा खर्च)",
+        "body": "गेम आदिमा कति पैसा तिर्ने भन्ने जनाउने शब्दहरू हुन्। \"मुकाकिन\" भनेको पटक्कै नतिर्नु, \"बिकाकिन\" थोरै मात्र तिर्नु, र \"जुकाकिन\" धेरै पैसा लगातार तिरिरहनु हो।",
+        "origin": "\"काकिन\" को मूल अर्थ शुल्क लगाउनु हो। स्मार्टफोन गेम आदि फैलिँदै जाँदा खेलाडीहरूले \"पैसा तिर्नु\" भन्ने अर्थमा प्रयोग गर्न थालेको भनिन्छ। अहिलेको प्रयोग कहिलेदेखि सुरु भयो भन्ने स्पष्ट छैन।",
+        "era": "सन् २०१० को दशक–",
+        "examples": [
+          "पैसा नतिरे पनि हरेक दिन लगइन गरे बलियो बन्न सकिन्छ।",
+          "पैसा नतिरी खेल्ने निर्णय गरेँ र परिवारसँग वाचा गरेँ।"
+        ],
+        "note": "नाबालक हुनुहुन्छ भने पैसा तिर्नुअघि अनिवार्य रूपमा अभिभावकसँग सल्लाह गर्नुहोस्। अभिभावकको स्मार्टफोन आदिबाट अनुमति बिना पैसा तिरेर ठूलो बिल आएका समस्या धेरै रिपोर्ट भएका छन्। खर्च गर्न मिल्ने रकमको सीमा परिवारसँग मिलेर तय गर्नुहोस्। धेरै खर्च गरेकोमा घमण्ड नगर्नुहोस्, र पैसा नतिर्नेलाई हेप्ने पनि नगर्नुहोस्।"
+      },
+      "id": {
+        "title": "Mukakin / Bikakin / Jūkakin (belanja dalam game)",
+        "body": "Kata-kata untuk tingkat membayar uang di game dan sejenisnya. \"Mukakin\" berarti sama sekali tidak membayar, \"bikakin\" membayar sedikit saja, dan \"jūkakin\" terus membayar banyak.",
+        "origin": "\"Kakin\" awalnya berarti mengenakan biaya. Konon seiring populernya game ponsel pintar, para pemain mulai memakainya dengan arti \"membayar uang\". Kapan pemakaian seperti sekarang dimulai tidak jelas.",
+        "era": "Tahun 2010-an–",
+        "examples": [
+          "Walaupun tidak bayar, kalau login setiap hari kamu bisa jadi kuat.",
+          "Aku memutuskan main tanpa bayar dan sudah berjanji pada keluargaku."
+        ],
+        "note": "Jika kamu masih di bawah umur, selalu bicarakan dengan orang tua atau wali sebelum membayar. Banyak dilaporkan kasus anak membayar tanpa izin memakai ponsel orang tua lalu menerima tagihan besar. Tentukan batas uang yang boleh dipakai bersama keluarga. Jangan pamer membayar banyak, dan jangan meremehkan orang yang tidak membayar."
+      }
+    }
+  },
+  {
+    "id": "net-sashu",
+    "category": "abbr",
+    "title": "サ{終|しゅう}",
+    "reading": "さしゅう",
+    "body": "「サービス{終了|しゅうりょう}」の{略|りゃく}です。とくにスマートフォンのゲームやオンラインゲームの{運営|うんえい}が{終|お}わって、{遊|あそ}べなくなることを{言|い}います。",
+    "origin": "オンラインゲームやアプリのサービスが{終|お}わるときに、ネットで{短|みじか}く{言|い}うようになったことばです。いつから{使|つか}われ{始|はじ}めたかは、はっきりしていません。",
+    "era": "2010{年代|ねんだい}〜",
+    "period": {
+      "from": 2010,
+      "to": null
+    },
+    "examples": [
+      "{好|す}きだったゲームが、{来月|らいげつ}サ{終|しゅう}するらしい。",
+      "サ{終|しゅう}の{前|まえ}に、{思|おも}い{出|で}の{画面|がめん}を{保存|ほぞん}しておこう。"
+    ],
+    "note": "ゲームの{話|はなし}でよく{使|つか}う、くだけた{言|い}い{方|かた}です。{仕事|しごと}や{正式|せいしき}な{文章|ぶんしょう}では「サービス{終了|しゅうりょう}」と{書|か}きましょう。サ{終|しゅう}すると、{買|か}ったアイテムやデータが{使|つか}えなくなることが{多|おお}いです。{人気|にんき}のないゲームに「もうすぐサ{終|しゅう}」と{書|か}き{込|こ}むと、そのゲームが{好|す}きな{人|ひと}を{悲|かな}しませます。",
+    "sources": [
+      {
+        "title": "Weblio辞書（デジタル大辞泉・IT用語辞典バイナリ）「サ終」",
+        "url": "https://www.weblio.jp/content/%E3%82%B5%E7%B5%82"
+      },
+      {
+        "title": "ウィクショナリー日本語版「サ終」（版2181418）",
+        "url": "https://ja.wiktionary.org/w/index.php?oldid=2181418"
+      }
+    ],
+    "reviewedOn": null,
+    "review": {
+      "source": false,
+      "text": false,
+      "translation": false
+    },
+    "meaning": {
+      "en": {
+        "title": "Sashū (service ending)",
+        "body": "Short for \"sābisu shūryō\" (end of service). It especially means a smartphone or online game shutting down so that you can no longer play it.",
+        "origin": "A short way of saying it online when an online game or app service ends. When it started being used is not clear.",
+        "era": "2010s–",
+        "examples": [
+          "I heard the game I liked is shutting down next month.",
+          "Let's save screenshots of our memories before the service ends."
+        ],
+        "note": "A casual expression often used when talking about games. At work or in formal writing, write \"sābisu shūryō\". When a service ends, items you bought and your data often can no longer be used. Writing \"it'll shut down soon\" about an unpopular game hurts people who like it."
+      },
+      "zh": {
+        "title": "サ終（停服）",
+        "body": "“服务终止”的缩写。特别指手机游戏或网络游戏停止运营、再也不能玩了。",
+        "origin": "是网络游戏或应用的服务结束时，人们在网上使用的简短说法。从什么时候开始使用并不清楚。",
+        "era": "2010年代～",
+        "examples": [
+          "听说我喜欢的那款游戏下个月要停服了。",
+          "停服之前，把有回忆的画面保存下来吧。"
+        ],
+        "note": "这是谈论游戏时常用的随意说法。工作中或正式文章里请写“服务终止”。停服后，买的道具和数据往往都不能再用了。在冷门游戏下面写“快停服了吧”，会让喜欢这款游戏的人难过。"
+      },
+      "ko": {
+        "title": "사슈 (서비스 종료)",
+        "body": "'서비스 종료'의 줄임말입니다. 특히 스마트폰 게임이나 온라인 게임의 운영이 끝나서 더 이상 할 수 없게 되는 것을 말합니다.",
+        "origin": "온라인 게임이나 앱의 서비스가 끝날 때 인터넷에서 짧게 부르게 된 말입니다. 언제부터 쓰이기 시작했는지는 확실하지 않습니다.",
+        "era": "2010년대~",
+        "examples": [
+          "좋아하던 게임이 다음 달에 서비스 종료한대.",
+          "서비스 종료 전에 추억이 담긴 화면을 저장해 두자."
+        ],
+        "note": "게임 이야기에서 자주 쓰는 가벼운 표현입니다. 업무나 공식적인 글에서는 '서비스 종료'라고 씁시다. 서비스가 끝나면 산 아이템이나 데이터를 쓸 수 없게 되는 경우가 많습니다. 인기 없는 게임에 '곧 섭종'이라고 쓰면 그 게임을 좋아하는 사람을 슬프게 합니다."
+      },
+      "vi": {
+        "title": "Sashū – Ngừng dịch vụ",
+        "body": "Viết tắt của “kết thúc dịch vụ”. Đặc biệt chỉ việc game điện thoại hoặc game trực tuyến ngừng vận hành và không thể chơi được nữa.",
+        "origin": "Là cách nói ngắn gọn trên mạng khi dịch vụ game trực tuyến hay ứng dụng kết thúc. Không rõ bắt đầu được dùng từ khi nào.",
+        "era": "Từ thập niên 2010",
+        "examples": [
+          "Nghe nói game mình thích sẽ ngừng dịch vụ vào tháng sau.",
+          "Trước khi game đóng cửa, mình lưu lại những màn hình đầy kỷ niệm nhé."
+        ],
+        "note": "Là cách nói thân mật thường dùng khi nói về game. Trong công việc hay văn bản chính thức, hãy viết “kết thúc dịch vụ”. Khi dịch vụ kết thúc, vật phẩm đã mua và dữ liệu thường không dùng được nữa. Viết “sắp đóng cửa rồi” vào một game ít người chơi sẽ làm người yêu thích game đó buồn."
+      },
+      "ne": {
+        "title": "साशु (सेवा अन्त्य)",
+        "body": "\"सेवा अन्त्य\" को छोटो रूप हो। विशेष गरी स्मार्टफोन गेम वा अनलाइन गेमको सञ्चालन बन्द भएर खेल्न नमिल्ने हुनुलाई भनिन्छ।",
+        "origin": "अनलाइन गेम वा एपको सेवा बन्द हुँदा इन्टरनेटमा छोटकरीमा भन्न थालिएको शब्द हो। कहिलेदेखि प्रयोग हुन थाल्यो भन्ने स्पष्ट छैन।",
+        "era": "सन् २०१० को दशक–",
+        "examples": [
+          "मैले मन पराएको गेम अर्को महिना बन्द हुँदैछ रे।",
+          "सेवा बन्द हुनुअघि सम्झनाका स्क्रिनहरू सेभ गरौँ।"
+        ],
+        "note": "गेमको कुरा गर्दा प्रायः प्रयोग हुने अनौपचारिक शब्द हो। काम वा औपचारिक लेखमा \"सेवा अन्त्य\" लेख्नुहोस्। सेवा बन्द भएपछि किनेका आइटम र डेटा प्रायः प्रयोग गर्न मिल्दैन। कम लोकप्रिय गेममा \"चाँडै बन्द हुन्छ\" लेख्दा त्यो गेम मन पराउनेहरू दुःखी हुन्छन्।"
+      },
+      "id": {
+        "title": "Sashū (layanan berakhir)",
+        "body": "Singkatan dari \"layanan berakhir\". Terutama berarti game ponsel atau game online berhenti beroperasi sehingga tidak bisa dimainkan lagi.",
+        "origin": "Cara singkat menyebutnya di internet ketika layanan game online atau aplikasi berakhir. Kapan mulai dipakai tidak jelas.",
+        "era": "Tahun 2010-an–",
+        "examples": [
+          "Katanya game yang kusukai akan tutup layanan bulan depan.",
+          "Sebelum layanannya berakhir, ayo simpan layar-layar kenangan."
+        ],
+        "note": "Ungkapan santai yang sering dipakai saat membicarakan game. Di tempat kerja atau tulisan resmi, tulislah \"layanan berakhir\". Saat layanan berakhir, item yang dibeli dan data sering tidak bisa dipakai lagi. Menulis \"sebentar lagi tutup\" pada game yang kurang populer bisa menyedihkan orang yang menyukainya."
+      }
+    }
+  },
+  {
+    "id": "net-gobaku",
+    "category": "safety",
+    "title": "{誤爆|ごばく}",
+    "reading": "ごばく",
+    "body": "メッセージやメールを、まちがった{相手|あいて}や{場所|ばしょ}に{送|おく}ってしまうことです。{書|か}くつもりのなかった{内容|ないよう}を、うっかり{投稿|とうこう}してしまうことにも{使|つか}います。",
+    "origin": "もとは「まちがえて{爆撃|ばくげき}する」という{意味|いみ}のことばです。ネットの{掲示板|けいじばん}やメールで、{送|おく}り{先|さき}をまちがえることのたとえとして{使|つか}われるようになりました。いつ{始|はじ}まったかは、はっきりしていません。",
+    "era": "2000{年代|ねんだい}〜",
+    "period": {
+      "from": 2000,
+      "to": null
+    },
+    "examples": [
+      "{家族|かぞく}に{送|おく}るはずのメッセージを、クラスのグループに{誤爆|ごばく}しちゃった。",
+      "{誤爆|ごばく}しました、すみません！{今|いま}のは{気|き}にしないでください。"
+    ],
+    "note": "{送|おく}る{前|まえ}に、{相手|あいて}と{内容|ないよう}をもう{一度|いちど}{確|たし}かめましょう。{誤爆|ごばく}したら、すぐに{消|け}して、{相手|あいて}に{謝|あやま}るのがよいです。ただし、{一度|いちど}{見|み}られたものは{消|け}しても{残|のこ}ることがあります。{人|ひと}の{悪口|わるぐち}や{秘密|ひみつ}は、そもそも{書|か}かないのがいちばんです。",
+    "sources": [
+      {
+        "title": "Weblio辞書（デジタル大辞泉）「誤爆」",
+        "url": "https://www.weblio.jp/content/%E8%AA%A4%E7%88%86"
+      },
+      {
+        "title": "ウィクショナリー日本語版「誤爆」（版2091728）",
+        "url": "https://ja.wiktionary.org/w/index.php?oldid=2091728"
+      }
+    ],
+    "reviewedOn": null,
+    "review": {
+      "source": false,
+      "text": false,
+      "translation": false
+    },
+    "meaning": {
+      "en": {
+        "title": "Gobaku (sending to the wrong place)",
+        "body": "Sending a message or email to the wrong person or place by mistake. It is also used for accidentally posting something you didn't mean to post.",
+        "origin": "Originally the word means \"bombing the wrong target by mistake\". It came to be used as a metaphor for sending to the wrong recipient on online message boards and email. When this started is not clear.",
+        "era": "2000s–",
+        "examples": [
+          "I accidentally sent a message meant for my family to the class group.",
+          "Sorry, wrong chat! Please ignore that last message."
+        ],
+        "note": "Check the recipient and the content once more before sending. If you send something to the wrong place, delete it quickly and apologize. But once someone has seen it, it may remain even after you delete it. The best way is not to write bad things or secrets about others in the first place."
+      },
+      "zh": {
+        "title": "誤爆（发错对象）",
+        "body": "把消息或邮件错发给了别人或别的地方。也用来指不小心发出了本不打算写的内容。",
+        "origin": "原本是“误炸”的意思。后来在网络论坛和邮件中，被比喻为把内容发错了对象。从什么时候开始的并不清楚。",
+        "era": "2000年代～",
+        "examples": [
+          "本来要发给家人的消息，结果错发到班级群里了。",
+          "发错了，不好意思！刚才那条请别在意。"
+        ],
+        "note": "发送前请再确认一次对象和内容。如果发错了，最好马上撤回并向对方道歉。但是，一旦被人看到，即使删除也可能留下记录。最好的办法是从一开始就不写别人的坏话或秘密。"
+      },
+      "ko": {
+        "title": "고바쿠 (오발송)",
+        "body": "메시지나 메일을 잘못된 상대나 장소에 보내 버리는 것입니다. 쓸 생각이 없던 내용을 실수로 올려 버리는 것에도 씁니다.",
+        "origin": "원래는 '잘못 폭격하다'라는 뜻의 말입니다. 인터넷 게시판이나 메일에서 받는 사람을 잘못 고르는 것을 비유하는 말로 쓰이게 되었습니다. 언제 시작되었는지는 확실하지 않습니다.",
+        "era": "2000년대~",
+        "examples": [
+          "가족에게 보낼 메시지를 반 단톡방에 잘못 보내 버렸어.",
+          "잘못 보냈어요, 죄송해요! 방금 건 신경 쓰지 마세요."
+        ],
+        "note": "보내기 전에 상대와 내용을 한 번 더 확인합시다. 잘못 보냈다면 바로 지우고 상대에게 사과하는 것이 좋습니다. 다만 한 번 보인 것은 지워도 남을 수 있습니다. 다른 사람의 험담이나 비밀은 애초에 쓰지 않는 것이 가장 좋습니다."
+      },
+      "vi": {
+        "title": "Gobaku – Gửi nhầm",
+        "body": "Gửi tin nhắn hoặc email nhầm người hay nhầm chỗ. Cũng dùng khi lỡ đăng nội dung mà mình không định viết.",
+        "origin": "Vốn có nghĩa là “ném bom nhầm”. Trên diễn đàn mạng và email, nó được dùng như một cách ví von việc gửi nhầm người nhận. Không rõ bắt đầu từ khi nào.",
+        "era": "Từ thập niên 2000",
+        "examples": [
+          "Tin nhắn định gửi cho gia đình, mình lại gửi nhầm vào nhóm lớp.",
+          "Mình gửi nhầm, xin lỗi nhé! Đừng để ý tin vừa rồi."
+        ],
+        "note": "Trước khi gửi, hãy kiểm tra lại người nhận và nội dung một lần nữa. Nếu gửi nhầm, nên xóa ngay và xin lỗi người nhận. Tuy nhiên, những gì đã bị nhìn thấy có thể vẫn còn dù đã xóa. Tốt nhất là ngay từ đầu đừng viết lời nói xấu hay bí mật của người khác."
+      },
+      "ne": {
+        "title": "गोबाकु (गलत ठाउँमा पठाउनु)",
+        "body": "सन्देश वा इमेल गल्तीले अर्कै व्यक्ति वा ठाउँमा पठाउनु हो। लेख्न नचाहेको कुरा भुलवश पोस्ट गर्नुलाई पनि भनिन्छ।",
+        "origin": "मूल अर्थ \"गल्तीले बम खसाल्नु\" हो। इन्टरनेट फोरम र इमेलमा प्रापक गलत हुनुलाई उपमाका रूपमा प्रयोग गर्न थालियो। कहिले सुरु भयो भन्ने स्पष्ट छैन।",
+        "era": "सन् २००० को दशक–",
+        "examples": [
+          "परिवारलाई पठाउनुपर्ने सन्देश कक्षाको ग्रुपमा गल्तीले पठाएँ।",
+          "गलत ठाउँमा पठाएँ, माफ गर्नुहोस्! भर्खरको सन्देशलाई वास्ता नगर्नुहोस्।"
+        ],
+        "note": "पठाउनुअघि प्रापक र सामग्री फेरि एकपटक जाँच गर्नुहोस्। गलत ठाउँमा पठाएमा तुरुन्तै मेटाएर माफी माग्नु राम्रो हुन्छ। तर एकपटक अरूले देखिसकेको कुरा मेटाए पनि बाँकी रहन सक्छ। अरूको कुरा काट्ने वा गोप्य कुरा सुरुमै नलेख्नु सबैभन्दा राम्रो हो।"
+      },
+      "id": {
+        "title": "Gobaku (salah kirim)",
+        "body": "Mengirim pesan atau email ke orang atau tempat yang salah. Juga dipakai untuk tidak sengaja memposting sesuatu yang tidak ingin ditulis.",
+        "origin": "Awalnya kata ini berarti \"salah mengebom\". Kemudian dipakai sebagai kiasan untuk salah mengirim di forum internet dan email. Kapan mulainya tidak jelas.",
+        "era": "Tahun 2000-an–",
+        "examples": [
+          "Pesan yang seharusnya untuk keluargaku malah terkirim ke grup kelas.",
+          "Maaf, salah kirim! Abaikan saja pesan tadi."
+        ],
+        "note": "Sebelum mengirim, periksa sekali lagi penerima dan isinya. Kalau salah kirim, sebaiknya segera hapus dan minta maaf. Namun, sesuatu yang sudah terlihat bisa tetap tersimpan meski dihapus. Yang terbaik adalah sejak awal tidak menulis keburukan atau rahasia orang lain."
+      }
+    }
+  },
+  {
+    "id": "net-aka-ban",
+    "category": "safety",
+    "title": "{垢|あか}BAN・{垢消|あかけ}し",
+    "reading": "あかばん・あかけし",
+    "body": "「{垢|あか}」はアカウントのことです。「{垢|あか}BAN」はSNSやゲームの{運営|うんえい}がアカウントを{止|と}めること、「{垢消|あかけ}し」は{自分|じぶん}でアカウントを{消|け}すことです。",
+    "origin": "「アカウント」の「アカ」に、{同|おな}じ{読|よ}みの{漢字|かんじ}「{垢|あか}」を{当|あ}てたネットのことばです。「BAN」は{英語|えいご}で「{禁止|きんし}する」という{意味|いみ}です。SNSやオンラインゲームが{広|ひろ}まるとともに{使|つか}われるようになりました。",
+    "era": "2010{年代|ねんだい}〜",
+    "period": {
+      "from": 2010,
+      "to": null
+    },
+    "examples": [
+      "ルールを{守|まも}らないと、{垢|あか}BANされるかもしれないよ。",
+      "もう{使|つか}わないゲームのアカウントを{垢消|あかけ}しした。"
+    ],
+    "note": "{垢|あか}BANは、{規約|きやく}{違反|いはん}や{迷惑|めいわく}な{行動|こうどう}が{理由|りゆう}で{起|お}こります。{一度|いちど}{止|と}められると、データが{戻|もど}らないこともあります。{利用|りよう}{規約|きやく}や{年齢|ねんれい}{制限|せいげん}を{守|まも}りましょう。{誰|だれ}かを{困|こま}らせるために「みんなで{通報|つうほう}してBANさせよう」と{呼|よ}びかけるのはやめましょう。{垢消|あかけ}しの{前|まえ}には、{大切|たいせつ}なデータを{確|たし}かめておきましょう。",
+    "sources": [
+      {
+        "title": "Weblio辞書（実用日本語表現辞典）「垢BAN」",
+        "url": "https://www.weblio.jp/content/%E5%9E%A2BAN"
+      },
+      {
+        "title": "ウィクショナリー日本語版「垢BAN」（版2373717）",
+        "url": "https://ja.wiktionary.org/w/index.php?oldid=2373717"
+      },
+      {
+        "title": "ウィクショナリー日本語版「垢消し」（版2098808）",
+        "url": "https://ja.wiktionary.org/w/index.php?oldid=2098808"
+      }
+    ],
+    "reviewedOn": null,
+    "review": {
+      "source": false,
+      "text": false,
+      "translation": false
+    },
+    "meaning": {
+      "en": {
+        "title": "Aka-BAN / Akakeshi (account bans and deletion)",
+        "body": "\"Aka\" means account. \"Aka-BAN\" is when the operator of a social media service or game suspends an account, and \"akakeshi\" is deleting your own account.",
+        "origin": "An internet word that writes the \"aka\" of \"akaunto\" (account) with the kanji 垢, which has the same reading. \"BAN\" comes from the English word meaning to prohibit. It came into use as social media and online games spread.",
+        "era": "2010s–",
+        "examples": [
+          "If you don't follow the rules, your account might get banned.",
+          "I deleted my account for a game I don't play anymore."
+        ],
+        "note": "Bans happen because of breaking the terms of service or causing trouble. Once an account is suspended, your data may not come back. Follow the terms of use and age limits. Don't call on others to \"all report someone to get them banned\" just to cause trouble for that person. Before deleting your account, check your important data."
+      },
+      "zh": {
+        "title": "垢BAN・垢消し（封号・删号）",
+        "body": "“垢”指账号。“垢BAN”是社交平台或游戏的运营方封停账号，“垢消し”是自己删除账号。",
+        "origin": "这是把“账号（アカウント）”的“アカ”换成同音汉字“垢”的网络用语。“BAN”来自英语，意思是“禁止”。随着社交平台和网络游戏的普及而开始使用。",
+        "era": "2010年代～",
+        "examples": [
+          "不遵守规则的话，可能会被封号哦。",
+          "我把不再玩的游戏账号删掉了。"
+        ],
+        "note": "封号是因为违反规定或有扰人的行为。一旦被封，数据可能无法恢复。请遵守使用条款和年龄限制。不要为了为难别人而号召“大家一起举报让他被封”。删号之前，请先确认重要的数据。"
+      },
+      "ko": {
+        "title": "아카BAN・아카케시 (계정 정지・계정 삭제)",
+        "body": "'아카(垢)'는 계정을 말합니다. '아카BAN'은 SNS나 게임 운영자가 계정을 정지하는 것, '아카케시'는 자기가 계정을 지우는 것입니다.",
+        "origin": "'어카운트(계정)'의 '아카'에 같은 읽기의 한자 '垢'를 붙인 인터넷 용어입니다. 'BAN'은 영어로 '금지하다'라는 뜻입니다. SNS와 온라인 게임이 퍼지면서 쓰이게 되었습니다.",
+        "era": "2010년대~",
+        "examples": [
+          "규칙을 안 지키면 계정이 정지될지도 몰라.",
+          "이제 안 하는 게임 계정을 삭제했다."
+        ],
+        "note": "계정 정지는 약관 위반이나 민폐 행동 때문에 일어납니다. 한 번 정지되면 데이터가 돌아오지 않을 수도 있습니다. 이용 약관과 연령 제한을 지킵시다. 누군가를 곤란하게 하려고 '다 같이 신고해서 정지시키자'고 부추기지 맙시다. 계정을 지우기 전에는 중요한 데이터를 확인해 둡시다."
+      },
+      "vi": {
+        "title": "Aka-BAN / Akakeshi – Bị khóa tài khoản / Xóa tài khoản",
+        "body": "“Aka” là tài khoản. “Aka-BAN” là khi bên vận hành mạng xã hội hay game khóa tài khoản, còn “akakeshi” là tự mình xóa tài khoản.",
+        "origin": "Là từ mạng viết chữ “aka” trong “akaunto” (tài khoản) bằng chữ Hán 垢 có cùng cách đọc. “BAN” là từ tiếng Anh nghĩa là “cấm”. Nó được dùng nhiều khi mạng xã hội và game trực tuyến phổ biến.",
+        "era": "Từ thập niên 2010",
+        "examples": [
+          "Nếu không tuân thủ quy định, tài khoản có thể bị khóa đấy.",
+          "Mình đã xóa tài khoản của game không còn chơi nữa."
+        ],
+        "note": "Tài khoản bị khóa vì vi phạm điều khoản hoặc có hành vi gây phiền hà. Một khi bị khóa, dữ liệu có thể không lấy lại được. Hãy tuân thủ điều khoản sử dụng và giới hạn độ tuổi. Đừng kêu gọi “mọi người cùng báo cáo để khóa tài khoản người đó” nhằm gây khó dễ cho ai. Trước khi xóa tài khoản, hãy kiểm tra dữ liệu quan trọng."
+      },
+      "ne": {
+        "title": "आकाBAN・आकाकेशी (खाता रोक・खाता मेटाउनु)",
+        "body": "\"आका (垢)\" भनेको खाता (account) हो। \"आकाBAN\" भनेको सामाजिक सञ्जाल वा गेमको सञ्चालकले खाता रोक्नु, र \"आकाकेशी\" भनेको आफैँले खाता मेटाउनु हो।",
+        "origin": "\"आकाउन्ट\" को \"आका\" लाई उही उच्चारण भएको खान्जी \"垢\" ले लेखिएको इन्टरनेट शब्द हो। \"BAN\" अंग्रेजीमा \"प्रतिबन्ध लगाउनु\" भन्ने अर्थ हो। सामाजिक सञ्जाल र अनलाइन गेम फैलिँदै जाँदा प्रयोग हुन थाल्यो।",
+        "era": "सन् २०१० को दशक–",
+        "examples": [
+          "नियम पालना नगरे खाता रोकिन सक्छ है।",
+          "अब नखेल्ने गेमको खाता मेटाएँ।"
+        ],
+        "note": "खाता रोक्का नियम उल्लङ्घन वा अरूलाई दुःख दिने व्यवहारका कारण हुन्छ। एकपटक रोकिएपछि डेटा फिर्ता नआउन पनि सक्छ। प्रयोगका सर्त र उमेर सीमा पालना गर्नुहोस्। कसैलाई दुःख दिन \"सबै मिलेर रिपोर्ट गरी खाता रोकाऔँ\" भनेर आह्वान नगर्नुहोस्। खाता मेटाउनुअघि महत्त्वपूर्ण डेटा जाँच गर्नुहोस्।"
+      },
+      "id": {
+        "title": "Aka-BAN / Akakeshi (akun diblokir / dihapus)",
+        "body": "\"Aka\" berarti akun. \"Aka-BAN\" adalah ketika pengelola media sosial atau game menangguhkan akun, sedangkan \"akakeshi\" adalah menghapus akun sendiri.",
+        "origin": "Kata internet yang menulis \"aka\" dari \"akaunto\" (akun) dengan kanji 垢 yang bacaannya sama. \"BAN\" berasal dari bahasa Inggris yang berarti melarang. Mulai dipakai seiring populernya media sosial dan game online.",
+        "era": "Tahun 2010-an–",
+        "examples": [
+          "Kalau tidak menaati aturan, akunmu bisa diblokir lho.",
+          "Aku menghapus akun game yang sudah tidak kumainkan."
+        ],
+        "note": "Pemblokiran terjadi karena melanggar ketentuan atau berbuat mengganggu. Sekali diblokir, data bisa tidak kembali. Patuhi ketentuan penggunaan dan batas usia. Jangan mengajak orang lain \"ramai-ramai melapor supaya dia diblokir\" hanya untuk menyusahkan seseorang. Sebelum menghapus akun, periksa data pentingmu."
+      }
+    }
+  },
+  {
+    "id": "net-kaiji",
+    "category": "safety",
+    "title": "{開示|かいじ}・{開示|かいじ}{請求|せいきゅう}",
+    "reading": "かいじ・かいじせいきゅう",
+    "body": "ネットで{悪口|わるぐち}などを{書|か}かれた{人|ひと}が、{書|か}いた{人|ひと}の{情報|じょうほう}を{出|だ}してもらうよう{求|もと}める{手続|てつづ}き「{発信者|はっしんしゃ}{情報|じょうほう}{開示|かいじ}{請求|せいきゅう}」のことです。ネットでは「{開示|かいじ}だな」のように、{冗談|じょうだん}っぽく{使|つか}われることもあります。",
+    "origin": "{日本|にほん}には、ネットの{書|か}き{込|こ}みで{権利|けんり}を{傷|きず}つけられた{人|ひと}が、{書|か}いた{人|ひと}の{情報|じょうほう}の{開示|かいじ}を{求|もと}められる{法律|ほうりつ}があります。2021{年|ねん}の{改正|かいせい}で{手続|てつづ}きが{新|あたら}しくなり、2025{年|ねん}4{月|がつ}からは「{情報|じょうほう}{流通|りゅうつう}プラットフォーム{対処|たいしょ}{法|ほう}」という{名前|なまえ}になりました。{誹謗|ひぼう}{中傷|ちゅうしょう}が{社会|しゃかい}{問題|もんだい}になる{中|なか}で、ネットのことばとしても{広|ひろ}まったと{考|かんが}えられますが、{始|はじ}まりははっきりしていません。",
+    "era": "2020{年代|ねんだい}〜",
+    "period": {
+      "from": 2020,
+      "to": null
+    },
+    "examples": [
+      "「{開示|かいじ}」は{冗談|じょうだん}じゃなくて、{本当|ほんとう}の{法律|ほうりつ}の{手続|てつづ}きなんだって。",
+      "{社会|しゃかい}の{授業|じゅぎょう}で、{開示|かいじ}{請求|せいきゅう}のしくみを{習|なら}った。"
+    ],
+    "note": "{冗談|じょうだん}で{使|つか}われることもありますが、もとは{本当|ほんとう}の{法律|ほうりつ}の{手続|てつづ}きです。{名前|なまえ}を{出|だ}さずに{書|か}いた{悪口|わるぐち}やうその{情報|じょうほう}でも、{書|か}いた{人|ひと}が{分|わ}かり、{損害|そんがい}{賠償|ばいしょう}などを{求|もと}められることがあります。{人|ひと}を{怖|こわ}がらせるために「{開示|かいじ}するぞ」と{書|か}くのもやめましょう。ネットで{困|こま}ったときは、{家族|かぞく}や{先生|せんせい}、{公的|こうてき}な{相談|そうだん}{窓口|まどぐち}に{相談|そうだん}しましょう。",
+    "sources": [
+      {
+        "title": "総務省「インターネット上の違法・有害情報への対応（情報流通プラットフォーム対処法）」",
+        "url": "https://www.soumu.go.jp/main_sosiki/joho_tsusin/d_syohi/ihoyugai.html"
+      },
+      {
+        "title": "総務省「令和7年版 情報通信白書　情報流通プラットフォーム対処法の施行」",
+        "url": "https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r07/html/nd123210.html"
+      }
+    ],
+    "reviewedOn": null,
+    "review": {
+      "source": false,
+      "text": false,
+      "translation": false
+    },
+    "meaning": {
+      "en": {
+        "title": "Kaiji (disclosure request)",
+        "body": "Short for \"hasshinsha jōhō kaiji seikyū\", the legal procedure in which someone harmed by an online post asks for the poster's identifying information to be disclosed. Online it is also used half-jokingly, as in \"Kaiji da na\" (that's getting a disclosure request).",
+        "origin": "Japan has a law that lets people whose rights were harmed by online posts request disclosure of the poster's information. A 2021 amendment introduced a new procedure, and from April 2025 the law has been called the \"Information Distribution Platform Act\". It is thought to have spread as internet slang as online abuse became a social problem, but its exact beginning is not clear.",
+        "era": "2020s–",
+        "examples": [
+          "They say \"kaiji\" isn't a joke but a real legal procedure.",
+          "In social studies class we learned how disclosure requests work."
+        ],
+        "note": "It is sometimes used as a joke, but it refers to a real legal procedure. Even if you post insults or false information without your name, you can be identified and asked to pay damages. Don't write \"I'll get you disclosed\" to frighten people, either. If you have trouble online, talk to your family, a teacher, or a public consultation service."
+      },
+      "zh": {
+        "title": "開示（信息披露请求）",
+        "body": "指在网上被写了坏话等的人，要求披露发帖人信息的法律程序“发信者信息披露请求”。在网上也会半开玩笑地说“要被開示了吧”。",
+        "origin": "日本有法律规定，因网上发帖而权利受到侵害的人，可以请求披露发帖人的信息。2021年的修订引入了新的程序，从2025年4月起，该法改称“信息流通平台应对法”。一般认为它是在网络诽谤中伤成为社会问题的过程中作为网络用语流行起来的，但具体起源并不清楚。",
+        "era": "2020年代～",
+        "examples": [
+          "听说“開示”不是开玩笑，而是真正的法律程序。",
+          "在社会课上，我们学习了信息披露请求的机制。"
+        ],
+        "note": "虽然有时被当作玩笑使用，但它原本是真正的法律程序。即使匿名写下坏话或虚假信息，也可能被查出身份，并被要求赔偿损失。也不要为了吓唬别人而写“我要申请披露你的信息”。在网上遇到困难时，请和家人、老师或公共咨询窗口商量。"
+      },
+      "ko": {
+        "title": "가이지 (발신자 정보 공개 청구)",
+        "body": "인터넷에서 험담 등을 당한 사람이 글쓴이의 정보를 공개해 달라고 요구하는 법적 절차 '발신자 정보 공개 청구'를 말합니다. 인터넷에서는 '가이지다나(공개 청구감이네)'처럼 반 농담으로 쓰이기도 합니다.",
+        "origin": "일본에는 인터넷 게시글로 권리를 침해당한 사람이 글쓴이의 정보 공개를 청구할 수 있는 법률이 있습니다. 2021년 개정으로 절차가 새로워졌고, 2025년 4월부터는 '정보유통 플랫폼 대처법'이라는 이름이 되었습니다. 비방・중상이 사회 문제가 되면서 인터넷 용어로도 퍼진 것으로 보이지만, 시작은 확실하지 않습니다.",
+        "era": "2020년대~",
+        "examples": [
+          "'가이지'는 농담이 아니라 진짜 법적 절차래.",
+          "사회 시간에 발신자 정보 공개 청구의 구조를 배웠다."
+        ],
+        "note": "농담으로 쓰이기도 하지만 원래는 실제 법적 절차입니다. 이름을 밝히지 않고 쓴 험담이나 거짓 정보라도 글쓴이가 밝혀져 손해 배상 등을 요구받을 수 있습니다. 남을 겁주려고 '공개 청구한다'고 쓰는 것도 하지 맙시다. 인터넷에서 곤란할 때는 가족이나 선생님, 공공 상담 창구에 상담합시다."
+      },
+      "vi": {
+        "title": "Kaiji – Yêu cầu công khai thông tin",
+        "body": "Là thủ tục pháp lý “yêu cầu công khai thông tin người đăng”, trong đó người bị viết lời nói xấu trên mạng yêu cầu cung cấp thông tin của người đã viết. Trên mạng, nó cũng được dùng nửa đùa nửa thật như “Kaiji da na” (sắp bị yêu cầu công khai rồi đấy).",
+        "origin": "Nhật Bản có luật cho phép người bị xâm phạm quyền lợi vì bài đăng trên mạng yêu cầu công khai thông tin của người đăng. Lần sửa đổi năm 2021 đã đưa ra thủ tục mới, và từ tháng 4 năm 2025 luật này được gọi là “Luật đối phó nền tảng lưu thông thông tin”. Người ta cho rằng nó lan rộng thành từ ngữ mạng khi vấn nạn phỉ báng trên mạng trở thành vấn đề xã hội, nhưng không rõ khởi đầu chính xác.",
+        "era": "Từ thập niên 2020",
+        "examples": [
+          "Nghe nói “kaiji” không phải chuyện đùa mà là thủ tục pháp lý thật.",
+          "Trong giờ xã hội, chúng mình đã học về cơ chế yêu cầu công khai thông tin."
+        ],
+        "note": "Đôi khi được dùng để đùa, nhưng vốn là một thủ tục pháp lý thật. Dù viết lời nói xấu hay thông tin sai sự thật mà không ghi tên, người viết vẫn có thể bị xác định danh tính và bị yêu cầu bồi thường thiệt hại. Cũng đừng viết “tôi sẽ yêu cầu công khai thông tin của bạn” để dọa người khác. Khi gặp rắc rối trên mạng, hãy hỏi ý kiến gia đình, thầy cô hoặc các cơ quan tư vấn công."
+      },
+      "ne": {
+        "title": "काइजी (सूचना खुलासा अनुरोध)",
+        "body": "इन्टरनेटमा नराम्रो कुरा लेखिएका व्यक्तिले लेख्ने व्यक्तिको जानकारी खुलासा गर्न माग गर्ने कानुनी प्रक्रिया \"प्रेषक सूचना खुलासा अनुरोध\" लाई भनिन्छ। इन्टरनेटमा \"काइजी दा ना\" (खुलासा अनुरोध होला है) भनेर आधा ठट्टामा पनि प्रयोग गरिन्छ।",
+        "origin": "जापानमा इन्टरनेटको पोस्टले अधिकार हनन भएका व्यक्तिले पोस्ट गर्नेको जानकारी खुलासा गर्न माग गर्न सक्ने कानुन छ। सन् २०२१ को संशोधनले नयाँ प्रक्रिया ल्यायो, र २०२५ अप्रिलदेखि यसको नाम \"सूचना प्रवाह प्लेटफर्म सम्बोधन ऐन\" भयो। अनलाइन मानहानि सामाजिक समस्या बन्दै जाँदा इन्टरनेट शब्दका रूपमा पनि फैलिएको मानिन्छ, तर सुरुआत स्पष्ट छैन।",
+        "era": "सन् २०२० को दशक–",
+        "examples": [
+          "\"काइजी\" ठट्टा होइन, साँच्चैको कानुनी प्रक्रिया रहेछ।",
+          "सामाजिक अध्ययनको कक्षामा सूचना खुलासा अनुरोधको व्यवस्था सिक्यौँ।"
+        ],
+        "note": "कहिलेकाहीँ ठट्टामा प्रयोग भए पनि यो साँच्चैको कानुनी प्रक्रिया हो। नाम नखुलाई लेखिएको गाली वा झूटो जानकारी भए पनि लेख्ने व्यक्ति पत्ता लाग्न सक्छ र क्षतिपूर्ति माग गरिन सक्छ। अरूलाई डराउन \"खुलासा गराउँछु\" भनेर नलेख्नुहोस्। इन्टरनेटमा समस्या परेमा परिवार, शिक्षक वा सार्वजनिक परामर्श केन्द्रसँग सल्लाह गर्नुहोस्।"
+      },
+      "id": {
+        "title": "Kaiji (permintaan pengungkapan identitas)",
+        "body": "Prosedur hukum \"permintaan pengungkapan informasi pengirim\", yaitu orang yang dijelek-jelekkan di internet meminta agar informasi penulisnya diungkapkan. Di internet kata ini juga dipakai setengah bercanda, seperti \"Kaiji da na\" (bisa kena permintaan pengungkapan nih).",
+        "origin": "Jepang punya undang-undang yang memungkinkan orang yang haknya dirugikan oleh unggahan internet meminta pengungkapan informasi pengunggahnya. Revisi tahun 2021 memperkenalkan prosedur baru, dan sejak April 2025 undang-undang ini bernama \"Undang-Undang Penanganan Platform Peredaran Informasi\". Diperkirakan kata ini menyebar sebagai bahasa internet ketika fitnah daring menjadi masalah sosial, tetapi awal mulanya tidak jelas.",
+        "era": "Tahun 2020-an–",
+        "examples": [
+          "Katanya \"kaiji\" itu bukan candaan, tapi prosedur hukum sungguhan.",
+          "Di pelajaran IPS kami belajar cara kerja permintaan pengungkapan identitas."
+        ],
+        "note": "Kadang dipakai sebagai candaan, tetapi aslinya adalah prosedur hukum sungguhan. Meskipun menulis hinaan atau informasi palsu tanpa nama, penulisnya bisa diketahui dan dituntut ganti rugi. Jangan juga menulis \"akan kuungkap identitasmu\" untuk menakut-nakuti orang. Jika mengalami masalah di internet, bicarakan dengan keluarga, guru, atau layanan konsultasi publik."
+      }
+    }
+  },
+  {
+    "id": "net-baito-tero",
+    "category": "safety",
+    "title": "バイトテロ",
+    "reading": "ばいとてろ",
+    "body": "アルバイトの{人|ひと}が{店|みせ}で{悪|わる}ふざけをして、その{写真|しゃしん}や{動画|どうが}をSNSに{投稿|とうこう}することです。{店|みせ}や{会社|かいしゃ}の{評判|ひょうばん}を{大|おお}きく{傷|きず}つけます。",
+    "origin": "2013{年|ねん}の{夏|なつ}ごろ、こうした{投稿|とうこう}が{続|つづ}けて{問題|もんだい}になり、ニュースなどで「バイトテロ」と{呼|よ}ばれるようになったと{言|い}われています。{被害|ひがい}が{大|おお}きく{防|ふせ}ぎにくいことを、「テロ」にたとえた{言|い}い{方|かた}です。",
+    "era": "2010{年代|ねんだい}〜",
+    "period": {
+      "from": 2013,
+      "to": null
+    },
+    "examples": [
+      "{先生|せんせい}が、バイトテロのニュースを{例|れい}にして、SNSの{使|つか}い{方|かた}を{話|はな}してくれた。",
+      "{投稿|とうこう}する{前|まえ}に、バイトテロみたいになっていないか{考|かんが}えよう。"
+    ],
+    "note": "{悪|わる}ふざけのつもりでも、{店|みせ}が{休業|きゅうぎょう}したり、{投稿|とうこう}した{人|ひと}が{辞|や}めさせられたり、{損害|そんがい}{賠償|ばいしょう}を{求|もと}められたりすることがあります。{一度|いちど}ネットに{出|で}た{写真|しゃしん}や{動画|どうが}は、{消|け}しても{広|ひろ}がり{続|つづ}けることがあります。「テロ」という{強|つよ}いことばを{含|ふく}むので、{使|つか}う{場面|ばめん}にも{気|き}をつけましょう。",
+    "sources": [
+      {
+        "title": "Weblio辞書（新語時事用語辞典・デジタル大辞泉ほか）「バイトテロ」",
+        "url": "https://www.weblio.jp/content/%E3%83%90%E3%82%A4%E3%83%88%E3%83%86%E3%83%AD"
+      },
+      {
+        "title": "ウィクショナリー日本語版「バイトテロ」（版2181323）",
+        "url": "https://ja.wiktionary.org/w/index.php?oldid=2181323"
+      }
+    ],
+    "reviewedOn": null,
+    "review": {
+      "source": false,
+      "text": false,
+      "translation": false
+    },
+    "meaning": {
+      "en": {
+        "title": "Baito tero (part-timer pranks posted online)",
+        "body": "When part-time workers play inappropriate pranks at their workplace and post the photos or videos on social media. It seriously damages the reputation of the shop or company.",
+        "origin": "Around summer 2013, a string of such posts became problems one after another, and news outlets are said to have started calling them \"baito tero\" (part-time-job terrorism). The word compares the large, hard-to-prevent damage to \"terrorism\".",
+        "era": "2010s–",
+        "examples": [
+          "Our teacher used baito tero news as an example to talk about how to use social media.",
+          "Before posting, think about whether it looks like a baito tero case."
+        ],
+        "note": "Even if it is meant as a joke, the shop may have to close temporarily, and the person who posted may be dismissed or asked to pay damages. Photos and videos that go online once can keep spreading even after you delete them. The word contains the strong word \"terror\", so be careful when you use it."
+      },
+      "zh": {
+        "title": "バイトテロ（打工者恶搞事件）",
+        "body": "指打工的人在店里恶作剧，并把照片或视频发到社交平台上。会严重损害店铺或公司的声誉。",
+        "origin": "据说2013年夏天前后，这类帖子接连引发问题，新闻等开始称之为“バイトテロ（打工恐怖行为）”。这是把损害巨大、难以防范比作“恐怖行为”的说法。",
+        "era": "2010年代～",
+        "examples": [
+          "老师以打工者恶搞事件的新闻为例，给我们讲了社交平台的使用方法。",
+          "发帖之前，想一想会不会变成打工者恶搞事件那样。"
+        ],
+        "note": "即使只是想开个玩笑，也可能导致店铺停业、发帖的人被辞退，或被要求赔偿损失。照片和视频一旦上网，即使删除也可能继续传播。这个词包含“恐怖”这样很重的字眼，使用场合也要注意。"
+      },
+      "ko": {
+        "title": "바이토테로 (아르바이트생의 부적절한 게시물)",
+        "body": "아르바이트생이 가게에서 장난을 치고 그 사진이나 동영상을 SNS에 올리는 것입니다. 가게나 회사의 평판을 크게 해칩니다.",
+        "origin": "2013년 여름 무렵 이런 게시물이 잇따라 문제가 되면서 뉴스 등에서 '바이토테로(알바 테러)'라고 부르게 되었다고 합니다. 피해가 크고 막기 어렵다는 것을 '테러'에 빗댄 말입니다.",
+        "era": "2010년대~",
+        "examples": [
+          "선생님이 바이토테로 뉴스를 예로 들어 SNS 사용법을 이야기해 주셨다.",
+          "올리기 전에 바이토테로처럼 되지 않았는지 생각해 보자."
+        ],
+        "note": "장난으로 한 일이라도 가게가 휴업하거나, 올린 사람이 해고되거나, 손해 배상을 요구받을 수 있습니다. 한 번 인터넷에 올라간 사진이나 동영상은 지워도 계속 퍼질 수 있습니다. '테러'라는 강한 말이 들어 있으므로 쓰는 상황에도 주의합시다."
+      },
+      "vi": {
+        "title": "Baito tero – Nhân viên làm thêm đăng trò nghịch dại",
+        "body": "Việc nhân viên làm thêm nghịch dại ở cửa hàng rồi đăng ảnh hoặc video lên mạng xã hội. Nó gây tổn hại lớn đến danh tiếng của cửa hàng hoặc công ty.",
+        "origin": "Người ta nói rằng vào khoảng mùa hè năm 2013, những bài đăng như vậy liên tiếp gây ra vấn đề và báo chí bắt đầu gọi là “baito tero” (khủng bố làm thêm). Đây là cách nói ví thiệt hại lớn và khó phòng ngừa với “khủng bố”.",
+        "era": "Từ thập niên 2010",
+        "examples": [
+          "Thầy giáo lấy tin tức về baito tero làm ví dụ để nói về cách dùng mạng xã hội.",
+          "Trước khi đăng, hãy nghĩ xem nó có giống một vụ baito tero không."
+        ],
+        "note": "Dù chỉ định đùa, cửa hàng có thể phải tạm nghỉ, người đăng có thể bị đuổi việc hoặc bị yêu cầu bồi thường thiệt hại. Ảnh và video một khi đã lên mạng có thể tiếp tục lan truyền dù đã xóa. Vì từ này chứa chữ “khủng bố” rất nặng, hãy cẩn thận khi dùng."
+      },
+      "ne": {
+        "title": "बाइतो तेरो (पार्ट-टाइम कामदारको अनुचित पोस्ट)",
+        "body": "पार्ट-टाइम काम गर्ने व्यक्तिले पसलमा अनुचित ठट्टा गरेर त्यसको फोटो वा भिडियो सामाजिक सञ्जालमा पोस्ट गर्नु हो। यसले पसल वा कम्पनीको प्रतिष्ठामा ठूलो क्षति पुर्‍याउँछ।",
+        "origin": "सन् २०१३ को गर्मी तिर यस्ता पोस्टहरू लगातार समस्या बने र समाचार आदिले \"बाइतो तेरो\" (पार्ट-टाइम आतङ्क) भन्न थालेको भनिन्छ। ठूलो र रोक्न गाह्रो क्षतिलाई \"आतङ्क\" सँग तुलना गरिएको शब्द हो।",
+        "era": "सन् २०१० को दशक–",
+        "examples": [
+          "शिक्षकले बाइतो तेरोको समाचारलाई उदाहरण बनाएर सामाजिक सञ्जाल प्रयोग गर्ने तरिका बताउनुभयो।",
+          "पोस्ट गर्नुअघि यो बाइतो तेरो जस्तो त भएन भनेर सोचौँ।"
+        ],
+        "note": "ठट्टाका लागि गरेको भए पनि पसल बन्द गर्नुपर्ने, पोस्ट गर्ने व्यक्ति कामबाट निकालिने, वा क्षतिपूर्ति माग गरिने हुन सक्छ। एकपटक इन्टरनेटमा पुगेका फोटो र भिडियो मेटाए पनि फैलिइरहन सक्छन्। \"आतङ्क\" जस्तो कडा शब्द समावेश भएकाले प्रयोग गर्ने अवस्थामा पनि ध्यान दिनुहोस्।"
+      },
+      "id": {
+        "title": "Baito tero (ulah pekerja paruh waktu di medsos)",
+        "body": "Pekerja paruh waktu berbuat iseng yang tidak pantas di tempat kerja lalu mengunggah foto atau videonya ke media sosial. Hal ini sangat merusak reputasi toko atau perusahaan.",
+        "origin": "Konon sekitar musim panas 2013, unggahan semacam ini berturut-turut menjadi masalah dan berita mulai menyebutnya \"baito tero\" (teror kerja paruh waktu). Ungkapan ini mengibaratkan kerugian besar yang sulit dicegah dengan \"teror\".",
+        "era": "Tahun 2010-an–",
+        "examples": [
+          "Guru kami memakai berita baito tero sebagai contoh untuk membahas cara memakai media sosial.",
+          "Sebelum mengunggah, pikirkan apakah ini bisa jadi seperti kasus baito tero."
+        ],
+        "note": "Meski niatnya bercanda, toko bisa terpaksa tutup sementara, dan pengunggah bisa dipecat atau dituntut ganti rugi. Foto dan video yang sudah masuk internet bisa terus menyebar walaupun dihapus. Karena mengandung kata keras \"teror\", berhati-hatilah saat memakainya."
+      }
+    }
+  },
+  {
+    "id": "net-resuba",
+    "category": "safety",
+    "title": "レスバ",
+    "reading": "れすば",
+    "body": "「レスバトル」の{略|りゃく}で、SNSや{掲示板|けいじばん}で{返信|へんしん}（レス）をくり{返|かえ}しながら{言|い}い{争|あらそ}うことです。",
+    "origin": "「レス」は「レスポンス（{返事|へんじ}）」の{略|りゃく}で、ネットの{掲示板|けいじばん}で{昔|むかし}から{使|つか}われてきたことばです。それに「バトル」がついてできたと{考|かんが}えられます。「レスバ」と{短|みじか}く{言|い}うようになった{時期|じき}は、はっきりしていません。",
+    "era": "2010{年代|ねんだい}〜",
+    "period": {
+      "from": 2010,
+      "to": null
+    },
+    "examples": [
+      "ゲームの{話|はなし}で{知|し}らない{人|ひと}とレスバになりそうだったから、{返信|へんしん}するのをやめた。",
+      "レスバを{見|み}ていると{疲|つか}れるから、{通知|つうち}を{切|き}った。"
+    ],
+    "note": "レスバは{感情的|かんじょうてき}になりやすく、{勝|か}ち{負|ま}けもつきにくいです。{熱|あつ}くなったら{返信|へんしん}せずに、いったんスマートフォンから{離|はな}れましょう。ミュートやブロックの{機能|きのう}を{使|つか}うのもよい{方法|ほうほう}です。{言|い}い{争|あらそ}いの{中|なか}で{悪口|わるぐち}を{書|か}くと、{大|おお}きなトラブルになることがあります。",
+    "sources": [
+      {
+        "title": "Weblio辞書（実用日本語表現辞典・デジタル大辞泉）「レスバ」",
+        "url": "https://www.weblio.jp/content/%E3%83%AC%E3%82%B9%E3%83%90"
+      },
+      {
+        "title": "ウィクショナリー日本語版「レスバ」（版2119911）",
+        "url": "https://ja.wiktionary.org/w/index.php?oldid=2119911"
+      }
+    ],
+    "reviewedOn": null,
+    "review": {
+      "source": false,
+      "text": false,
+      "translation": false
+    },
+    "meaning": {
+      "en": {
+        "title": "Resuba (online reply battle)",
+        "body": "Short for \"resu battle\": arguing with someone on social media or a message board by replying back and forth again and again.",
+        "origin": "\"Resu\" is short for \"response\" (reply), a word long used on online message boards. \"Battle\" was added to it. When people started shortening it to \"resuba\" is not clear.",
+        "era": "2010s–",
+        "examples": [
+          "I was about to get into a reply battle with a stranger about a game, so I stopped replying.",
+          "Watching reply battles makes me tired, so I turned off notifications."
+        ],
+        "note": "Reply battles easily get emotional, and nobody really wins. If you get heated, don't reply—step away from your phone for a while. Using mute or block is also a good idea. Writing insults during an argument can lead to serious trouble."
+      },
+      "zh": {
+        "title": "レスバ（网上骂战）",
+        "body": "“回帖大战（レスバトル）”的缩写，指在社交平台或论坛上反复回复、互相争吵。",
+        "origin": "“レス”是“回应（レスポンス）”的缩写，是网络论坛上一直使用的词。一般认为是在它后面加上“バトル（战斗）”而成的。从什么时候开始简称为“レスバ”并不清楚。",
+        "era": "2010年代～",
+        "examples": [
+          "聊游戏的时候差点和陌生人吵起来，所以我就不回复了。",
+          "看别人在网上骂战太累了，我把通知关掉了。"
+        ],
+        "note": "网上骂战容易变得情绪化，也很难分出胜负。如果自己激动起来，就不要回复，先放下手机离开一会儿。使用屏蔽或拉黑功能也是好办法。在争吵中写别人的坏话，可能会引发大麻烦。"
+      },
+      "ko": {
+        "title": "레스바 (인터넷 말싸움)",
+        "body": "'레스 배틀'의 줄임말로, SNS나 게시판에서 답글(레스)을 주고받으며 말다툼하는 것입니다.",
+        "origin": "'레스'는 '리스폰스(답장)'의 줄임말로, 인터넷 게시판에서 예전부터 쓰여 온 말입니다. 여기에 '배틀'이 붙어서 생긴 것으로 보입니다. '레스바'라고 줄여 말하게 된 시기는 확실하지 않습니다.",
+        "era": "2010년대~",
+        "examples": [
+          "게임 이야기로 모르는 사람과 말싸움이 될 것 같아서 답글을 그만 달았다.",
+          "말싸움을 보고 있으면 피곤해서 알림을 껐다."
+        ],
+        "note": "인터넷 말싸움은 감정적으로 되기 쉽고 승부도 잘 나지 않습니다. 흥분했다면 답글을 달지 말고 잠시 스마트폰에서 떨어집시다. 뮤트나 차단 기능을 쓰는 것도 좋은 방법입니다. 말다툼 중에 험담을 쓰면 큰 문제가 될 수 있습니다."
+      },
+      "vi": {
+        "title": "Resuba – Khẩu chiến trên mạng",
+        "body": "Viết tắt của “resu battle”, là việc tranh cãi trên mạng xã hội hoặc diễn đàn bằng cách trả lời qua lại liên tục.",
+        "origin": "“Resu” là viết tắt của “response” (trả lời), một từ đã được dùng từ lâu trên các diễn đàn mạng. Người ta cho rằng nó được ghép thêm chữ “battle”. Không rõ từ khi nào người ta bắt đầu nói tắt là “resuba”.",
+        "era": "Từ thập niên 2010",
+        "examples": [
+          "Nói chuyện về game suýt nữa thì cãi nhau với người lạ, nên mình đã thôi không trả lời nữa.",
+          "Xem người ta khẩu chiến mệt quá nên mình tắt thông báo."
+        ],
+        "note": "Khẩu chiến trên mạng dễ trở nên cảm tính và khó phân thắng thua. Nếu thấy nóng giận, đừng trả lời mà hãy tạm rời xa điện thoại. Dùng chức năng ẩn (mute) hoặc chặn (block) cũng là cách tốt. Viết lời xúc phạm trong lúc tranh cãi có thể dẫn đến rắc rối lớn."
+      },
+      "ne": {
+        "title": "रेसुबा (इन्टरनेटमा बहस)",
+        "body": "\"रेसु ब्याटल\" को छोटो रूप हो, जसको अर्थ सामाजिक सञ्जाल वा फोरममा बारम्बार जवाफ (रेसु) दिँदै झगडा गर्नु हो।",
+        "origin": "\"रेसु\" भनेको \"रेस्पोन्स (जवाफ)\" को छोटो रूप हो, जुन इन्टरनेट फोरममा धेरै पहिलेदेखि प्रयोग हुँदै आएको छ। त्यसमा \"ब्याटल\" जोडेर बनेको मानिन्छ। \"रेसुबा\" भनेर छोटो बनाउन कहिलेदेखि थालियो भन्ने स्पष्ट छैन।",
+        "era": "सन् २०१० को दशक–",
+        "examples": [
+          "गेमको कुरामा अपरिचित व्यक्तिसँग बहस हुन लागेकाले जवाफ दिन छोडेँ।",
+          "अरूको बहस हेर्दा थकाइ लाग्छ, त्यसैले नोटिफिकेसन बन्द गरेँ।"
+        ],
+        "note": "इन्टरनेटको बहस सजिलै भावुक बन्छ र हारजित पनि छुट्याउन गाह्रो हुन्छ। रिस उठेमा जवाफ नदिई केही समय फोनबाट टाढा जानुहोस्। म्युट वा ब्लक सुविधा प्रयोग गर्नु पनि राम्रो उपाय हो। बहसको बीचमा गाली लेख्दा ठूलो समस्या हुन सक्छ।"
+      },
+      "id": {
+        "title": "Resuba (adu balas di internet)",
+        "body": "Singkatan dari \"resu battle\", yaitu berdebat di media sosial atau forum dengan saling membalas berulang-ulang.",
+        "origin": "\"Resu\" adalah singkatan dari \"response\" (balasan), kata yang sudah lama dipakai di forum internet. Diperkirakan kata \"battle\" ditambahkan padanya. Kapan orang mulai menyingkatnya menjadi \"resuba\" tidak jelas.",
+        "era": "Tahun 2010-an–",
+        "examples": [
+          "Waktu membahas game hampir saja adu balas dengan orang tak dikenal, jadi aku berhenti membalas.",
+          "Melihat orang adu balas itu melelahkan, jadi aku mematikan notifikasi."
+        ],
+        "note": "Adu balas di internet mudah menjadi emosional dan sulit ada pemenangnya. Kalau mulai panas, jangan membalas dan menjauhlah dulu dari ponsel. Memakai fitur bisukan (mute) atau blokir juga cara yang baik. Menulis hinaan di tengah pertengkaran bisa menimbulkan masalah besar."
+      }
+    }
   }
 ]);

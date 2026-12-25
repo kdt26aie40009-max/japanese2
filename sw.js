@@ -4,10 +4,11 @@
  */
 // 同じオリジンで動く他のアプリや、別の設置場所のキャッシュは保持する。
 const PREFIX = 'ijc-cod2-play:' + self.registration.scope + ':v';
-const CACHE = PREFIX + '48';
+const CACHE = PREFIX + '53';
 const FILES = [
   './',
   './index.html',
+  './vendor/myanmar/NotoSansMyanmar.ttf',
   './css/play.css',
   './css/shibbakoshi.css',
   './css/shiba-guide.css',
@@ -45,6 +46,9 @@ const FILES = [
   './i18n/vi.js',
   './i18n/ne.js',
   './i18n/id.js',
+  './i18n/my.js',
+  './i18n/my-questions.js',
+  './i18n/my-data.js',
   './data/levels/level1.js',
   './data/levels/level2.js',
   './data/levels/level3.js',
@@ -91,7 +95,13 @@ const FILES = [
   './js/features/npc-model.data.js',
   './js/features/npc-model.js',
   './js/features/tourism3d.js',
+  './js/fields/field-model.js',
+  './js/fields/fushimi-inari.js',
+  './js/fields/asakusa.js',
+  './js/fields/nara-park.js',
+  './js/fields/himeji-castle.js',
   './js/fields/dotonbori.js',
+  './js/fields/mt-fuji.js',
   './js/screens/language.js',
   './js/screens/profile.js',
   './js/screens/home.js',
@@ -140,7 +150,7 @@ self.addEventListener('activate', (e) => {
 const CULTURE_PHOTOS = ["anime","bukatsu","bushi","densha","fujisan","gomi","hanami","hashi","hokkaido","iccard","jihanki","karaoke","kimono","koban","konbini","kutsu","kyoto","kyushoku","matsuri","obon","ojigi","okinawa","onigiri","onsen","ramen","sado","shiro","shiyakusho","shogatsu","souji","sushi","tanabata","undokai","washoku"].map((id) => './images/culture/' + id + '.webp');
 
 // Three.js は初回の 3D 起動で取得し、次回以降オフラインでも使えるようにする。
-const ASSETS = new Set([...FILES, ...CULTURE_PHOTOS, './vendor/three/three.classic.js', './js/fields/fushimi-inari.model.js']
+const ASSETS = new Set([...FILES, ...CULTURE_PHOTOS, './vendor/three/three.classic.js', './js/fields/fushimi-inari.model.js', './js/fields/asakusa.model.js', './js/fields/nara-park.model.js', './js/fields/himeji-castle.model.js', './js/fields/dotonbori.model.js', './js/fields/mt-fuji.model.js']
   .map((path) => new URL(path, self.registration.scope).href));
 
 // ネットワークを優先し、失敗時はこの版のキャッシュを使う。

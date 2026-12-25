@@ -3254,5 +3254,1812 @@ IJC.registerData('netCultureQuiz', [
         "uncertain": "Ada beberapa pendapat tentang tahun awalnya, dan penjelasan ini berdasarkan ensiklopedia yang disunting penggemar."
       }
     }
+  },
+  {
+    "id": "ncq-d-kotehan-meaning",
+    "type": "meaning",
+    "ref": "net-kotehan",
+    "q": "{掲示板|けいじばん}の「コテハン」とは、どんなものですか。",
+    "choices": [
+      "いつも{同|おな}じ{名前|なまえ}を{使|つか}って{書|か}き{込|こ}むこと、またはその{名前|なまえ}",
+      "{名前|なまえ}を{書|か}かずに{書|か}き{込|こ}むこと",
+      "{書|か}き{込|こ}みを{消|け}してもらうための{手続|てつづ}き",
+      "{掲示板|けいじばん}を{管理|かんり}する{人|ひと}の{呼|よ}び{名|な}"
+    ],
+    "explain": "コテハンは「{固定|こてい}ハンドルネーム」を{短|みじか}くした{言|い}い{方|かた}です。コテハンに{本名|ほんみょう}や{学校|がっこう}の{名前|なまえ}を{使|つか}うと、だれなのかがわかってしまうので{危険|きけん}です。",
+    "meaning": {
+      "en": {
+        "q": "On a message board, what is a 'kotehan'?",
+        "choices": [
+          "Always posting under the same name, or that name itself",
+          "Posting without writing any name",
+          "A procedure for getting a post deleted",
+          "A name for the person who manages the board"
+        ],
+        "explain": "'Kotehan' is short for 'kotei handoru nēmu' (fixed handle name). Using your real name or your school's name as a kotehan is dangerous because people can find out who you are."
+      },
+      "zh": {
+        "q": "在网络论坛上，“コテハン”（kotehan）指的是什么？",
+        "choices": [
+          "总是用同一个名字发帖，或者指那个名字",
+          "不写名字直接发帖",
+          "请求删除帖子的手续",
+          "对论坛管理员的称呼"
+        ],
+        "explain": "“コテハン”是“固定ハンドルネーム”（固定网名）的简称。用真名或学校名称当作固定网名很危险，别人可能会知道你是谁。"
+      },
+      "ko": {
+        "q": "게시판에서 '코테한(コテハン)'은 무엇입니까?",
+        "choices": [
+          "항상 같은 이름으로 글을 쓰는 것, 또는 그 이름",
+          "이름을 쓰지 않고 글을 쓰는 것",
+          "글을 지워 달라고 요청하는 절차",
+          "게시판을 관리하는 사람을 부르는 말"
+        ],
+        "explain": "'코테한'은 '고정 핸들 네임'을 줄인 말입니다. 코테한으로 본명이나 학교 이름을 쓰면 누구인지 알려질 수 있어 위험합니다."
+      },
+      "vi": {
+        "q": "Trên diễn đàn, 'kotehan' là gì?",
+        "choices": [
+          "Luôn đăng bài bằng cùng một tên, hoặc chính cái tên đó",
+          "Đăng bài mà không ghi tên",
+          "Thủ tục yêu cầu xóa bài đăng",
+          "Cách gọi người quản lý diễn đàn"
+        ],
+        "explain": "'Kotehan' là cách nói tắt của 'kotei handoru nēmu' (tên hiệu cố định). Dùng tên thật hoặc tên trường làm kotehan rất nguy hiểm vì người khác có thể biết bạn là ai."
+      },
+      "ne": {
+        "q": "अनलाइन फोरममा 'कोतेहान' भनेको के हो?",
+        "choices": [
+          "सधैं एउटै नामबाट पोस्ट गर्नु, वा त्यो नाम आफैं",
+          "कुनै नाम नलेखी पोस्ट गर्नु",
+          "पोस्ट मेटाउन अनुरोध गर्ने प्रक्रिया",
+          "फोरम सञ्चालन गर्ने व्यक्तिलाई बोलाइने नाम"
+        ],
+        "explain": "'कोतेहान' 'कोतेइ हान्डोरु नेमु' (स्थिर उपनाम) को छोटो रूप हो। आफ्नो वास्तविक नाम वा विद्यालयको नाम कोतेहानका रूपमा प्रयोग गर्नु खतरनाक हुन्छ, किनभने तपाईं को हो भन्ने थाहा हुन सक्छ।"
+      },
+      "id": {
+        "q": "Di forum online, apa itu 'kotehan'?",
+        "choices": [
+          "Selalu memposting dengan nama yang sama, atau nama itu sendiri",
+          "Memposting tanpa menulis nama",
+          "Prosedur meminta agar postingan dihapus",
+          "Sebutan untuk orang yang mengelola forum"
+        ],
+        "explain": "'Kotehan' adalah singkatan dari 'kotei handoru nēmu' (nama samaran tetap). Memakai nama asli atau nama sekolah sebagai kotehan berbahaya karena orang bisa tahu siapa Anda."
+      }
+    }
+  },
+  {
+    "id": "ncq-d-anka-meaning",
+    "type": "meaning",
+    "ref": "net-anka",
+    "q": "{掲示板|けいじばん}で「>>5」のように{書|か}くしるし（「{安価|あんか}」）は、{何|なに}を{表|あらわ}していますか。",
+    "choices": [
+      "5{番|ばん}の{書|か}き{込|こ}みを{指|さ}していること",
+      "5{人|にん}が{見|み}ていること",
+      "5{円|えん}で{買|か}えること",
+      "5{回目|かいめ}の{書|か}き{込|こ}みであること"
+    ],
+    "explain": "「アンカー」を{漢字|かんじ}に{変換|へんかん}して「{安価|あんか}」と{書|か}いたのが{始|はじ}まりと{言|い}われています。ふつうの{会話|かいわ}の「{安価|あんか}」は「{値段|ねだん}が{安|やす}いこと」なので、ネットの{外|そと}では{通|つう}じません。",
+    "meaning": {
+      "en": {
+        "q": "On a message board, what does a mark like '>>5' (called 'anka') show?",
+        "choices": [
+          "It points to post number 5",
+          "Five people are reading",
+          "You can buy it for 5 yen",
+          "It is your fifth post"
+        ],
+        "explain": "It is said to have started when 'ankā' (anchor) was converted into the kanji '安価' (anka). In everyday Japanese, '安価' means 'cheap', so this usage is not understood outside the internet."
+      },
+      "zh": {
+        "q": "在论坛上像“>>5”这样的标记（称为“安価”）表示什么？",
+        "choices": [
+          "指向第5号帖子",
+          "有5个人在看",
+          "可以用5日元买到",
+          "这是第5次发帖"
+        ],
+        "explain": "据说是把“アンカー”（锚点）转换成汉字写成“安価”而开始的。日常会话中的“安価”是“价格便宜”的意思，所以在网络以外说不通。"
+      },
+      "ko": {
+        "q": "게시판에서 '>>5'처럼 쓰는 표시('안카(安価)')는 무엇을 나타냅니까?",
+        "choices": [
+          "5번 글을 가리킨다는 것",
+          "5명이 보고 있다는 것",
+          "5엔에 살 수 있다는 것",
+          "자신의 다섯 번째 글이라는 것"
+        ],
+        "explain": "'앵커(アンカー)'를 한자로 변환해서 '安価'라고 쓴 것이 시작이라고 합니다. 일상 대화에서 '安価'는 '값이 싸다'는 뜻이라 인터넷 밖에서는 통하지 않습니다."
+      },
+      "vi": {
+        "q": "Trên diễn đàn, ký hiệu như '>>5' (gọi là 'anka') thể hiện điều gì?",
+        "choices": [
+          "Chỉ đến bài đăng số 5",
+          "Có 5 người đang xem",
+          "Có thể mua với giá 5 yên",
+          "Đây là bài đăng thứ 5 của mình"
+        ],
+        "explain": "Người ta nói rằng nó bắt đầu khi 'ankā' (anchor) được chuyển thành chữ Hán '安価' (anka). Trong hội thoại thường ngày, '安価' nghĩa là 'giá rẻ', nên ngoài mạng sẽ không hiểu."
+      },
+      "ne": {
+        "q": "अनलाइन फोरममा '>>5' जस्तो लेखिने चिन्ह ('आन्का') ले के जनाउँछ?",
+        "choices": [
+          "५ नम्बरको पोस्टलाई देखाउँछ",
+          "५ जनाले हेरिरहेका छन्",
+          "५ येनमा किन्न सकिन्छ",
+          "यो आफ्नो पाँचौं पोस्ट हो"
+        ],
+        "explain": "'आन्कर' (anchor) लाई कान्जीमा रूपान्तरण गर्दा '安価' (आन्का) लेखिएबाट यो सुरु भएको भनिन्छ। सामान्य कुराकानीमा '安価' को अर्थ 'सस्तो' हो, त्यसैले इन्टरनेटबाहिर यो बुझिँदैन।"
+      },
+      "id": {
+        "q": "Di forum, apa arti tanda seperti '>>5' (disebut 'anka')?",
+        "choices": [
+          "Menunjuk ke postingan nomor 5",
+          "Ada 5 orang yang sedang melihat",
+          "Bisa dibeli seharga 5 yen",
+          "Ini postingan kelima Anda"
+        ],
+        "explain": "Konon ini berawal ketika 'ankā' (anchor) dikonversi menjadi kanji '安価' (anka). Dalam percakapan biasa, '安価' berarti 'murah', jadi tidak dipahami di luar internet."
+      }
+    }
+  },
+  {
+    "id": "ncq-d-kigasu-meaning",
+    "type": "meaning",
+    "ref": "net-kigasu",
+    "q": "「{明日|あした}は{雨|あめ}が{降|ふ}る{希|き}ガス」の「{希|き}ガス」は、どんな{意味|いみ}ですか。",
+    "choices": [
+      "{気|き}がする",
+      "{絶対|ぜったい}にそうなる",
+      "そうなってほしくない",
+      "{理科|りか}で{習|なら}う{気体|きたい}の{仲間|なかま}"
+    ],
+    "explain": "「きがす（る）」の{音|おと}が、{理科|りか}のことば「{希|き}ガス」と{同|おな}じことから{生|う}まれた{言葉|ことば}{遊|あそ}びです。{古|ふる}いネットのことばなので、{作文|さくぶん}やテストでは{使|つか}わないでください。",
+    "meaning": {
+      "en": {
+        "q": "In 'Ashita wa ame ga furu kigasu', what does 'kigasu' mean?",
+        "choices": [
+          "I have a feeling / it seems",
+          "It will definitely happen",
+          "I hope it does not happen",
+          "A group of gases you learn about in science"
+        ],
+        "explain": "It is wordplay: 'ki ga su(ru)' (I feel) sounds the same as the science term 'kigasu' (noble gas). It is old internet slang, so do not use it in essays or tests."
+      },
+      "zh": {
+        "q": "“明日は雨が降る希ガス”中的“希ガス”（kigasu）是什么意思？",
+        "choices": [
+          "我觉得、好像",
+          "一定会这样",
+          "不希望这样",
+          "理科课上学的一类气体"
+        ],
+        "explain": "这是文字游戏：“気がする”（觉得）的发音和理科用语“希ガス”（稀有气体）相同。这是旧的网络用语，作文和考试中不要使用。"
+      },
+      "ko": {
+        "q": "'내일은 비가 올 키가스(希ガス)'에서 '키가스'는 무슨 뜻입니까?",
+        "choices": [
+          "~인 것 같다 (그런 느낌이 든다)",
+          "반드시 그렇게 된다",
+          "그렇게 되지 않았으면 좋겠다",
+          "과학 시간에 배우는 기체의 한 종류"
+        ],
+        "explain": "'키가 스(루)(気がする, ~인 것 같다)'의 소리가 과학 용어 '希ガス(희가스)'와 같은 데서 나온 말장난입니다. 오래된 인터넷 용어이므로 작문이나 시험에서는 쓰지 마세요."
+      },
+      "vi": {
+        "q": "Trong câu 'Ashita wa ame ga furu kigasu', 'kigasu' nghĩa là gì?",
+        "choices": [
+          "Tôi có cảm giác là / hình như",
+          "Chắc chắn sẽ như vậy",
+          "Mong là không như vậy",
+          "Một nhóm chất khí học trong môn khoa học"
+        ],
+        "explain": "Đây là chơi chữ: 'ki ga su(ru)' (có cảm giác) có âm giống thuật ngữ khoa học 'kigasu' (khí hiếm). Đây là từ lóng mạng cũ, đừng dùng trong bài văn hay bài kiểm tra."
+      },
+      "ne": {
+        "q": "'आशिता वा आमे गा फुरु किगासु' मा 'किगासु' को अर्थ के हो?",
+        "choices": [
+          "जस्तो लाग्छ / होला जस्तो छ",
+          "पक्कै पनि त्यस्तै हुन्छ",
+          "त्यस्तो नहोस् भन्ने चाहना",
+          "विज्ञानमा पढिने ग्यासहरूको एउटा समूह"
+        ],
+        "explain": "यो शब्दखेल हो: 'कि गा सु(रु)' (जस्तो लाग्छ) को आवाज विज्ञानको शब्द 'किगासु' (निष्क्रिय ग्यास) सँग मिल्छ। यो पुरानो इन्टरनेट भाषा हो, त्यसैले निबन्ध वा परीक्षामा प्रयोग नगर्नुहोस्।"
+      },
+      "id": {
+        "q": "Dalam 'Ashita wa ame ga furu kigasu', apa arti 'kigasu'?",
+        "choices": [
+          "Sepertinya / saya merasa begitu",
+          "Pasti akan terjadi",
+          "Saya harap tidak terjadi",
+          "Kelompok gas yang dipelajari di pelajaran IPA"
+        ],
+        "explain": "Ini permainan kata: 'ki ga su(ru)' (merasa) terdengar sama dengan istilah IPA 'kigasu' (gas mulia). Ini bahasa gaul internet lama, jadi jangan dipakai dalam karangan atau ujian."
+      }
+    }
+  },
+  {
+    "id": "ncq-d-noshi-meaning",
+    "type": "meaning",
+    "ref": "net-noshi",
+    "q": "チャットの{最後|さいご}に「ノシ」と{書|か}くのは、どんな{意味|いみ}ですか。",
+    "choices": [
+      "じゃあね・またね（{手|て}を{振|ふ}るあいさつ）",
+      "ありがとう（お{礼|れい}のあいさつ）",
+      "ごめんなさい（{謝|あやま}るあいさつ）",
+      "はじめまして（{初|はじ}めてのあいさつ）"
+    ],
+    "explain": "カタカナの「ノシ」の{形|かたち}が、{手|て}を{振|ふ}る{腕|うで}に{見|み}えることから{生|う}まれました。{目上|めうえ}の{人|ひと}へのメールでは、「{失礼|しつれい}します」などのふつうのあいさつを{使|つか}いましょう。",
+    "meaning": {
+      "en": {
+        "q": "What does it mean to write 'ノシ' (noshi) at the end of a chat?",
+        "choices": [
+          "Bye / see you (a hand-waving greeting)",
+          "Thank you (a greeting of thanks)",
+          "Sorry (an apology)",
+          "Nice to meet you (a first greeting)"
+        ],
+        "explain": "The shape of the katakana 'ノシ' looks like an arm waving a hand. In emails to teachers or older people, use ordinary greetings such as 'Shitsurei shimasu'."
+      },
+      "zh": {
+        "q": "在聊天的最后写“ノシ”是什么意思？",
+        "choices": [
+          "再见、回头见（挥手的问候）",
+          "谢谢（道谢的问候）",
+          "对不起（道歉的问候）",
+          "初次见面（第一次的问候）"
+        ],
+        "explain": "片假名“ノシ”的形状看起来像挥手的手臂，因此产生了这个用法。给长辈或老师的邮件中，请使用“失礼します”等普通的问候语。"
+      },
+      "ko": {
+        "q": "채팅 마지막에 '노시(ノシ)'라고 쓰는 것은 무슨 뜻입니까?",
+        "choices": [
+          "잘 가, 또 봐 (손을 흔드는 인사)",
+          "고마워 (감사 인사)",
+          "미안해 (사과 인사)",
+          "처음 뵙겠습니다 (처음 하는 인사)"
+        ],
+        "explain": "가타카나 'ノシ'의 모양이 손을 흔드는 팔처럼 보여서 생겼습니다. 윗사람에게 보내는 메일에서는 '실례하겠습니다(失礼します)' 같은 보통 인사를 쓰세요."
+      },
+      "vi": {
+        "q": "Viết 'ノシ' (noshi) ở cuối đoạn chat có nghĩa là gì?",
+        "choices": [
+          "Tạm biệt / hẹn gặp lại (lời chào vẫy tay)",
+          "Cảm ơn (lời cảm ơn)",
+          "Xin lỗi (lời xin lỗi)",
+          "Rất vui được gặp (lời chào lần đầu)"
+        ],
+        "explain": "Hình dạng chữ katakana 'ノシ' trông giống cánh tay đang vẫy. Trong email gửi thầy cô hoặc người lớn tuổi, hãy dùng lời chào thông thường như 'Shitsurei shimasu'."
+      },
+      "ne": {
+        "q": "च्याटको अन्त्यमा 'ノシ' (नोशी) लेख्नुको अर्थ के हो?",
+        "choices": [
+          "बाइ / फेरि भेटौंला (हात हल्लाउने अभिवादन)",
+          "धन्यवाद (आभार व्यक्त गर्ने अभिवादन)",
+          "माफ गर्नुहोस् (माफी माग्ने अभिवादन)",
+          "तपाईंलाई भेटेर खुसी लाग्यो (पहिलो भेटको अभिवादन)"
+        ],
+        "explain": "काताकाना 'ノシ' को आकार हात हल्लाइरहेको पाखुरा जस्तो देखिन्छ। शिक्षक वा ठूला मान्छेलाई पठाउने इमेलमा 'शित्सुरेइ शिमासु' जस्ता सामान्य अभिवादन प्रयोग गर्नुहोस्।"
+      },
+      "id": {
+        "q": "Apa arti menulis 'ノシ' (noshi) di akhir obrolan?",
+        "choices": [
+          "Dah / sampai jumpa (salam melambaikan tangan)",
+          "Terima kasih (ucapan terima kasih)",
+          "Maaf (permintaan maaf)",
+          "Salam kenal (salam pertama kali)"
+        ],
+        "explain": "Bentuk katakana 'ノシ' terlihat seperti lengan yang melambaikan tangan. Dalam email kepada guru atau orang yang lebih tua, gunakan salam biasa seperti 'Shitsurei shimasu'."
+      }
+    }
+  },
+  {
+    "id": "ncq-d-bireson-meaning",
+    "type": "meaning",
+    "ref": "net-bireson",
+    "q": "「{微|び}レ{存|ぞん}」は、どんな{意味|いみ}ですか。",
+    "choices": [
+      "{可能性|かのうせい}はとても{小|ちい}さいが、ゼロではない",
+      "{可能性|かのうせい}はまったくない",
+      "{必|かなら}ずそうなる",
+      "とても{古|ふる}くて、{今|いま}は{使|つか}われない"
+    ],
+    "explain": "「{微粒子|びりゅうし}レベルで{存在|そんざい}する」を{短|みじか}くした{言葉|ことば}です。2014{年|ねん}には{中高生|ちゅうこうせい}の{流行語|りゅうこうご}ランキングにも{選|えら}ばれました。{学校|がっこう}の{発表|はっぴょう}では「{可能性|かのうせい}は{低|ひく}い」と{言|い}いましょう。",
+    "meaning": {
+      "en": {
+        "q": "What does 'bireson' mean?",
+        "choices": [
+          "The chance is very small, but not zero",
+          "There is no chance at all",
+          "It will certainly happen",
+          "It is very old and no longer used"
+        ],
+        "explain": "It is short for 'biryūshi reberu de sonzai suru' (it exists at the level of fine particles). In 2014 it was chosen in a ranking of buzzwords among junior and senior high school students. In school presentations, say 'kanōsei wa hikui' (the chance is low)."
+      },
+      "zh": {
+        "q": "“微レ存”（bireson）是什么意思？",
+        "choices": [
+          "可能性非常小，但不是零",
+          "完全没有可能",
+          "一定会这样",
+          "非常古老，现在已经不用了"
+        ],
+        "explain": "这是“微粒子レベルで存在する”（以微粒子级别存在）的简称。2014年还入选了初高中生流行语排行榜。在学校发表时，请说“可能性很低”。"
+      },
+      "ko": {
+        "q": "'비레존(微レ存)'은 무슨 뜻입니까?",
+        "choices": [
+          "가능성은 아주 작지만 0은 아니다",
+          "가능성이 전혀 없다",
+          "반드시 그렇게 된다",
+          "아주 오래되어 지금은 쓰이지 않는다"
+        ],
+        "explain": "'미립자 레벨로 존재한다(微粒子レベルで存在する)'를 줄인 말입니다. 2014년에는 중고등학생 유행어 순위에도 뽑혔습니다. 학교 발표에서는 '가능성이 낮다'고 말하세요."
+      },
+      "vi": {
+        "q": "'Bireson' có nghĩa là gì?",
+        "choices": [
+          "Khả năng rất nhỏ nhưng không phải bằng không",
+          "Hoàn toàn không có khả năng",
+          "Chắc chắn sẽ xảy ra",
+          "Rất cũ, bây giờ không còn dùng"
+        ],
+        "explain": "Đây là cách nói tắt của 'biryūshi reberu de sonzai suru' (tồn tại ở cấp độ hạt vi mô). Năm 2014, từ này còn được chọn vào bảng xếp hạng từ thịnh hành của học sinh trung học. Khi thuyết trình ở trường, hãy nói 'khả năng thấp'."
+      },
+      "ne": {
+        "q": "'बिरेसोन' को अर्थ के हो?",
+        "choices": [
+          "सम्भावना धेरै सानो छ, तर शून्य होइन",
+          "कुनै सम्भावना छैन",
+          "पक्कै पनि त्यस्तै हुन्छ",
+          "धेरै पुरानो भएकाले अहिले प्रयोग हुँदैन"
+        ],
+        "explain": "यो 'बिर्युशी रेबेरु दे सोन्जाइ सुरु' (सूक्ष्म कणको स्तरमा अस्तित्वमा छ) को छोटो रूप हो। सन् 2014 मा यो माध्यमिक विद्यालयका विद्यार्थीहरूको लोकप्रिय शब्द सूचीमा पनि छानिएको थियो। विद्यालयको प्रस्तुतिमा 'सम्भावना कम छ' भन्नुहोस्।"
+      },
+      "id": {
+        "q": "Apa arti 'bireson'?",
+        "choices": [
+          "Kemungkinannya sangat kecil, tetapi bukan nol",
+          "Sama sekali tidak ada kemungkinan",
+          "Pasti akan terjadi",
+          "Sangat kuno dan sekarang tidak dipakai lagi"
+        ],
+        "explain": "Ini singkatan dari 'biryūshi reberu de sonzai suru' (ada pada tingkat partikel halus). Pada 2014, kata ini juga masuk peringkat kata populer di kalangan siswa SMP dan SMA. Dalam presentasi di sekolah, katakan 'kemungkinannya rendah'."
+      }
+    }
+  },
+  {
+    "id": "ncq-d-toki-sushi-meaning",
+    "type": "meaning",
+    "ref": "net-toki-sushi",
+    "q": "「{時|とき}すでにお{寿司|すし}」は、どんな{意味|いみ}ですか。",
+    "choices": [
+      "もう{手遅|ておく}れだ",
+      "お{寿司|すし}を{食|た}べる{時間|じかん}だ",
+      "まだ{間|ま}に{合|あ}う",
+      "{今日|きょう}はとても{運|うん}がいい"
+    ],
+    "explain": "「{時|とき}すでに{遅|おそ}し」の「{遅|おそ}し」と「お{寿司|すし}」の{音|おと}が{似|に}ていることを{使|つか}ったしゃれです。{本当|ほんとう}に{困|こま}っている{人|ひと}の{前|まえ}や、{謝|あやま}るときには{使|つか}いません。",
+    "meaning": {
+      "en": {
+        "q": "What does 'Toki sude ni osushi' mean?",
+        "choices": [
+          "It's already too late",
+          "It's time to eat sushi",
+          "There is still time",
+          "Today I'm very lucky"
+        ],
+        "explain": "It is a pun on 'toki sude ni ososhi' (it's already too late), using the similar sound of 'ososhi' (late) and 'osushi' (sushi). Do not use it in front of someone who is really in trouble, or when apologizing."
+      },
+      "zh": {
+        "q": "“時すでにお寿司”是什么意思？",
+        "choices": [
+          "已经来不及了",
+          "到了吃寿司的时间",
+          "还来得及",
+          "今天运气非常好"
+        ],
+        "explain": "这是利用“時すでに遅し”（为时已晚）中“遅し”（ososhi）和“お寿司”（osushi）发音相近的谐音梗。不要在真正遇到困难的人面前或道歉时使用。"
+      },
+      "ko": {
+        "q": "'도키 스데니 오스시(時すでにお寿司)'는 무슨 뜻입니까?",
+        "choices": [
+          "이미 늦었다",
+          "초밥을 먹을 시간이다",
+          "아직 늦지 않았다",
+          "오늘은 운이 아주 좋다"
+        ],
+        "explain": "'이미 늦었다(時すでに遅し, 오소시)'의 '오소시'와 '초밥(お寿司, 오스시)'의 소리가 비슷한 것을 이용한 말장난입니다. 정말 곤란한 사람 앞이나 사과할 때는 쓰지 않습니다."
+      },
+      "vi": {
+        "q": "'Toki sude ni osushi' có nghĩa là gì?",
+        "choices": [
+          "Đã quá muộn rồi",
+          "Đến giờ ăn sushi rồi",
+          "Vẫn còn kịp",
+          "Hôm nay rất may mắn"
+        ],
+        "explain": "Đây là cách chơi chữ từ 'toki sude ni ososhi' (đã quá muộn), dựa trên âm gần giống nhau của 'ososhi' (muộn) và 'osushi' (sushi). Đừng dùng trước mặt người đang thật sự gặp khó khăn hoặc khi xin lỗi."
+      },
+      "ne": {
+        "q": "'तोकि सुदे नि ओसुशी' को अर्थ के हो?",
+        "choices": [
+          "अब धेरै ढिलो भइसक्यो",
+          "सुशी खाने समय भयो",
+          "अझै भ्याइन्छ",
+          "आज भाग्य धेरै राम्रो छ"
+        ],
+        "explain": "यो 'तोकि सुदे नि ओसोशी' (अब ढिलो भइसक्यो) मा 'ओसोशी' (ढिलो) र 'ओसुशी' (सुशी) को आवाज मिल्ने कुरा प्रयोग गरेको शब्दखेल हो। साँच्चै समस्यामा परेको मान्छेको अगाडि वा माफी माग्दा यो प्रयोग गर्दैनौं।"
+      },
+      "id": {
+        "q": "Apa arti 'Toki sude ni osushi'?",
+        "choices": [
+          "Sudah terlambat",
+          "Sudah waktunya makan sushi",
+          "Masih sempat",
+          "Hari ini sangat beruntung"
+        ],
+        "explain": "Ini plesetan dari 'toki sude ni ososhi' (sudah terlambat), memakai bunyi 'ososhi' (terlambat) yang mirip dengan 'osushi' (sushi). Jangan dipakai di depan orang yang sedang benar-benar kesulitan atau saat meminta maaf."
+      }
+    }
+  },
+  {
+    "id": "ncq-d-fujo-meaning",
+    "type": "meaning",
+    "ref": "net-fujo",
+    "q": "SNSで「しばらく{低浮上|ていふじょう}です」と{書|か}くのは、どんな{意味|いみ}ですか。",
+    "choices": [
+      "しばらくSNSにあまり{来|こ}られない",
+      "しばらくSNSにたくさん{投稿|とうこう}する",
+      "アカウントを{消|け}すことにした",
+      "{新|あたら}しいアカウントを{作|つく}った"
+    ],
+    "explain": "SNSに{来|き}て{投稿|とうこう}や{返信|へんしん}をすることを「{浮上|ふじょう}」、あまり{来|こ}ない{状態|じょうたい}を「{低浮上|ていふじょう}」と{言|い}います。{返信|へんしん}が{遅|おそ}い{人|ひと}を{責|せ}めるのはやめましょう。",
+    "meaning": {
+      "en": {
+        "q": "On social media, what does it mean to write 'Shibaraku tei-fujō desu'?",
+        "choices": [
+          "I won't be on social media much for a while",
+          "I'll post a lot on social media for a while",
+          "I've decided to delete my account",
+          "I've made a new account"
+        ],
+        "explain": "Coming to social media to post or reply is called 'fujō' (surfacing), and rarely coming is called 'tei-fujō' (low surfacing). Don't blame people for replying slowly."
+      },
+      "zh": {
+        "q": "在社交媒体上写“しばらく低浮上です”是什么意思？",
+        "choices": [
+          "接下来一段时间不太能上社交媒体",
+          "接下来一段时间会在社交媒体上大量发帖",
+          "决定删除账号了",
+          "新建了一个账号"
+        ],
+        "explain": "上社交媒体发帖或回复叫“浮上”，不太上线的状态叫“低浮上”。请不要责怪回复慢的人。"
+      },
+      "ko": {
+        "q": "SNS에 '당분간 저부상(低浮上)입니다'라고 쓰는 것은 무슨 뜻입니까?",
+        "choices": [
+          "당분간 SNS에 자주 오지 못한다",
+          "당분간 SNS에 글을 많이 올린다",
+          "계정을 지우기로 했다",
+          "새 계정을 만들었다"
+        ],
+        "explain": "SNS에 와서 글이나 답글을 쓰는 것을 '부상(浮上)', 별로 오지 않는 상태를 '저부상(低浮上)'이라고 합니다. 답장이 늦는 사람을 탓하지 맙시다."
+      },
+      "vi": {
+        "q": "Trên mạng xã hội, viết 'Shibaraku tei-fujō desu' có nghĩa là gì?",
+        "choices": [
+          "Một thời gian tới sẽ ít lên mạng xã hội",
+          "Một thời gian tới sẽ đăng bài thật nhiều",
+          "Đã quyết định xóa tài khoản",
+          "Đã tạo tài khoản mới"
+        ],
+        "explain": "Việc lên mạng xã hội để đăng bài hay trả lời gọi là 'fujō' (nổi lên), còn trạng thái ít lên mạng gọi là 'tei-fujō'. Đừng trách người trả lời chậm."
+      },
+      "ne": {
+        "q": "सामाजिक सञ्जालमा 'शिबाराकु तेइ-फुजो देसु' लेख्नुको अर्थ के हो?",
+        "choices": [
+          "केही समय सामाजिक सञ्जालमा धेरै आउन सकिँदैन",
+          "केही समय सामाजिक सञ्जालमा धेरै पोस्ट गर्छु",
+          "खाता मेटाउने निर्णय गरें",
+          "नयाँ खाता बनाएँ"
+        ],
+        "explain": "सामाजिक सञ्जालमा आएर पोस्ट वा जवाफ लेख्नुलाई 'फुजो' (सतहमा आउनु) र कमै आउने अवस्थालाई 'तेइ-फुजो' भनिन्छ। ढिलो जवाफ दिने मान्छेलाई दोष नदिऔं।"
+      },
+      "id": {
+        "q": "Di media sosial, apa arti menulis 'Shibaraku tei-fujō desu'?",
+        "choices": [
+          "Untuk sementara jarang membuka media sosial",
+          "Untuk sementara akan banyak memposting",
+          "Sudah memutuskan menghapus akun",
+          "Sudah membuat akun baru"
+        ],
+        "explain": "Datang ke media sosial untuk memposting atau membalas disebut 'fujō' (muncul ke permukaan), dan keadaan jarang muncul disebut 'tei-fujō'. Jangan menyalahkan orang yang lambat membalas."
+      }
+    }
+  },
+  {
+    "id": "ncq-d-egosa-meaning",
+    "type": "meaning",
+    "ref": "net-egosa",
+    "q": "「エゴサ」とは、どんなことですか。",
+    "choices": [
+      "{自分|じぶん}の{名前|なまえ}や{作|つく}ったものをネットで{検索|けんさく}して、{評判|ひょうばん}を{調|しら}べること",
+      "{有名人|ゆうめいじん}の{名前|なまえ}をネットで{検索|けんさく}すること",
+      "{自分|じぶん}のアカウントを{消|け}すこと",
+      "{知|し}らない{人|ひと}のアカウントをフォローすること"
+    ],
+    "explain": "「エゴサーチ」を{短|みじか}くした{和製英語|わせいえいご}です。ひどい{書|か}き{込|こ}みを{見|み}つけたら、ひとりで{悩|なや}まずに{家族|かぞく}や{先生|せんせい}など{信頼|しんらい}できる{大人|おとな}に{相談|そうだん}しましょう。",
+    "meaning": {
+      "en": {
+        "q": "What is 'egosa'?",
+        "choices": [
+          "Searching online for your own name or works to see what people say",
+          "Searching online for a celebrity's name",
+          "Deleting your own account",
+          "Following a stranger's account"
+        ],
+        "explain": "It is short for 'ego search', a Japanese-made English term. If you find cruel posts, don't worry alone; talk to a trusted adult such as a family member or teacher."
+      },
+      "zh": {
+        "q": "“エゴサ”（egosa）是指什么？",
+        "choices": [
+          "在网上搜索自己的名字或作品，了解别人的评价",
+          "在网上搜索名人的名字",
+          "删除自己的账号",
+          "关注陌生人的账号"
+        ],
+        "explain": "这是“エゴサーチ”（ego search）的简称，是日本自造的英语词。如果看到很过分的留言，不要一个人烦恼，请找家人或老师等可以信赖的大人商量。"
+      },
+      "ko": {
+        "q": "'에고사(エゴサ)'란 무엇입니까?",
+        "choices": [
+          "자기 이름이나 자기가 만든 것을 인터넷에서 검색해 평판을 알아보는 것",
+          "유명인의 이름을 인터넷에서 검색하는 것",
+          "자기 계정을 지우는 것",
+          "모르는 사람의 계정을 팔로우하는 것"
+        ],
+        "explain": "'에고서치'를 줄인 일본식 영어입니다. 심한 글을 발견하면 혼자 고민하지 말고 가족이나 선생님 등 믿을 수 있는 어른과 상담하세요."
+      },
+      "vi": {
+        "q": "'Egosa' là gì?",
+        "choices": [
+          "Tìm kiếm tên mình hoặc thứ mình làm ra trên mạng để xem người khác đánh giá thế nào",
+          "Tìm kiếm tên người nổi tiếng trên mạng",
+          "Xóa tài khoản của mình",
+          "Theo dõi tài khoản của người lạ"
+        ],
+        "explain": "Đây là cách nói tắt của 'ego search', một từ tiếng Anh do người Nhật tạo ra. Nếu thấy bình luận ác ý, đừng buồn phiền một mình mà hãy nói chuyện với người lớn đáng tin cậy như gia đình hoặc thầy cô."
+      },
+      "ne": {
+        "q": "'एगोसा' भनेको के हो?",
+        "choices": [
+          "आफ्नो नाम वा आफूले बनाएको कुरा इन्टरनेटमा खोजेर मानिसहरूले के भन्छन् हेर्नु",
+          "प्रसिद्ध व्यक्तिको नाम इन्टरनेटमा खोज्नु",
+          "आफ्नो खाता मेटाउनु",
+          "अपरिचित व्यक्तिको खाता फलो गर्नु"
+        ],
+        "explain": "यो 'इगो सर्च' को छोटो रूप हो, जापानमा बनेको अंग्रेजी शब्द। नराम्रा टिप्पणी देख्नुभयो भने एक्लै चिन्ता नगरी परिवार वा शिक्षक जस्ता भरपर्दो वयस्कसँग सल्लाह लिनुहोस्।"
+      },
+      "id": {
+        "q": "Apa itu 'egosa'?",
+        "choices": [
+          "Mencari nama sendiri atau karya sendiri di internet untuk melihat pendapat orang",
+          "Mencari nama selebritas di internet",
+          "Menghapus akun sendiri",
+          "Mengikuti akun orang yang tidak dikenal"
+        ],
+        "explain": "Ini singkatan dari 'ego search', istilah bahasa Inggris buatan Jepang. Jika menemukan tulisan yang kejam, jangan memendamnya sendiri; bicaralah dengan orang dewasa yang dipercaya seperti keluarga atau guru."
+      }
+    }
+  },
+  {
+    "id": "ncq-d-dosetsu-meaning",
+    "type": "meaning",
+    "ref": "net-dosetsu",
+    "q": "ライブ{配信|はいしん}で「{同接|どうせつ}が100{人|にん}を{超|こ}えた」と{言|い}うときの「{同接|どうせつ}」は、どんな{意味|いみ}ですか。",
+    "choices": [
+      "{同|おな}じ{時間|じかん}に{配信|はいしん}を{見|み}に{来|き}ている{人|ひと}の{数|かず}",
+      "その{配信|はいしん}についたコメントの{合計|ごうけい}",
+      "チャンネルを{登録|とうろく}している{人|ひと}の{数|かず}",
+      "{配信|はいしん}をしている{時間|じかん}の{長|なが}さ"
+    ],
+    "explain": "「{同時|どうじ}{接続|せつぞく}{数|すう}」の{略|りゃく}です。{見|み}ている{人|ひと}が{少|すく}ない{配信|はいしん}を「{同接|どうせつ}が{少|すく}ない」と{笑|わら}うのは{失礼|しつれい}です。",
+    "meaning": {
+      "en": {
+        "q": "In a live stream, when people say 'dōsetsu went over 100', what does 'dōsetsu' mean?",
+        "choices": [
+          "The number of people watching the stream at the same time",
+          "The total number of comments on the stream",
+          "The number of channel subscribers",
+          "How long the stream has been running"
+        ],
+        "explain": "It is short for 'dōji setsuzoku-sū' (number of concurrent connections). Laughing at a stream with few viewers for having 'low dōsetsu' is rude."
+      },
+      "zh": {
+        "q": "直播中说“同接超过了100人”时，“同接”是什么意思？",
+        "choices": [
+          "同一时间来看直播的人数",
+          "这场直播的评论总数",
+          "订阅频道的人数",
+          "直播进行的时长"
+        ],
+        "explain": "这是“同時接続数”（同时在线人数）的简称。嘲笑观众少的直播“同接很少”是不礼貌的。"
+      },
+      "ko": {
+        "q": "라이브 방송에서 '동접(同接)이 100명을 넘었다'고 할 때 '동접'은 무슨 뜻입니까?",
+        "choices": [
+          "같은 시간에 방송을 보러 와 있는 사람 수",
+          "그 방송에 달린 댓글의 합계",
+          "채널을 구독한 사람 수",
+          "방송을 하고 있는 시간의 길이"
+        ],
+        "explain": "'동시 접속자 수'의 줄임말입니다. 보는 사람이 적은 방송을 '동접이 적다'고 비웃는 것은 실례입니다."
+      },
+      "vi": {
+        "q": "Khi nói 'dōsetsu vượt quá 100 người' trong buổi phát trực tiếp, 'dōsetsu' nghĩa là gì?",
+        "choices": [
+          "Số người đang xem buổi phát cùng một lúc",
+          "Tổng số bình luận của buổi phát",
+          "Số người đăng ký kênh",
+          "Thời lượng của buổi phát"
+        ],
+        "explain": "Đây là cách nói tắt của 'dōji setsuzoku-sū' (số kết nối đồng thời). Chê cười buổi phát ít người xem là 'dōsetsu thấp' là bất lịch sự."
+      },
+      "ne": {
+        "q": "लाइभ स्ट्रिममा 'दोसेत्सु १०० नाघ्यो' भन्दा 'दोसेत्सु' को अर्थ के हो?",
+        "choices": [
+          "एकै समयमा स्ट्रिम हेरिरहेका मानिसहरूको संख्या",
+          "त्यो स्ट्रिममा आएका टिप्पणीहरूको जम्मा संख्या",
+          "च्यानल सब्स्क्राइब गर्नेहरूको संख्या",
+          "स्ट्रिम चलिरहेको समयको लम्बाइ"
+        ],
+        "explain": "यो 'दोजी सेत्सुजोकु-सु' (एकैसाथ जोडिएको संख्या) को छोटो रूप हो। कम दर्शक भएको स्ट्रिमलाई 'दोसेत्सु कम छ' भनेर हाँस्नु असभ्य हो।"
+      },
+      "id": {
+        "q": "Dalam siaran langsung, saat orang berkata 'dōsetsu sudah lebih dari 100', apa arti 'dōsetsu'?",
+        "choices": [
+          "Jumlah orang yang menonton siaran pada waktu yang sama",
+          "Jumlah total komentar di siaran itu",
+          "Jumlah pelanggan kanal",
+          "Lamanya siaran berlangsung"
+        ],
+        "explain": "Ini singkatan dari 'dōji setsuzoku-sū' (jumlah koneksi bersamaan). Menertawakan siaran yang sedikit penontonnya karena 'dōsetsu-nya sedikit' itu tidak sopan."
+      }
+    }
+  },
+  {
+    "id": "ncq-d-sashu-meaning",
+    "type": "meaning",
+    "ref": "net-sashu",
+    "q": "「このゲーム、{来月|らいげつ}サ{終|しゅう}するらしい」の「サ{終|しゅう}」は、どんな{意味|いみ}ですか。",
+    "choices": [
+      "サービスが{終|お}わって{遊|あそ}べなくなること",
+      "ゲームの{最後|さいご}のステージをクリアすること",
+      "{大|おお}きなアップデートがあること",
+      "ゲームの{値段|ねだん}が{安|やす}くなること"
+    ],
+    "explain": "「サービス{終了|しゅうりょう}」の{略|りゃく}です。サ{終|しゅう}すると、{買|か}ったアイテムやデータが{使|つか}えなくなることが{多|おお}いです。{正式|せいしき}な{文章|ぶんしょう}では「サービス{終了|しゅうりょう}」と{書|か}きましょう。",
+    "meaning": {
+      "en": {
+        "q": "In 'Kono gēmu, raigetsu sashū suru rashii', what does 'sashū' mean?",
+        "choices": [
+          "The service ends and you can no longer play",
+          "Clearing the game's final stage",
+          "A big update is coming",
+          "The price of the game goes down"
+        ],
+        "explain": "It is short for 'sābisu shūryō' (end of service). When a game's service ends, items and data you bought often become unusable. In formal writing, write 'sābisu shūryō'."
+      },
+      "zh": {
+        "q": "“这款游戏好像下个月要サ終”中的“サ終”是什么意思？",
+        "choices": [
+          "服务结束，再也不能玩了",
+          "通关游戏的最后一关",
+          "会有大型更新",
+          "游戏价格变便宜"
+        ],
+        "explain": "这是“サービス終了”（服务终止）的简称。服务终止后，购买的道具和数据往往都不能再用了。正式文章中请写“サービス終了”。"
+      },
+      "ko": {
+        "q": "'이 게임, 다음 달에 사슈(サ終)한대'에서 '사슈'는 무슨 뜻입니까?",
+        "choices": [
+          "서비스가 끝나서 더 이상 할 수 없게 되는 것",
+          "게임의 마지막 스테이지를 클리어하는 것",
+          "큰 업데이트가 있는 것",
+          "게임 가격이 싸지는 것"
+        ],
+        "explain": "'서비스 종료'의 줄임말입니다. 서비스가 종료되면 구입한 아이템이나 데이터를 쓸 수 없게 되는 경우가 많습니다. 정식 문장에서는 '서비스 종료'라고 쓰세요."
+      },
+      "vi": {
+        "q": "Trong câu 'Trò chơi này hình như tháng sau sẽ sashū', 'sashū' nghĩa là gì?",
+        "choices": [
+          "Dịch vụ kết thúc và không thể chơi được nữa",
+          "Vượt qua màn cuối cùng của trò chơi",
+          "Sắp có bản cập nhật lớn",
+          "Giá trò chơi giảm xuống"
+        ],
+        "explain": "Đây là cách nói tắt của 'sābisu shūryō' (kết thúc dịch vụ). Khi dịch vụ kết thúc, vật phẩm và dữ liệu đã mua thường không dùng được nữa. Trong văn bản trang trọng, hãy viết 'sābisu shūryō'."
+      },
+      "ne": {
+        "q": "'यो गेम अर्को महिना साशु हुन्छ रे' मा 'साशु' को अर्थ के हो?",
+        "choices": [
+          "सेवा बन्द भएर खेल्न नमिल्ने हुनु",
+          "गेमको अन्तिम चरण पार गर्नु",
+          "ठूलो अपडेट आउनु",
+          "गेमको मूल्य सस्तो हुनु"
+        ],
+        "explain": "यो 'साबिसु शुर्यो' (सेवा समाप्ति) को छोटो रूप हो। सेवा बन्द भएपछि किनेका वस्तु र डाटा प्रायः प्रयोग गर्न मिल्दैन। औपचारिक लेखनमा 'साबिसु शुर्यो' लेख्नुहोस्।"
+      },
+      "id": {
+        "q": "Dalam 'Game ini katanya bulan depan sashū', apa arti 'sashū'?",
+        "choices": [
+          "Layanannya berakhir dan tidak bisa dimainkan lagi",
+          "Menamatkan tahap terakhir game",
+          "Akan ada pembaruan besar",
+          "Harga game menjadi lebih murah"
+        ],
+        "explain": "Ini singkatan dari 'sābisu shūryō' (layanan berakhir). Setelah layanan berakhir, item dan data yang dibeli sering tidak bisa dipakai lagi. Dalam tulisan resmi, tulislah 'sābisu shūryō'."
+      }
+    }
+  },
+  {
+    "id": "ncq-d-gobaku-usage",
+    "type": "usage",
+    "ref": "net-gobaku",
+    "q": "{家族|かぞく}に{送|おく}るはずのメッセージを、クラスのグループに{誤爆|ごばく}してしまいました。どうするのがよいですか。",
+    "choices": [
+      "すぐに{消|け}して、グループのみんなに{謝|あやま}る",
+      "{気|き}づかなかったふりをして、そのままにする",
+      "{見|み}た{人|ひと}を{探|さが}して{責|せ}める",
+      "ほかのメッセージをたくさん{送|おく}って、{流|なが}してしまう"
+    ],
+    "explain": "{誤爆|ごばく}したら、すぐに{消|け}して{謝|あやま}るのがよいです。ただし、{一度|いちど}{見|み}られたものは{消|け}しても{残|のこ}ることがあります。{送|おく}る{前|まえ}に、{相手|あいて}と{内容|ないよう}をもう{一度|いちど}{確|たし}かめましょう。",
+    "meaning": {
+      "en": {
+        "q": "You accidentally sent a message meant for your family to your class group ('gobaku'). What should you do?",
+        "choices": [
+          "Delete it right away and apologize to the group",
+          "Pretend you did not notice and leave it",
+          "Find the people who saw it and blame them",
+          "Send lots of other messages to bury it"
+        ],
+        "explain": "If you send something to the wrong place, delete it quickly and apologize. But once someone has seen it, it may remain even after you delete it. Check the recipient and content again before sending."
+      },
+      "zh": {
+        "q": "你把本来要发给家人的消息误发（“誤爆”）到了班级群里。该怎么做比较好？",
+        "choices": [
+          "马上删除，并向群里的大家道歉",
+          "假装没发现，就这样放着",
+          "找出看到的人并责怪他们",
+          "发很多别的消息把它刷下去"
+        ],
+        "explain": "误发后，最好马上删除并道歉。不过，一旦被人看到，即使删除也可能留下记录。发送前请再确认一次对象和内容。"
+      },
+      "ko": {
+        "q": "가족에게 보내려던 메시지를 반 단체방에 잘못 보냈습니다('고바쿠(誤爆)'). 어떻게 하는 것이 좋습니까?",
+        "choices": [
+          "바로 지우고 단체방 사람들에게 사과한다",
+          "모른 척하고 그대로 둔다",
+          "본 사람을 찾아서 탓한다",
+          "다른 메시지를 많이 보내서 묻어 버린다"
+        ],
+        "explain": "잘못 보냈다면 바로 지우고 사과하는 것이 좋습니다. 다만 한번 본 것은 지워도 남을 수 있습니다. 보내기 전에 상대와 내용을 다시 한번 확인하세요."
+      },
+      "vi": {
+        "q": "Bạn lỡ gửi tin nhắn dành cho gia đình vào nhóm lớp ('gobaku'). Nên làm gì?",
+        "choices": [
+          "Xóa ngay và xin lỗi mọi người trong nhóm",
+          "Giả vờ không biết và để nguyên",
+          "Tìm người đã xem và trách họ",
+          "Gửi thật nhiều tin nhắn khác để đẩy nó trôi đi"
+        ],
+        "explain": "Nếu gửi nhầm, tốt nhất là xóa ngay và xin lỗi. Tuy nhiên, thứ đã bị xem rồi có thể vẫn còn lại dù đã xóa. Hãy kiểm tra lại người nhận và nội dung trước khi gửi."
+      },
+      "ne": {
+        "q": "परिवारलाई पठाउनुपर्ने सन्देश गल्तीले कक्षाको समूहमा पठाउनुभयो ('गोबाकु')। के गर्नु राम्रो हुन्छ?",
+        "choices": [
+          "तुरुन्तै मेटाएर समूहका सबैसँग माफी माग्ने",
+          "थाहा नपाएझैं गरेर त्यत्तिकै छोड्ने",
+          "हेर्ने मान्छे खोजेर उनीहरूलाई दोष दिने",
+          "अरू धेरै सन्देश पठाएर त्यसलाई तल पुर्‍याउने"
+        ],
+        "explain": "गल्तीले पठाएमा तुरुन्तै मेटाएर माफी माग्नु राम्रो हुन्छ। तर एक पटक कसैले देखिसकेको कुरा मेटाए पनि बाँकी रहन सक्छ। पठाउनुअघि प्रापक र सामग्री फेरि जाँच गर्नुहोस्।"
+      },
+      "id": {
+        "q": "Anda tidak sengaja mengirim pesan untuk keluarga ke grup kelas ('gobaku'). Apa yang sebaiknya dilakukan?",
+        "choices": [
+          "Segera hapus dan minta maaf kepada anggota grup",
+          "Pura-pura tidak sadar dan biarkan saja",
+          "Cari orang yang melihatnya lalu salahkan mereka",
+          "Kirim banyak pesan lain agar pesan itu tenggelam"
+        ],
+        "explain": "Jika salah kirim, sebaiknya segera hapus dan minta maaf. Namun, sesuatu yang sudah dilihat orang bisa tetap tersisa meskipun dihapus. Periksa lagi penerima dan isinya sebelum mengirim."
+      }
+    }
+  },
+  {
+    "id": "ncq-d-kaiji-usage",
+    "type": "usage",
+    "ref": "net-kaiji",
+    "q": "ネットの「{開示|かいじ}（{開示|かいじ}{請求|せいきゅう}）」について、{正|ただ}しい{説明|せつめい}はどれですか。",
+    "choices": [
+      "{名前|なまえ}を{出|だ}さずに{書|か}いた{悪口|わるぐち}でも、{書|か}いた{人|ひと}が{分|わ}かることがある",
+      "{名前|なまえ}を{出|だ}さなければ、どんな{悪口|わるぐち}を{書|か}いても{分|わ}からない",
+      "ネットだけの{冗談|じょうだん}で、{本当|ほんとう}の{手続|てつづ}きではない",
+      "{人|ひと}を{怖|こわ}がらせたいときは「{開示|かいじ}するぞ」と{書|か}くとよい"
+    ],
+    "explain": "{開示|かいじ}{請求|せいきゅう}は、{法律|ほうりつ}にもとづく{本当|ほんとう}の{手続|てつづ}きです。{書|か}いた{人|ひと}が{分|わ}かり、{損害|そんがい}{賠償|ばいしょう}などを{求|もと}められることもあります。ネットで{困|こま}ったときは、{家族|かぞく}や{先生|せんせい}、{公的|こうてき}な{相談|そうだん}{窓口|まどぐち}に{相談|そうだん}しましょう。",
+    "meaning": {
+      "en": {
+        "q": "Which statement about online 'kaiji' (disclosure requests) is correct?",
+        "choices": [
+          "Even insults written without your name can be traced to the writer",
+          "If you do not give your name, no insult you write can be traced",
+          "It is only an online joke, not a real procedure",
+          "When you want to scare someone, it's good to write 'I'll get you disclosed'"
+        ],
+        "explain": "A disclosure request is a real legal procedure. The writer can be identified and may be asked to pay damages. If you have trouble online, talk to family, teachers, or a public help desk."
+      },
+      "zh": {
+        "q": "关于网络上的“開示”（信息披露请求），哪个说法是正确的？",
+        "choices": [
+          "即使是不写名字的恶语，也可能查出是谁写的",
+          "只要不写名字，写什么恶语都查不出来",
+          "这只是网络上的玩笑，不是真正的手续",
+          "想吓唬别人时，写“我要申请开示”比较好"
+        ],
+        "explain": "信息披露请求是基于法律的真实手续。写的人可能被查出，还可能被要求赔偿损失等。在网上遇到困难时，请找家人、老师或公共咨询窗口商量。"
+      },
+      "ko": {
+        "q": "인터넷의 '가이지(開示, 발신자 정보 공개 청구)'에 대한 올바른 설명은 어느 것입니까?",
+        "choices": [
+          "이름을 밝히지 않고 쓴 욕이라도 쓴 사람이 밝혀질 수 있다",
+          "이름만 밝히지 않으면 어떤 욕을 써도 알 수 없다",
+          "인터넷에서만 하는 농담이고 실제 절차가 아니다",
+          "남을 겁주고 싶을 때는 '공개 청구한다'고 쓰면 좋다"
+        ],
+        "explain": "공개 청구는 법률에 따른 실제 절차입니다. 쓴 사람이 밝혀지고 손해배상 등을 요구받을 수도 있습니다. 인터넷에서 곤란할 때는 가족이나 선생님, 공적인 상담 창구와 상담하세요."
+      },
+      "vi": {
+        "q": "Về 'kaiji' (yêu cầu công khai thông tin người đăng) trên mạng, câu nào đúng?",
+        "choices": [
+          "Dù viết lời xúc phạm không ghi tên, vẫn có thể bị tìm ra người viết",
+          "Chỉ cần không ghi tên thì viết lời xúc phạm nào cũng không bị phát hiện",
+          "Đó chỉ là trò đùa trên mạng, không phải thủ tục thật",
+          "Khi muốn dọa ai đó thì nên viết 'Tôi sẽ yêu cầu công khai'"
+        ],
+        "explain": "Yêu cầu công khai thông tin là thủ tục thật dựa trên pháp luật. Người viết có thể bị xác định và bị yêu cầu bồi thường thiệt hại. Khi gặp rắc rối trên mạng, hãy nói chuyện với gia đình, thầy cô hoặc nơi tư vấn công cộng."
+      },
+      "ne": {
+        "q": "इन्टरनेटको 'काइजी' (लेखकको जानकारी खुलासा माग) बारे कुन कुरा सही हो?",
+        "choices": [
+          "नाम नखुलाई लेखिएको अपमान पनि कसले लेख्यो भनेर पत्ता लाग्न सक्छ",
+          "नाम नखुलाए जस्तोसुकै अपमान लेखे पनि पत्ता लाग्दैन",
+          "यो इन्टरनेटको ठट्टा मात्र हो, वास्तविक प्रक्रिया होइन",
+          "कसैलाई डराउन मन लागे 'खुलासा माग्छु' लेख्नु राम्रो हो"
+        ],
+        "explain": "खुलासा माग कानुनमा आधारित वास्तविक प्रक्रिया हो। लेख्ने व्यक्ति पत्ता लाग्न सक्छ र क्षतिपूर्ति माग गरिन सक्छ। इन्टरनेटमा समस्या परेमा परिवार, शिक्षक वा सार्वजनिक परामर्श केन्द्रसँग सल्लाह लिनुहोस्।"
+      },
+      "id": {
+        "q": "Pernyataan mana yang benar tentang 'kaiji' (permintaan pengungkapan identitas) di internet?",
+        "choices": [
+          "Hinaan yang ditulis tanpa nama pun bisa dilacak penulisnya",
+          "Asal tidak memakai nama, hinaan apa pun tidak bisa dilacak",
+          "Itu hanya lelucon internet, bukan prosedur sungguhan",
+          "Jika ingin menakut-nakuti orang, sebaiknya tulis 'Akan kuminta pengungkapan'"
+        ],
+        "explain": "Permintaan pengungkapan adalah prosedur hukum yang nyata. Penulisnya bisa diketahui dan bisa dituntut ganti rugi. Jika mengalami masalah di internet, bicaralah dengan keluarga, guru, atau layanan konsultasi publik."
+      }
+    }
+  },
+  {
+    "id": "ncq-d-baito-tero-usage",
+    "type": "usage",
+    "ref": "net-baito-tero",
+    "q": "アルバイト{先|さき}の{友|とも}だちが、お{店|みせ}で{悪|わる}ふざけをする{動画|どうが}をSNSに{投稿|とうこう}しようとしています。どうするのがよいですか。",
+    "choices": [
+      "お{店|みせ}に{大|おお}きな{迷惑|めいわく}がかかるので、やめるように{言|い}う",
+      "おもしろいので、たくさんの{人|ひと}に{広|ひろ}める",
+      "{鍵|かぎ}アカウントなら{広|ひろ}まらないので、{投稿|とうこう}してよい",
+      "すぐに{消|け}せば{問題|もんだい}ないので、{投稿|とうこう}してよい"
+    ],
+    "explain": "こうした{投稿|とうこう}は「バイトテロ」と{呼|よ}ばれます。お{店|みせ}が{休業|きゅうぎょう}したり、{投稿|とうこう}した{人|ひと}が{損害|そんがい}{賠償|ばいしょう}を{求|もと}められたりすることがあります。{一度|いちど}ネットに{出|で}た{動画|どうが}は、{消|け}しても{広|ひろ}がり{続|つづ}けることがあります。",
+    "meaning": {
+      "en": {
+        "q": "A friend at your part-time job is about to post a video of themselves fooling around in the shop. What should you do?",
+        "choices": [
+          "Tell them to stop, because it would cause big trouble for the shop",
+          "Spread it to lots of people because it's funny",
+          "It's fine to post on a private (locked) account because it won't spread",
+          "It's fine to post if they delete it right away"
+        ],
+        "explain": "Such posts are called 'baito tero' (part-timer terrorism). The shop may have to close temporarily, and the poster may be asked to pay damages. A video that has gone online once can keep spreading even after it is deleted."
+      },
+      "zh": {
+        "q": "打工地方的朋友正要把在店里恶作剧的视频发到社交媒体上。该怎么做比较好？",
+        "choices": [
+          "会给店里造成很大麻烦，所以劝他不要发",
+          "因为很有趣，所以帮忙传给很多人",
+          "设成私密账号就不会传开，可以发",
+          "马上删除就没问题，可以发"
+        ],
+        "explain": "这样的投稿被称为“バイトテロ”（打工恐怖）。店铺可能因此停业，发帖人也可能被要求赔偿损失。视频一旦上网，即使删除也可能继续扩散。"
+      },
+      "ko": {
+        "q": "아르바이트하는 곳의 친구가 가게에서 장난치는 영상을 SNS에 올리려고 합니다. 어떻게 하는 것이 좋습니까?",
+        "choices": [
+          "가게에 큰 피해가 가니까 그만두라고 말한다",
+          "재미있으니까 많은 사람에게 퍼뜨린다",
+          "비공개 계정이면 퍼지지 않으니 올려도 된다",
+          "바로 지우면 문제없으니 올려도 된다"
+        ],
+        "explain": "이런 게시물은 '바이토테로(バイトテロ)'라고 불립니다. 가게가 휴업하거나 올린 사람이 손해배상을 요구받기도 합니다. 한번 인터넷에 나온 영상은 지워도 계속 퍼질 수 있습니다."
+      },
+      "vi": {
+        "q": "Một người bạn cùng chỗ làm thêm sắp đăng lên mạng xã hội video làm trò nghịch ngợm trong cửa hàng. Nên làm gì?",
+        "choices": [
+          "Bảo bạn dừng lại vì sẽ gây rắc rối lớn cho cửa hàng",
+          "Lan truyền cho nhiều người vì nó buồn cười",
+          "Đăng ở tài khoản khóa thì không lan ra nên được",
+          "Xóa ngay thì không sao nên được đăng"
+        ],
+        "explain": "Những bài đăng như vậy được gọi là 'baito tero'. Cửa hàng có thể phải tạm đóng cửa, người đăng có thể bị yêu cầu bồi thường thiệt hại. Video đã lên mạng một lần có thể tiếp tục lan truyền dù đã bị xóa."
+      },
+      "ne": {
+        "q": "पार्ट-टाइम काम गर्ने ठाउँको साथीले पसलमा जिस्काउने भिडियो सामाजिक सञ्जालमा पोस्ट गर्न लागेका छन्। के गर्नु राम्रो हुन्छ?",
+        "choices": [
+          "पसललाई ठूलो समस्या पर्ने भएकाले नगर्न भन्ने",
+          "रमाइलो भएकाले धेरै मान्छेमा फैलाउने",
+          "लक गरिएको खातामा भए नफैलिने भएकाले पोस्ट गरे हुन्छ",
+          "तुरुन्तै मेटाए समस्या नहुने भएकाले पोस्ट गरे हुन्छ"
+        ],
+        "explain": "यस्ता पोस्टलाई 'बाइतो तेरो' भनिन्छ। पसल अस्थायी रूपमा बन्द हुन सक्छ र पोस्ट गर्नेलाई क्षतिपूर्ति माग गरिन सक्छ। एक पटक इन्टरनेटमा पुगेको भिडियो मेटाए पनि फैलिरहन सक्छ।"
+      },
+      "id": {
+        "q": "Teman di tempat kerja paruh waktu akan memposting video dirinya bercanda kelewatan di toko ke media sosial. Apa yang sebaiknya dilakukan?",
+        "choices": [
+          "Minta dia berhenti karena akan merugikan toko secara besar",
+          "Sebarkan ke banyak orang karena lucu",
+          "Boleh diposting di akun terkunci karena tidak akan menyebar",
+          "Boleh diposting asal segera dihapus"
+        ],
+        "explain": "Postingan seperti ini disebut 'baito tero'. Toko bisa terpaksa tutup sementara, dan pemosting bisa dituntut ganti rugi. Video yang sudah sekali beredar di internet bisa terus menyebar meskipun dihapus."
+      }
+    }
+  },
+  {
+    "id": "ncq-d-resuba-usage",
+    "type": "usage",
+    "ref": "net-resuba",
+    "q": "SNSで{知|し}らない{人|ひと}とレスバ（{言|い}い{争|あらそ}い）になりそうです。どうするのがよいですか。",
+    "choices": [
+      "{返信|へんしん}をやめていったん{離|はな}れ、ミュートやブロックを{使|つか}う",
+      "{勝|か}つまで{何度|なんど}でも{返信|へんしん}を{続|つづ}ける",
+      "{相手|あいて}よりも{強|つよ}い{悪口|わるぐち}を{書|か}いて{黙|だま}らせる",
+      "{友|とも}だちを{呼|よ}んで、みんなで{相手|あいて}に{返信|へんしん}する"
+    ],
+    "explain": "レスバは{感情的|かんじょうてき}になりやすく、{勝|か}ち{負|ま}けもつきにくいです。{熱|あつ}くなったら{返信|へんしん}せずに、いったんスマートフォンから{離|はな}れましょう。{言|い}い{争|あらそ}いの{中|なか}で{悪口|わるぐち}を{書|か}くと、{大|おお}きなトラブルになることがあります。",
+    "meaning": {
+      "en": {
+        "q": "You are about to get into a 'resuba' (an argument through replies) with a stranger on social media. What should you do?",
+        "choices": [
+          "Stop replying, step away for a while, and use mute or block",
+          "Keep replying as many times as it takes until you win",
+          "Write harsher insults than theirs to silence them",
+          "Call your friends and all reply to the person together"
+        ],
+        "explain": "A 'resuba' easily becomes emotional, and there is rarely a clear winner. If you get heated, don't reply; step away from your phone for a while. Writing insults during an argument can lead to serious trouble."
+      },
+      "zh": {
+        "q": "在社交媒体上，你快要和陌生人陷入“レスバ”（用回复互相争吵）了。该怎么做比较好？",
+        "choices": [
+          "停止回复，暂时离开，并使用静音或屏蔽功能",
+          "一直回复到赢为止",
+          "写比对方更狠的恶语让对方闭嘴",
+          "叫上朋友，大家一起回复对方"
+        ],
+        "explain": "“レスバ”容易变得情绪化，也很难分出胜负。情绪激动时不要回复，先暂时离开手机。在争吵中写恶语，可能会引发大麻烦。"
+      },
+      "ko": {
+        "q": "SNS에서 모르는 사람과 '레스바(レスバ, 댓글 싸움)'가 벌어질 것 같습니다. 어떻게 하는 것이 좋습니까?",
+        "choices": [
+          "답글을 멈추고 잠시 떨어져서 뮤트나 차단을 사용한다",
+          "이길 때까지 몇 번이고 답글을 계속 단다",
+          "상대보다 더 심한 욕을 써서 입을 다물게 한다",
+          "친구들을 불러서 다 같이 상대에게 답글을 단다"
+        ],
+        "explain": "레스바는 감정적으로 되기 쉽고 승패도 잘 나지 않습니다. 흥분했다면 답하지 말고 잠시 스마트폰에서 떨어지세요. 말싸움 중에 욕을 쓰면 큰 문제가 될 수 있습니다."
+      },
+      "vi": {
+        "q": "Bạn sắp rơi vào 'resuba' (cãi nhau bằng các bình luận trả lời) với người lạ trên mạng xã hội. Nên làm gì?",
+        "choices": [
+          "Ngừng trả lời, tạm rời đi và dùng chức năng tắt tiếng hoặc chặn",
+          "Tiếp tục trả lời bao nhiêu lần cũng được cho đến khi thắng",
+          "Viết lời xúc phạm nặng hơn để khiến đối phương im lặng",
+          "Gọi bạn bè đến để cùng nhau trả lời đối phương"
+        ],
+        "explain": "'Resuba' dễ trở nên cảm tính và khó phân thắng thua. Khi thấy nóng giận, đừng trả lời mà hãy tạm rời xa điện thoại. Viết lời xúc phạm trong lúc cãi nhau có thể dẫn đến rắc rối lớn."
+      },
+      "ne": {
+        "q": "सामाजिक सञ्जालमा अपरिचितसँग 'रेसुबा' (जवाफमार्फत झगडा) हुन लागेको छ। के गर्नु राम्रो हुन्छ?",
+        "choices": [
+          "जवाफ दिन रोकेर केही समय टाढा बस्ने, र म्युट वा ब्लक प्रयोग गर्ने",
+          "नजितुन्जेल जति पटक पनि जवाफ दिइरहने",
+          "उनीभन्दा कडा अपमान लेखेर चुप लगाउने",
+          "साथीहरू बोलाएर सबै मिलेर जवाफ दिने"
+        ],
+        "explain": "'रेसुबा' मा सजिलै भावुक भइन्छ र हारजित पनि छुट्टिँदैन। रिस उठेमा जवाफ नदिई केही समय स्मार्टफोनबाट टाढा बस्नुहोस्। झगडाका बेला अपमानजनक कुरा लेख्दा ठूलो समस्या हुन सक्छ।"
+      },
+      "id": {
+        "q": "Anda hampir terlibat 'resuba' (adu balasan) dengan orang asing di media sosial. Apa yang sebaiknya dilakukan?",
+        "choices": [
+          "Berhenti membalas, menjauh sebentar, dan gunakan fitur bisukan atau blokir",
+          "Terus membalas berapa kali pun sampai menang",
+          "Tulis hinaan yang lebih kasar agar dia diam",
+          "Panggil teman-teman agar membalas dia bersama-sama"
+        ],
+        "explain": "'Resuba' mudah menjadi emosional dan jarang ada pemenang yang jelas. Kalau mulai panas, jangan membalas; jauhkan diri dari ponsel sebentar. Menulis hinaan saat bertengkar bisa menimbulkan masalah besar."
+      }
+    }
+  },
+  {
+    "id": "ncq-d-kakin-usage",
+    "type": "usage",
+    "ref": "net-kakin",
+    "q": "スマートフォンのゲームで、アイテムを{買|か}うために{課金|かきん}したくなりました。{未成年|みせいねん}のあなたは、どうするのがよいですか。",
+    "choices": [
+      "{課金|かきん}する{前|まえ}に、かならず{保護者|ほごしゃ}に{相談|そうだん}する",
+      "{保護者|ほごしゃ}のスマートフォンで、{黙|だま}って{課金|かきん}する",
+      "{少|すこ}しの{金額|きんがく}なら、{誰|だれ}にも{言|い}わずに{課金|かきん}する",
+      "{友|とも}だちに{頼|たの}んで、{代|か}わりに{課金|かきん}してもらう"
+    ],
+    "explain": "{保護者|ほごしゃ}のスマートフォンなどで{勝手|かって}に{課金|かきん}して、{高|たか}い{請求|せいきゅう}が{来|く}るトラブルがたくさん{報告|ほうこく}されています。{使|つか}ってよいお{金|かね}の{上限|じょうげん}を{家族|かぞく}で{決|き}めておきましょう。",
+    "meaning": {
+      "en": {
+        "q": "You want to pay ('kakin') to buy an item in a smartphone game. As a minor, what should you do?",
+        "choices": [
+          "Always talk to your parent or guardian before paying",
+          "Pay secretly using your parent's smartphone",
+          "Pay without telling anyone if it is only a small amount",
+          "Ask a friend to pay for you"
+        ],
+        "explain": "Many cases have been reported of children paying without permission on a parent's smartphone and receiving large bills. Decide with your family on a limit for how much money you can spend."
+      },
+      "zh": {
+        "q": "你想在手机游戏里“課金”（付费）购买道具。作为未成年人，你该怎么做？",
+        "choices": [
+          "付费前一定先和监护人商量",
+          "用监护人的手机偷偷付费",
+          "金额不多的话，不告诉任何人就付费",
+          "拜托朋友帮你付费"
+        ],
+        "explain": "有很多报告称，孩子擅自用监护人的手机等付费，结果收到高额账单。请和家人一起定好可以花多少钱的上限。"
+      },
+      "ko": {
+        "q": "스마트폰 게임에서 아이템을 사려고 '과금(課金)'하고 싶어졌습니다. 미성년자인 당신은 어떻게 하는 것이 좋습니까?",
+        "choices": [
+          "과금하기 전에 반드시 보호자와 상의한다",
+          "보호자의 스마트폰으로 몰래 과금한다",
+          "적은 금액이면 아무에게도 말하지 않고 과금한다",
+          "친구에게 부탁해서 대신 과금해 달라고 한다"
+        ],
+        "explain": "보호자의 스마트폰 등으로 마음대로 과금해서 비싼 청구서가 날아오는 문제가 많이 보고되고 있습니다. 써도 되는 돈의 상한을 가족과 함께 정해 두세요."
+      },
+      "vi": {
+        "q": "Bạn muốn nạp tiền ('kakin') để mua vật phẩm trong trò chơi trên điện thoại. Là người chưa thành niên, bạn nên làm gì?",
+        "choices": [
+          "Nhất định phải hỏi ý kiến phụ huynh trước khi nạp tiền",
+          "Lén nạp tiền bằng điện thoại của phụ huynh",
+          "Nếu số tiền nhỏ thì nạp mà không nói với ai",
+          "Nhờ bạn bè nạp tiền giúp"
+        ],
+        "explain": "Đã có rất nhiều trường hợp trẻ em tự ý nạp tiền bằng điện thoại của phụ huynh và nhận hóa đơn rất cao. Hãy cùng gia đình đặt ra giới hạn số tiền được phép tiêu."
+      },
+      "ne": {
+        "q": "स्मार्टफोन गेममा वस्तु किन्न पैसा तिर्न ('काकिन') मन लाग्यो। नाबालक भएकाले तपाईंले के गर्नु राम्रो हुन्छ?",
+        "choices": [
+          "पैसा तिर्नुअघि अनिवार्य रूपमा अभिभावकसँग सल्लाह गर्ने",
+          "अभिभावकको स्मार्टफोनबाट चुपचाप तिर्ने",
+          "थोरै रकम भए कसैलाई नभनी तिर्ने",
+          "साथीलाई आफ्नो सट्टा तिर्न लगाउने"
+        ],
+        "explain": "अभिभावकको स्मार्टफोन आदिबाट अनुमति बिना पैसा तिरेर ठूलो बिल आउने धेरै घटना रिपोर्ट भएका छन्। खर्च गर्न मिल्ने रकमको सीमा परिवारसँग मिलेर तय गर्नुहोस्।"
+      },
+      "id": {
+        "q": "Anda ingin membayar ('kakin') untuk membeli item di game ponsel. Sebagai anak di bawah umur, apa yang sebaiknya dilakukan?",
+        "choices": [
+          "Selalu bicarakan dengan orang tua atau wali sebelum membayar",
+          "Diam-diam membayar memakai ponsel orang tua",
+          "Kalau jumlahnya kecil, bayar tanpa memberi tahu siapa pun",
+          "Minta teman untuk membayarkannya"
+        ],
+        "explain": "Banyak kasus dilaporkan anak membayar tanpa izin memakai ponsel orang tua lalu menerima tagihan besar. Tentukan bersama keluarga batas uang yang boleh dipakai."
+      }
+    }
+  },
+  {
+    "id": "ncq-d-ff-gai-usage",
+    "type": "usage",
+    "ref": "net-ff-gai",
+    "q": "SNSで「FF{外|がい}から{失礼|しつれい}します」と{書|か}くのは、どんなときですか。",
+    "choices": [
+      "フォローしておらず、フォローもされていない{人|ひと}に{初|はじ}めて{返信|へんしん}するとき",
+      "{仲|なか}のよい{友|とも}だちに{毎日|まいにち}{返信|へんしん}するとき",
+      "{相手|あいて}のフォローを{外|はず}すとき",
+      "{自分|じぶん}のアカウントを{消|け}すとき"
+    ],
+    "explain": "「FF」はフォローとフォロワーの{頭文字|かしらもじ}です。SNSの{公式|こうしき}のルールではないので、{書|か}かなかった{人|ひと}を{責|せ}めるのはやめましょう。{知|し}らない{人|ひと}とのやりとりでは、{個人情報|こじんじょうほう}を{教|おし}えないようにしましょう。",
+    "meaning": {
+      "en": {
+        "q": "On social media, when do people write 'FF-gai kara shitsurei shimasu' (excuse me for replying from outside your follows)?",
+        "choices": [
+          "When replying for the first time to someone you don't follow and who doesn't follow you",
+          "When replying every day to a close friend",
+          "When unfollowing someone",
+          "When deleting your own account"
+        ],
+        "explain": "'FF' comes from the initials of 'follow' and 'follower'. It is not an official rule of social media, so don't blame people who don't write it. When talking with strangers, don't share your personal information."
+      },
+      "zh": {
+        "q": "在社交媒体上，什么时候会写“FF外から失礼します”（冒昧从关注圈外打扰）？",
+        "choices": [
+          "第一次回复既没有互相关注、也没有被对方关注的人时",
+          "每天回复关系好的朋友时",
+          "取消关注对方时",
+          "删除自己的账号时"
+        ],
+        "explain": "“FF”取自 follow（关注）和 follower（粉丝）的首字母。这不是社交媒体的官方规则，所以不要责怪没写的人。和陌生人交流时，不要透露个人信息。"
+      },
+      "ko": {
+        "q": "SNS에서 'FF외에서 실례합니다(FF外から失礼します)'라고 쓰는 것은 어떤 때입니까?",
+        "choices": [
+          "내가 팔로우하지 않고 상대도 나를 팔로우하지 않는 사람에게 처음 답글을 달 때",
+          "친한 친구에게 매일 답글을 달 때",
+          "상대의 팔로우를 끊을 때",
+          "내 계정을 지울 때"
+        ],
+        "explain": "'FF'는 팔로우와 팔로워의 머리글자입니다. SNS의 공식 규칙이 아니므로 쓰지 않은 사람을 탓하지 맙시다. 모르는 사람과 대화할 때는 개인정보를 알려 주지 마세요."
+      },
+      "vi": {
+        "q": "Trên mạng xã hội, khi nào người ta viết 'FF-gai kara shitsurei shimasu' (xin phép vì làm phiền từ ngoài danh sách theo dõi)?",
+        "choices": [
+          "Khi lần đầu trả lời người mà mình không theo dõi và họ cũng không theo dõi mình",
+          "Khi ngày nào cũng trả lời bạn thân",
+          "Khi bỏ theo dõi ai đó",
+          "Khi xóa tài khoản của mình"
+        ],
+        "explain": "'FF' lấy từ chữ cái đầu của 'follow' và 'follower'. Đây không phải quy định chính thức của mạng xã hội, nên đừng trách người không viết câu này. Khi trò chuyện với người lạ, đừng cho biết thông tin cá nhân."
+      },
+      "ne": {
+        "q": "सामाजिक सञ्जालमा 'FF-गाइ कारा शित्सुरेइ शिमासु' (फलो बाहिरबाट माफ गर्नुहोस्) कहिले लेखिन्छ?",
+        "choices": [
+          "आफूले फलो नगरेको र आफूलाई पनि फलो नगरेको मान्छेलाई पहिलो पटक जवाफ दिँदा",
+          "मिल्ने साथीलाई दिनहुँ जवाफ दिँदा",
+          "कसैको फलो हटाउँदा",
+          "आफ्नो खाता मेटाउँदा"
+        ],
+        "explain": "'FF' फलो र फलोअरको पहिलो अक्षरबाट आएको हो। यो सामाजिक सञ्जालको आधिकारिक नियम होइन, त्यसैले नलेख्ने मान्छेलाई दोष नदिऔं। अपरिचितसँग कुरा गर्दा व्यक्तिगत जानकारी नदिनुहोस्।"
+      },
+      "id": {
+        "q": "Di media sosial, kapan orang menulis 'FF-gai kara shitsurei shimasu' (permisi menyapa dari luar daftar ikuti)?",
+        "choices": [
+          "Saat pertama kali membalas orang yang tidak Anda ikuti dan tidak mengikuti Anda",
+          "Saat setiap hari membalas teman akrab",
+          "Saat berhenti mengikuti seseorang",
+          "Saat menghapus akun sendiri"
+        ],
+        "explain": "'FF' berasal dari huruf awal 'follow' dan 'follower'. Ini bukan aturan resmi media sosial, jadi jangan menyalahkan orang yang tidak menulisnya. Saat berinteraksi dengan orang asing, jangan memberikan informasi pribadi."
+      }
+    }
+  },
+  {
+    "id": "ncq-d-aka-ban-usage",
+    "type": "usage",
+    "ref": "net-aka-ban",
+    "q": "「{垢|あか}BAN」（{運営|うんえい}にアカウントを{止|と}められること）にならないために、{大切|たいせつ}なことはどれですか。",
+    "choices": [
+      "{利用|りよう}{規約|きやく}や{年齢|ねんれい}{制限|せいげん}を{守|まも}る",
+      "アカウントをたくさん{作|つく}っておく",
+      "ほかの{人|ひと}のアカウントを{借|か}りて{使|つか}う",
+      "{運営|うんえい}からの{注意|ちゅうい}は{気|き}にしない"
+    ],
+    "explain": "{垢|あか}BANは、{規約|きやく}{違反|いはん}や{迷惑|めいわく}な{行動|こうどう}が{理由|りゆう}で{起|お}こり、データが{戻|もど}らないこともあります。{誰|だれ}かを{困|こま}らせるために「みんなで{通報|つうほう}してBANさせよう」と{呼|よ}びかけるのもやめましょう。",
+    "meaning": {
+      "en": {
+        "q": "What is important so that you don't get 'aka-BAN' (your account suspended by the service)?",
+        "choices": [
+          "Follow the terms of use and age limits",
+          "Make lots of accounts in advance",
+          "Borrow and use someone else's account",
+          "Ignore warnings from the service's operators"
+        ],
+        "explain": "Accounts are banned because of rule violations or disruptive behavior, and your data may not come back. Also, don't call on others to 'all report someone and get them banned' just to cause them trouble."
+      },
+      "zh": {
+        "q": "为了不被“垢BAN”（账号被运营方封禁），重要的是哪一项？",
+        "choices": [
+          "遵守使用条款和年龄限制",
+          "事先多注册几个账号",
+          "借用别人的账号",
+          "不理会运营方的警告"
+        ],
+        "explain": "封号是因为违反规定或有扰人行为而发生的，数据也可能无法恢复。也不要为了让别人为难，号召“大家一起举报把他封掉”。"
+      },
+      "ko": {
+        "q": "'아카BAN(垢BAN, 운영자가 계정을 정지하는 것)'을 당하지 않기 위해 중요한 것은 어느 것입니까?",
+        "choices": [
+          "이용 약관과 연령 제한을 지킨다",
+          "계정을 미리 많이 만들어 둔다",
+          "다른 사람의 계정을 빌려서 쓴다",
+          "운영자의 경고는 신경 쓰지 않는다"
+        ],
+        "explain": "계정 정지는 규약 위반이나 민폐 행동 때문에 일어나며, 데이터가 돌아오지 않을 수도 있습니다. 누군가를 곤란하게 하려고 '다 같이 신고해서 정지시키자'고 부추기는 것도 하지 맙시다."
+      },
+      "vi": {
+        "q": "Điều gì quan trọng để không bị 'aka-BAN' (bị nhà vận hành khóa tài khoản)?",
+        "choices": [
+          "Tuân thủ điều khoản sử dụng và giới hạn độ tuổi",
+          "Tạo sẵn thật nhiều tài khoản",
+          "Mượn tài khoản của người khác để dùng",
+          "Không để ý đến cảnh báo của nhà vận hành"
+        ],
+        "explain": "Tài khoản bị khóa vì vi phạm quy định hoặc hành vi gây phiền toái, và dữ liệu có thể không lấy lại được. Cũng đừng kêu gọi 'mọi người cùng báo cáo để khóa tài khoản người đó' nhằm làm khó ai."
+      },
+      "ne": {
+        "q": "'आका-BAN' (सेवा सञ्चालकले खाता रोक्नु) नहोस् भन्नका लागि के महत्त्वपूर्ण छ?",
+        "choices": [
+          "प्रयोगका सर्तहरू र उमेर सीमा पालना गर्ने",
+          "पहिल्यै धेरै खाता बनाएर राख्ने",
+          "अरूको खाता मागेर प्रयोग गर्ने",
+          "सञ्चालकको चेतावनीलाई वास्ता नगर्ने"
+        ],
+        "explain": "खाता नियम उल्लङ्घन वा अरूलाई दुःख दिने व्यवहारका कारण रोकिन्छ, र डाटा फिर्ता नआउन पनि सक्छ। कसैलाई दुःख दिन 'सबै मिलेर रिपोर्ट गरेर BAN गराऔं' भनेर आह्वान पनि नगरौं।"
+      },
+      "id": {
+        "q": "Apa yang penting agar tidak terkena 'aka-BAN' (akun diblokir oleh pengelola layanan)?",
+        "choices": [
+          "Mematuhi ketentuan penggunaan dan batas usia",
+          "Membuat banyak akun sebelumnya",
+          "Meminjam dan memakai akun orang lain",
+          "Mengabaikan peringatan dari pengelola"
+        ],
+        "explain": "Akun diblokir karena melanggar aturan atau berperilaku mengganggu, dan datanya mungkin tidak bisa kembali. Jangan juga mengajak orang lain 'ramai-ramai melaporkan agar dia diblokir' hanya untuk menyusahkan seseorang."
+      }
+    }
+  },
+  {
+    "id": "ncq-d-anka-usage",
+    "type": "usage",
+    "ref": "net-anka",
+    "q": "{安価|あんか}スレで、「{自分|じぶん}の{学校|がっこう}の{名前|なまえ}を{書|か}け」という{指示|しじ}が{出|で}ました。どうするのがよいですか。",
+    "choices": [
+      "{個人情報|こじんじょうほう}にかかわる{指示|しじ}なので、{絶対|ぜったい}に{従|したが}わない",
+      "{安価|あんか}スレのルールなので、{必|かなら}ず{従|したが}う",
+      "{自分|じぶん}の{学校|がっこう}ではなく、{友|とも}だちの{学校|がっこう}の{名前|なまえ}を{書|か}く",
+      "{学校|がっこう}の{名前|なまえ}だけなら、{書|か}いてもよい"
+    ],
+    "explain": "{知|し}らない{人|ひと}の{指示|しじ}どおりに{動|うご}くのは{危険|きけん}です。{現実|げんじつ}の{行動|こうどう}や{個人情報|こじんじょうほう}にかかわる{指示|しじ}には、{絶対|ぜったい}に{従|したが}わないでください。",
+    "meaning": {
+      "en": {
+        "q": "In an 'anka thread' (where posts decide what happens next), you are told to 'write the name of your school'. What should you do?",
+        "choices": [
+          "Never follow it, because it involves personal information",
+          "Always follow it, because those are the rules of the thread",
+          "Write your friend's school name instead of your own",
+          "It's OK to write it if it's only the school name"
+        ],
+        "explain": "Doing what strangers tell you is dangerous. Never follow instructions that involve real-life actions or personal information."
+      },
+      "zh": {
+        "q": "在“安価スレ”（按指定帖子的内容推进的帖子）里，有人指示“写出你学校的名字”。该怎么做比较好？",
+        "choices": [
+          "这涉及个人信息，绝对不要照做",
+          "这是安価帖的规则，一定要照做",
+          "不写自己的学校，写朋友的学校名字",
+          "只是学校名字的话，写也没关系"
+        ],
+        "explain": "照着陌生人的指示行动是很危险的。涉及现实行动或个人信息的指示，绝对不要照做。"
+      },
+      "ko": {
+        "q": "'안카 스레(安価スレ, 지정된 글대로 진행하는 스레드)'에서 '네 학교 이름을 써라'라는 지시가 나왔습니다. 어떻게 하는 것이 좋습니까?",
+        "choices": [
+          "개인정보와 관련된 지시이므로 절대로 따르지 않는다",
+          "안카 스레의 규칙이므로 반드시 따른다",
+          "내 학교가 아니라 친구 학교 이름을 쓴다",
+          "학교 이름만이라면 써도 된다"
+        ],
+        "explain": "모르는 사람의 지시대로 움직이는 것은 위험합니다. 현실의 행동이나 개인정보와 관련된 지시는 절대로 따르지 마세요."
+      },
+      "vi": {
+        "q": "Trong một 'anka thread' (chủ đề tiến triển theo nội dung của bài được chỉ định), có lời yêu cầu 'Hãy viết tên trường của bạn'. Nên làm gì?",
+        "choices": [
+          "Tuyệt đối không làm theo vì liên quan đến thông tin cá nhân",
+          "Nhất định làm theo vì đó là luật của chủ đề",
+          "Viết tên trường của bạn mình thay vì trường mình",
+          "Nếu chỉ là tên trường thì viết cũng được"
+        ],
+        "explain": "Làm theo chỉ thị của người lạ là nguy hiểm. Tuyệt đối không làm theo những chỉ thị liên quan đến hành động ngoài đời thật hoặc thông tin cá nhân."
+      },
+      "ne": {
+        "q": "'आन्का थ्रेड' (तोकिएको पोस्ट अनुसार अघि बढ्ने थ्रेड) मा 'आफ्नो विद्यालयको नाम लेख' भन्ने निर्देशन आयो। के गर्नु राम्रो हुन्छ?",
+        "choices": [
+          "व्यक्तिगत जानकारीसँग सम्बन्धित भएकाले कदापि नमान्ने",
+          "थ्रेडको नियम भएकाले अनिवार्य रूपमा मान्ने",
+          "आफ्नो होइन, साथीको विद्यालयको नाम लेख्ने",
+          "विद्यालयको नाम मात्र भए लेखे हुन्छ"
+        ],
+        "explain": "अपरिचितको निर्देशन अनुसार चल्नु खतरनाक हुन्छ। वास्तविक जीवनको काम वा व्यक्तिगत जानकारीसँग सम्बन्धित निर्देशन कहिल्यै नमान्नुहोस्।"
+      },
+      "id": {
+        "q": "Di 'anka thread' (utas yang berjalan sesuai isi postingan yang ditunjuk), muncul perintah 'Tulis nama sekolahmu'. Apa yang sebaiknya dilakukan?",
+        "choices": [
+          "Jangan pernah mengikutinya karena menyangkut informasi pribadi",
+          "Harus diikuti karena itu aturan utasnya",
+          "Tulis nama sekolah teman, bukan sekolah sendiri",
+          "Kalau hanya nama sekolah, boleh ditulis"
+        ],
+        "explain": "Bertindak sesuai perintah orang tak dikenal itu berbahaya. Jangan pernah mengikuti perintah yang menyangkut tindakan di dunia nyata atau informasi pribadi."
+      }
+    }
+  },
+  {
+    "id": "ncq-d-sangatsu-usage",
+    "type": "usage",
+    "ref": "net-sangatsu",
+    "q": "{先生|せんせい}にノートを{貸|か}してもらいました。お{礼|れい}の{言|い}い{方|かた}として、ふさわしいのはどれですか。",
+    "choices": [
+      "ありがとうございます",
+      "サンガツ！",
+      "おつあり！",
+      "ノート{貸|か}してクレメンス、サンガツ！"
+    ],
+    "explain": "「サンガツ」は「ありがとう」、「クレメンス」は「〜してくれ」という{意味|いみ}ですが、{仲間|なかま}うちのノリが{強|つよ}い、とてもくだけた{言葉|ことば}です。{先生|せんせい}や{目上|めうえ}の{人|ひと}には「ありがとうございます」と{言|い}いましょう。",
+    "meaning": {
+      "en": {
+        "q": "A teacher lent you a notebook. Which is an appropriate way to say thank you?",
+        "choices": [
+          "Arigatō gozaimasu (Thank you very much)",
+          "Sangatsu! (thx!)",
+          "Otsuari! (thx for the hard work!)",
+          "Nōto kashite kuremensu, sangatsu! (lend me notes pls, thx!)"
+        ],
+        "explain": "'Sangatsu' means 'thanks' and 'kuremensu' means 'please do ~', but they are very casual words with a strong in-group feel. To teachers and older people, say 'Arigatō gozaimasu'."
+      },
+      "zh": {
+        "q": "老师借给你笔记本。下面哪种道谢方式比较合适？",
+        "choices": [
+          "ありがとうございます（非常感谢）",
+          "サンガツ！（谢啦！）",
+          "おつあり！（辛苦了谢谢！）",
+          "ノート貸してクレメンス、サンガツ！（借我本子嘛，谢啦！）"
+        ],
+        "explain": "“サンガツ”是“谢谢”，“クレメンス”是“给我～”的意思，但它们都是圈内气氛很重、非常随便的说法。对老师和长辈请说“ありがとうございます”。"
+      },
+      "ko": {
+        "q": "선생님이 노트를 빌려주셨습니다. 감사 인사로 알맞은 것은 어느 것입니까?",
+        "choices": [
+          "아리가토 고자이마스 (감사합니다)",
+          "산가츠! (땡큐!)",
+          "오츠아리! (수고+고마워!)",
+          "노트 빌려줘 쿠레멘스, 산가츠! (노트 줘라, 땡큐!)"
+        ],
+        "explain": "'산가츠'는 '고마워', '쿠레멘스'는 '~해 줘'라는 뜻이지만, 끼리끼리의 분위기가 강한 아주 가벼운 말입니다. 선생님이나 윗사람에게는 '아리가토 고자이마스'라고 말하세요."
+      },
+      "vi": {
+        "q": "Thầy cô cho bạn mượn vở. Cách cảm ơn nào phù hợp?",
+        "choices": [
+          "Arigatō gozaimasu (Em cảm ơn ạ)",
+          "Sangatsu! (Thanks nha!)",
+          "Otsuari! (Vất vả rồi, cảm ơn!)",
+          "Nōto kashite kuremensu, sangatsu! (Cho mượn vở đi, thanks!)"
+        ],
+        "explain": "'Sangatsu' nghĩa là 'cảm ơn', 'kuremensu' nghĩa là 'hãy ~ cho tôi', nhưng đây là những từ rất suồng sã mang tính nội bộ nhóm. Với thầy cô hoặc người lớn tuổi, hãy nói 'Arigatō gozaimasu'."
+      },
+      "ne": {
+        "q": "शिक्षकले तपाईंलाई कापी सापट दिनुभयो। धन्यवाद भन्ने उपयुक्त तरिका कुन हो?",
+        "choices": [
+          "आरिगातो गोजाइमासु (धेरै धन्यवाद)",
+          "सान्गात्सु! (थ्याङ्क्स!)",
+          "ओत्सुआरि! (मेहनत र धन्यवाद!)",
+          "नोतो काशिते कुरेमेन्सु, सान्गात्सु! (कापी देऊ न, थ्याङ्क्स!)"
+        ],
+        "explain": "'सान्गात्सु' को अर्थ 'धन्यवाद' र 'कुरेमेन्सु' को अर्थ '~ गरिदेऊ' हो, तर यी आफ्नै समूहभित्र बोलिने धेरै अनौपचारिक शब्द हुन्। शिक्षक वा ठूला मान्छेलाई 'आरिगातो गोजाइमासु' भन्नुहोस्।"
+      },
+      "id": {
+        "q": "Guru meminjamkan buku catatan kepada Anda. Ucapan terima kasih mana yang pantas?",
+        "choices": [
+          "Arigatō gozaimasu (Terima kasih banyak)",
+          "Sangatsu! (Makasih!)",
+          "Otsuari! (Makasih, capek ya!)",
+          "Nōto kashite kuremensu, sangatsu! (Pinjemin catatan dong, makasih!)"
+        ],
+        "explain": "'Sangatsu' berarti 'terima kasih' dan 'kuremensu' berarti 'tolong ~', tetapi keduanya kata yang sangat santai dengan nuansa kelompok yang kuat. Kepada guru atau orang yang lebih tua, ucapkan 'Arigatō gozaimasu'."
+      }
+    }
+  },
+  {
+    "id": "ncq-d-res-usage",
+    "type": "usage",
+    "ref": "net-res",
+    "q": "{先生|せんせい}からのメールへの{返事|へんじ}が{遅|おそ}くなりました。{返事|へんじ}の{書|か}き{出|だ}しとして、ふさわしいのはどれですか。",
+    "choices": [
+      "お{返事|へんじ}が{遅|おそ}くなってすみません。",
+      "{亀|かめ}レスでごめん。",
+      "{遅|おそ}レスすまん。",
+      "{遅|おそ}レスだけど{許|ゆる}して～"
+    ],
+    "explain": "「{即|そく}レス」「{遅|おそ}レス」「{亀|かめ}レス」は、{友|とも}だちどうしで{使|つか}うくだけた{言|い}い{方|かた}です。{先生|せんせい}や{目上|めうえ}の{人|ひと}には「お{返事|へんじ}が{遅|おそ}くなってすみません」と{言|い}いましょう。",
+    "meaning": {
+      "en": {
+        "q": "Your reply to a teacher's email is late. Which is an appropriate way to begin your reply?",
+        "choices": [
+          "O-henji ga osoku natte sumimasen. (I am sorry for my late reply.)",
+          "Kame-resu de gomen. (Sorry for the turtle reply.)",
+          "Oso-resu suman. (My bad, late reply.)",
+          "Oso-resu dakedo yurushite~ (Late reply but forgive me~)"
+        ],
+        "explain": "'Soku-resu' (instant reply), 'oso-resu' (late reply), and 'kame-resu' (turtle reply) are casual expressions used between friends. To teachers and older people, say 'O-henji ga osoku natte sumimasen'."
+      },
+      "zh": {
+        "q": "你回复老师邮件晚了。回信的开头，哪一句比较合适？",
+        "choices": [
+          "お返事が遅くなってすみません。（抱歉回复晚了。）",
+          "亀レスでごめん。（乌龟回复，抱歉啦。）",
+          "遅レスすまん。（回晚了，对不住。）",
+          "遅レスだけど許して～（回晚了，原谅我嘛～）"
+        ],
+        "explain": "“即レス”（秒回）“遅レス”（晚回）“亀レス”（乌龟回）是朋友之间使用的随便说法。对老师和长辈，请说“お返事が遅くなってすみません”。"
+      },
+      "ko": {
+        "q": "선생님 메일에 대한 답장이 늦어졌습니다. 답장의 첫머리로 알맞은 것은 어느 것입니까?",
+        "choices": [
+          "오헨지가 오소쿠낫테 스미마센. (답장이 늦어서 죄송합니다.)",
+          "가메레스데 고멘. (거북이 답장이라 미안.)",
+          "오소레스 스만. (늦은 답장, 미안.)",
+          "오소레스다케도 유루시테~ (늦었지만 봐줘~)"
+        ],
+        "explain": "'소쿠레스(즉답)', '오소레스(늦은 답)', '가메레스(거북이 답)'는 친구끼리 쓰는 가벼운 말입니다. 선생님이나 윗사람에게는 '답장이 늦어서 죄송합니다(お返事が遅くなってすみません)'라고 하세요."
+      },
+      "vi": {
+        "q": "Bạn trả lời email của thầy cô bị muộn. Câu mở đầu nào phù hợp?",
+        "choices": [
+          "O-henji ga osoku natte sumimasen. (Em xin lỗi vì trả lời muộn.)",
+          "Kame-resu de gomen. (Xin lỗi, trả lời chậm như rùa.)",
+          "Oso-resu suman. (Trả lời muộn, sorry nha.)",
+          "Oso-resu dakedo yurushite~ (Trả lời muộn nhưng tha cho tớ nha~)"
+        ],
+        "explain": "'Soku-resu' (trả lời ngay), 'oso-resu' (trả lời muộn), 'kame-resu' (trả lời chậm như rùa) là cách nói suồng sã giữa bạn bè. Với thầy cô và người lớn tuổi, hãy nói 'O-henji ga osoku natte sumimasen'."
+      },
+      "ne": {
+        "q": "शिक्षकको इमेलको जवाफ ढिलो भयो। जवाफको सुरुवात कुन उपयुक्त हुन्छ?",
+        "choices": [
+          "ओहेन्जी गा ओसोकु नात्ते सुमिमासेन। (जवाफ ढिलो भएकोमा माफ गर्नुहोस्।)",
+          "कामे-रेसु दे गोमेन। (कछुवा जवाफ, सरी।)",
+          "ओसो-रेसु सुमान। (ढिलो जवाफ, सरी है।)",
+          "ओसो-रेसु दाकेदो युरुशिते~ (ढिलो भयो, माफ गरिदेऊ न~)"
+        ],
+        "explain": "'सोकु-रेसु' (तुरुन्त जवाफ), 'ओसो-रेसु' (ढिलो जवाफ), 'कामे-रेसु' (कछुवा जवाफ) साथीहरूबीच प्रयोग हुने अनौपचारिक भाषा हो। शिक्षक वा ठूला मान्छेलाई 'ओहेन्जी गा ओसोकु नात्ते सुमिमासेन' भन्नुहोस्।"
+      },
+      "id": {
+        "q": "Balasan Anda untuk email guru terlambat. Kalimat pembuka mana yang pantas?",
+        "choices": [
+          "O-henji ga osoku natte sumimasen. (Mohon maaf atas balasan yang terlambat.)",
+          "Kame-resu de gomen. (Maaf, balasan selambat kura-kura.)",
+          "Oso-resu suman. (Sori, balasnya telat.)",
+          "Oso-resu dakedo yurushite~ (Telat balas, maafin ya~)"
+        ],
+        "explain": "'Soku-resu' (balasan kilat), 'oso-resu' (balasan telat), dan 'kame-resu' (balasan kura-kura) adalah ungkapan santai antarteman. Kepada guru dan orang yang lebih tua, ucapkan 'O-henji ga osoku natte sumimasen'."
+      }
+    }
+  },
+  {
+    "id": "ncq-d-taifu-korokke-history",
+    "type": "history",
+    "ref": "tl-taifu-korokke",
+    "q": "2001{年|ねん}の2ちゃんねるの{書|か}き{込|こ}みから{生|う}まれた、{台風|たいふう}が{近|ちか}づくと{食|た}べるというネットの{風習|ふうしゅう}の{食|た}べ{物|もの}は{何|なん}ですか。",
+    "choices": [
+      "コロッケ",
+      "カレーライス",
+      "おにぎり",
+      "ラーメン"
+    ],
+    "explain": "{台風|たいふう}を{実況|じっきょう}するスレッドへの{書|か}き{込|こ}みがおもしろがられ、「{台風|たいふう}コロッケ」という{風習|ふうしゅう}になりました。{台風|たいふう}が{来|き}ているときに{外|そと}へ{出|で}るのは{危|あぶ}ないので、{買|か}い{物|もの}は{台風|たいふう}が{来|く}る{前|まえ}にすませましょう。",
+    "meaning": {
+      "en": {
+        "q": "An internet custom born from a 2001 post on 2channel says to eat a certain food when a typhoon is approaching. What is the food?",
+        "choices": [
+          "Croquettes (korokke)",
+          "Curry and rice",
+          "Rice balls (onigiri)",
+          "Ramen"
+        ],
+        "explain": "A post in a thread giving live commentary on a typhoon amused people and became the custom of 'typhoon croquettes'. Going outside during a typhoon is dangerous, so finish your shopping before it arrives."
+      },
+      "zh": {
+        "q": "源自2001年2channel的一条帖子，台风接近时就要吃某种食物的网络习俗。这种食物是什么？",
+        "choices": [
+          "可乐饼",
+          "咖喱饭",
+          "饭团",
+          "拉面"
+        ],
+        "explain": "在实时讨论台风的帖子里，有一条留言被大家觉得很有趣，于是形成了“台风可乐饼”的习俗。台风来时外出很危险，请在台风到来前买好东西。"
+      },
+      "ko": {
+        "q": "2001년 2channel의 글에서 생겨난, 태풍이 다가오면 먹는다는 인터넷 풍습의 음식은 무엇입니까?",
+        "choices": [
+          "고로케",
+          "카레라이스",
+          "주먹밥",
+          "라멘"
+        ],
+        "explain": "태풍을 실황 중계하는 스레드의 글이 재미있다는 반응을 얻어 '태풍 고로케'라는 풍습이 되었습니다. 태풍이 오고 있을 때 밖에 나가는 것은 위험하니 장보기는 태풍이 오기 전에 끝내세요."
+      },
+      "vi": {
+        "q": "Một phong tục trên mạng bắt nguồn từ bài đăng năm 2001 trên 2channel nói rằng khi bão đến gần thì ăn một món nhất định. Đó là món gì?",
+        "choices": [
+          "Korokke (bánh khoai chiên)",
+          "Cơm cà ri",
+          "Cơm nắm (onigiri)",
+          "Mì ramen"
+        ],
+        "explain": "Một bài đăng trong chủ đề tường thuật trực tiếp về bão khiến mọi người thấy thú vị, và trở thành phong tục 'korokke ngày bão'. Ra ngoài khi bão đang đến rất nguy hiểm, nên hãy mua sắm xong trước khi bão tới."
+      },
+      "ne": {
+        "q": "सन् 2001 मा 2channel को एउटा पोस्टबाट जन्मिएको, आँधी नजिकिँदा कुनै खाना खाने इन्टरनेट चलनको खाना के हो?",
+        "choices": [
+          "कोरोक्के (क्रोकेट)",
+          "करी र भात",
+          "ओनिगिरी (भातको डल्लो)",
+          "रामेन"
+        ],
+        "explain": "आँधीको प्रत्यक्ष वर्णन गर्ने थ्रेडमा लेखिएको एउटा पोस्ट रमाइलो लागेर 'आँधी कोरोक्के' भन्ने चलन बन्यो। आँधी आइरहेको बेला बाहिर निस्कनु खतरनाक हुन्छ, त्यसैले किनमेल आँधी आउनुअघि नै सक्नुहोस्।"
+      },
+      "id": {
+        "q": "Sebuah kebiasaan internet yang lahir dari postingan di 2channel tahun 2001 menyebut makanan tertentu dimakan saat topan mendekat. Apa makanannya?",
+        "choices": [
+          "Korokke (kroket)",
+          "Nasi kari",
+          "Onigiri (nasi kepal)",
+          "Ramen"
+        ],
+        "explain": "Sebuah postingan di utas yang melaporkan topan secara langsung dianggap lucu dan menjadi kebiasaan 'kroket topan'. Keluar rumah saat topan datang itu berbahaya, jadi selesaikan belanja sebelum topan tiba."
+      }
+    }
+  },
+  {
+    "id": "ncq-d-ehho-history",
+    "type": "history",
+    "ref": "tl-ehho-ehho",
+    "q": "2025{年|ねん}2{月|がつ}ごろ、Xで「エッホエッホ」という{言葉|ことば}といっしょに{大|おお}きな{話題|わだい}になったのは、どんな{写真|しゃしん}ですか。",
+    "choices": [
+      "{草|くさ}の{上|うえ}を{走|はし}るメンフクロウのヒナ",
+      "{雪|ゆき}の{上|うえ}を{歩|ある}くペンギンの{親子|おやこ}",
+      "{木|き}に{登|のぼ}る{子|こ}ねこ",
+      "{川|かわ}で{泳|およ}ぐ{子犬|こいぬ}"
+    ],
+    "explain": "もとの{写真|しゃしん}は、オランダの{写真家|しゃしんか}が2021{年|ねん}に{撮|と}ったもので、{著作権|ちょさくけん}は{写真家|しゃしんか}にあります。{写真|しゃしん}を{使|つか}うときは、{撮|と}った{人|ひと}の{権利|けんり}と{気持|きも}ちを{大切|たいせつ}にしましょう。",
+    "meaning": {
+      "en": {
+        "q": "Around February 2025, what photo became a big topic on X together with the words 'Ehho Ehho'?",
+        "choices": [
+          "A barn owl chick running on the grass",
+          "Penguin parent and chick walking on snow",
+          "A kitten climbing a tree",
+          "A puppy swimming in a river"
+        ],
+        "explain": "The original photo was taken in 2021 by a Dutch photographer, who holds the copyright. When you use a photo, respect the rights and feelings of the person who took it."
+      },
+      "zh": {
+        "q": "2025年2月前后，在X上和“エッホエッホ”（嘿哟嘿哟）一起成为热门话题的是什么照片？",
+        "choices": [
+          "在草地上奔跑的仓鸮雏鸟",
+          "在雪地上行走的企鹅亲子",
+          "爬树的小猫",
+          "在河里游泳的小狗"
+        ],
+        "explain": "原照片是一位荷兰摄影师在2021年拍摄的，著作权属于摄影师。使用照片时，请尊重拍摄者的权利和心情。"
+      },
+      "ko": {
+        "q": "2025년 2월쯤 X에서 '엣호엣호(エッホエッホ)'라는 말과 함께 큰 화제가 된 것은 어떤 사진입니까?",
+        "choices": [
+          "풀 위를 달리는 원숭이올빼미 새끼",
+          "눈 위를 걷는 펭귄 부모와 새끼",
+          "나무에 오르는 아기 고양이",
+          "강에서 헤엄치는 강아지"
+        ],
+        "explain": "원래 사진은 네덜란드 사진가가 2021년에 찍은 것으로, 저작권은 사진가에게 있습니다. 사진을 사용할 때는 찍은 사람의 권리와 마음을 소중히 하세요."
+      },
+      "vi": {
+        "q": "Khoảng tháng 2 năm 2025, bức ảnh nào đã trở thành chủ đề nóng trên X cùng với cụm từ 'Ehho Ehho'?",
+        "choices": [
+          "Chim cú lợn con đang chạy trên bãi cỏ",
+          "Chim cánh cụt bố mẹ và con đi trên tuyết",
+          "Mèo con trèo cây",
+          "Chó con bơi dưới sông"
+        ],
+        "explain": "Bức ảnh gốc do một nhiếp ảnh gia người Hà Lan chụp năm 2021, và bản quyền thuộc về nhiếp ảnh gia. Khi sử dụng ảnh, hãy tôn trọng quyền và cảm xúc của người chụp."
+      },
+      "ne": {
+        "q": "सन् 2025 को फेब्रुअरीतिर X मा 'एहो एहो' भन्ने शब्दसँगै ठूलो चर्चामा आएको फोटो कस्तो थियो?",
+        "choices": [
+          "घाँसमाथि दौडिरहेको बार्न उल्लुको बच्चा",
+          "हिउँमाथि हिँडिरहेका पेंगुइन आमाबाबु र बच्चा",
+          "रुखमा चढिरहेको बिरालोको बच्चा",
+          "खोलामा पौडिरहेको कुकुरको बच्चा"
+        ],
+        "explain": "मूल फोटो नेदरल्यान्ड्सका एक फोटोग्राफरले सन् 2021 मा खिचेका हुन्, र प्रतिलिपि अधिकार फोटोग्राफरसँग छ। फोटो प्रयोग गर्दा खिच्ने व्यक्तिको अधिकार र भावनाको सम्मान गर्नुहोस्।"
+      },
+      "id": {
+        "q": "Sekitar Februari 2025, foto apa yang menjadi perbincangan besar di X bersama kata 'Ehho Ehho'?",
+        "choices": [
+          "Anak burung serak jawa (barn owl) berlari di atas rumput",
+          "Induk dan anak penguin berjalan di atas salju",
+          "Anak kucing memanjat pohon",
+          "Anak anjing berenang di sungai"
+        ],
+        "explain": "Foto aslinya diambil pada 2021 oleh seorang fotografer Belanda, dan hak ciptanya milik fotografer tersebut. Saat memakai foto, hormati hak dan perasaan orang yang memotretnya."
+      }
+    }
+  },
+  {
+    "id": "ncq-d-jinriki-history",
+    "type": "history",
+    "ref": "tl-jinriki-vocaloid",
+    "q": "「{人力|じんりき}VOCALOID」とは、どんな{作品|さくひん}ですか。",
+    "choices": [
+      "{実在|じつざい}の{人|ひと}などの{声|こえ}を{手作業|てさぎょう}で{切|き}り{貼|は}りして、{別|べつ}の{歌|うた}を{歌|うた}わせる{作品|さくひん}",
+      "{自分|じぶん}で{歌|うた}った{歌|うた}を、そのまま{録音|ろくおん}して{投稿|とうこう}する{作品|さくひん}",
+      "{人|ひと}の{力|ちから}だけで{動|うご}くロボットを{作|つく}る{作品|さくひん}",
+      "VOCALOIDの{曲|きょく}に{合|あ}わせて{踊|おど}る{作品|さくひん}"
+    ],
+    "explain": "2011{年|ねん}1{月|がつ}、{有名|ゆうめい}な{歌手|かしゅ}の{歌声|うたごえ}で{作|つく}られた{作品|さくひん}がニコニコ{動画|どうが}で{話題|わだい}になりました。{本人|ほんにん}の{許可|きょか}なく{声|こえ}を{使|つか}うと、{本人|ほんにん}をいやな{気持|きも}ちにさせたり、{権利|けんり}の{侵害|しんがい}になったりすることがあります。",
+    "uncertain": "{人力|じんりき}VOCALOIDが{始|はじ}まった{年|とし}は{確認|かくにん}できませんでした。2011{年|ねん}より{前|まえ}から{作|つく}られていたと{言|い}われます。",
+    "meaning": {
+      "en": {
+        "q": "What kind of work is a 'jinriki VOCALOID' (human-powered VOCALOID)?",
+        "choices": [
+          "A work that cuts and pastes a real person's voice by hand to make it sing a different song",
+          "A work where you record yourself singing and post it as is",
+          "A work that builds a robot powered only by human strength",
+          "A work of dancing to a VOCALOID song"
+        ],
+        "explain": "In January 2011, a work made from a famous singer's voice became a topic on Niconico Douga. Using someone's voice without permission can upset the person and can infringe rights.",
+        "uncertain": "The year jinriki VOCALOID began could not be confirmed. It is said such works were made before 2011."
+      },
+      "zh": {
+        "q": "“人力VOCALOID”是什么样的作品？",
+        "choices": [
+          "用手工剪辑拼接真实人物等的声音，让其唱另一首歌的作品",
+          "把自己唱的歌直接录下来上传的作品",
+          "制作只靠人力驱动的机器人的作品",
+          "配合VOCALOID歌曲跳舞的作品"
+        ],
+        "explain": "2011年1月，用一位著名歌手的歌声制作的作品在Niconico动画上引起话题。未经本人许可使用其声音，可能让本人感到不快，也可能构成侵权。",
+        "uncertain": "无法确认人力VOCALOID开始于哪一年。据说在2011年以前就已经有人制作了。"
+      },
+      "ko": {
+        "q": "'인력 VOCALOID(人力VOCALOID)'란 어떤 작품입니까?",
+        "choices": [
+          "실존 인물 등의 목소리를 손으로 잘라 붙여서 다른 노래를 부르게 하는 작품",
+          "자기가 부른 노래를 그대로 녹음해서 올리는 작품",
+          "사람의 힘만으로 움직이는 로봇을 만드는 작품",
+          "VOCALOID 곡에 맞춰 춤추는 작품"
+        ],
+        "explain": "2011년 1월, 유명 가수의 노랫소리로 만든 작품이 니코니코 동화에서 화제가 되었습니다. 본인의 허락 없이 목소리를 쓰면 본인을 불쾌하게 하거나 권리 침해가 될 수 있습니다.",
+        "uncertain": "인력 VOCALOID가 시작된 해는 확인할 수 없었습니다. 2011년 이전부터 만들어졌다고 합니다."
+      },
+      "vi": {
+        "q": "'Jinriki VOCALOID' (VOCALOID thủ công) là loại tác phẩm như thế nào?",
+        "choices": [
+          "Tác phẩm cắt ghép thủ công giọng của người thật để khiến giọng đó hát một bài khác",
+          "Tác phẩm tự mình hát rồi thu âm và đăng nguyên như vậy",
+          "Tác phẩm chế tạo robot chỉ chạy bằng sức người",
+          "Tác phẩm nhảy theo bài hát VOCALOID"
+        ],
+        "explain": "Tháng 1 năm 2011, một tác phẩm làm từ giọng hát của một ca sĩ nổi tiếng đã gây chú ý trên Niconico Douga. Dùng giọng của người khác mà không xin phép có thể khiến họ khó chịu và có thể xâm phạm quyền.",
+        "uncertain": "Không xác nhận được năm jinriki VOCALOID bắt đầu. Người ta nói rằng những tác phẩm như vậy đã được làm từ trước năm 2011."
+      },
+      "ne": {
+        "q": "'जिन्रिकि VOCALOID' (मानव-निर्मित VOCALOID) कस्तो रचना हो?",
+        "choices": [
+          "वास्तविक व्यक्ति आदिको आवाज हातैले काटेर जोडी अर्को गीत गाउन लगाउने रचना",
+          "आफैंले गाएको गीत जस्ताको तस्तै रेकर्ड गरेर पोस्ट गर्ने रचना",
+          "मानिसको बलले मात्र चल्ने रोबोट बनाउने रचना",
+          "VOCALOID गीतमा नाच्ने रचना"
+        ],
+        "explain": "सन् 2011 को जनवरीमा एक प्रसिद्ध गायकको स्वरबाट बनाइएको रचना निकोनिको डोगामा चर्चामा आयो। व्यक्तिको अनुमति बिना उसको आवाज प्रयोग गर्दा उसलाई नराम्रो लाग्न सक्छ र अधिकार उल्लङ्घन पनि हुन सक्छ।",
+        "uncertain": "जिन्रिकि VOCALOID कुन वर्ष सुरु भयो भनेर पुष्टि गर्न सकिएन। सन् 2011 भन्दा अघिदेखि नै बनाइन्थ्यो भनिन्छ।"
+      },
+      "id": {
+        "q": "Karya seperti apa 'jinriki VOCALOID' (VOCALOID tenaga manusia)?",
+        "choices": [
+          "Karya yang memotong dan menyambung suara orang sungguhan secara manual agar menyanyikan lagu lain",
+          "Karya merekam nyanyian sendiri lalu mengunggahnya apa adanya",
+          "Karya membuat robot yang bergerak hanya dengan tenaga manusia",
+          "Karya menari mengikuti lagu VOCALOID"
+        ],
+        "explain": "Pada Januari 2011, sebuah karya yang dibuat dari suara penyanyi terkenal menjadi perbincangan di Niconico Douga. Memakai suara seseorang tanpa izin bisa membuatnya tidak nyaman dan bisa melanggar hak.",
+        "uncertain": "Tahun dimulainya jinriki VOCALOID tidak dapat dipastikan. Konon karya seperti ini sudah dibuat sebelum 2011."
+      }
+    }
+  },
+  {
+    "id": "ncq-d-shio-taio-history",
+    "type": "history",
+    "ref": "net-shio-taio",
+    "q": "2014{年|ねん}の{新語|しんご}・{流行語|りゅうこうご}{大賞|たいしょう}の{候補|こうほ}に{選|えら}ばれた、{人|ひと}に{冷|つめ}たく、そっけなく{接|せっ}することを{表|あらわ}す{言葉|ことば}はどれですか。",
+    "choices": [
+      "{塩対応|しおたいおう}",
+      "{神対応|かみたいおう}",
+      "{神|かみ}ゲー",
+      "{誰得|だれとく}"
+    ],
+    "explain": "「{塩対応|しおたいおう}」は、アイドルのファンへの{態度|たいど}を{表|あらわ}すことばとして{話題|わだい}になりました。{反対|はんたい}の{意味|いみ}は「{神対応|かみたいおう}」です。{本人|ほんにん}に「{塩対応|しおたいおう}だね」と{言|い}うと、{悪口|わるぐち}のように{聞|き}こえて{傷|きず}つけることがあります。",
+    "meaning": {
+      "en": {
+        "q": "Which word, nominated for the 2014 Buzzword of the Year award in Japan, describes treating people coldly and curtly?",
+        "choices": [
+          "Shio-taiō ('salty' treatment)",
+          "Kami-taiō ('godly' treatment)",
+          "Kami-gē ('godly' game)",
+          "Daretoku ('who benefits?')"
+        ],
+        "explain": "'Shio-taiō' became a topic as a word describing idols' attitudes toward fans. Its opposite is 'kami-taiō'. Telling someone 'you're so shio-taiō' can sound like an insult and hurt them."
+      },
+      "zh": {
+        "q": "入围2014年“新语·流行语大奖”候选、表示对人冷淡敷衍的词是哪一个？",
+        "choices": [
+          "塩対応（冷淡应对）",
+          "神対応（超暖心应对）",
+          "神ゲー（神作游戏）",
+          "誰得（谁会受益？）"
+        ],
+        "explain": "“塩対応”作为形容偶像对粉丝态度的词语而成为话题。它的反义词是“神対応”。当面对别人说“你好冷淡（塩対応）”，听起来像是说坏话，可能会伤害对方。"
+      },
+      "ko": {
+        "q": "2014년 '신어·유행어 대상' 후보에 오른, 사람을 차갑고 무뚝뚝하게 대하는 것을 나타내는 말은 어느 것입니까?",
+        "choices": [
+          "시오타이오(塩対応, 소금 대응)",
+          "가미타이오(神対応, 신 대응)",
+          "가미게(神ゲー, 신 게임)",
+          "다레토쿠(誰得, 누가 이득?)"
+        ],
+        "explain": "'시오타이오'는 아이돌이 팬을 대하는 태도를 나타내는 말로 화제가 되었습니다. 반대말은 '가미타이오'입니다. 본인에게 '시오타이오네'라고 말하면 험담처럼 들려 상처를 줄 수 있습니다."
+      },
+      "vi": {
+        "q": "Từ nào được đề cử giải 'Từ mới - Từ thịnh hành' năm 2014 tại Nhật, chỉ việc đối xử với người khác lạnh nhạt, hờ hững?",
+        "choices": [
+          "Shio-taiō (đối xử 'mặn')",
+          "Kami-taiō (đối xử 'thần thánh')",
+          "Kami-gē (trò chơi 'thần thánh')",
+          "Daretoku ('ai được lợi?')"
+        ],
+        "explain": "'Shio-taiō' trở thành chủ đề bàn tán như một từ miêu tả thái độ của thần tượng với người hâm mộ. Từ trái nghĩa là 'kami-taiō'. Nói thẳng với ai đó 'cậu shio-taiō quá' có thể nghe như lời nói xấu và làm họ tổn thương."
+      },
+      "ne": {
+        "q": "सन् 2014 को जापानको 'नयाँ शब्द तथा लोकप्रिय शब्द पुरस्कार' का लागि मनोनीत, मानिससँग चिसो र रूखो व्यवहार गर्नुलाई जनाउने शब्द कुन हो?",
+        "choices": [
+          "शिओ-ताइओ ('नुनिलो' व्यवहार)",
+          "कामि-ताइओ ('देवतुल्य' व्यवहार)",
+          "कामि-गे ('देवतुल्य' गेम)",
+          "दारेतोकु ('कसलाई फाइदा?')"
+        ],
+        "explain": "'शिओ-ताइओ' आइडलले फ्यानहरूसँग गर्ने व्यवहार जनाउने शब्दका रूपमा चर्चामा आयो। यसको उल्टो 'कामि-ताइओ' हो। कसैलाई सिधै 'तिमी त शिओ-ताइओ' भन्दा गाली जस्तो सुनिएर चोट पुग्न सक्छ।"
+      },
+      "id": {
+        "q": "Kata mana, yang dinominasikan untuk penghargaan Kata Baru dan Kata Populer 2014 di Jepang, menggambarkan sikap dingin dan ketus kepada orang lain?",
+        "choices": [
+          "Shio-taiō (layanan 'asin')",
+          "Kami-taiō (layanan 'dewa')",
+          "Kami-gē (game 'dewa')",
+          "Daretoku ('siapa yang untung?')"
+        ],
+        "explain": "'Shio-taiō' menjadi perbincangan sebagai kata untuk sikap idola terhadap penggemar. Lawan katanya adalah 'kami-taiō'. Mengatakan langsung 'kamu shio-taiō banget' bisa terdengar seperti ejekan dan menyakiti orang itu."
+      }
+    }
   }
 ]);

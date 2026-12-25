@@ -709,7 +709,7 @@ html.tour-expanded .topbar{visibility:hidden}
         const timer = setTimeout(() => {
           if (!disposed && mode === 'loading') start2d('load');
         }, LOAD_TIMEOUT);
-        IJC.Tourism3D.load().then(() => {
+        IJC.Tourism3D.load(stageId).then(() => {
           clearTimeout(timer);
           if (disposed || mode !== 'loading') return;
           view.innerHTML = '';

@@ -122,7 +122,11 @@
       `<a href="${n.href}" data-nav="${n.id}"><span class="nav-icon" aria-hidden="true">${n.icon}</span><span>${IJC.ui.esc(t(n.label))}</span></a>`
     ).join('');
     const brand = document.querySelector('.brand');
-    if (brand) brand.setAttribute('aria-label', t('nav.home'));
+    if (brand) {
+      const label = brand.querySelector('span:not(.brand-mark)');
+      if (label) label.textContent = IJC.i18n.lang === 'my' ? 'အစမ်းသုံး မီနူး' : '試遊メニュー';
+      brand.setAttribute('aria-label', IJC.i18n.lang === 'my' ? 'အစမ်းသုံး မီနူး' : t('nav.home'));
+    }
     if (IJC.Router && IJC.Router.updateNav && IJC.Router.active) IJC.Router.updateNav(IJC.Router.active);
   }
 

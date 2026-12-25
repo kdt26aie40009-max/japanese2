@@ -10,5 +10,6 @@ IJC.registerData('languages', [
   { code: 'ko', name: '한국어', ja: '韓国語', html: 'ko' },
   { code: 'vi', name: 'Tiếng Việt', ja: 'ベトナム語', html: 'vi' },
   { code: 'ne', name: 'नेपाली', ja: 'ネパール語', html: 'ne' },
-  { code: 'id', name: 'Bahasa Indonesia', ja: 'インドネシア語', html: 'id' }
+  { code: 'id', name: 'Bahasa Indonesia', ja: 'インドネシア語', html: 'id' },
+  { code: 'my', name: 'မြန်မာဘာသာ', ja: 'ミャンマー語', html: 'my' }
 ]);

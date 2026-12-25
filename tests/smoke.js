@@ -103,10 +103,10 @@
   IJC.Router.refresh();
   await sleep(30);
 
-  await step('はじめて使うとき：言語選択（7 言語）→ 日本語', async () => {
+  await step('はじめて使うとき：言語選択（8 言語）→ 日本語', async () => {
     await go('/language');
     const n = $$('.lang-btn').length;
-    if (n !== 7) throw new Error('languages ' + n);
+    if (n !== 8) throw new Error('languages ' + n);
     click('[data-lang="ja"]');
     await sleep(30);
     return IJC.Store.state.settings.lang === 'ja' && location.hash === '#/' && document.documentElement.lang === 'ja';
@@ -534,10 +534,10 @@
   });
 
   // ---------- 多言語 ----------
-  await step('画面の文言：7 言語すべてに訳がある', () => {
+  await step('画面の文言：8 言語すべてに訳がある', () => {
     const cov = IJC.i18n.coverage();
     const langs = IJC.i18n.languages();
-    if (langs.length !== 7) throw new Error('loaded ' + langs.join(','));
+    if (langs.length !== 8) throw new Error('loaded ' + langs.join(','));
     return Object.keys(cov).length === 0 || JSON.stringify(cov).slice(0, 600);
   });
 
