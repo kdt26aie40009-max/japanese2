@@ -63,6 +63,38 @@
   // 記事から一覧へ戻ったときの位置 { id, top }（画面内の高さ）。このページを開いている間だけ覚える
   let returnTo = null;
 
+  // period.from には便宜上の値もある。記事の年代欄で確認できる年代だけを使う。
+  function startYear(a) {
+    const from = a.period?.from;
+    const year = IJC.ui.plain(a.era || '').match(/\d{4}/)?.[0];
+    if (!year) return Infinity;
+    return Number.isInteger(from) && Math.floor(from / 10) === Math.floor(Number(year) / 10)
+      ? from : Number(year);
+  }
+
+  function byPeriod(a, b) {
+    const x = startYear(a), y = startYear(b);
+    return x === y ? 0 : x - y;
+  }
+
+  function periodLists(items) {
+    const periods = new Map();
+    for (const a of items) {
+      const decade = Math.floor(startYear(a) / 10) * 10;
+      if (!periods.has(decade)) periods.set(decade, []);
+      periods.get(decade).push(a);
+    }
+    return [...periods].map(([decade, rows]) => {
+      const label = Number.isFinite(decade) ? t('netCulture.tl.decade', { decade }) : t('netCulture.undated');
+      return `<div class="nc-era" data-decade="${Number.isFinite(decade) ? decade : 'unknown'}">
+        <h3>${IJC.ui.esc(label)}</h3>
+        <div class="nc-list">${rows.map(articleCard).join('')}</div>
+      </div>`;
+    }).join('');
+  }
+
+  const normalize = value => value.normalize('NFKC').toLowerCase().trim();
+
   function articleCard(a) {
     const ui = IJC.ui;
     return `
@@ -84,7 +116,10 @@
       const ui = IJC.ui;
       const list = articles();
       if (!list.length) return redirect(root, '/culture');
-      const groups = CATEGORIES.map((c) => ({ ...c, items: list.filter((a) => a.category === c.id) })).filter((c) => c.items.length);
+      const groups = CATEGORIES.map((c) => ({ ...c, items: list.filter((a) => a.category === c.id).sort(byPeriod) })).filter((c) => c.items.length);
+      const back = returnTo;
+      returnTo = null;
+      let selected = back?.category || '';
       root.innerHTML = `
         ${ui.head(t('netCulture.title'), '#/culture')}
         <p>${ui.esc(t('netCulture.lead'))}</p>
@@ -93,32 +128,75 @@
         ${quizOn() ? `<a class="card nc-tl-entry nc-quiz-entry" href="#/net-culture-quiz"><span class="nc-cat-icon" aria-hidden="true">❓</span>
           <span class="nc-cat-text">${ui.esc(t('netCulture.q.title'))}<span class="small muted">${ui.esc(t('netCulture.q.entry'))}</span></span></a>` : ''}
         <nav aria-labelledby="nc-cats">
-          <h2 id="nc-cats">${ui.esc(t('netCulture.categories'))}</h2>
+          <div class="nc-picker-head">
+            <h2 id="nc-cats">${ui.esc(t('netCulture.categories'))}</h2>
+            <button class="nc-all" type="button" aria-controls="nc-results">${ui.esc(t('common.all'))} · ${list.length}</button>
+          </div>
           <div class="nc-cats">
             ${groups.map((c) => `
-            <button type="button" class="nc-cat" data-cat="${c.id}">
+            <button type="button" class="nc-cat" data-cat="${c.id}" aria-controls="nc-results">
               <span class="nc-cat-icon" style="--art:${c.color}" aria-hidden="true">${c.icon}</span>
-              <span class="nc-cat-text">${ui.ruby(catName(c))}<span class="small muted">${ui.esc(t('netCulture.count', { n: c.items.length }))}</span></span>
+              <span class="nc-cat-text">${ui.ruby(catName(c))}</span>
+              <span class="nc-total">${ui.esc(t('netCulture.count', { n: c.items.length }))}</span>
             </button>`).join('')}
           </div>
         </nav>
+        <div id="nc-results" tabindex="-1" aria-labelledby="nc-result-count">
+          <div class="nc-toolbar">
+            <button type="button" class="nc-choose">↑ ${ui.esc(t('netCulture.categories'))}</button>
+            <span id="nc-result-count" role="status"></span>
+          </div>
+          <input type="search" class="nc-search" aria-label="${ui.esc(t('netCulture.search'))}" placeholder="${ui.esc(t('netCulture.search'))}">
+        </div>
         ${groups.map((c) => `
-        <section class="section nc-group" aria-labelledby="nc-cat-${c.id}">
+        <section class="section nc-group" data-category="${c.id}" aria-labelledby="nc-cat-${c.id}">
           <h2 id="nc-cat-${c.id}" tabindex="-1"><span aria-hidden="true">${c.icon}</span> ${ui.ruby(catName(c))}</h2>
-          <div class="nc-list">${c.items.map(articleCard).join('')}</div>
+          ${periodLists(c.items)}
         </section>`).join('')}`;
 
-      root.querySelectorAll('[data-cat]').forEach((b) => b.addEventListener('click', () => {
-        const h = root.querySelector('#nc-cat-' + b.dataset.cat);
-        h.scrollIntoView({ block: 'start' });
-        h.focus({ preventScroll: true });
-      }));
-      root.querySelectorAll('[data-article]').forEach((a) => a.addEventListener('click', () => {
-        returnTo = { id: a.dataset.article, top: a.getBoundingClientRect().top };
-      }));
-
-      const back = returnTo;
-      returnTo = null;
+      const search = root.querySelector('.nc-search');
+      const all = root.querySelector('.nc-all');
+      const buttons = [...root.querySelectorAll('[data-cat]')];
+      const cards = [...root.querySelectorAll('[data-article]')];
+      const index = new Map(list.map(a => [a.id, normalize([
+        ui.plain(a.title), a.reading, tr(a, 'title'), ui.plain(a.body), tr(a, 'body')
+      ].join(' '))]));
+      search.value = back?.query || '';
+      function filter() {
+        const query = normalize(search.value);
+        let count = 0;
+        for (const card of cards) card.hidden = !index.get(card.dataset.article).includes(query);
+        for (const group of root.querySelectorAll('.nc-group')) {
+          const id = group.dataset.category;
+          for (const era of group.querySelectorAll('.nc-era')) {
+            era.hidden = !era.querySelector('[data-article]:not([hidden])');
+          }
+          const matches = group.querySelectorAll('[data-article]:not([hidden])').length;
+          group.hidden = (selected && selected !== id) || !matches;
+          if (!group.hidden) count += matches;
+        }
+        all.setAttribute('aria-pressed', String(!selected));
+        for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.cat === selected));
+        const name = selected ? ui.plain(catName(catOf(selected))) : t('common.all');
+        root.querySelector('#nc-result-count').textContent = name + ' · ' + t('netCulture.count', { n: count });
+      }
+      filter();
+      search.addEventListener('input', filter);
+      for (const b of [all, ...buttons]) b.addEventListener('click', () => {
+        selected = b.dataset.cat || '';
+        filter();
+        const panel = root.querySelector('#nc-results');
+        panel.scrollIntoView({ block: 'start' });
+        panel.focus({ preventScroll: true });
+      });
+      root.querySelector('.nc-choose').addEventListener('click', () => {
+        const current = buttons.find(b => b.dataset.cat === selected) || all;
+        current.scrollIntoView({ block: 'center' });
+        current.focus({ preventScroll: true });
+      });
+      for (const a of cards) a.addEventListener('click', () => {
+        returnTo = { id: a.dataset.article, top: a.getBoundingClientRect().top, category: selected, query: search.value };
+      });
       // ルーターが描画の最後に画面の先頭へ動かすので、その後で（次の描画の前に）戻す
       if (back) queueMicrotask(() => {
         const a = root.querySelector(`[data-article="${back.id}"]`);
@@ -141,7 +219,7 @@
       if (!a) return redirect(root, '/net-culture');
       if (!returnTo || returnTo.id !== a.id) returnTo = { id: a.id, top: null };
       const c = catOf(a.category);
-      const siblings = list.filter((x) => x.category === a.category);
+      const siblings = list.filter((x) => x.category === a.category).sort(byPeriod);
       const next = siblings[(siblings.indexOf(a) + 1) % siblings.length];
       // 訳は同じ番号の用例に対応するので、番号を残したまま空の用例を除く
       const examples = (Array.isArray(a.examples) ? a.examples : []).map((text, i) => ({ text, i })).filter((e) => str(e.text));
