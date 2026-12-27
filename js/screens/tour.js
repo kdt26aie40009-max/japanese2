@@ -1,6 +1,6 @@
 /**
  * 3D 日本観光の画面。
- * - #/tour            ステージ一覧（日本の有名な観光地。アニメの聖地は準備中で、まだ実装しない）
+ * - #/tour            ステージ一覧（日本の有名な観光地・アニメの聖地。アニメの聖地は data/tourism-seichi.js）
  * - #/tour/:stageId   ステージ：観光地の情報・マナー → 3D で歩く／2D で見る → 立ち寄り地点・ミッション・単語・出典
  *                      ほかの観光地へ切り替えられる（3D で歩いていたら、切り替えた先でも 3D で始まる）
  * 観光地は data/tourism.js（Claude 2）の spots から作る。3D の地図は js/features/tourism3d.js の layoutFor()。
@@ -404,7 +404,7 @@ html.tour-expanded .topbar{visibility:hidden}
           </div>
           <div class="section">
             <h2>${ui.esc(t('tour.cat.anime'))}</h2>
-            <div class="card muted" style="opacity:.7">${ui.esc(t('tour.soon'))}</div>
+            <div class="stack">${T.stages('anime').length ? T.stages('anime').map(card).join('') : `<div class="card muted" style="opacity:.7">${ui.esc(t('tour.soon'))}</div>`}</div>
           </div>`;
         root.querySelectorAll('[data-unlock]').forEach((b) => b.addEventListener('click', () => {
           const st = T.stage(b.dataset.unlock);

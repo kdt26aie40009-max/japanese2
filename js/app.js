@@ -62,6 +62,7 @@
   /** 画面の一覧（URL → 画面） */
   const ROUTES = [
     ['/', 'home'],
+    ['/lens', 'lens'],
     ['/language', 'language'],
     ['/learn', 'learn'],
     ['/explore', 'explore'],

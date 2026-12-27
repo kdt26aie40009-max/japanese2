@@ -1,4 +1,4 @@
-﻿/** Prefecture tiles are schematic. Prefecture codes, not display names, identify places. */
+/** Prefecture tiles are schematic. Prefecture codes, not display names, identify places. */
 (() => {
   'use strict';
   const regions = [
@@ -46,7 +46,7 @@
     vi:['Cách đọc và câu ví dụ','Đang kiểm tra'], ne:['पढ्ने तरिका र उदाहरण','समीक्षामा'],
     id:['Cara baca dan contoh','Sedang ditinjau']
   };
-  const tours = {'13':'asakusa','19':'mt-fuji','22':'mt-fuji','26':'fushimi-inari','27':'dotonbori','28':'himeji-castle','29':'nara-park'};
+  const tours = {'13':'asakusa','14':'kamakura-koko-mae','19':'mt-fuji','22':'mt-fuji','26':'fushimi-inari','27':'dotonbori','28':'himeji-castle','29':'nara-park'};
   let selected = '01';
 
   IJC.mountJapanMap = (host, tourLink) => {

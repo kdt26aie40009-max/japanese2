@@ -76,6 +76,7 @@
         </div>
 
         ${nextCard}
+        ${IJC.Lens ? `<a class="card lens-entry" href="#/lens">📷 ${ui.esc(IJC.Lens.labels()[0])} <span>→</span></a>` : ''}
 
         <div class="card home-today">
           <div class="home-today-row">

@@ -1,0 +1,22 @@
+.lens-entry {display:flex;align-items:center;gap:.65rem;text-decoration:none;color:inherit;font-weight:700}
+.lens-entry span {margin-inline-start:auto}
+.lens {display:grid;gap:1rem;overflow-wrap:anywhere;grid-template-columns:minmax(0,1fr)}
+.lens [hidden] {display:none!important}
+.lens .card {margin:0;padding:clamp(12px,3vw,24px)}
+.lens-row {display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:.8rem 0}
+.lens .btn {white-space:normal;max-width:100%;min-height:44px}
+.lens textarea,.lens select {border:1px solid #82969a;border-radius:14px;font:inherit;color:inherit;background:transparent;padding:.7rem;max-width:100%}
+.lens option {background:Canvas;color:CanvasText}
+.lens textarea {width:100%;box-sizing:border-box;resize:vertical;font-size:1.15rem}
+.lens-view {position:relative;background:#102228;border-radius:18px;overflow:hidden}
+.lens video {display:block;width:100%;max-height:48vh}
+.lens-view::after {content:"";position:absolute;inset:12%;border:2px solid #ffffffb0;border-radius:12px;pointer-events:none}
+.lens output {position:absolute;bottom:5%;left:5%;max-width:90%;max-height:42%;overflow:auto;background:#102228e0;color:white;border-radius:10px;padding:.5rem;z-index:1}
+.lens output:empty,.lens>div:empty {display:none}
+.lens details {margin-top:1rem}
+.lens summary {cursor:pointer;font-weight:bold}
+.lens h2 {line-height:2.3}
+.lens [data-value] {font-size:1.2rem}
+.lens [role=status] {margin-top:.5rem}
+.lens [data-quiz] button {margin:.25rem}
+.lens input[type=checkbox] {width:1.1rem;height:1.1rem;vertical-align:middle}

@@ -190,5 +190,49 @@
     return g;
   }
 
-  IJC.FieldModel = { load, geometry, merge, draw, backdrop };
+  /**
+   * 地図（LAYOUTS の形）に、モデルが持つ地図（model.layout：spawn・walk・solid・points・fogFar・sky・field）を重ねる。
+   * モデルを読み込めたときだけモデルの地図を使い、読み込めなかったときはエンジンの地図（base）のまま
+   * （エンジンの造形と歩ける場所がずれない）。値は読むたびに決める（3D を始める前に preload でモデルを読む）
+   */
+  const LAYOUT_KEYS = ['spawn', 'walk', 'solid', 'points', 'fogFar', 'sky', 'field'];
+  function withLayout(base, id, extra) {
+    const L = Object.assign({}, base, extra);
+    LAYOUT_KEYS.forEach((k) => Object.defineProperty(L, k, {
+      enumerable: true,
+      configurable: true,
+      get() {
+        const m = IJC.FieldModels[id];
+        return m && m.layout && m.layout[k] !== undefined ? m.layout[k] : base[k];
+      }
+    }));
+    return L;
+  }
+
+  /**
+   * 人をまとめて描く（姿ごとに上着・ズボン・顔などの 3 回）。モデルに「姿-top / 姿-bottom / 姿-fix」の形があること。
+   * list の各人は { pose, x, z, ry, top, bottom }（pose を省くと 'stand'）。put は makeKit の put
+   */
+  function people(T, scene, ctx, model, list, put) {
+    const paint = ctx.basic(0xfffffd);
+    paint.vertexColors = true;
+    const tint = new T.Color();
+    const poses = {};
+    list.forEach((p) => {
+      const pose = p.pose || 'stand';
+      if (model.meshes[pose + '-top']) (poses[pose] = poses[pose] || []).push(p);
+    });
+    Object.entries(poses).forEach(([pose, group]) => {
+      ['top', 'bottom', 'fix'].forEach((part) => {
+        const mesh = ctx.inst(geometry(T, model, pose + '-' + part), paint, group.length);
+        mesh.renderOrder = -1;
+        group.forEach((p, i) => {
+          put(mesh, i, p.x, 0.02, p.z, p.ry);
+          mesh.setColorAt(i, tint.set(part === 'fix' ? 0xffffff : p[part]));
+        });
+      });
+    });
+  }
+
+  IJC.FieldModel = { load, geometry, merge, draw, backdrop, withLayout, people };
 })();

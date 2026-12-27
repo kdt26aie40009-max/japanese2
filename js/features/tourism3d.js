@@ -65,7 +65,6 @@
   function webgl() {
     try {
       const c = document.createElement('canvas');
-      // 同梱の Three.js r187 は WebGL 2 が必要。
       const gl = c.getContext('webgl2');
       if (!gl) return false;
       const lose = gl.getExtension('WEBGL_lose_context');
@@ -120,9 +119,17 @@
     return shapes.some((sh) => inShape(sh, x, z));
   }
 
-  /** ステージの中で歩けるか（歩ける場所の中で、建物などの上ではない） */
+  /**
+   * ステージの中で歩けるか（歩ける場所の中で、建物などの上ではない）。
+   * 地図に blocked(x, z) があれば、そのときだけ通れない場所（下りた踏切の遮断機など）も見る
+   */
   function canWalk(layout, x, z) {
-    return walkable(layout.walk, x, z) && !walkable(layout.solid || [], x, z);
+    return walkable(layout.walk, x, z) && !walkable(layout.solid || [], x, z) && !(layout.blocked && layout.blocked(x, z));
+  }
+
+  /** 地面の高さ（m）。地図に heightAt(x, z) がなければ 0（坂道・階段のある地図だけが持つ） */
+  function groundAt(layout, x, z) {
+    return layout.heightAt ? layout.heightAt(x, z) || 0 : 0;
   }
 
   // ---------- ステージ：伏見稲荷大社（ローポリの再現。実際の地図・寸法ではない） ----------
@@ -131,101 +138,12 @@
    * 立ち寄り地点の位置は data/tourism.js の checkpoints の順番に合わせる。
    * 奉納者の名前などの文字は鳥居に入れない（data/tourism.js の assets.avoid）。
    */
-  /**
-   * 伏見稲荷大社の配置データ（造形 buildFushimi と通れない場所 solid の両方で使う）。
-   * - people：会話の相手（role: guide / staff）と、話しかけない参拝者（visitor）。軽量表示では参拝者を半分にする
-   * - signs：案内板。id は docs/field-assets/signage.draft.json の看板 ID（文字は未描画。文字の描画は Codex2 の API 待ち）。
-   *   arrow は見る人から見た向き（up：まっすぐ・left・right）、ry は板の表が向く方向（0 で +z を向く）
-   * - 実在の掲示の文言・奉納者名は使わない。位置は学習用の例で、実際の配置ではない
-   */
-  const FUSHIMI = {
-    people: [
-      { role: 'guide', x: 1.8, z: 4.6, ry: Math.PI * 0.85, top: 0x3c6e9f, bottom: 0x30343a },      // 楼門の前（会話 fushimi-way）
-      { role: 'guide', x: -5.9, z: -19.6, ry: Math.PI * 0.75, top: 0x3c6e9f, bottom: 0x30343a },   // 千本鳥居の入り口（会話 fushimi-photo）
-      { role: 'staff', x: -13.2, z: -89.1, ry: 0, top: COLORS.white, bottom: 0xb8322a },            // 授与所（会話 fushimi-omamori）
-      { role: 'visitor', x: -5.4, z: 14.5, ry: 0.4, top: 0xb5655a, bottom: 0x3a3a46 },
-      { role: 'visitor', x: 1.9, z: -20.1, ry: Math.PI, top: 0x6a8caf, bottom: 0x30343a },
-      { role: 'visitor', x: -24.6, z: -85.4, ry: Math.PI * 0.8, top: 0xe2b04a, bottom: 0x4a4440 },
-      { role: 'visitor', x: -1.9, z: -7.2, ry: 2.6, top: 0x7a9a5a, bottom: 0x3a3a46 },
-      { role: 'visitor', x: 5.4, z: 6.2, ry: -0.8, top: 0xc77d9a, bottom: 0x30343a },
-      { role: 'visitor', x: -1.9, z: -20.1, ry: Math.PI, top: 0xd9d2c5, bottom: 0x4a4440 },
-      { role: 'visitor', x: 5.5, z: -15.5, ry: 2.2, top: 0x5a6d8f, bottom: 0x3a3a46 },
-      { role: 'visitor', x: -23.8, z: -81.2, ry: 2.6, top: 0x8f5e3b, bottom: 0x30343a }
-    ],
-    signs: [
-      { id: 'fi-s1', x: -5.2, z: 4.6, ry: 0, arrow: 'up' },                  // 本殿 →（楼門の先）
-      { id: 'fi-s3', x: 6.4, z: -4.2, ry: -Math.PI / 2, arrow: null },       // 手水の作法
-      { id: 'fi-s2', x: -4.6, z: -15.6, ry: 0, arrow: 'left' },              // 千本鳥居・奥社
-      { id: 'fi-s5', x: -10.2, z: -20.4, ry: 0, arrow: null },               // 山道の注意
-      { id: 'fi-route', x: -15.6, z: -81.2, ry: 0, arrow: 'right' }          // 奥社から授与所へ（矢印だけ）
-    ],
-    foxes: [[-2.6, 3.2], [2.6, 3.2], [-3.2, -13.5], [3.2, -13.5], [-23.6, -86.5], [-16.4, -86.5]],
-    gateZ: 11,           // 入り口の大鳥居
-    gateX: 3.4           // 大鳥居の柱の位置（中心から）
-  };
-  const fushimiSolids = () => [
-    ...FUSHIMI.people.map((p) => ({ rect: [p.x - 0.4, p.z - 0.4, p.x + 0.4, p.z + 0.4] })),
-    ...FUSHIMI.signs.map((s) => ({ rect: [s.x - 0.3, s.z - 0.3, s.x + 0.3, s.z + 0.3] })),
-    ...FUSHIMI.foxes.map(([x, z]) => ({ rect: [x - 0.5, z - 0.5, x + 0.5, z + 0.5] })),
-    { rect: [-FUSHIMI.gateX - 0.45, FUSHIMI.gateZ - 0.45, -FUSHIMI.gateX + 0.45, FUSHIMI.gateZ + 0.45] },
-    { rect: [FUSHIMI.gateX - 0.45, FUSHIMI.gateZ - 0.45, FUSHIMI.gateX + 0.45, FUSHIMI.gateZ + 0.45] },
-    { rect: [-3.6, -20, -3.2, -19.6] }, { rect: [3.2, -20, 3.6, -19.6] },   // 本殿の向拝の柱
-    { rect: [-15.4, -83.3, -13.8, -82.7] },                                // おみくじを結ぶ所
-    { rect: [-26, -82.8, -24.4, -82.2] }                                   // 絵馬を掛ける所
-  ];
-
-  /**
-   * 浅草（浅草寺）の配置データ（造形 buildAsakusa と通れない場所 solid の両方で使う）。
-   * - people：会話の相手（guide・staff・tourist）、店の人（vendor）、参拝者（visitor）。軽量表示では vendor と visitor を半分にする
-   * - signs：案内板。id は docs/field-assets/signage.draft.json の看板 ID（文字は未描画）。post: false は店の上に付ける板
-   * - 実在の店名・看板・商品パッケージ・寄進者名・大提灯の文字は作らない（data/tourism.js の assets.avoid）
-   */
-  const NAKAMISE = [-4, -8.25, -12.5, -16.75, -21, -25.25, -29.5, -33.75, -38]; // 仲見世の店の位置（z）
-  const ASAKUSA = {
-    people: [
-      { role: 'guide', x: 2.8, z: 5, ry: Math.PI * 0.85, top: 0x3c6e9f, bottom: 0x30343a },       // 雷門の前の案内の人
-      { role: 'tourist', x: -2.4, z: 5.4, ry: Math.PI * 0.9, top: 0xe2b04a, bottom: 0x4a4440 },    // 写真を頼む観光客（会話 asakusa-photo）
-      { role: 'staff', x: 3.9, z: -21, ry: -Math.PI / 2, top: 0xf2eee6, bottom: 0x2f5d8a },         // お土産の店の人（会話 asakusa-shopping）
-      { role: 'guide', x: -10.4, z: -49.6, ry: Math.PI * 0.6, top: 0x3c6e9f, bottom: 0x30343a },  // おみくじの所のガイド（会話 asakusa-omikuji）
-      { role: 'vendor', x: -3.9, z: -8.25, ry: Math.PI / 2, top: 0xf2eee6, bottom: 0xc8372d },
-      { role: 'vendor', x: 3.9, z: -29.5, ry: -Math.PI / 2, top: 0x6a8caf, bottom: 0x30343a },
-      { role: 'vendor', x: -3.9, z: -33.75, ry: Math.PI / 2, top: 0xf2eee6, bottom: 0x3f7d4f },
-      { role: 'vendor', x: 3.9, z: -4, ry: -Math.PI / 2, top: 0xb5832a, bottom: 0x30343a },
-      { role: 'vendor', x: -3.9, z: -25.25, ry: Math.PI / 2, top: 0xf2eee6, bottom: 0x2f5d8a },
-      { role: 'visitor', x: 2.3, z: -12.5, ry: -Math.PI / 2, top: 0xb5655a, bottom: 0x3a3a46 },
-      { role: 'visitor', x: -2.3, z: -23, ry: Math.PI / 2, top: 0x7a9a5a, bottom: 0x30343a },
-      { role: 'visitor', x: 1.4, z: -35, ry: Math.PI, top: 0xc77d9a, bottom: 0x4a4440 },
-      { role: 'visitor', x: -2.2, z: -6, ry: Math.PI / 2, top: 0x5a6d8f, bottom: 0x3a3a46 },
-      { role: 'visitor', x: 1.8, z: -55.2, ry: -2.4, top: 0xd9d2c5, bottom: 0x30343a },          // 常香炉の煙を浴びる人
-      { role: 'visitor', x: -1.9, z: -58.8, ry: 0.8, top: 0x8f5e3b, bottom: 0x3a3a46 },
-      { role: 'visitor', x: 2.6, z: -72.6, ry: Math.PI, top: 0x6a8caf, bottom: 0x4a4440 },        // 本堂で手を合わせる人
-      { role: 'visitor', x: -2.6, z: -72.6, ry: Math.PI, top: 0xe2b04a, bottom: 0x30343a },
-      { role: 'visitor', x: 10.6, z: -48.4, ry: Math.PI, top: 0x7a9a5a, bottom: 0x4a4440 }        // お水舎
-    ],
-    signs: [
-      { id: 'as-s1', x: -5.5, z: 6.5, ry: 0, arrow: 'up' },                                     // 仲見世・本堂 ↑
-      { id: 'as-s2', x: 3.05, z: -21, y: 3.25, ry: -Math.PI / 2, arrow: null, post: false },     // おみやげ（店の上）
-      { id: 'as-s3', x: -3.05, z: -16.75, y: 3.25, ry: Math.PI / 2, arrow: null, post: false },  // せんべい（店の上）
-      { id: 'as-s5', x: 5.6, z: -44.9, ry: 0, arrow: 'right' },                                 // お水舎 →
-      { id: 'as-s4', x: -12.6, z: -51, ry: 0, arrow: null },                                    // おみくじを結ぶ所
-      { id: 'as-route', x: -4.2, z: -61, ry: 0, arrow: 'up' }                                   // 本堂へ（矢印だけ）
-    ],
-    statues: [[-3.4, 1.95, 0x4d6b55], [3.4, 1.95, 0x8a3b30]]  // 雷門の左右の神の像（形を簡単にした像。実物の姿は再現しない）
-  };
-  const asakusaSolids = () => [
-    ...ASAKUSA.people.map((p) => ({ rect: [p.x - 0.4, p.z - 0.4, p.x + 0.4, p.z + 0.4] })),
-    ...ASAKUSA.signs.filter((s) => s.post !== false).map((s) => ({ rect: [s.x - 0.3, s.z - 0.3, s.x + 0.3, s.z + 0.3] })),
-    { rect: [-5, 1.5, -1.8, 2.5] }, { rect: [1.8, 1.5, 5, 2.5] },  // 雷門の像と格子
-    { rect: [-13.6, -53.3, -10.4, -52.7] },                        // おみくじを結ぶ所
-    { rect: [-2.2, -74, 2.2, -73.1] }                              // 本堂の賽銭箱
-  ];
-
   const LAYOUTS = {
     'fushimi-inari': {
-      spawn: { x: 0, z: 19, yaw: 0 },
+      spawn: { x: 0, z: 11, yaw: 0 },
       fogFar: 70,
       walk: [
-        { rect: [-7, -2, 7, 22] },          // 入り口の広場（大鳥居の手前まで）
+        { rect: [-7, -2, 7, 14] },          // 入り口の広場
         { seg: [0, 0, 0, -16], r: 2.4 },     // 楼門から本殿への参道
         { rect: [0, -10, 7, -3] },           // 手水舎
         { rect: [-11, -22, 7, -13] },        // 本殿の前
@@ -234,16 +152,17 @@
         { seg: [-8, -62, -8, -62], r: 1.3 },   // 曲がり角
         { rect: [-27, -93, -13, -79] }       // 奥社奉拝所・授与所
       ],
-      // 通り抜けられないもの（楼門の左右・水盤・賽銭箱・社殿・灯籠・授与所）。狐の像・人・案内板・大鳥居などは FUSHIMI から
+      // 通り抜けられないもの（楼門の左右・水盤・賽銭箱・狐の像・社殿・灯籠・授与所・人）
       solid: [
         { rect: [-4.6, -1.6, -1.8, 1.6] }, { rect: [1.8, -1.6, 4.6, 1.6] },
         { rect: [3.3, -7.2, 5.9, -5.8] },
         { rect: [-1.2, -21.8, 1.2, -20.6] },
+        { rect: [-3.1, 2.7, -2.1, 3.7] }, { rect: [2.1, 2.7, 3.1, 3.7] },
         { rect: [-3.7, -14, -2.7, -13] }, { rect: [2.7, -14, 3.7, -13] },
         { rect: [-24.6, -93, -15.4, -87.3] },
         { rect: [-21.9, -85.6, -21.3, -85] }, { rect: [-18.7, -85.6, -18.1, -85] },
-        { rect: [-15.4, -93, -11, -88.0] },
-        ...fushimiSolids()
+        { rect: [-15.4, -93, -11, -88.2] },
+        { rect: [1.4, 4.2, 2.2, 5] }
       ],
       points: {
         romon: { x: 0, z: 2.5 },
@@ -253,9 +172,20 @@
         okusha: { x: -20, z: -83.6 },
         juyosho: { x: -13.2, z: -86.6 }
       },
-      build: buildFushimi,
-      backdrop: buildFushimiBackdrop,
-      field: FUSHIMI // 人・案内板・狐の像の配置（造形と tests/field-layout-check.js で使う）
+      field: { people: [
+        { role: 'guide', x: 1.8, z: 4.6, ry: Math.PI * 0.85, top: 0x3c6e9f, bottom: 0x30343a },
+        { role: 'guide', x: -5.9, z: -19.6, ry: Math.PI * 0.75, top: 0x3c6e9f, bottom: 0x30343a },
+        { role: 'staff', x: -13.2, z: -89.1, ry: 0, top: COLORS.white, bottom: 0xb8322a },
+        { role: 'visitor', x: -5.4, z: 14.5, ry: 0.4, top: 0xb5655a, bottom: 0x3a3a46 },
+        { role: 'visitor', x: 1.9, z: -20.1, ry: Math.PI, top: 0x6a8caf, bottom: 0x30343a },
+        { role: 'visitor', x: -24.6, z: -85.4, ry: Math.PI * 0.8, top: 0xe2b04a, bottom: 0x4a4440 },
+        { role: 'visitor', x: -1.9, z: -7.2, ry: 2.6, top: 0x7a9a5a, bottom: 0x3a3a46 },
+        { role: 'visitor', x: 5.4, z: 6.2, ry: -0.8, top: 0xc77d9a, bottom: 0x30343a },
+        { role: 'visitor', x: -1.9, z: -20.1, ry: Math.PI, top: 0xd9d2c5, bottom: 0x4a4440 },
+        { role: 'visitor', x: 5.5, z: -15.5, ry: 2.2, top: 0x5a6d8f, bottom: 0x3a3a46 },
+        { role: 'visitor', x: -23.8, z: -81.2, ry: 2.6, top: 0x8f5e3b, bottom: 0x30343a }
+      ] },
+      build: buildFushimi
     },
 
     // 浅草（浅草寺）：雷門 → 仲見世 → 宝蔵門 → 境内（お水舎・おみくじ・常香炉）→ 本堂
@@ -267,26 +197,24 @@
         { rect: [-3, -44.5, 3, 4.5] },       // 雷門・仲見世・宝蔵門
         { rect: [-14, -74, 14, -44] }        // 境内
       ],
-      // 雷門・宝蔵門の左右・お水舎の水盤・常香炉・おみくじの台・本堂。人・案内板・像などは ASAKUSA から
+      // 雷門・宝蔵門の左右・案内の人・お水舎の水盤・常香炉・おみくじの台・本堂
       solid: [
         { rect: [-5, -1.5, -1.8, 1.5] }, { rect: [1.8, -1.5, 5, 1.5] },
+        { rect: [2.4, 4.6, 3.2, 5.4] },
         { rect: [-6, -43.6, -1.8, -40.4] }, { rect: [1.8, -43.6, 6, -40.4] },
         { rect: [6.6, -53, 9.4, -51] },
         { rect: [-1.1, -58.1, 1.1, -55.9] },
         { rect: [-9.6, -53.6, -6.4, -52.4] },
-        { rect: [-11, -90, 11, -74] },
-        ...asakusaSolids()
+        { rect: [-11, -90, 11, -74] }
       ],
       points: {
         kaminarimon: { x: 0, z: 3.2 },
-        nakamise: { x: 0.8, z: -20.4 },
+        nakamise: { x: 0, z: -20 },
         omizuya: { x: 8, z: -49.2 },
         hondo: { x: 0, z: -71.5 },
         omikuji: { x: -8, z: -50.6 }
       },
-      build: buildAsakusa,
-      backdrop: buildAsakusaBackdrop,
-      field: ASAKUSA // 人・案内板の配置（造形と tests/field-layout-check.js で使う）
+      build: buildAsakusa
     },
 
     // 奈良公園：鹿せんべいの売り場 → 芝生の広場（鹿）→ 南大門 → 大仏殿
@@ -462,8 +390,7 @@
       vermilion: mat(COLORS.vermilion), black: mat(COLORS.black), white: mat(COLORS.white),
       stone: mat(COLORS.stone), stoneDark: mat(COLORS.stoneDark), roof: mat(COLORS.roof),
       wood: mat(COLORS.wood), leaf: mat(COLORS.leaf), leaf2: mat(COLORS.leaf2),
-      ground: mat(COLORS.ground), path: mat(COLORS.path), water: mat(COLORS.water),
-      gold: mat(0xc9a227)
+      ground: mat(COLORS.ground), path: mat(COLORS.path), water: mat(COLORS.water)
     };
 
     /** 地面と、歩ける場所に合わせた道（paved を渡すとその形だけ道にする） */
@@ -520,27 +447,6 @@
       g.position.set(x, 0, z);
       g.rotation.y = facing;
       add(g);
-    }
-
-    /**
-     * 人を何人もまとめて描く（person() と同じ形。脚・体・頭・髪の 4 回の描画で全員分）。
-     * list: [{ x, z, ry, top, bottom }]。服の色は 1 人ずつ instanceColor で変える
-     */
-    function people(list) {
-      const white = mat(0xffffff);
-      const legs = inst(new T.CylinderGeometry(0.26, 0.3, 0.9, 8), white, list.length);
-      const body = inst(new T.CylinderGeometry(0.22, 0.27, 0.7, 8), white, list.length);
-      const head = inst(new T.SphereGeometry(0.17, 10, 8), mat(0xe8c9a4), list.length);
-      const hair = inst(new T.SphereGeometry(0.18, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2), mat(0x2e2622), list.length);
-      const c = new T.Color();
-      list.forEach((p, i) => {
-        put(legs, i, p.x, 0.45, p.z, p.ry);
-        put(body, i, p.x, 1.25, p.z, p.ry);
-        put(head, i, p.x, 1.78, p.z, p.ry);
-        put(hair, i, p.x, 1.8, p.z, p.ry);
-        legs.setColorAt(i, c.set(p.bottom));
-        body.setColorAt(i, c.set(p.top));
-      });
     }
 
     /** InstancedMesh の i 番目を置く。s は拡大率（数か [x, y, z]） */
@@ -621,120 +527,86 @@
       }
     }
 
-    return { M, dummy, ground, roof, roofs, boxes, person, people, put, trees, lanterns, gate };
+    return { M, dummy, ground, roof, roofs, boxes, person, put, trees, lanterns, gate };
   }
 
   // ---------- ステージ：伏見稲荷大社 ----------
 
   function buildFushimi(T, scene, ctx) {
-    const { inst } = ctx;
+    const { add, box, inst } = ctx;
     const K = makeKit(T, ctx);
-    const { M, put } = K;
-    const low = ctx.quality === 'low';
+    const { M, roof, person, dummy } = K;
 
-    // 同じ材質の箱・屋根は最後にまとめて InstancedMesh で 1 回ずつ描く（描画命令を減らす）
-    const B = new Map();
-    const bx = (material, w, h, d, x, y, z, ry) => {
-      if (!B.has(material)) B.set(material, []);
-      B.get(material).push([w, h, d, x, y, z, ry || 0]);
-    };
-    const R = [];
-    const roof = (w, d, h, x, y, z) => R.push([w, d, h, x, y, z]);
+    // 地面と参道の石畳
+    K.ground(140, 150, -10, -40);
 
-    // 地面と、歩ける場所に合わせた道（道は 1 回の描画にまとめる。重なりのちらつきを防ぐため少しずつ高さをずらす）
-    K.ground(140, 150, -10, -40, { paved: [] });
-    const walk = ctx.layout.walk;
-    const paths = inst(new T.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), M.path, walk.length);
-    walk.forEach((sh, i) => {
-      const y = 0.01 + i * 0.002;
-      if (sh.rect) {
-        const [x0, z0, x1, z1] = sh.rect;
-        put(paths, i, (x0 + x1) / 2, y, (z0 + z1) / 2, 0, [x1 - x0, 1, z1 - z0]);
-      } else {
-        const [ax, az, bx2, bz] = sh.seg;
-        const len = Math.hypot(bx2 - ax, bz - az);
-        put(paths, i, (ax + bx2) / 2, y, (az + bz) / 2, Math.atan2(bx2 - ax, bz - az), [sh.r * 2 + 0.6, 1, len + sh.r * 2]);
-      }
-    });
-
-    // 楼門：朱色の二層の門（中央を通り抜けられる）。組物の黒い帯と、上の階の白い手すり
-    bx(M.stone, 9, 0.4, 4, 0, 0.2, 0);
+    // 楼門：朱色の二層の門（中央を通り抜けられる）
+    box(9, 0.4, 4, 0, 0.2, 0, M.stone);
     [-3.2, 3.2].forEach((x) => {
-      bx(M.vermilion, 2.6, 3.4, 3, x, 2.1, 0);
-      bx(M.white, 2.0, 1.8, 3.05, x, 2.0, 0);
+      box(2.6, 3.4, 3, x, 2.1, 0, M.vermilion);
+      box(2.0, 1.8, 3.05, x, 2.0, 0, M.white);
     });
-    [-1.2, 1.2].forEach((x) => [-1.3, 1.3].forEach((z) => bx(M.vermilion, 0.35, 3.6, 0.35, x, 2.2, z)));
-    bx(M.vermilion, 9, 0.5, 3.6, 0, 4.15, 0);
-    bx(M.black, 9.2, 0.18, 3.8, 0, 4.45, 0);
-    bx(M.vermilion, 7, 1.6, 2.8, 0, 5.2, 0);
-    bx(M.white, 5.8, 1.0, 2.85, 0, 5.2, 0);
-    bx(M.white, 7.6, 0.12, 3.2, 0, 4.75, 0);
+    [-1.2, 1.2].forEach((x) => [-1.3, 1.3].forEach((z) => box(0.35, 3.6, 0.35, x, 2.2, z, M.vermilion)));
+    box(9, 0.5, 3.6, 0, 4.15, 0, M.vermilion);
+    box(7, 1.6, 2.8, 0, 5.2, 0, M.vermilion);
+    box(5.8, 1.0, 2.85, 0, 5.2, 0, M.white);
     roof(11, 5, 1.3, 0, 4.4, 0);
     roof(8.6, 4.2, 1.6, 0, 6.0, 0);
 
-    // 狐の像（神様のお使い）：台は箱、体・頭・鼻・耳・尾はそれぞれ 1 回の描画にまとめる
-    const foxes = FUSHIMI.foxes;
-    const parts = [
-      { geo: new T.CylinderGeometry(0.22, 0.32, 0.8, 6), at: [[0, 1.5, 0, 0]] },
-      { geo: new T.IcosahedronGeometry(0.22, 0), at: [[0, 2.05, 0.05, 0]] },
-      { geo: new T.ConeGeometry(0.1, 0.28, 5), at: [[0, 2.0, 0.28, Math.PI / 2]] },
-      { geo: new T.ConeGeometry(0.06, 0.2, 4), at: [[-0.11, 2.3, 0.02, 0], [0.11, 2.3, 0.02, 0]] },
-      { geo: new T.ConeGeometry(0.12, 0.7, 5), at: [[0, 1.7, -0.3, -0.6]] }
-    ];
-    const local = new T.Matrix4();
-    const world = new T.Matrix4();
-    const euler = new T.Euler();
-    const quat = new T.Quaternion();
-    const one = new T.Vector3(1, 1, 1);
-    const v = new T.Vector3();
-    parts.forEach((part) => {
-      const mesh = inst(part.geo, M.stone, foxes.length * part.at.length);
-      let i = 0;
-      foxes.forEach(([x, z]) => {
-        world.makeRotationY(Math.PI).setPosition(x, 0, z);
-        part.at.forEach(([px, py, pz, rx]) => {
-          local.compose(v.set(px, py, pz), quat.setFromEuler(euler.set(rx, 0, 0)), one);
-          mesh.setMatrixAt(i++, local.premultiply(world));
-        });
+    // 狐の像（神様のお使い）：楼門の前と本殿の前に一対ずつ
+    function fox(x, z, facing) {
+      const g = new T.Group();
+      const ped = new T.Mesh(new T.BoxGeometry(0.9, 1.1, 0.9), M.stoneDark);
+      ped.position.y = 0.55;
+      const body = new T.Mesh(new T.CylinderGeometry(0.22, 0.32, 0.8, 6), M.stone);
+      body.position.y = 1.5;
+      const head = new T.Mesh(new T.IcosahedronGeometry(0.22, 0), M.stone);
+      head.position.set(0, 2.05, 0.05);
+      const snout = new T.Mesh(new T.ConeGeometry(0.1, 0.28, 5), M.stone);
+      snout.rotation.x = Math.PI / 2;
+      snout.position.set(0, 2.0, 0.28);
+      g.add(ped, body, head, snout);
+      [-0.11, 0.11].forEach((ex) => {
+        const ear = new T.Mesh(new T.ConeGeometry(0.06, 0.2, 4), M.stone);
+        ear.position.set(ex, 2.3, 0.02);
+        g.add(ear);
       });
-    });
-    foxes.forEach(([x, z]) => bx(M.stoneDark, 0.9, 1.1, 0.9, x, 0.55, z));
+      const tail = new T.Mesh(new T.ConeGeometry(0.12, 0.7, 5), M.stone);
+      tail.position.set(0, 1.7, -0.3);
+      tail.rotation.x = -0.6;
+      g.add(tail);
+      g.position.set(x, 0, z);
+      g.rotation.y = facing;
+      add(g);
+    }
+    fox(-2.6, 3.2, Math.PI);
+    fox(2.6, 3.2, Math.PI);
+    fox(-3.2, -13.5, Math.PI);
+    fox(3.2, -13.5, Math.PI);
 
     // 手水舎：4 本の柱と屋根、水の入った石の水盤
-    [[2.2, -5], [5.8, -5], [2.2, -8], [5.8, -8]].forEach(([x, z]) => bx(M.wood, 0.2, 2.4, 0.2, x, 1.2, z));
+    [[2.2, -5], [5.8, -5], [2.2, -8], [5.8, -8]].forEach(([x, z]) => box(0.2, 2.4, 0.2, x, 1.2, z, M.wood));
     roof(5, 4, 1.1, 4, 2.4, -6.5);
-    bx(M.stone, 2.4, 0.8, 1.2, 4.6, 0.4, -6.5);
-    bx(M.water, 2.1, 0.05, 0.9, 4.6, 0.81, -6.5);
+    box(2.4, 0.8, 1.2, 4.6, 0.4, -6.5, M.stone);
+    box(2.1, 0.05, 0.9, 4.6, 0.81, -6.5, M.water);
 
-    // 本殿：基壇・朱色の柱と白い壁・大きな屋根。前へ長く伸びた屋根（向拝）と段、鈴の緒と鈴
-    bx(M.stone, 13, 0.6, 7, 0, 0.3, -25);
-    bx(M.stone, 4.4, 0.3, 0.8, 0, 0.15, -21.3);
-    bx(M.white, 11, 3.2, 5.6, 0, 2.2, -25);
-    [-5.2, -2.6, 0, 2.6, 5.2].forEach((x) => bx(M.vermilion, 0.35, 3.3, 0.35, x, 2.25, -22.1));
-    [-3.4, 3.4].forEach((x) => bx(M.vermilion, 0.3, 3.1, 0.3, x, 1.55, -19.8));
-    bx(M.vermilion, 11.6, 0.45, 6.2, 0, 4.0, -25);
-    bx(M.vermilion, 7.4, 0.25, 0.3, 0, 3.15, -19.8);
+    // 本殿：基壇・朱色の柱と白い壁・大きな屋根
+    box(13, 0.6, 7, 0, 0.3, -25, M.stone);
+    box(11, 3.2, 5.6, 0, 2.2, -25, M.white);
+    [-5.2, -2.6, 0, 2.6, 5.2].forEach((x) => box(0.35, 3.3, 0.35, x, 2.25, -22.1, M.vermilion));
+    box(11.6, 0.45, 6.2, 0, 4.0, -25, M.vermilion);
     roof(15, 9.5, 3.2, 0, 4.2, -25.5);
-    roof(8.4, 3.4, 0.7, 0, 3.25, -20.6);
-    bx(M.wood, 2.2, 1.2, 1, 0, 0.6, -21.2); // 賽銭箱
-    bx(M.white, 0.08, 1.6, 0.08, -0.2, 2.25, -20.4); // 鈴の緒（紅白）
-    bx(M.vermilion, 0.08, 1.6, 0.08, 0.2, 2.25, -20.4);
-    bx(M.gold, 0.4, 0.35, 0.4, 0, 3.0, -20.4); // 鈴
+    box(2.2, 1.2, 1, 0, 0.6, -21.2, M.wood); // 賽銭箱
 
-    // 千本鳥居：鳥居を一定の間隔で並べる（柱・台・笠木・島木・貫を InstancedMesh で）。
-    // 入り口の大鳥居も同じ形を大きく・太くして同じ InstancedMesh で描く（描画命令は増えない）。
-    // 歩ける列の西にもう 1 列（並んだ 2 本の列の雰囲気。歩けない飾り）。軽量表示では飾りの列を出さない
+    // 千本鳥居：鳥居を一定の間隔で並べる（柱・笠木・貫・島木を InstancedMesh で）
     const gates = [];
-    const row = (ax, az, bx2, bz) => {
-      const len = Math.hypot(bx2 - ax, bz - az);
+    const segs = [[-8, -21, -8, -62], [-8, -62.6, -20, -80]];
+    segs.forEach(([ax, az, bx, bz]) => {
+      const len = Math.hypot(bx - ax, bz - az);
       const n = Math.floor(len / 0.62);
-      const yaw = Math.atan2(bx2 - ax, bz - az);
-      for (let i = 0; i <= n; i++) gates.push({ x: ax + (bx2 - ax) * (i / n), z: az + (bz - az) * (i / n), yaw, k: 1, t: 1 });
-    };
-    gates.push({ x: 0, z: FUSHIMI.gateZ, yaw: 0, k: 2.7, t: 1.7 });
-    row(-8, -21, -8, -62);
-    row(-8, -62.6, -20, -80);
-    if (!low) row(-10.6, -23, -10.6, -60.5);
+      const yaw = Math.atan2(bx - ax, bz - az);
+      for (let i = 0; i <= n; i++) gates.push({ x: ax + (bx - ax) * (i / n), z: az + (bz - az) * (i / n), yaw });
+    });
     const W = 1.05; // 柱の位置（中心から）
     const pillars = inst(new T.CylinderGeometry(0.075, 0.085, 2.6, 6), M.vermilion, gates.length * 2);
     const bases = inst(new T.CylinderGeometry(0.095, 0.095, 0.35, 6), M.black, gates.length * 2);
@@ -744,310 +616,144 @@
     gates.forEach((g, i) => {
       const cs = Math.cos(g.yaw);
       const sn = Math.sin(g.yaw);
-      const w = g.k === 1 ? W : FUSHIMI.gateX / g.k; // 大鳥居は柱を FUSHIMI.gateX（通れない場所）に合わせる
-      [-w, w].forEach((o, j) => {
+      [-W, W].forEach((o, k) => {
         // 進む向きに直角な方向へ柱をずらす
-        const sc = [g.t * g.k, g.k, g.t * g.k];
-        put(pillars, i * 2 + j, g.x + o * g.k * cs, 1.3 * g.k, g.z - o * g.k * sn, 0, sc);
-        put(bases, i * 2 + j, g.x + o * g.k * cs, 0.175 * g.k, g.z - o * g.k * sn, 0, sc);
+        dummy.position.set(g.x + o * cs, 1.3, g.z - o * sn);
+        dummy.rotation.set(0, 0, 0);
+        dummy.scale.set(1, 1, 1);
+        dummy.updateMatrix();
+        pillars.setMatrixAt(i * 2 + k, dummy.matrix);
+        dummy.position.y = 0.175;
+        dummy.updateMatrix();
+        bases.setMatrixAt(i * 2 + k, dummy.matrix);
       });
-      // 横木（X 軸方向）を進む向きと直角にする
+      dummy.rotation.set(0, g.yaw, 0); // 横木（X 軸方向）を進む向きと直角にする
       [[kasagi, 2.68], [shimaki, 2.55], [nuki, 2.1]].forEach(([mesh, y]) => {
-        put(mesh, i, g.x, y * g.k, g.z, g.yaw, [g.k, g.k * g.t, g.k * g.t]);
+        dummy.position.set(g.x, y, g.z);
+        dummy.updateMatrix();
+        mesh.setMatrixAt(i, dummy.matrix);
       });
     });
 
-    // 奥社奉拝所：小さな社殿と、おもかる石の灯籠一対。横に絵馬を掛ける所（絵馬は文字なし）
-    bx(M.stone, 9, 0.4, 5, -20, 0.2, -89.5);
-    bx(M.white, 7, 2.6, 3.6, -20, 1.7, -89.5);
-    [-23.2, -20, -16.8].forEach((x) => bx(M.vermilion, 0.3, 2.7, 0.3, x, 1.75, -87.6));
+    // 奥社奉拝所：小さな社殿と、おもかる石の灯籠一対
+    box(9, 0.4, 5, -20, 0.2, -89.5, M.stone);
+    box(7, 2.6, 3.6, -20, 1.7, -89.5, M.white);
+    [-23.2, -20, -16.8].forEach((x) => box(0.3, 2.7, 0.3, x, 1.75, -87.6, M.vermilion));
     roof(9.5, 6, 2.2, -20, 3.0, -89.6);
     [-21.6, -18.4].forEach((x) => {
-      bx(M.stoneDark, 0.5, 1.2, 0.5, x, 0.6, -85.3);
-      bx(M.stone, 0.8, 0.2, 0.8, x, 1.3, -85.3);
+      box(0.5, 1.2, 0.5, x, 0.6, -85.3, M.stoneDark);
+      box(0.8, 0.2, 0.8, x, 1.3, -85.3, M.stone);
+      const top = new T.Mesh(new T.IcosahedronGeometry(0.28, 0), M.stone);
+      top.position.set(x, 1.62, -85.3);
+      add(top);
     });
-    const omokaru = inst(new T.IcosahedronGeometry(0.28, 0), M.stone, 2);
-    put(omokaru, 0, -21.6, 1.62, -85.3);
-    put(omokaru, 1, -18.4, 1.62, -85.3);
-    [-25.9, -24.5].forEach((x) => bx(M.wood, 0.12, 1.9, 0.12, x, 0.95, -82.5));
-    bx(M.wood, 1.7, 0.1, 0.3, -25.2, 1.85, -82.5);
-    for (let r = 0; r < 2; r++) for (let c = 0; c < 5; c++) bx(M.wood, 0.24, 0.17, 0.03, -25.75 + c * 0.27, 1.05 + r * 0.4, -82.38);
 
-    // 授与所：受付の台と小さな屋根（位置は例。data/tourism.js の注記どおり）。前におみくじを結ぶ所
-    // 建物の前の面と台のあいだに授与所の人が立つ（以前は人が建物の中に埋もれていた）。上に看板の板（fi-s4、文字は未描画）
-    bx(M.white, 4, 2.4, 2.0, -13.2, 1.2, -90.6);
-    bx(M.wood, 4.2, 0.9, 0.6, -13.2, 0.45, -88.4);
-    bx(M.wood, 2.4, 0.56, 0.06, -13.2, 2.05, -89.56);
-    bx(M.white, 2.2, 0.44, 0.08, -13.2, 2.05, -89.55);
+    // 授与所：受付の台と小さな屋根（位置は例。data/tourism.js の注記どおり）
+    box(4, 2.4, 2.4, -13.2, 1.2, -90, M.white);
+    box(4.2, 0.9, 0.6, -13.2, 0.45, -88.6, M.wood);
     roof(5, 3.4, 1, -13.2, 2.4, -89.8);
-    [-15.3, -13.9].forEach((x) => bx(M.wood, 0.1, 1.5, 0.1, x, 0.75, -83));
-    const bars = [0.9, 1.2, 1.45];
-    bars.forEach((y) => bx(M.black, 1.5, 0.04, 0.04, -14.6, y, -83));
-    bars.forEach((y) => { for (let c = 0; c < 9; c++) bx(M.white, 0.05, 0.14, 0.03, -15.2 + c * 0.15, y - 0.06, -82.97); });
 
-    // 案内板：柱・枠・板・矢印（文字は未描画。docs/field-assets/signage.draft.json の看板 ID と同じ場所）
-    const arrows = FUSHIMI.signs.filter((s) => s.arrow);
-    const arrowMesh = inst(new T.ConeGeometry(0.16, 0.34, 3), M.vermilion, arrows.length);
-    FUSHIMI.signs.forEach((s) => {
-      bx(M.wood, 0.1, 1.5, 0.1, s.x, 0.75, s.z, s.ry);
-      bx(M.wood, 1.3, 0.62, 0.08, s.x, 1.75, s.z, s.ry);
-      bx(M.white, 1.16, 0.5, 0.1, s.x, 1.75, s.z, s.ry);
-    });
-    arrows.forEach((s, i) => {
-      const rz = s.arrow === 'left' ? Math.PI / 2 : s.arrow === 'right' ? -Math.PI / 2 : 0;
-      world.makeRotationY(s.ry).setPosition(s.x, 0, s.z);
-      // 板の右寄り（左側は文字の場所としてあけておく）、板の表から少し前
-      local.compose(v.set(0.38, 1.75, 0.07), quat.setFromEuler(euler.set(0, 0, rz)), one);
-      arrowMesh.setMatrixAt(i, local.premultiply(world));
-    });
-
-    // 人：会話の相手（ガイド・授与所の人）と参拝者。体・脚は 1 回ずつの描画にまとめ、服の色は 1 人ずつ変える
-    K.people(FUSHIMI.people.filter((p, i) => !low || p.role !== 'visitor' || i % 2 === 0));
-
-    // 箱と屋根をまとめて描く
-    B.forEach((list, material) => K.boxes(list, material));
-    K.roofs(R);
+    person(1.8, 4.6, 0x3c6e9f, 0x30343a, Math.PI * 0.85);    // 楼門の前のガイドさん
+    person(-13.2, -89.4, COLORS.white, 0xb8322a, 0);         // 授与所の人
 
     // 木（杉のような円すい）：歩ける場所・建物・鳥居の道のすぐ外側（2.2m 以内）には置かない
     K.trees({
-      seed: 711, count: 220, area: [-60, -110, 45, 26], kind: 'cedar',
-      avoid: [{ rect: [-8, -30, 8, -20] }, { rect: [-5, -3, 5, 3] }, { seg: [-8, -20, -8, -62], r: 2.2 }, { seg: [-8, -62, -20, -80], r: 2.2 },
-        { seg: [-10.6, -22, -10.6, -61], r: 2.2 }]
+      seed: 711, count: 220, area: [-60, -110, 45, 18], kind: 'cedar',
+      avoid: [{ rect: [-8, -30, 8, -20] }, { rect: [-5, -3, 5, 3] }, { seg: [-8, -20, -8, -62], r: 2.2 }, { seg: [-8, -62, -20, -80], r: 2.2 }]
     });
 
     const lanternSpots = [];
     for (let z = -2; z >= -14; z -= 4) lanternSpots.push([-2.9, z], [2.9, z]);
-    lanternSpots.push([-9.6, -63.2], [-6.4, -63.2]); // 千本鳥居の曲がり角
     K.lanterns(lanternSpots);
-  }
-
-  /** 伏見稲荷の遠景：稲荷山のような低い山並み（富士山と同じく、カメラについて動く遠くの景色。霧をかけない） */
-  function buildFushimiBackdrop(T, ctx) {
-    const g = new T.Group();
-    const hills = new T.InstancedMesh(new T.CylinderGeometry(10, 60, 20, 10, 1, true), ctx.basic(0x7f9a86, true), 3);
-    hills.renderOrder = -10;
-    const d = new T.Object3D();
-    [[-40, 10, -100, 1], [25, 10, -105, 0.8], [70, 10, -95, 0.6]].forEach(([x, y, z, s], i) => {
-      d.position.set(x, y * s, z);
-      d.scale.set(s, s, s);
-      d.updateMatrix();
-      hills.setMatrixAt(i, d.matrix);
-    });
-    g.add(hills);
-    return g;
   }
 
   // ---------- ステージ：浅草（浅草寺） ----------
   // 学習用の簡単な形で、実際の配置・大きさではない。大提灯に書かれた文字・寄進者の名前は再現しない（assets.avoid）。
 
   function buildAsakusa(T, scene, ctx) {
-    const { mat, inst } = ctx;
+    const { box, mat, inst, add } = ctx;
     const K = makeKit(T, ctx);
-    const { M, put } = K;
-    const low = ctx.quality === 'low';
+    const { M, roof, person } = K;
     const red = mat(0xc8372d);
-    const shopWall = mat(0xf1e6d0);
-    const bronze = mat(0x5b4a3a);
-    const straw = mat(0xcdb98a);
+    K.ground(120, 150, 0, -40);
 
-    // 同じ材質の箱・屋根は最後にまとめて InstancedMesh で 1 回ずつ描く（伏見稲荷と同じ方法）
-    const B = new Map();
-    const bx = (material, w, h, d, x, y, z, ry) => {
-      if (!B.has(material)) B.set(material, []);
-      B.get(material).push([w, h, d, x, y, z, ry || 0]);
-    };
-    const R = new Map();
-    const roof = (w, d, h, x, y, z, material) => {
-      const m = material || M.roof;
-      if (!R.has(m)) R.set(m, []);
-      R.get(m).push([w, d, h, x, y, z]);
-    };
-    const local = new T.Matrix4();
-    const world = new T.Matrix4();
-    const euler = new T.Euler();
-    const quat = new T.Quaternion();
-    const one = new T.Vector3(1, 1, 1);
-    const v = new T.Vector3();
+    // 雷門：朱色の門と、文字のない大きな赤い提灯
+    K.gate({ z: 0, w: 10, d: 3, h: 3.9, side: red, roof: M.roof });
+    const lantern = new T.Mesh(new T.CylinderGeometry(1.05, 1.05, 2.0, 12), mat(0xb3261e));
+    lantern.position.set(0, 3.15, 0);
+    add(lantern);
+    const bands = inst(new T.CylinderGeometry(1.08, 1.08, 0.16, 12), M.black, 2);
+    K.put(bands, 0, 0, 2.2, 0);
+    K.put(bands, 1, 0, 4.1, 0);
 
-    // 地面と道（道は 1 回の描画）
-    K.ground(120, 150, 0, -40, { paved: [] });
-    const walk = ctx.layout.walk;
-    const paths = inst(new T.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), M.path, walk.length);
-    walk.forEach((sh, i) => {
-      const [x0, z0, x1, z1] = sh.rect;
-      put(paths, i, (x0 + x1) / 2, 0.01 + i * 0.002, (z0 + z1) / 2, 0, [x1 - x0, 1, z1 - z0]);
-    });
-
-    // 門（makeKit の gate と同じ形を、まとめて描く箱と屋根で作る）
-    function gate(o) {
-      const sw = (o.w - 3.6) / 2;
-      bx(M.stone, o.w, 0.3, o.d, 0, 0.15, o.z);
-      [-1, 1].forEach((k) => bx(red, sw, o.h, o.d, k * (1.8 + sw / 2), o.h / 2 + 0.3, o.z));
-      bx(red, o.w, 0.5, o.d, 0, o.h + 0.55, o.z);
-      if (o.upper) {
-        const uh = o.h * 0.45;
-        roof(o.w * 1.12, o.d * 1.6, 1.0, 0, o.h + 0.8, o.z);
-        bx(red, o.w * 0.78, uh, o.d * 0.85, 0, o.h + 1.3 + uh / 2, o.z);
-        roof(o.w * 1.05, o.d * 1.5, 1.8, 0, o.h + 1.3 + uh, o.z);
-      } else {
-        roof(o.w * 1.2, o.d * 1.7, 1.6, 0, o.h + 0.8, o.z);
-      }
-    }
-
-    // 大きな提灯（雷門・宝蔵門。文字なし）：同じ形を 1 回の描画で
-    const lanternList = [[0, 3.15, 0, 1], [0, 3.35, -42, 0.72], [0, 5.3, -76.3, 0.62]];
-    const bigLantern = inst(new T.CylinderGeometry(1.05, 1.05, 2.0, 12), mat(0xb3261e), lanternList.length);
-    const bands = inst(new T.CylinderGeometry(1.08, 1.08, 0.16, 12), M.black, lanternList.length * 2);
-    lanternList.forEach(([x, y, z, s], i) => {
-      put(bigLantern, i, x, y, z, 0, s);
-      put(bands, i * 2, x, y - s, z, 0, s);
-      put(bands, i * 2 + 1, x, y + s * 0.95, z, 0, s);
-    });
-
-    // 雷門：朱色の門。左右に格子の奥の神の像（形を簡単にしたもの）
-    gate({ z: 0, w: 10, d: 3, h: 3.9 });
-    ASAKUSA.statues.forEach(([x, z, color]) => {
-      const c = mat(color);
-      bx(M.black, 2.6, 3.4, 0.1, x, 2.0, 1.52);          // 像の後ろの暗い壁
-      bx(M.stone, 1.6, 0.5, 0.8, x, 0.55, z);           // 台
-      bx(c, 0.9, 1.5, 0.6, x, 1.55, z);                 // 体
-      bx(c, 0.5, 0.5, 0.5, x, 2.55, z);                 // 頭
-      bx(c, 2.0, 0.18, 0.3, x, 2.4, z - 0.1, x < 0 ? 0.25 : -0.25); // 風の袋・太鼓の輪を表す帯
-      for (let i = 0; i < 7; i++) bx(M.wood, 0.07, 3.0, 0.07, x - 1.2 + i * 0.4, 1.8, 2.35); // 格子
-      bx(M.wood, 2.8, 0.12, 0.12, x, 3.3, 2.35);
-    });
-
-    // 仲見世：店先を開けた店（奥の壁・仕切り・台・棚板・品物）、ひさし、瓦、つり下げた提灯。
-    // ソフト描画で重ね塗りが増えないよう、店の奥行きは浅く（約 1m）、仕切りは店の間に 1 枚ずつにする
+    // 仲見世：両側に小さな店（店の体・ひさし・瓦）と、つり下げた提灯
+    const shops = [];
+    for (let z = -4; z >= -38; z -= 4.25) shops.push(z);
+    const body = [];
     const awn = [];
-    const goods = [];
-    NAKAMISE.forEach((z, n) => [-1, 1].forEach((k) => {
-      bx(shopWall, 0.8, 3, 4.25, k * 4.65, 1.5, z);                     // 奥の壁
-      bx(shopWall, 1.05, 3, 0.15, k * 3.72, 1.5, z - 2.12);             // 仕切り
-      if (n === NAKAMISE.length - 1) bx(shopWall, 1.05, 3, 0.15, k * 3.72, 1.5, z + 2.12); // 雷門側の端
-      bx(M.wood, 0.4, 0.9, 3.4, k * 3.4, 0.45, z);                      // 台
-      bx(M.wood, 0.25, 0.06, 3.4, k * 4.12, 1.5, z);                    // 奥の棚板
-      bx(M.roof, 4.2, 0.6, 4.2, k * 5.1, 3.3, z);                       // 瓦
-      bx(red, 0.35, 0.5, 0.35, k * 3.2, 2.9, z + 1.4);                  // 提灯
+    const tile = [];
+    const lamps = [];
+    shops.forEach((z) => [-1, 1].forEach((k) => {
+      body.push([3.6, 3, 4, k * 5, 1.5, z]);
       awn.push([1.2, 0.15, 3.8, k * 3.55, 2.5, z]);
-      for (let i = 0; i < 4; i++) goods.push([0.32, 0.22 + (i % 2) * 0.12, 0.55, k * 3.4, 1.02, z - 1.2 + i * 0.8]);
-      for (let i = 0; i < 3; i++) goods.push([0.2, 0.35, 0.7, k * 4.12, 1.71, z - 1 + i]);
+      tile.push([4.2, 0.6, 4.2, k * 5.1, 3.3, z]);
+      lamps.push([0.35, 0.5, 0.35, k * 3.2, 2.9, z + 1.4]);
     }));
+    K.boxes(body, mat(0xf1e6d0));
     const awning = K.boxes(awn, mat(0xffffff));
     const awnColors = [0xc8372d, 0x2f5d8a, 0x3f7d4f, 0xb5832a];
-    const goodsColors = [0xe9c46a, 0xd1495b, 0x6aa1c4, 0xf4e3c1, 0x8cb369, 0xb07fe0, 0xc98d5a];
     const c = new T.Color();
     awn.forEach((a, i) => awning.setColorAt(i, c.setHex(awnColors[i % awnColors.length])));
-    const goodsMesh = K.boxes(goods, mat(0xfffffe));
-    goods.forEach((g, i) => goodsMesh.setColorAt(i, c.setHex(goodsColors[(i * 3) % goodsColors.length])));
+    K.boxes(tile, M.roof);
+    K.boxes(lamps, red);
+    person(4.0, -20.5, 0x3f6d8e, 0x30343a, -Math.PI / 2); // 店の人（店の中）
+    person(2.8, 5, 0x3c6e9f, 0x30343a, Math.PI * 0.85);   // 雷門の前の案内の人
 
-    // 宝蔵門：二層の門と中央の提灯。境内側の左右に大きなわらじ
-    gate({ z: -42, w: 12, d: 3.2, h: 4.4, upper: true });
-    [-3.9, 3.9].forEach((x) => {
-      bx(straw, 1.3, 3.0, 0.22, x, 2.6, -43.78);
-      bx(M.black, 1.0, 0.12, 0.08, x, 3.4, -43.92);
-      bx(M.black, 0.12, 1.0, 0.08, x, 3.0, -43.92);
-    });
+    // 宝蔵門：二層の門
+    K.gate({ z: -42, w: 12, d: 3.2, h: 4.4, side: red, upper: red, roof: M.roof });
 
-    // お水舎：柱・屋根・水盤・ひしゃく
-    [[6.2, -50.4], [9.8, -50.4], [6.2, -53.6], [9.8, -53.6]].forEach(([x, z]) => bx(M.wood, 0.22, 2.6, 0.22, x, 1.3, z));
+    // お水舎：柱と屋根、水盤
+    K.boxes([[0.22, 2.6, 0.22, 6.2, 1.3, -50.4], [0.22, 2.6, 0.22, 9.8, 1.3, -50.4], [0.22, 2.6, 0.22, 6.2, 1.3, -53.6], [0.22, 2.6, 0.22, 9.8, 1.3, -53.6]], M.wood);
     roof(5.2, 4.4, 1.2, 8, 2.6, -52);
-    bx(M.stone, 2.8, 0.8, 2, 8, 0.4, -52);
-    bx(M.water, 2.5, 0.05, 1.7, 8, 0.81, -52);
-    for (let i = 0; i < 5; i++) bx(M.wood, 0.05, 0.05, 0.6, 6.9 + i * 0.55, 0.86, -51.05, 0);
+    box(2.8, 0.8, 2, 8, 0.4, -52, M.stone);
+    box(2.5, 0.05, 1.7, 8, 0.81, -52, M.water);
 
-    // 常香炉：脚・香炉・屋根と、立ちのぼる線香の煙
-    [[-0.7, -0.7], [0.7, -0.7], [0, 0.8]].forEach(([dx, dz]) => bx(bronze, 0.25, 0.6, 0.25, dx, 0.3, -57 + dz));
-    bx(bronze, 2, 0.8, 2, 0, 1.0, -57);
-    roof(2.6, 2.6, 0.9, 0, 1.9, -57, bronze);
-    bx(M.gold, 0.2, 0.5, 0.2, 0, 3.0, -57);
-    const smoke = inst(new T.IcosahedronGeometry(0.5, 0), mat(0xe4e4e0), low ? 2 : 4);
-    [[0.3, 3.4, 0, 0.8], [-0.2, 4.1, 0.2, 1.1], [0.4, 4.9, -0.1, 1.4], [-0.3, 5.8, 0.1, 1.7]].slice(0, low ? 2 : 4)
-      .forEach(([dx, y, dz, s], i) => put(smoke, i, dx, y, -57 + dz, i, s));
+    // 常香炉（線香の煙を浴びる大きな香炉）
+    box(2, 1.2, 2, 0, 0.6, -57, M.stoneDark);
+    roof(2.6, 2.6, 0.9, 0, 1.6, -57, M.stoneDark);
 
-    // おみくじ：引き出しの並んだ台と小さな屋根。横に結ぶ所（結んだおみくじの紙）
-    bx(M.wood, 3, 1.4, 1.1, -8, 0.7, -53);
-    for (let r = 0; r < 3; r++) for (let col = 0; col < 6; col++) bx(M.black, 0.36, 0.28, 0.04, -9.15 + col * 0.46, 0.35 + r * 0.38, -52.43);
-    [-9.4, -6.6].forEach((x) => bx(M.wood, 0.12, 2.3, 0.12, x, 1.15, -53.4));
-    roof(3.8, 1.9, 0.6, -8, 2.3, -53.2);
-    [-13.4, -10.6].forEach((x) => bx(M.wood, 0.1, 1.9, 0.1, x, 0.95, -53));
-    [1.1, 1.4, 1.7].forEach((y) => {
-      bx(M.black, 2.9, 0.04, 0.04, -12, y, -53);
-      for (let i = 0; i < 14; i++) bx(M.white, 0.06, 0.14, 0.03, -13.2 + i * 0.18, y - 0.07, -52.97);
-    });
+    // おみくじの台と、結ぶ場所
+    box(3, 1.4, 1.1, -8, 0.7, -53, M.wood);
+    box(3, 0.15, 0.15, -12, 1.5, -53, M.wood);
 
-    // 本堂：基壇・段・朱色の柱・格子の戸・大きな屋根・つり下げた提灯・賽銭箱（内部は作らない）
-    bx(M.stone, 22, 1.2, 15, 0, 0.6, -82);
-    bx(M.stone, 8, 0.6, 1.6, 0, 0.3, -74.8);
-    bx(M.stone, 6, 0.3, 0.8, 0, 0.15, -74.3);
-    bx(red, 18, 6, 10, 0, 4.2, -82);
-    [-8, -5.3, -2.7, 0, 2.7, 5.3, 8].forEach((x) => bx(red, 0.45, 6, 0.45, x, 4.2, -75.8));
-    [-6.65, -4, -1.35, 1.35, 4, 6.65].forEach((x) => bx(M.white, 2.1, 3.4, 0.08, x, 3.0, -76.98));
-    bx(M.black, 18.4, 0.3, 0.3, 0, 7.1, -75.8);
+    // 本堂：基壇・朱色の柱・大きな屋根
+    box(22, 1.2, 15, 0, 0.6, -82, M.stone);
+    box(18, 6, 10, 0, 4.2, -82, red);
+    K.boxes([-8, -5.3, -2.7, 0, 2.7, 5.3, 8].map((x) => [0.45, 6, 0.45, x, 4.2, -75.8]), red);
+    box(8, 0.6, 1.6, 0, 0.3, -74.8, M.stone);
     roof(26, 17, 7.5, 0, 7.2, -82);
-    bx(M.wood, 4, 1.0, 0.8, 0, 0.5, -73.55); // 賽銭箱
 
-    // 五重塔（境内の外の目印）：体と屋根、上の飾り（相輪）
+    // 五重塔（境内の外の目印）：体と屋根をまとめて描く
+    const pagoda = [];
+    const pRoofs = [];
     for (let i = 0; i < 5; i++) {
       const w = 3.8 - i * 0.35;
       const y = 1 + i * 3.1;
-      bx(red, w, 2.2, w, -21, y + 1.1, -60);
-      roof(w + 2.6, w + 2.6, 0.9, -21, y + 2.2, -60);
+      pagoda.push([w, 2.2, w, -21, y + 1.1, -60]);
+      pRoofs.push([w + 2.6, w + 2.6, 0.9, -21, y + 2.2, -60]);
     }
-    bx(M.stone, 5, 1, 5, -21, 0.5, -60);
-    bx(M.gold, 0.16, 4, 0.16, -21, 19.4, -60);
-    for (let i = 0; i < 5; i++) bx(M.gold, 0.5 - i * 0.05, 0.08, 0.5 - i * 0.05, -21, 18.2 + i * 0.5, -60);
-
-    // 案内板（柱つき）と、店の上の板（文字は未描画）
-    const signs = ASAKUSA.signs;
-    signs.forEach((s) => {
-      const y = s.y || 1.75;
-      if (s.post !== false) bx(M.wood, 0.1, 1.5, 0.1, s.x, 0.75, s.z, s.ry);
-      bx(M.wood, 1.3, 0.62, 0.08, s.x, y, s.z, s.ry);
-      bx(M.white, 1.16, 0.5, 0.1, s.x, y, s.z, s.ry);
-    });
-    const arrows = signs.filter((s) => s.arrow);
-    const arrowMesh = inst(new T.ConeGeometry(0.16, 0.34, 3), M.vermilion, arrows.length);
-    arrows.forEach((s, i) => {
-      const rz = s.arrow === 'left' ? Math.PI / 2 : s.arrow === 'right' ? -Math.PI / 2 : 0;
-      world.makeRotationY(s.ry).setPosition(s.x, 0, s.z);
-      local.compose(v.set(0.38, 1.75, 0.07), quat.setFromEuler(euler.set(0, 0, rz)), one);
-      arrowMesh.setMatrixAt(i, local.premultiply(world));
-    });
-
-    // 人：会話の相手・店の人・参拝者（脚・体・頭・髪の 4 回の描画）。観光客はカメラを持つ
-    K.people(ASAKUSA.people.filter((p, i) => !low || (p.role !== 'visitor' && p.role !== 'vendor') || i % 2 === 0));
-    const tourist = ASAKUSA.people.find((p) => p.role === 'tourist');
-    bx(M.black, 0.3, 0.2, 0.15, tourist.x + Math.sin(tourist.ry) * 0.3, 1.35, tourist.z + Math.cos(tourist.ry) * 0.3, tourist.ry);
-
-    B.forEach((list, material) => K.boxes(list, material));
-    R.forEach((list, material) => K.roofs(list, material));
+    box(5, 1, 5, -21, 0.5, -60, M.stone);
+    K.boxes(pagoda, red);
+    K.roofs(pRoofs, M.roof);
+    const spire = new T.Mesh(new T.CylinderGeometry(0.08, 0.12, 4, 6), mat(0xb5832a));
+    spire.position.set(-21, 19.4, -60);
+    add(spire);
 
     // 木（丸い木）
     K.trees({
       seed: 628, count: 130, area: [-45, -110, 45, 25], kind: 'round', leaf: M.leaf2,
       avoid: [{ rect: [-9, -45, 9, 2] }, { rect: [-15, -96, 15, -72] }, { rect: [-25, -64, -17, -56] }, { rect: [-15, -75, 15, -43] }, { rect: [-9, 3, 9, 17] }]
     });
-  }
-
-  /** 浅草の遠景：低い街並み（特定の建物・塔は描かない。カメラについて動く遠くの景色、霧をかけない） */
-  function buildAsakusaBackdrop(T, ctx) {
-    const g = new T.Group();
-    const rand = rng(1685);
-    const n = 16;
-    const city = new T.InstancedMesh(new T.BoxGeometry(1, 1, 1), ctx.basic(0xa7b4c2, true), n);
-    city.renderOrder = -10;
-    const d = new T.Object3D();
-    for (let i = 0; i < n; i++) {
-      const w = 6 + rand() * 8;
-      const h = 4 + rand() * 9;
-      d.position.set(-90 + i * 12 + rand() * 4, h / 2, -100 - rand() * 8);
-      d.scale.set(w, h, 4);
-      d.updateMatrix();
-      city.setMatrixAt(i, d.matrix);
-    }
-    g.add(city);
-    return g;
   }
 
   // ---------- ステージ：奈良公園 ----------
@@ -1519,8 +1225,7 @@
     const q = opts.quality || quality();
     const reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
-    // MSAA はコンテキスト作成後に解除できず、軽量表示でも負荷が残る。
-    const renderer = new T.WebGLRenderer({ antialias: false, powerPreference: 'default' });
+    const renderer = new T.WebGLRenderer({ antialias: q !== 'low' && (window.devicePixelRatio || 1) < 2, powerPreference: 'default' });
     const maxRatio = () => Math.min(window.devicePixelRatio || 1, q === 'low' ? 1 : 1.5);
     let lowPower = !!opts.lowPower; // 利用者が選ぶ「軽量表示」
     let pixelRatio = lowPower ? 0.75 : maxRatio();
@@ -1534,7 +1239,7 @@
     const scene = new T.Scene();
     const sky = layout.sky || COLORS.sky;
     scene.background = new T.Color(sky);
-    const fogFar = () => (pixelRatio <= 0.75 ? Math.min(40, layout.fogFar) : layout.fogFar);
+    const fogFar = () => (lowPower ? Math.min(40, layout.fogFar) : layout.fogFar);
     scene.fog = new T.Fog(sky, lowPower ? 14 : 22, fogFar());
     scene.add(new T.HemisphereLight(0xeef6ff, 0x6b5a3a, 1.6));
     const sun = new T.DirectionalLight(0xfff4e0, 1.6);
@@ -1546,7 +1251,6 @@
 
     const disposables = [];
     const materials = new Map();
-    const boxesBySize = new Map();
     const ctx = {
       layout,
       quality: q,
@@ -1567,9 +1271,7 @@
         return obj;
       },
       box(w, h, d, x, y, z, material) {
-        const key = [w, h, d].join(',');
-        if (!boxesBySize.has(key)) boxesBySize.set(key, new T.BoxGeometry(w, h, d));
-        const m = new T.Mesh(boxesBySize.get(key), material);
+        const m = new T.Mesh(new T.BoxGeometry(w, h, d), material);
         m.position.set(x, y, z);
         scene.add(m);
         return m;
@@ -1659,7 +1361,7 @@
       const trot = Math.max(0, (followSpeed - followWalk) / (followMax - followWalk));
       stride += travel * (7 - 2 * trot);
       const step = travel && !reduceMotion ? Math.sin(stride) : 0;
-      p.y = 0.5 + Math.abs(step) * (0.055 + 0.03 * trot);
+      p.y = groundAt(layout, p.x, p.z) + 0.5 + Math.abs(step) * (0.055 + 0.03 * trot);
       feet[0].position.z = 0.56 + step * 0.22;
       feet[1].position.z = 0.56 - step * 0.22;
       camera.updateMatrixWorld();
@@ -1681,6 +1383,15 @@
       const rig = npcKit.rig('walk', phase);
       const group = npcKit.make({ top: i ? 0xb75b4a : 0x548c88, bottom: i ? 0x49372f : 0x30343a }, rig);
       group.position.set(layout.spawn.x + (i ? 1.1 : -0.65), 0, layout.spawn.z - 2.8);
+      if (!canWalk(layout, group.position.x, group.position.z)) {
+        // 出発点の前が歩けない地図（ホームの上など）：出発点のまわりで歩ける所に立たせる
+        const fx = -Math.sin(layout.spawn.yaw), fz = -Math.cos(layout.spawn.yaw);
+        for (const [f, s] of [[2.8, i ? 0.6 : -0.6], [2.2, 0], [1.6, i ? 0.4 : -0.4], [3.4, 0], [-2.2, 0]]) {
+          const x = layout.spawn.x + fx * f - fz * s, z = layout.spawn.z + fz * f + fx * s;
+          if (canWalk(layout, x, z)) { group.position.set(x, 0, z); break; }
+        }
+      }
+      group.position.y = groundAt(layout, group.position.x, group.position.z);
       scene.add(group);
       return { ...cfg, group, rig, x: group.position.x, z: group.position.z, target: null, wait: 1 + i * 1.2, random: rng(cfg.seed) };
     });
@@ -1709,7 +1420,7 @@
           continue;
         }
         actor.x += dx / distance * step; actor.z += dz / distance * step;
-        actor.group.position.set(actor.x, 0, actor.z); actor.group.rotation.y = Math.atan2(dx, dz);
+        actor.group.position.set(actor.x, groundAt(layout, actor.x, actor.z), actor.z); actor.group.rotation.y = Math.atan2(dx, dz);
       }
       let best = null, distance = 3.5;
       walkers.forEach(actor => { const d = Math.hypot(actor.x - pos.x, actor.z - pos.z); if (d < distance) { distance = d; best = actor.kind; } });
@@ -1740,18 +1451,17 @@
     (opts.checkpoints || []).forEach((cp) => {
       const p = layout.points[cp.id];
       if (!p) return;
+      const gy = groundAt(layout, p.x, p.z);
       const gem = new T.Mesh(markerGeo, cp.stamped ? stampedMat : markerMat);
-      gem.position.set(p.x, 2.35, p.z);
+      gem.position.set(p.x, gy + 2.35, p.z);
       const ring = new T.Mesh(ringGeo, cp.stamped ? ringDoneMat : ringMat);
       ring.rotation.x = -Math.PI / 2;
-      ring.position.set(p.x, 0.03, p.z);
+      ring.position.set(p.x, gy + 0.03, p.z);
       const label = labelSprite(T, cp.label, disposables);
-      label.position.set(p.x, 3.05, p.z);
+      label.position.set(p.x, gy + 3.05, p.z);
       scene.add(gem, ring, label);
-      markers[cp.id] = { gem, ring, p, stamped: !!cp.stamped };
+      markers[cp.id] = { gem, ring, p, gy, stamped: !!cp.stamped };
     });
-    // 地点の追加・削除はシーン作成後にない。毎フレームの配列生成を避ける。
-    const markerIds = Object.keys(markers);
 
     // ---------- 状態と操作 ----------
     const pos = { x: layout.spawn.x, z: layout.spawn.z };
@@ -1796,6 +1506,7 @@
       }
     });
     on(document, 'keyup', (e) => keys.delete(e.code));
+    on(window, 'blur', () => keys.clear());
 
     // ドラッグで見回す（マウス・タッチ。スティックの指は含めない）
     const drags = new Map();
@@ -1819,7 +1530,6 @@
     const endDrag = (e) => drags.delete(e.pointerId);
     on(canvas, 'pointerup', endDrag);
     on(canvas, 'pointercancel', endDrag);
-    on(canvas, 'lostpointercapture', endDrag);
 
     // GPU の都合で WebGL が止まったとき（メモリ不足・ほかのアプリなど）は、画面に知らせて 2D にしてもらう
     on(canvas, 'webglcontextlost', (e) => {
@@ -1863,7 +1573,7 @@
       knob.style.transform = '';
     }
     on(stick, 'pointerdown', (e) => {
-      if (paused || stickId !== null) return;
+      if (paused) return;
       stickId = e.pointerId;
       try { stick.setPointerCapture(e.pointerId); } catch (err) { /* なし */ }
       stickMove(e);
@@ -1872,17 +1582,6 @@
     on(stick, 'pointermove', (e) => { if (e.pointerId === stickId) stickMove(e); });
     on(stick, 'pointerup', stickEnd);
     on(stick, 'pointercancel', stickEnd);
-    on(stick, 'lostpointercapture', stickEnd);
-    function resetInput() {
-      keys.clear();
-      drags.clear();
-      stickEnd({ pointerId: stickId });
-    }
-    on(window, 'blur', resetInput);
-    on(window, 'orientationchange', () => {
-      resetInput();
-      resize();
-    });
 
     // 画面の大きさ
     function resize() {
@@ -1901,11 +1600,7 @@
       on(window, 'resize', resize);
     }
     on(document, 'visibilitychange', () => {
-      if (document.hidden) {
-        resetInput();
-        if (raf) cancelAnimationFrame(raf);
-        raf = 0;
-      } else resize();
+      if (!document.hidden) wake();
     });
 
     // ---------- 毎フレームの処理 ----------
@@ -1948,14 +1643,14 @@
     function nearest() {
       let best = null;
       let bd = NEAR;
-      for (const id of markerIds) {
+      Object.keys(markers).forEach((id) => {
         const m = markers[id];
         const d = Math.hypot(m.p.x - pos.x, m.p.z - pos.z);
         if (d <= bd) {
           bd = d;
           best = id;
         }
-      }
+      });
       return best;
     }
 
@@ -1963,16 +1658,18 @@
       npcKit.update(dt);
       const x = pos.x, z = pos.z;
       const moving = !paused && move(dt);
-      camera.position.set(pos.x, EYE, pos.z);
+      camera.position.set(pos.x, EYE + groundAt(layout, pos.x, pos.z), pos.z);
+      // 動く物（電車など）。止めている間（パネルを開いている間）は進めない
+      if (layout.update && !paused) layout.update(dt, now, pos);
       updateWalkers(dt, now);
       camera.rotation.set(pitch, yaw, 0);
       placeGuide(pos.x - x, pos.z - z, dt, relocate);
       if (backdrop) backdrop.position.set(pos.x, 0, pos.z);
-      for (const id of markerIds) {
+      Object.keys(markers).forEach((id) => {
         const m = markers[id];
         m.gem.rotation.y += dt * 1.2;
-        if (!reduceMotion) m.gem.position.y = 2.35 + Math.sin(now / 500 + m.p.x) * 0.08;
-      }
+        if (!reduceMotion) m.gem.position.y = m.gy + 2.35 + Math.sin(now / 500 + m.p.x) * 0.08;
+      });
       const n = nearest();
       if (n !== near || !bubble.textContent) {
         const message = opts.guidance?.(n) || IJC.Shiba?.say?.(20) || 'いっしょに行こう！';
@@ -1987,39 +1684,30 @@
       return moving;
     }
 
-    function applyRatio(ratio) {
-      pixelRatio = ratio;
-      renderer.setPixelRatio(ratio);
-      scene.fog.near = ratio <= 0.75 ? 14 : 22;
-      scene.fog.far = fogFar();
-      camera.far = fogFar() + 10;
-      camera.updateProjectionMatrix();
-      fitBackdrop();
-      frameTimes.length = 0;
-    }
-
-    // 低速端末でも長く待たせず、手動の軽量表示は 0.75 に固定。
+    // 重いときは画素の密度を下げる（2 秒ごとに確認、最低 0.75）
     function adapt(dt, now) {
       frameTimes.push(dt);
       if (frameTimes.length > 90) frameTimes.shift();
-      if (lowPower || now - lastAdjust < 2000 || frameTimes.length < 40) return;
+      if (now - lastAdjust < 2000 || frameTimes.length < 60) return;
       lastAdjust = now;
       const avg = frameTimes.reduce((a, b) => a + b, 0) / frameTimes.length;
-      if (avg > 1 / 28 && pixelRatio > 0.625) {
-        applyRatio(pixelRatio > 0.75 ? Math.max(0.75, pixelRatio - 0.25) : 0.625);
+      if (avg > 1 / 28 && pixelRatio > 0.75) {
+        pixelRatio = Math.max(0.75, pixelRatio - 0.25);
+        renderer.setPixelRatio(pixelRatio);
+        resize();
+        frameTimes.length = 0;
       }
     }
 
     function frame(now) {
       raf = 0;
       if (disposed || document.hidden) return;
-      const elapsed = last ? (now - last) / 1000 : 0;
-      const dt = Math.min(0.1, elapsed);
+      const dt = last ? Math.min(0.1, (now - last) / 1000) : 1 / 60;
       last = now;
       update(dt, now);
       renderer.render(scene, camera);
-      if (elapsed > 0) adapt(elapsed, now);
-      if (!paused && !disposed && !raf) raf = requestAnimationFrame(frame);
+      adapt(dt, now);
+      if (!paused) raf = requestAnimationFrame(frame);
     }
 
     function wake() {
@@ -2037,7 +1725,10 @@
       /** パネルを開いている間は止める（描画もしない） */
       setPaused(v) {
         paused = !!v;
-        resetInput();
+        keys.clear();
+        joy.x = 0;
+        joy.y = 0;
+        knob.style.transform = '';
         if (paused && raf) {
           cancelAnimationFrame(raf);
           raf = 0;
@@ -2101,7 +1792,15 @@
       /** 軽量表示：画素の密度を 0.75 倍にし、霧を近くして遠くを描かない */
       setLowPower(v) {
         lowPower = !!v;
-        applyRatio(lowPower ? 0.75 : maxRatio());
+        pixelRatio = lowPower ? 0.75 : maxRatio();
+        renderer.setPixelRatio(pixelRatio);
+        scene.fog.near = lowPower ? 14 : 22;
+        scene.fog.far = fogFar();
+        camera.far = fogFar() + 10;
+        camera.updateProjectionMatrix();
+        fitBackdrop();
+        frameTimes.length = 0;
+        resize();
         renderer.render(scene, camera);
       },
 
@@ -2120,6 +1819,7 @@
 
       /** 計測用（描画回数・三角形の数など） */
       info() {
+        renderer.render(scene, camera);
         const r = renderer.info.render;
         const avg = frameTimes.length ? frameTimes.reduce((a, b) => a + b, 0) / frameTimes.length : 0;
         return {
@@ -2155,8 +1855,8 @@
     return api;
   }
 
-  /** js/fields/*.js が作り込んだ地図を登録する。読み込めなかったときは、上の LAYOUTS の地図のまま動く */
+  // Field modules can replace a layout while retaining engine materials and instancing helpers.
   function registerLayout(stageId, define) { LAYOUTS[stageId] = define({ COLORS, rng, makeKit }); }
 
-  IJC.Tourism3D = { load, check, quality, create, walkable, canWalk, layoutFor, registerLayout, LAYOUTS, THREE_URL };
+  IJC.Tourism3D = { load, check, quality, create, walkable, canWalk, groundAt, layoutFor, registerLayout, LAYOUTS, THREE_URL };
 })();

@@ -27,7 +27,9 @@
     'nara-park': 2000,
     'himeji-castle': 2500,
     dotonbori: 3000,
-    'mt-fuji': 3500
+    'mt-fuji': 3500,
+    // アニメの聖地（data/tourism-seichi.js）
+    'kamakura-koko-mae': 4000
   };
 
   /** 料金：決まっていれば 0 以上の整数、未定なら null */
