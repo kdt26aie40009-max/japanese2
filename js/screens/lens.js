@@ -16,26 +16,40 @@
           <p>🐕 <strong>${esc(IJC.Shiba?.name || 'しばこし')}</strong>　${esc(guide)}</p>
           <div class="lens-row">${btn('camera','📷 '+camera,true)}${btn('image','▧ '+image)}${btn('mic','🎙 '+voice)}</div>
           <input hidden type="file" accept="image/jpeg,image/webp,image/png">
+          <label><input type="checkbox" data-scene> 🏯 ⛰️ ResNet-18 · ${esc(possible)} · ↓ 23 MB</label>
           <div class="lens-view" hidden><video muted playsinline></video><output></output></div>
           <div class="lens-row" data-controls hidden>${btn('capture','◉ '+capture,true)}${btn('stop',stop)}</div>
           <textarea lang="ja" maxlength="500" rows="3" autocomplete="off" spellcheck="false" placeholder="${esc(placeholder)}" aria-label="${esc(placeholder)}"></textarea>
           <div class="lens-row">日本語 → <select aria-label="${esc(translate)}">${IJC.data.languages.map(l=>`<option value="${l.code}">${esc(l.name)}</option>`).join('')}</select>
           ${btn('go',translate,true)}${btn('speak','🔊 '+listen)}</div>
+          <details data-model></details>
           <div data-pack hidden><p class="small">${esc(api.packLabel())}</p>
             ${btn('packText','↓ '+translate)} ${btn('packMic','↓ '+voice+' 日本語')}</div>
           <div data-alternatives class="lens-row" hidden></div>
-          <label><input type="checkbox"> ${esc(remember)}</label>
+          <label><input type="checkbox" data-remember> ${esc(remember)}</label>
           <div role="status"></div>
         </div>
         <div data-result></div><div data-place></div>
         <div class="card"><div class="lens-row"><a class="btn btn-secondary" href="#/words">📒 ${esc(t('learn.words'))}</a>${btn('quiz',quiz)}</div>
         <div data-quiz></div><details><summary>${esc(historyTitle)}</summary><div data-history></div></details>
-        <p class="small muted" data-net></p></div>
+        <p class="small muted" data-net></p>
+        <p class="small muted">地名 · 日本郵便 ／ 読み ·
+          <a href="https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project" target="_blank" rel="noreferrer">JMdict</a>
+          © Electronic Dictionary Research and Development Group
+          (<a href="https://www.edrdg.org/edrdg/licence.html" target="_blank" rel="noreferrer">EDRDG</a>)
+          · 漢字・読みを抽出 · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>
+        </p></div>
       </section>`;
     const host = root.querySelector('.lens'), $ = s=>host.querySelector(s);
     const input = $('textarea'), target = $('select'), status = $('[role=status]');
     const result = $('[data-result]'), place = $('[data-place]'), video = $('video');
     target.value = lang==='ja'?'en':lang;
+    const stopModel=api.mountModel($('[data-model]'),input,target,(save,model)=>{
+      halt();
+      refreshPacks();
+      return analyze(save,model);
+    });
+    api.loadPlaces();
     let packVersion = 0;
     async function refreshPacks() {
       const version = ++packVersion;
@@ -56,7 +70,7 @@
       refreshPacks();
     };
     net();
-    let history = [], run = 0, stream, mic, timer, deadline, worker, controller, preview;
+    let history = [], run = 0, stream, mic, timer, deadline, worker, controller, preview, scene;
     try {
       const stored = JSON.parse(localStorage.getItem(key));
       if (Array.isArray(stored)) history = stored.filter(h=>typeof h?.text==='string' && typeof h.value==='string').slice(0,20);
@@ -77,6 +91,7 @@
       clearTimeout(timer);
       clearTimeout(deadline);
       preview?.abort();
+      scene?.abort();
       preview = null;
       $('[data-alternatives]').hidden = true;
       $('[data-alternatives]').replaceChildren();
@@ -144,13 +159,18 @@
         if (!signal.aborted && value) element.textContent = [...lines,value].join('\n');
       }).catch(()=>{});
     }
-    async function analyze(save=true) {
+    async function analyze(save=true,model=null) {
       reset();
       const text = input.value.trim();
       if (!text) return;
       controller = new AbortController();
       const {signal} = controller;
       const parts = api.lookup(text);
+      if (!model && !api.placesReady && parts.some(p=>!p.meanings && /[一-龯]/.test(p.word))) {
+        await api.loadPlaces();
+        if (signal.aborted) return;
+        parts.splice(0,parts.length,...api.lookup(text));
+      }
       const hits = [...new Set(parts.filter(p=>p.meanings))];
       const exact = parts.length===1 && parts[0].meanings?.[target.value];
       const fallback = partialOf(parts);
@@ -161,6 +181,11 @@
         <strong data-value></strong><p class="small muted" data-note></p>
         <div class="lens-row"></div></article>`;
       const row = result.querySelector('.lens-row');
+      for (const p of new Set(parts.filter(p=>p.variants))) {
+        const variants=document.createElement('p');
+        variants.textContent=possible+' · '+p.word+' → '+p.variants.join(' / ');
+        row.before(variants);
+      }
       function add(word,reading,value) {
         const b = document.createElement('button');
         b.className = 'btn btn-secondary btn-small';
@@ -176,13 +201,14 @@
       for (const h of hits.slice(0,16)) {
         if (h.word!==text || exact) add(h.word,h.reading,gloss(h));
       }
-      const locations = hits.filter(h=>h.pref).sort((a,b)=>Number(!!b.tour)-Number(!!a.tour));
+      const locations = hits.filter(h=>h.pref).sort((a,b)=>Number(!!b.tour)-Number(!!a.tour))
+        .concat(parts.flatMap(p=>p.places || [])).slice(0,12);
       if (locations.length) {
         showPlace(locations[0]);
         if (locations.length>1) for (const p of locations) {
           const b = document.createElement('button');
           b.className = 'btn btn-secondary';
-          b.textContent = '📍 '+p.word;
+          b.textContent = '📍 '+(p.postal?p.canonical+' · '+p.reading:p.word);
           b.onclick = ()=>showPlace(p);
           row.append(b);
         }
@@ -191,9 +217,10 @@
       value.textContent = fallback;
       if (!exact) note.textContent = partial;
       let full = '';
-      if (!exact) try { full = await api.translate(text,target.value,signal); } catch { /* dictionary stays usable */ }
+      if (model) full=await model('translate',text,target.value,signal);
+      else if (!exact) try { full = await api.translate(text,target.value,signal); } catch { /* dictionary stays usable */ }
       if (signal.aborted) return;
-      if (full) { value.textContent = full; note.textContent = ''; }
+      if (full) { value.textContent = full; note.textContent = model?'M2M100 · ja → '+(['my','ne'].includes(target.value)?'en → ':'')+target.value:''; }
       if (!exact || !hits.some(h=>h.word===text)) {
         const form = document.createElement('form');
         form.className = 'stack';
@@ -217,7 +244,7 @@
         edit.append(form);
         row.after(edit);
       }
-      if (save && $('input[type=checkbox]').checked) {
+      if (save && (!model || full) && $('[data-remember]').checked) {
         history = [{text,value:value.textContent,lang:target.value},...history].slice(0,20);
         persist();
       }
@@ -246,7 +273,13 @@
           },650);
           return;
         }
-        const hint = api.lookup(text).some(p=>p.pref)?'':await api.candidate(canvas);
+        const hint = api.lookup(text).some(p=>p.tour)?'':await api.candidate(canvas);
+        if (id!==run) return;
+        let category='';
+        if (!hint && $('[data-scene]').checked) {
+          scene=new AbortController();
+          category=await api.scene(canvas,target.value,scene.signal).catch(()=>null);
+        }
         if (id!==run) return;
         halt();
         const captured = run;
@@ -254,9 +287,11 @@
         await analyze();
         if (captured!==run) return;
         if (hint) {
-          place.innerHTML = btn('hint',possible+' · '+hint);
+          place.insertAdjacentHTML('afterbegin',btn('hint','📷 '+possible+' · '+hint));
           $('[data-l=hint]').onclick = ()=>showPlace(api.lookup(hint)[0]);
-        } else if (!text) status.textContent = unknown+' · '+placeholder;
+        } else if (category) status.textContent = '📷 '+possible+' · '+category;
+        else if (category===null) status.textContent = 'ResNet-18 · '+failed;
+        else if (!text) status.textContent = unknown+' · '+placeholder;
       } catch { fail(id); }
     }
     async function command(action) {
@@ -416,6 +451,7 @@
     window.addEventListener('online',net);
     window.addEventListener('offline',net);
     return ()=>{
+      stopModel();
       halt();
       reset();
       window.speechSynthesis?.cancel();

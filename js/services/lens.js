@@ -141,8 +141,8 @@
       put(entry.reading,'',entry.meanings,{...entry,word:entry.reading,canonical:entry.word,reading:''});
     }
     for (const [word,variants] of sounds) {
-      if (variants.size!==1 || entries.has(word) || !/[一-龯]/.test(word)) continue;
-      entries.set(word,{word,reading:[...variants][0]});
+      if (entries.has(word) || !/[一-龯]/.test(word)) continue;
+      entries.set(word,variants.size===1 ? {word,reading:[...variants][0]} : {word,variants:[...variants]});
     }
     for (const [word,reading] of [['行き','いき'],['行く','いく'],['行っ','いっ']])
       entries.set(word,{...entries.get(word),word,reading});
@@ -160,8 +160,18 @@
     const parts = [];
     let unknown = '';
     for (let i=0;i<input.length;) {
-      const hit = index.get(input[i])?.find(e=>input.startsWith(e.word,i) &&
+      let hit = index.get(input[i])?.find(e=>input.startsWith(e.word,i) &&
         (input===e.word || e.word.length>1 || /[一-龯]/.test(e.word)));
+      if (!hit?.pref && !hit?.sign) {
+        const match=IJC.Lens.readingMatch?.(input,i,(hit?.word.length || 0)+1);
+        if (match) hit=match;
+      }
+      const places=IJC.Lens.postal?.(input,i) || [];
+      if (places.length && (!hit || places[0].word.length>hit.word.length ||
+          (places[0].word===hit.word && !hit.meanings))) {
+        const variants=[...new Set(places.map(p=>p.reading))];
+        hit={word:places[0].word,places,...(variants.length===1?{reading:variants[0]}:{variants})};
+      }
       if (!hit) { unknown += input[i++]; continue; }
       if (unknown) parts.push({word:unknown});
       unknown = '';

@@ -62,7 +62,21 @@
           </div>`;
       }
 
+      const lens = IJC.Lens?.labels();
+      const cameraTitle = {
+        ja:'カメラ翻訳', en:'Camera translation', zh:'相机翻译', ko:'카메라 번역',
+        vi:'Dịch bằng camera', ne:'क्यामेरा अनुवाद', id:'Terjemahan kamera', my:'ကင်မရာဖြင့် ဘာသာပြန်ရန်'
+      };
       root.innerHTML = `
+        ${lens ? `<a class="lens-entry" href="#/lens">
+          <svg aria-hidden="true" width="44" height="44" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+            <path d="M6 8h4l2-3h8l2 3h4q3 0 3 3v13q0 3-3 3H6q-3 0-3-3V11q0-3 3-3Z"/>
+            <circle cx="16" cy="17" r="6"/><path d="M24 12h2"/>
+          </svg>
+          <span><strong>${ui.esc(cameraTitle[IJC.i18n.lang] || lens[0])}</strong>
+            <small>${ui.esc(lens.slice(1,4).join(' · '))}</small></span>
+          <b aria-hidden="true">→</b>
+        </a>` : ''}
         <div class="home-top">
           <div class="home-greet">
             <h1>${ui.esc(t('home.hello'))}</h1>
@@ -76,7 +90,6 @@
         </div>
 
         ${nextCard}
-        ${IJC.Lens ? `<a class="card lens-entry" href="#/lens">📷 ${ui.esc(IJC.Lens.labels()[0])} <span>→</span></a>` : ''}
 
         <div class="card home-today">
           <div class="home-today-row">

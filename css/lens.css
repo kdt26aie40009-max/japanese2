@@ -1,5 +1,18 @@
-.lens-entry {display:flex;align-items:center;gap:.65rem;text-decoration:none;color:inherit;font-weight:700}
-.lens-entry span {margin-inline-start:auto}
+.lens-entry {
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;
+  gap:clamp(10px,3vw,20px);box-sizing:border-box;width:100%;min-height:96px;
+  margin:16px 0;padding:16px clamp(14px,4vw,28px);border-radius:20px;
+  background:linear-gradient(115deg,#075985,#00675f);color:white;text-decoration:none;
+  box-shadow:0 5px 14px #07598530;overflow-wrap:anywhere
+}
+.lens-entry svg {padding:7px;background:#ffffff20;border-radius:15px;box-sizing:content-box}
+.lens-entry strong {display:block;font-size:clamp(1.18rem,4vw,1.55rem);line-height:1.5}
+.lens-entry small {display:block;font-size:.88rem;line-height:1.6;color:#dcfce7}
+.lens-entry b {font-size:1.6rem}
+.lens-entry:hover {background:#065766;color:white}
+.lens-entry:focus-visible {outline:3px solid var(--primary);outline-offset:4px}
+.lens-entry:active {transform:translateY(1px)}
+@media(max-width:360px){.lens-entry svg{width:32px;height:32px}}
 .lens {display:grid;gap:1rem;overflow-wrap:anywhere;grid-template-columns:minmax(0,1fr)}
 .lens [hidden] {display:none!important}
 .lens .card {margin:0;padding:clamp(12px,3vw,24px)}

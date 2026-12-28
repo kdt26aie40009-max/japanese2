@@ -39,26 +39,93 @@
     ctx.drawImage(source,0,0,canvas.width,canvas.height);
     return canvas;
   }
-  // Only propose near matches to the bundled culture photos.
-  function signature(source) {
+  // Compare contrast-normalized structure and colour across several crops.
+  const references=new Map();
+  function signature(source,scale=1,x=0,y=0) {
     const c = document.createElement('canvas');
-    c.width = c.height = 12;
+    c.width = c.height = 16;
     const ctx = c.getContext('2d');
-    ctx.drawImage(source,0,0,12,12);
-    return ctx.getImageData(0,0,12,12).data;
+    const w=source.width,h=source.height;
+    ctx.imageSmoothingQuality='high';
+    ctx.drawImage(source,x*w*(1-scale),y*h*(1-scale),w*scale,h*scale,0,0,16,16);
+    const rgb=ctx.getImageData(0,0,16,16).data;
+    const light=Float32Array.from({length:256},(_,i)=>
+      .299*rgb[i*4]+.587*rgb[i*4+1]+.114*rgb[i*4+2]);
+    const mean=light.reduce((s,v)=>s+v,0)/256;
+    const sd=Math.sqrt(light.reduce((s,v)=>s+(v-mean)**2,0)/256);
+    if (sd<10) return null;
+    return {rgb,light:light.map(v=>(v-mean)/sd)};
+  }
+  function similarity(a,b) {
+    if (!a || !b) return 0;
+    let structure=0,colour=0;
+    for (let i=0;i<256;i++) {
+      structure+=a.light[i]*b.light[i];
+      const j=i*4;
+      for (const k of [0,2]) colour+=Math.abs((a.rgb[j+k]-a.rgb[j+1])-(b.rgb[j+k]-b.rgb[j+1]));
+    }
+    return structure/256-colour/512/300;
+  }
+  async function samples(file) {
+    if (references.has(file)) return references.get(file);
+    const img=new Image();
+    img.src='images/culture/'+file+'.webp';
+    await img.decode();
+    const refs=[signature(img)];
+    for (const scale of [.85,.7]) for (const x of [0,.5,1]) for (const y of [0,.5,1])
+      refs.push(signature(img,scale,x,y));
+    references.set(file,refs);
+    return refs;
   }
   async function candidate(canvas) {
     const pixels = signature(canvas);
-    for (const [file,place] of [['fujisan','富士山'],['kyoto','京都'],['hokkaido','北海道'],['okinawa','沖縄']]) {
-      const img = new Image();
-      img.src = 'images/culture/'+file+'.webp';
+    if (!pixels) return '';
+    const scores=[];
+    for (const [file,place] of [['fujisan','富士山'],['kyoto','伏見稲荷大社'],['hokkaido','北海道'],
+      ['okinawa','沖縄'],['shiro','姫路城'],['matsuri','浅草'],['shiyakusho','北海道']]) {
       try {
-        await img.decode();
-        const ref = signature(img);
-        if (ref.reduce((n,v,i)=>n+Math.abs(v-pixels[i]),0)/(144*3)<13) return place;
+        const score=Math.max(...(await samples(file)).map(ref=>similarity(pixels,ref)));
+        scores.push({score,place});
       } catch { /* Reference unavailable offline. */ }
     }
-    return '';
+    scores.sort((a,b)=>b.score-a.score);
+    const [best,second]=scores;
+    return best && best.score>.85 && best.score-(second?.score || 0)>.08?best.place:'';
+  }
+  const scenes = {
+    castle:'城|Castle|城堡|성|Lâu đài|किल्ला|Kastel|ရဲတိုက်',
+    palace:'宮殿|Palace|宫殿|궁전|Cung điện|दरबार|Istana|နန်းတော်',
+    church:'教会|Church|教堂|교회|Nhà thờ|चर्च|Gereja|ဘုရားကျောင်း',
+    monastery:'寺院・修道院|Temple or monastery|寺院|사원|Tu viện|मठ|Biara|ဘုန်းကြီးကျောင်း',
+    bridge:'橋|Bridge|桥|다리|Cầu|पुल|Jembatan|တံတား',
+    volcano:'火山|Volcano|火山|화산|Núi lửa|ज्वालामुखी|Gunung berapi|မီးတောင်',
+    alp:'山岳|Mountains|山地|산악|Núi|पहाड|Pegunungan|တောင်တန်း',
+    lakeside:'湖畔|Lakeside|湖边|호숫가|Bờ hồ|ताल किनार|Tepi danau|ကန်ဘေး',
+    seashore:'海岸|Coast|海岸|해안|Bờ biển|समुद्री किनार|Pantai|ပင်လယ်ကမ်းခြေ',
+    cliff:'崖|Cliff|悬崖|절벽|Vách đá|भीर|Tebing|ချောက်ကမ်းပါး',
+    valley:'谷|Valley|山谷|계곡|Thung lũng|उपत्यका|Lembah|ချိုင့်ဝှမ်း'
+  };
+  function scene(canvas,lang,signal) {
+    if (!signature(canvas) || signal.aborted) return Promise.resolve('');
+    return new Promise(resolve=>{
+      const worker=new Worker('js/services/lens-scene.js',{type:'module'});
+      const cancel=()=>finish('');
+      const timeout=setTimeout(()=>finish(null),60000);
+      function finish(label) {
+        clearTimeout(timeout);
+        worker.terminate();
+        signal.removeEventListener('abort',cancel);
+        if (label===null) return resolve(null);
+        const row=scenes[label?.endsWith(' bridge')?'bridge':label]?.split('|');
+        const index=['ja','en','zh','ko','vi','ne','id','my'].indexOf(lang);
+        resolve(row ? [...new Set([row[0],row[index]])].join(' · ') : '');
+      }
+      signal.addEventListener('abort',cancel,{once:true});
+      worker.onmessage=e=>finish(e.data);
+      worker.onerror=()=>finish(null);
+      const pixels=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height);
+      worker.postMessage(pixels,[pixels.data.buffer]);
+    });
   }
   async function microphone() {
     const API = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -94,5 +161,5 @@
     speechSynthesis.speak(u);
     return true;
   }
-  Object.assign(IJC.Lens,{createOCR,frame,candidate,microphone,speak,pack});
+  Object.assign(IJC.Lens,{createOCR,frame,candidate,scene,microphone,speak,pack});
 })();
