@@ -67,7 +67,22 @@
     const mic = new API();
     mic.lang = 'ja-JP';
     mic.processLocally = true;
+    if (mic.processLocally !== true) throw Error('local only');
+    mic.interimResults = true;
+    mic.maxAlternatives = 3;
     return mic;
+  }
+  function pack(kind, targetLanguage, download=false) {
+    if (kind==='mic') {
+      const API = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!API?.install || !API.available || !('processLocally' in API.prototype)) return 'unavailable';
+      const options = {langs:['ja-JP'],processLocally:true};
+      return download ? API.install(options) : API.available(options);
+    }
+    if (targetLanguage==='ja' || !window.Translator) return 'unavailable';
+    const options = {sourceLanguage:'ja',targetLanguage};
+    return download ? Translator.create(options).then(model=>{ model.destroy(); return true; }) :
+      Translator.availability(options);
   }
   function speak(text) {
     const voice = window.speechSynthesis?.getVoices().find(v=>v.localService && /^ja\b/i.test(v.lang));
@@ -79,5 +94,5 @@
     speechSynthesis.speak(u);
     return true;
   }
-  Object.assign(IJC.Lens,{createOCR,frame,candidate,microphone,speak});
+  Object.assign(IJC.Lens,{createOCR,frame,candidate,microphone,speak,pack});
 })();

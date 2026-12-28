@@ -13,6 +13,9 @@
 .lens-view::after {content:"";position:absolute;inset:12%;border:2px solid #ffffffb0;border-radius:12px;pointer-events:none}
 .lens output {position:absolute;bottom:5%;left:5%;max-width:90%;max-height:42%;overflow:auto;background:#102228e0;color:white;border-radius:10px;padding:.5rem;z-index:1}
 .lens output:empty,.lens>div:empty {display:none}
+.lens output,.lens [role=status] {white-space:pre-line;line-height:1.45}
+.lens [data-reading]:empty {display:none}
+.lens [data-result] button:disabled {opacity:.75}
 .lens details {margin-top:1rem}
 .lens summary {cursor:pointer;font-weight:bold}
 .lens h2 {line-height:2.3}

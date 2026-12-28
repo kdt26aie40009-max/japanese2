@@ -46,7 +46,6 @@
     vi:['Cách đọc và câu ví dụ','Đang kiểm tra'], ne:['पढ्ने तरिका र उदाहरण','समीक्षामा'],
     id:['Cara baca dan contoh','Sedang ditinjau']
   };
-  const tours = {'13':'asakusa','14':'kamakura-koko-mae','19':'mt-fuji','22':'mt-fuji','26':'fushimi-inari','27':'dotonbori','28':'himeji-castle','29':'nara-park'};
   let selected = '01';
 
   IJC.mountJapanMap = (host, tourLink) => {
@@ -120,7 +119,8 @@
         tile.setAttribute('aria-pressed', String(tile.dataset.tile === selected));
       }
       host.querySelector('article').innerHTML = `<h3>${bilingual(pref.name)}</h3>
-        ${tours[selected] ? tourLink(tours[selected]) : ''}
+        ${(IJC.data.tourism?.spots || []).filter(s=>IJC.ui.plain(s.area?.ja).includes(pref.name.ja))
+          .map(s=>tourLink(s.id)).join(' ')}
         ${lessons(selected)}
         <p class="small muted">${esc(note)}</p>`;
     }
