@@ -29,7 +29,11 @@
     dotonbori: 3000,
     'mt-fuji': 3500,
     // アニメの聖地（data/tourism-seichi.js）
-    'kamakura-koko-mae': 4000
+    'kamakura-koko-mae': 4000,
+    'suga-jinja': 4000,
+    'toyosato-school': 4000,
+    'shimokitazawa': 4000,
+    'chichibu-bridge': 4000
   };
 
   /** 料金：決まっていれば 0 以上の整数、未定なら null */

@@ -196,8 +196,45 @@
    * （エンジンの造形と歩ける場所がずれない）。値は読むたびに決める（3D を始める前に preload でモデルを読む）
    */
   const LAYOUT_KEYS = ['spawn', 'walk', 'solid', 'points', 'fogFar', 'sky', 'field'];
+
+  /**
+   * 坂と段の高さ：歩ける場所の形に h（数か [始め, 終わり]。seg は線に沿って変わる）があれば、
+   * 最初に入る形の高さを返す（どれにも入らなければ 0）。Blender のスクリプト（field_kit.height_at）と同じ
+   */
+  function inside(sh, x, z) {
+    if (sh.rect) return x >= sh.rect[0] && x <= sh.rect[2] && z >= sh.rect[1] && z <= sh.rect[3];
+    if (!sh.seg) return false;
+    const [x0, z0, x1, z1] = sh.seg;
+    const dx = x1 - x0, dz = z1 - z0;
+    const t = Math.max(0, Math.min(1, ((x - x0) * dx + (z - z0) * dz) / (dx * dx + dz * dz || 1)));
+    return Math.hypot(x - (x0 + dx * t), z - (z0 + dz * t)) <= sh.r;
+  }
+  function heightOf(model) {
+    if (!model || !model.layout || !model.layout.heights) return null;
+    if (!model._height) {
+      const zones = model.layout.walk.filter((sh) => sh.h !== undefined);
+      model._height = (x, z) => {
+        for (const sh of zones) {
+          if (!inside(sh, x, z)) continue;
+          if (!Array.isArray(sh.h)) return sh.h;
+          if (!sh.seg) return sh.h[0];
+          const [x0, z0, x1, z1] = sh.seg;
+          const dx = x1 - x0, dz = z1 - z0;
+          const t = Math.max(0, Math.min(1, ((x - x0) * dx + (z - z0) * dz) / (dx * dx + dz * dz || 1)));
+          return sh.h[0] + (sh.h[1] - sh.h[0]) * t;
+        }
+        return 0;
+      };
+    }
+    return model._height;
+  }
   function withLayout(base, id, extra) {
     const L = Object.assign({}, base, extra);
+    Object.defineProperty(L, 'heightAt', { // 坂と段のある地図だけ（モデルの layout.heights が true）
+      enumerable: true,
+      configurable: true,
+      get() { return heightOf(IJC.FieldModels[id]) || base.heightAt; }
+    });
     LAYOUT_KEYS.forEach((k) => Object.defineProperty(L, k, {
       enumerable: true,
       configurable: true,
@@ -217,6 +254,7 @@
     const paint = ctx.basic(0xfffffd);
     paint.vertexColors = true;
     const tint = new T.Color();
+    const height = heightOf(model) || (() => 0);
     const poses = {};
     list.forEach((p) => {
       const pose = p.pose || 'stand';
@@ -227,7 +265,7 @@
         const mesh = ctx.inst(geometry(T, model, pose + '-' + part), paint, group.length);
         mesh.renderOrder = -1;
         group.forEach((p, i) => {
-          put(mesh, i, p.x, 0.02, p.z, p.ry);
+          put(mesh, i, p.x, height(p.x, p.z) + 0.02, p.z, p.ry);
           mesh.setColorAt(i, tint.set(part === 'fix' ? 0xffffff : p[part]));
         });
       });

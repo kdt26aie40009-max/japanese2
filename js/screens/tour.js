@@ -19,8 +19,8 @@
   const TEXT = {
     'tour.title': ['3D 日本観光', '3D Japan tour', '3D 日本观光', '3D 일본 관광', 'Du lịch Nhật Bản 3D', '3D जापान भ्रमण', 'Wisata Jepang 3D'],
     'tour.lead': ['日本の観光地を 3D で歩きながら、日本語と文化を学びます。', 'Walk around famous places in Japan in 3D and learn Japanese and culture.', '在3D中漫步日本景点，学习日语和文化。', '일본의 관광지를 3D로 걸으며 일본어와 문화를 배웁니다.', 'Dạo quanh các địa điểm du lịch Nhật Bản bằng 3D và học tiếng Nhật cùng văn hóa.', '3D मा जापानका पर्यटकीय स्थलमा घुम्दै जापानी भाषा र संस्कृति सिक्नुहोस्।', 'Jelajahi tempat wisata Jepang dalam 3D sambil belajar bahasa dan budaya Jepang.'],
-    'tour.cat.famous': ['日本の有名な観光地', 'Famous places in Japan', '日本著名景点', '일본의 유명 관광지', 'Địa điểm nổi tiếng của Nhật Bản', 'जापानका प्रसिद्ध पर्यटकीय स्थल', 'Tempat wisata terkenal di Jepang'],
-    'tour.cat.anime': ['アニメの聖地', 'Anime pilgrimage spots', '动漫圣地', '애니메이션 성지', 'Địa điểm hành hương anime', 'एनिमे तीर्थस्थल', 'Lokasi ziarah anime'],
+    'tour.cat.famous': ['日本観光', 'Famous places in Japan', '日本著名景点', '일본의 유명 관광지', 'Địa điểm nổi tiếng của Nhật Bản', 'जापानका प्रसिद्ध पर्यटकीय स्थल', 'Tempat wisata terkenal di Jepang'],
+    'tour.cat.anime': ['聖地巡礼（アニメ）', 'Anime pilgrimage spots', '动漫圣地', '애니메이션 성지', 'Địa điểm hành hương anime', 'एनिमे तीर्थस्थल', 'Lokasi ziarah anime'],
     'tour.soon': ['準備中', 'Coming later', '准备中', '준비 중', 'Đang chuẩn bị', 'तयारी हुँदैछ', 'Segera hadir'],
     'tour.price': ['{n} コインで開放', 'Unlock for {n} coins', '{n} 金币解锁', '{n}코인으로 열기', 'Mở khóa với {n} xu', '{n} सिक्कामा खोल्नुहोस्', 'Buka dengan {n} koin'],
     'tour.unlocked': ['開放済み', 'Unlocked', '已解锁', '열림', 'Đã mở', 'खोलिएको', 'Terbuka'],
@@ -397,15 +397,30 @@ html.tour-expanded .topbar{visibility:hidden}
         root.innerHTML = `
           ${ui.head(t('tour.title'), '#/explore')}
           <p class="muted">${ui.esc(t('tour.lead'))}</p>
+          <div class="row" style="flex-wrap:wrap;gap:8px">
+            ${['famous','anime'].map(cat => `<button type="button" class="btn btn-secondary" data-jump-tour="${cat}" style="flex:1 1 140px;white-space:normal;min-height:44px">${cat==='anime'?'🎬':'🗾'} ${ui.esc(t('tour.cat.'+cat))} (${T.stages(cat).length})</button>`).join('')}
+          </div>
+          <details class="small" style="margin:12px 0;overflow-wrap:anywhere">
+            <summary style="cursor:pointer;padding:8px 0">© OpenStreetMap contributors · 国土地理院</summary>
+            <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> ·
+            <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>
+            <p>出典：<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">国土地理院（標高タイル）</a>を加工</p>
+            ${['suga-jinja','toyosato-school','shimokitazawa','chichibu-bridge'].filter(id => T.spot(id)).map(id => `<p><a download href="tools/blender/fields/geo/${id}.geo.json">${ui.esc(ui.plain(T.spot(id).title))} ↓ JSON (ODbL 1.0)</a></p>`).join('')}
+          </details>
           <p class="small"><strong>🪙 ${ui.esc(t('tour.coins', { n: IJC.Coins.earned().toLocaleString(IJC.i18n.lang) }))}</strong></p>
           <div class="section">
-            <h2>${ui.esc(t('tour.cat.famous'))}</h2>
+            <h2 tabindex="-1" style="scroll-margin-top:80px" data-tour-group="famous">🗾 ${ui.esc(t('tour.cat.famous'))}</h2>
             <div class="stack">${T.stages('famous').length ? T.stages('famous').map(card).join('') : `<div class="card muted" data-nodata>${ui.esc(t('tour.noData'))}</div>`}</div>
           </div>
           <div class="section">
-            <h2>${ui.esc(t('tour.cat.anime'))}</h2>
+            <h2 tabindex="-1" style="scroll-margin-top:80px" data-tour-group="anime">🎬 ${ui.esc(t('tour.cat.anime'))}</h2>
             <div class="stack">${T.stages('anime').length ? T.stages('anime').map(card).join('') : `<div class="card muted" style="opacity:.7">${ui.esc(t('tour.soon'))}</div>`}</div>
           </div>`;
+        root.querySelectorAll('[data-jump-tour]').forEach(b => b.onclick = () => {
+          const heading = root.querySelector('[data-tour-group="' + b.dataset.jumpTour + '"]');
+          heading.focus({preventScroll:true});
+          heading.scrollIntoView({block:'start'});
+        });
         root.querySelectorAll('[data-unlock]').forEach((b) => b.addEventListener('click', () => {
           const st = T.stage(b.dataset.unlock);
           if (st && st.price === 0) {

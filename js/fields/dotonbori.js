@@ -298,11 +298,14 @@
         }
       }
 
-      // 川の北（川に向いた面）
+      // 川の北（川に向いた面）。モデルがあるときは、戎橋の北の心斎橋筋の入口（x = ±4.25 の内）をあける
       let bi = 0;
       for (let x = -46; x <= 46; bi++) {
         const w = 5.4 + rand() * 2.6;
-        building(x + w / 2, w - 0.15, 9 + rand() * 10, -17, -1, { roofSign: bi % 3 === 1 });
+        const h = 9 + rand() * 10;
+        if (!model || x > 4.25 || x + w < -4.25) building(x + w / 2, w - 0.15, h, -17, -1, { roofSign: bi % 3 === 1 });
+        else if (x < -4.25) building((x - 4.25) / 2, -4.25 - x - 0.15, h, -17, -1, {});
+        else if (x + w > 4.25) building((x + w + 4.25) / 2, x + w - 4.25 - 0.15, h, -17, -1, {});
         x += w;
       }
       // 通りの南。x = -7.4 はお好み焼き、14 はたこ焼きの店（下で店先を作る）、-24 は劇場
@@ -411,8 +414,8 @@
         bx(0x33303a, 8.2, 0.03, 0.03, 0, 4.7, z);
         for (let i = 0; i < 5; i++) lamp(i % 2 ? 0xfff1d8 : 0xff6a4d, -2.8 + i * 1.4, 4.4, z, 0.9);
       });
-      // 商店街の南の端（出発点の後ろ）：突き当たりの店
-      building(0, 13, 9, 22.5, 1);
+      // 商店街の南の端（出発点の後ろ）：突き当たりの店（モデルがあるときは、商店街がモデルの屋根の下で南へ続く）
+      if (!model) building(0, 13, 9, 22.5, 1);
 
       // ---------- 川に映る看板の色（水面に置いた細い帯。光の計算なし） ----------
       const REF = [0x8a4a58, 0x8a7a48, 0x3f7f9c, 0x8a5a80, 0x4a8a74];
@@ -550,19 +553,27 @@
      * points の view は到着したときの視点の案（Codex2 の R3 待ち。今のエンジンは読まない）：
      * yaw の向きで地点を見て、back（m）だけ手前に立つ
      */
+    const WALK_BASE = [
+      { rect: [-3.5, 7, 3.5, 20] },          // 戎橋へ向かう商店街
+      { rect: [-34, 2, 34, 8] },             // 川に沿った通り（劇場・たこ焼きの店）
+      { rect: [-2.6, -16.5, 2.6, 2.5] },     // 戎橋（左右は欄干）
+      { rect: [-34, -2.6, 34, -0.2] },       // 川沿いの遊歩道（南の岸）
+      { rect: [-12.5, -0.6, -10.5, 2.4] },   // 遊歩道へ下りる所（西）
+      { rect: [10.5, -0.6, 12.5, 2.4] },     // 遊歩道へ下りる所（東）
+      { rect: [-20, -16.5, 20, -13.4] }      // 北の岸の遊歩道
+    ];
+    // モデル（Blender）があるときの歩ける場所：戎橋筋を南へ、川に沿った通りを東西へのばし、北の心斎橋筋に入れる。
+    // 橋・川・遊歩道・植え込み・列の数字は WALK_BASE のまま（tests/tour-check.js が確かめる）。tools/blender/fields/dotonbori.py と同じ
+    const WALK_MODEL = [
+      { rect: [-3.5, 7, 3.5, 47] }, { rect: [-56, 2, 56, 8] }, ...WALK_BASE.slice(2),
+      { rect: [-3.5, -50, 3.5, -16] }       // 心斎橋筋（屋根のある商店街）
+    ];
+    const hasModel = () => !!(window.IJC.FieldModels && window.IJC.FieldModels.dotonbori);
     const layout = {
-      spawn: { x: 0, z: 16, yaw: 0 },
-      fogFar: 80,
+      get spawn() { return hasModel() ? { x: 0, z: 36, yaw: 0 } : { x: 0, z: 16, yaw: 0 }; },
+      get fogFar() { return hasModel() ? 110 : 80; },
       sky: 0x6d7099,
-      walk: [
-        { rect: [-3.5, 7, 3.5, 20] },          // 戎橋へ向かう商店街
-        { rect: [-34, 2, 34, 8] },             // 川に沿った通り（劇場・たこ焼きの店）
-        { rect: [-2.6, -16.5, 2.6, 2.5] },     // 戎橋（左右は欄干）
-        { rect: [-34, -2.6, 34, -0.2] },       // 川沿いの遊歩道（南の岸）
-        { rect: [-12.5, -0.6, -10.5, 2.4] },   // 遊歩道へ下りる所（西）
-        { rect: [10.5, -0.6, 12.5, 2.4] },     // 遊歩道へ下りる所（東）
-        { rect: [-20, -16.5, 20, -13.4] }      // 北の岸の遊歩道
-      ],
+      get walk() { return hasModel() ? WALK_MODEL : WALK_BASE; },
       solid,
       preload: () => (window.IJC.FieldModel ? window.IJC.FieldModel.load('dotonbori') : Promise.resolve(null)),
       points: {

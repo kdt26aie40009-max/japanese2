@@ -2,8 +2,11 @@
  * 姫路城の造形（Blender で作ったモデルを表示する）。担当：Claude 3
  *
  * - js/features/tourism3d.js と js/fields/field-model.js のあとに読み込む。
- * - モデル（himeji-castle.model.js）は 3D を開くときだけ読み込む（地図の preload）。読み込めなかったときは、エンジンの造形のまま動く。
- * - 出発点・歩ける場所・通れない場所・地点はエンジンの地図と同じ。石垣の上の段は歩ける場所の外。
+ * - モデル（himeji-castle.model.js）は 3D を開くときだけ読み込む（地図の preload）。
+ * - 地図（出発点・歩ける場所・高さ・通れない場所・地点・人）はモデルの layout を使う：実際の配置に近い形
+ *   （内堀の桜門橋 → 大手門 → 三の丸広場 → 菱の門 → 西の丸 / いの門〜ほの門の上り道 → 備前丸と大天守）。
+ *   歩ける場所の形に高さがあり、坂と段を上る（field-model.js の heightAt）。
+ *   モデルを読み込めなかったときは、エンジンの地図と造形のまま動く（field-model.js の withLayout）。
  * - 元の形は tools/blender/fields/himeji_castle.py（Blender で作り、himeji-castle.blend に保存）。
  */
 (function () {
@@ -15,17 +18,19 @@
   if (!E || !F || !base) return;
   const model = () => window.IJC.FieldModels[ID];
 
-  E.registerLayout(ID, ({ makeKit }) => Object.assign({}, base, {
+  E.registerLayout(ID, ({ makeKit }) => F.withLayout(base, ID, {
     preload: () => F.load(ID),
     build(T, scene, ctx) {
-      if (!model()) { base.build(T, scene, ctx); return; }
-      F.draw(T, scene, ctx, model(), { seed: 13, touchKeep: { bush: 2 } });
-      const K = makeKit(T, ctx);
-      K.person(3, 6, 0x2f4a6a, 0x30343a, Math.PI * 0.85);       // 案内の人
-      K.person(2.2, -60.6, 0x2f4a6a, 0x30343a, Math.PI);         // 入口の係の人
+      const m = model();
+      if (!m) { base.build(T, scene, ctx); return; }
+      F.draw(T, scene, ctx, m, { seed: 46, touchKeep: { bush: 2 } });
+      const low = ctx.quality === 'low';
+      const list = (m.layout.field.people || []).filter((p, i) => !low || i < 6);
+      F.people(T, scene, ctx, m, list, makeKit(T, ctx).put);
     },
     backdrop(T, ctx) {
-      return model() ? F.backdrop(T, ctx, model()) : (base.backdrop ? base.backdrop(T, ctx) : new T.Group());
+      if (model()) return F.backdrop(T, ctx, model());
+      return base.backdrop ? base.backdrop(T, ctx) : new T.Group();
     }
   }));
 })();

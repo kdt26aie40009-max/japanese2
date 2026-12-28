@@ -64,7 +64,9 @@ The separate internet culture quiz offers 43 multiple-choice questions on meanin
 
 Select a prefecture on the map or use the regional buttons. All 47 prefectures across nine regions have three lessons each, covering a sight, a local expression and a specialty. Open any of the 141 lessons for readings, examples and dated sources. All lessons are available in seven languages and marked under review. Six destinations offer 3D walks.
 
-全6地点の観光ガイドを無料で読めます。3D散策は、初回プレゼントや学習で獲得したコインで開放します。コインを使うのは初回の開放時だけです。**開放済みの地点には何度でも無料で再入場できます。**
+日本観光6地点（伏見稲荷大社・浅草・奈良公園・姫路城・道頓堀・富士山周辺）と聖地巡礼5地点を一覧のボタンで選べます。日本観光の6地点は、実際の配置や距離感を参考にBlenderで作り直しました。神奈川県の「鎌倉高校前」では、駅から踏切、坂道、砂浜を巡り、江ノ電の歴史や撮影時のマナーを学べます。
+
+全11地点の観光ガイドを無料で読めます。3D散策は、初回プレゼントや学習で獲得したコインで開放します。コインを使うのは初回の開放時だけです。**開放済みの地点には何度でも無料で再入場できます。**
 
 | 地点 | 初回の開放に必要なコイン |
 | --- | ---: |
@@ -74,10 +76,15 @@ Select a prefecture on the map or use the regional buttons. All 47 prefectures a
 | 姫路城 | 2,500 |
 | 道頓堀 | 3,000 |
 | 富士山 | 3,500 |
+| 鎌倉高校前・須賀神社・豊郷小学校旧校舎群・下北沢・秩父（聖地巡礼） | 各4,000 |
+
+豊郷では中央階段で校舎の階を移動できます。秩父では橋の上と河原を歩けます。各モデルは最初に開く際に読み込み、端末のキャッシュに残っている間はオフラインでも利用できます。
+
+地図 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)。須賀神社・豊郷・下北沢・秩父の[加工済み地図データ](tools/blender/fields/geo/)は [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) で提供します。標高は[国土地理院の標高タイル](https://maps.gsi.go.jp/development/ichiran.html)を加工しました。各JSONは3D一覧の出典欄から取得できます。建物や道には推定・簡略化した部分があります。
 
 開放した地点で「3D」を選び、矢印キーや画面のスティックで歩きます。ドラッグで周囲を見渡し、立ち寄り地点を巡ったり、散策中に出会う人に近づいて会話したりできます。
 
-**スマホで全画面にする**　6地点とも、3D散策中に右上の「⛶ 全画面」をタップします。縦向き・横向きのまま切り替えられます。「全画面解除」で元の表示に戻り、「✕」で3D散策を終了します。iPhoneなどで標準の全画面表示が使えない場合は、ブラウザーの表示領域いっぱいに広がります。アドレスバーなどが残ることがあります。
+**スマホで全画面にする**　11地点とも、3D散策中に右上の「⛶ 全画面」をタップします。縦向き・横向きのまま切り替えられます。「全画面解除」で元の表示に戻り、「✕」で3D散策を終了します。iPhoneなどで標準の全画面表示が使えない場合は、ブラウザーの表示領域いっぱいに広がります。アドレスバーなどが残ることがあります。
 
 All six guides are free. Unlock each 3D walk once with your welcome gift or study rewards. Return visits are free. On mobile, tap **Full screen** in portrait or landscape. Tap **Exit full screen** to return. If native full screen is unavailable, the walk fills the browser viewport.
 
@@ -93,7 +100,7 @@ Preview six backgrounds in the item shop. Each costs 500 coins once. Choose a ba
 
 初期名は「しばこし」です。**設定 → 相棒の名前 → 名前を保存** で、いつでも無料で変更できます。空欄で保存すると初期名に戻ります。名前はブラウザーに保存され、表示言語を変えてもホーム、お世話、セリフ、3D散策で同じ名前を使います。名前を変えても育成記録は残ります。
 
-ホームでしばこしの頭を長押ししてなでたり、ご飯を口元へ運んだり、ボール遊びや寝かしつけをしたりできます。お世話は無料です。満腹度は約6時間で100から0になりますが、空腹によるペナルティはありません。全6地点の3D散策でプレイヤーの後ろをゆっくり歩き、距離が開くと徐々に速くなります。
+ホームでしばこしの頭を長押ししてなでたり、ご飯を口元へ運んだり、ボール遊びや寝かしつけをしたりできます。お世話は無料です。満腹度は約6時間で100から0になりますが、空腹によるペナルティはありません。全11地点の3D散策でプレイヤーの後ろをゆっくり歩き、距離が開くと徐々に速くなります。
 
 Feed, pet and play fetch with Shibakoshi at home. Rename your companion for free in Settings. The name stays the same across languages. Your companion follows at a relaxed pace and speeds up gradually when far behind.
 
