@@ -125,7 +125,7 @@
       } else button('↓ M2M100 · 650 MB',()=>run('install'));
       if (state!=='empty') button(IJC.t('common.delete'),()=>run('delete'));
     }
-    async function run(action,text,lang,signal) {
+    async function run(action,text,lang,signal,from=source.value) {
       if (busy) return '';
       busy=true;
       info.textContent='…';
@@ -141,7 +141,7 @@
             else if (data.error) reject(Error('model'));
             else resolve(data);
           };
-          worker.postMessage({action,text,lang,from:source.value});
+          worker.postMessage({action,text,lang,from});
         });
         if (reply.state) state=reply.state;
         info.textContent=state==='ready'?'✓ M2M100':'';
@@ -160,6 +160,11 @@
       }
     }
     box.ontoggle=()=>{ if (box.open && !busy) run('status'); };
+    stop.photo=async()=>{
+      if (busy) return null;
+      if (state!=='ready') await run('status');
+      return state==='ready' && !busy ? (action,text,to,signal)=>run(action,text,to,signal,'ja') : null;
+    };
     return stop;
   };
 })();

@@ -365,5 +365,293 @@
     });
   }
 
-  IJC.FieldModel = { load, geometry, merge, draw, backdrop, withLayout, people };
+
+  // ---------- 第 4 期：街の人（通行人・観光客・買い物客・店の人） ----------
+  // 形と動きは共通の NPC（npc-model.data.js、元は tools/blender/npc.py）。骨で動かすと 1 人 1 回の描画になるので、
+  // 歩き 8 コマ・立ち 4 コマの形を最初に CPU で計算しておき、コマごとに InstancedMesh で全員をまとめて描く（描画は最大 12 回）。
+  // 人ごとの色（肌・髪・上着・ズボン）は instance の属性で渡し、素材の色の計算に足す。
+  const PAL = {
+    skin: [0xf1cfae, 0xe8bf98, 0xdcae86, 0xc99a72, 0xf5d9bd, 0xb98a63],
+    hair: [0x1d1714, 0x2b211b, 0x3a2a20, 0x4a3426, 0x6b6460, 0x9a948f, 0x5a3a26, 0x7a5a3a],
+    top: [0xf2f0ea, 0x2f3b4f, 0x23272e, 0x8a99a8, 0x6d7f5a, 0xb24a3c, 0xd9c7a8, 0x3c6e9f, 0x9b4f6a, 0xe2b04a, 0x5d5f63,
+      0x8c5a3a, 0x4f8f8a, 0xc9d3dc, 0x7a2f35, 0x3a4a3a],
+    bottom: [0x2a2d33, 0x3a4458, 0x1f2a3c, 0x6b5a48, 0xbfb6a2, 0x4a4a4a, 0x2c3e50, 0x7f7468, 0x3b3530, 0x52606e],
+    staff: [0x2f3b4f, 0xf2f0ea, 0x7a2f35, 0x23272e, 0x3a4a3a]
+  };
+  let CROWD_KIT = null;
+  function crowdKit(T) {
+    const D = window.IJC.NpcModelData;
+    if (!D) return null;
+    if (CROWD_KIT && CROWD_KIT.T === T) return CROWD_KIT;
+    const n = D.pos.length / 3;
+    const bones = D.bones.map((b) => {
+      const bone = new T.Bone();
+      bone.position.fromArray(b.t);
+      bone.quaternion.fromArray(b.q);
+      return bone;
+    });
+    D.bones.forEach((b, i) => { if (b.p >= 0) bones[b.p].add(bones[i]); });
+    bones[0].updateMatrixWorld(true);
+    const inv = bones.map((b) => b.matrixWorld.clone().invert());
+    const index = new T.Uint16BufferAttribute(D.index, 1);
+    const part = new Float32Array(n);
+    for (let i = 0; i < n; i++) part[i] = D.part[i];
+    const partAttr = new T.Float32BufferAttribute(part, 1);
+    const qs = D.bones.map(() => new T.Quaternion());
+    const mats = D.bones.map(() => new T.Matrix4());
+    const v = new T.Vector3(), acc = new T.Vector3();
+    /** 動き name の時刻 t の形 */
+    function pose(name, t) {
+      const c = D.clips[name];
+      let k = 0;
+      while (k < c.times.length - 2 && c.times[k + 1] <= t) k++;
+      const t0 = c.times[k], t1 = c.times[k + 1];
+      const a = t1 > t0 ? Math.min(1, Math.max(0, (t - t0) / (t1 - t0))) : 0;
+      bones.forEach((b, i) => {
+        const q = c.q[i];
+        const q0 = new T.Quaternion(q[k * 4], q[k * 4 + 1], q[k * 4 + 2], q[k * 4 + 3]);
+        const q1 = new T.Quaternion(q[k * 4 + 4], q[k * 4 + 5], q[k * 4 + 6], q[k * 4 + 7]);
+        qs[i].slerpQuaternions(q0, q1, a);
+        b.quaternion.copy(qs[i]);
+      });
+      bones[0].position.set(
+        c.hips[k * 3] + (c.hips[k * 3 + 3] - c.hips[k * 3]) * a,
+        c.hips[k * 3 + 1] + (c.hips[k * 3 + 4] - c.hips[k * 3 + 1]) * a,
+        c.hips[k * 3 + 2] + (c.hips[k * 3 + 5] - c.hips[k * 3 + 2]) * a);
+      bones[0].updateMatrixWorld(true);
+      bones.forEach((b, i) => mats[i].multiplyMatrices(b.matrixWorld, inv[i]));
+      const out = new Float32Array(n * 3);
+      for (let i = 0; i < n; i++) {
+        v.fromArray(D.pos, i * 3);
+        acc.set(0, 0, 0);
+        for (let j = 0; j < 2; j++) {
+          const w = D.skin[i * 4 + 2 + j];
+          if (w > 0) acc.add(v.clone().applyMatrix4(mats[D.skin[i * 4 + j]]).multiplyScalar(w));
+        }
+        out.set([acc.x, acc.y, acc.z], i * 3);
+      }
+      const g = new T.BufferGeometry();
+      g.setAttribute('position', new T.Float32BufferAttribute(out, 3));
+      g.setAttribute('part', partAttr);
+      g.setIndex(index);
+      g.computeVertexNormals();
+      return g;
+    }
+    const walkDur = D.clips.walk.times[D.clips.walk.times.length - 1];
+    const idleDur = D.clips.idle.times[D.clips.idle.times.length - 1];
+    const frames = [];
+    for (let k = 0; k < 8; k++) frames.push({ kind: 'walk', geo: pose('walk', walkDur * k / 8) });
+    for (let k = 0; k < 4; k++) frames.push({ kind: 'idle', geo: pose('idle', idleDur * k / 4) });
+    const shoes = D.palette.shoes, eyes = D.palette.eyes;
+    CROWD_KIT = { T, frames, walkDur, idleDur, walkSpeed: D.walkSpeed, triangles: D.index.length / 3, shoes, eyes };
+    return CROWD_KIT;
+  }
+
+  /**
+   * 街の人を置いて動かす。opts：
+   *   walk・solid（地図の形）、stand（立っている人 [{ x, z, ry, top, bottom }]、店の人など：その場で立ちの動き）、
+   *   spacing（道すじの何 m に 1 人：PC）、busy（[{ rect, k }]：その中の道すじは k 倍の人）、near（描く距離 m、既定 42）、max（一度に描く人の上限：三角形の数を抑える）
+   * 歩く人は歩ける場所の中の道すじ（長方形は長い向きの線、線の形はその線）を行き来し、ときどき立ち止まって
+   * 店や景色の方を見る。通れない場所（店先・看板）の近くでは道すじを切る。動きを止める設定のときは立ったまま
+   */
+  function crowd(T, scene, ctx, model, opts) {
+    const K = crowdKit(T);
+    if (!K) return null;
+    const o = opts || {};
+    const low = ctx.quality === 'low';
+    const touch = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+    const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const height = heightOf(model) || (() => 0);
+    const walk = o.walk || [], solid = o.solid || [];
+    const rand = rng(o.seed || 101);
+    const pick = (a) => a[Math.floor(rand() * a.length)];
+    const free = (x, z, pad) => walk.some((sh) => inside(sh, x, z)) &&
+      !solid.some((sh) => (sh.rect ? x > sh.rect[0] - pad && x < sh.rect[2] + pad && z > sh.rect[1] - pad && z < sh.rect[3] + pad
+        : inside(sh, x, z)));
+
+    // 道すじ：[x0, z0, x1, z1]
+    const lines = [];
+    walk.forEach((sh) => {
+      if (sh.rect) {
+        const [x0, z0, x1, z1] = sh.rect;
+        const w = x1 - x0, d = z1 - z0;
+        const along = w >= d;
+        const short = along ? d : w;
+        if (short < 1.6 || Math.max(w, d) < 5) return;
+        const lanes = Math.max(1, Math.min(3, Math.floor(short / 2.6)));
+        for (let k = 0; k < lanes; k++) {
+          const f = (k + 0.5) / lanes;
+          if (along) lines.push([x0 + 0.8, z0 + d * f, x1 - 0.8, z0 + d * f, short / lanes]);
+          else lines.push([x0 + w * f, z0 + 0.8, x0 + w * f, z1 - 0.8, short / lanes]);
+        }
+      } else if (sh.seg && sh.r >= 0.8) {
+        const [x0, z0, x1, z1] = sh.seg;
+        if (Math.hypot(x1 - x0, z1 - z0) >= 5) lines.push([x0, z0, x1, z1, sh.r * 2]);
+      }
+    });
+    const routes = [];
+    lines.forEach(([x0, z0, x1, z1, width]) => {   // 通れない所で切る
+      const L = Math.hypot(x1 - x0, z1 - z0);
+      const steps = Math.max(2, Math.ceil(L / 0.5));
+      let start = null;
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps, x = x0 + (x1 - x0) * t, z = z0 + (z1 - z0) * t;
+        const ok = free(x, z, 0.7);
+        if (ok && start === null) start = t;
+        if ((!ok || i === steps) && start !== null) {
+          const t1 = ok ? t : (i - 1) / steps;
+          if ((t1 - start) * L >= 4) {
+            routes.push({ x0: x0 + (x1 - x0) * start, z0: z0 + (z1 - z0) * start, x1: x0 + (x1 - x0) * t1, z1: z0 + (z1 - z0) * t1,
+              L: (t1 - start) * L, lane: Math.max(0, Math.min(0.9, width / 2 - 0.7)) });
+          }
+          start = null;
+        }
+      }
+    });
+    // 賑やかな所（opts.busy：[{ rect, k }]、商店街など）は k 倍の人
+    routes.forEach((r) => {
+      const mx = (r.x0 + r.x1) / 2, mz = (r.z0 + r.z1) / 2;
+      const b = (o.busy || []).find((z) => mx >= z.rect[0] && mx <= z.rect[2] && mz >= z.rect[1] && mz <= z.rect[3]);
+      r.w = r.L * (b ? b.k : 1);
+    });
+    const total = routes.reduce((s, r) => s + r.L, 0);
+    const weight = routes.reduce((s, r) => s + r.w, 0);
+    // 人の数：道すじ spacing m に 1 人（PC）。指の端末は 6 割、軽量表示は 3.5 割。計算が重くならないよう 260 人まで
+    const want = Math.round(Math.min(260, total / (o.spacing || 8)) * (low ? 0.35 : touch ? 0.6 : 1));
+    const actors = [];
+    function colors(staff) {
+      return { skin: pick(PAL.skin), hair: pick(PAL.hair), top: staff ? pick(PAL.staff) : pick(PAL.top), bottom: pick(PAL.bottom) };
+    }
+    if (total > 0) {
+      for (let i = 0; i < want; i++) {
+        let s = rand() * weight, r = routes[0];
+        for (const rr of routes) { if (s <= rr.w) { r = rr; break; } s -= rr.w; }
+        const lane = (rand() * 2 - 1) * r.lane;
+        const nx = -(r.z1 - r.z0) / r.L, nz = (r.x1 - r.x0) / r.L;
+        // その道すじで、横にずれても通れる所だけを使う
+        const ok = [0.1, 0.5, 0.9].every((t) => free(r.x0 + (r.x1 - r.x0) * t + nx * lane, r.z0 + (r.z1 - r.z0) * t + nz * lane, 0.35));
+        const speed = K.walkSpeed * (0.82 + rand() * 0.36);
+        actors.push({
+          r, lane: ok ? lane : 0, nx, nz, s: rand() * r.L, dir: rand() < 0.5 ? 1 : -1, speed,
+          phase: rand(), idle: rand(), wait: rand() < 0.25 ? rand() * 4 : 0, browse: rand() < 0.3,
+          scale: 0.93 + rand() * 0.13, c: colors(false), x: 0, z: 0, yaw: 0, look: 0
+        });
+      }
+    }
+    (o.stand || []).forEach((p) => {    // 店の人・立ち止まっている人（その場で立ちの動き）
+      actors.push({ fixed: true, x: p.x, z: p.z, yaw: p.ry || 0, idle: rand(), scale: 0.95 + rand() * 0.08,
+        c: p.top != null ? { skin: pick(PAL.skin), hair: pick(PAL.hair), top: p.top, bottom: p.bottom } : colors(true) });
+    });
+    if (!actors.length) return null;
+
+    // 素材：Lambert（ほかの人と同じ光）に、人ごとの色を足す
+    const material = new T.MeshLambertMaterial({ color: 0xffffff });
+    material.onBeforeCompile = (sh) => {
+      sh.vertexShader = sh.vertexShader
+        .replace('#include <common>', '#include <common>\nattribute float part;\nattribute vec3 cSkin;\nattribute vec3 cHair;\n' +
+          'attribute vec3 cTop;\nattribute vec3 cBottom;\nvarying vec3 vPart;')
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvPart = part < 0.5 ? cSkin : part < 1.5 ? cHair : part < 2.5 ? cTop :' +
+          ' part < 3.5 ? cBottom : part < 4.5 ? vec3(' + K.shoes.join(',') + ') : vec3(' + K.eyes.join(',') + ');');
+      sh.fragmentShader = sh.fragmentShader
+        .replace('#include <common>', '#include <common>\nvarying vec3 vPart;')
+        .replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb *= vPart;');
+    };
+    material.customProgramCacheKey = () => 'ijc-crowd-1';
+    const cap = actors.length;
+    const lin = new T.Color();
+    const meshes = K.frames.map((f) => {
+      const g = new T.BufferGeometry();
+      ['position', 'normal', 'part'].forEach((a) => g.setAttribute(a, f.geo.getAttribute(a)));
+      g.setIndex(f.geo.getIndex());
+      ['cSkin', 'cHair', 'cTop', 'cBottom'].forEach((a) => {
+        const at = new T.InstancedBufferAttribute(new Float32Array(cap * 3), 3);
+        at.setUsage(T.DynamicDrawUsage);
+        g.setAttribute(a, at);
+      });
+      const m = new T.InstancedMesh(g, material, cap);
+      m.instanceMatrix.setUsage(T.DynamicDrawUsage);
+      m.frustumCulled = false;
+      m.count = 0;
+      m.name = 'crowd';
+      ctx.add(m);
+      return m;
+    });
+    const linear = (hex) => { lin.set(hex); return [lin.r, lin.g, lin.b]; };
+    actors.forEach((a) => { a.lc = { cSkin: linear(a.c.skin), cHair: linear(a.c.hair), cTop: linear(a.c.top), cBottom: linear(a.c.bottom) }; });
+    const near = Math.min(o.near || 42, (scene.fog && scene.fog.far) || 80);
+    const maxDraw = Math.min(o.max || 40, Math.round((o.max || 40) * (low ? 0.4 : touch ? 0.65 : 1)));
+    const mtx = new T.Matrix4(), q = new T.Quaternion(), pos = new T.Vector3(), scl = new T.Vector3(), up = new T.Vector3(0, 1, 0);
+    let last = performance.now();
+    const place = (a) => {
+      const r = a.r;
+      const t = a.s / r.L;
+      a.x = r.x0 + (r.x1 - r.x0) * t + a.nx * a.lane;
+      a.z = r.z0 + (r.z1 - r.z0) * t + a.nz * a.lane;
+      a.yaw = Math.atan2((r.x1 - r.x0) * a.dir, (r.z1 - r.z0) * a.dir) + a.look;
+    };
+    actors.forEach((a) => { if (!a.fixed) place(a); });
+    const vis = [];
+    const fwd = new T.Vector3();
+    function step(camera) {
+      const cam = camera.position;
+      camera.getWorldDirection(fwd);
+      const fl = Math.hypot(fwd.x, fwd.z) || 1;
+      const now = performance.now();
+      const dt = Math.min(0.1, (now - last) / 1000);
+      last = now;
+      for (const a of actors) {
+        a.idle = (a.idle + dt / K.idleDur) % 1;
+        if (a.fixed || reduce) continue;
+        if (a.wait > 0) {
+          a.wait -= dt;
+          if (a.wait <= 0) { a.look = 0; place(a); }
+          continue;
+        }
+        a.s += a.dir * a.speed * dt;
+        a.phase = (a.phase + dt * a.speed / K.walkSpeed / K.walkDur) % 1;
+        if (a.s <= 0 || a.s >= a.r.L) {                  // 端で向きを変える
+          a.s = Math.max(0, Math.min(a.r.L, a.s));
+          a.dir = -a.dir;
+          a.wait = 0.8 + rand() * 1.6;
+        } else if (rand() < dt * (a.browse ? 0.12 : 0.03)) {   // 立ち止まって店や景色の方を見る
+          a.wait = a.browse ? 3 + rand() * 6 : 1 + rand() * 2;
+          a.look = (rand() < 0.5 ? 1 : -1) * (a.browse ? Math.PI / 2 : 0.6);
+        }
+        place(a);
+      }
+      // 見ている向きの、近い人から描く（上限 maxDraw。後ろの人は 4 m より近いときだけ）
+      vis.length = 0;
+      for (const a of actors) {
+        const dx = a.x - cam.x, dz = a.z - cam.z;
+        const d = Math.hypot(dx, dz);
+        if (d < near && (d < 4 || (dx * fwd.x + dz * fwd.z) / fl > d * 0.35)) vis.push([d, a]);
+      }
+      if (vis.length > maxDraw) vis.sort((p1, p2) => p1[0] - p2[0]).length = maxDraw;
+      meshes.forEach((m) => { m.count = 0; });
+      for (const [, a] of vis) {
+        const walking = !a.fixed && !reduce && a.wait <= 0;
+        const fi = walking ? Math.floor(a.phase * 8) % 8 : 8 + (reduce ? 0 : Math.floor(a.idle * 4) % 4);
+        const m = meshes[fi];
+        const i = m.count++;
+        pos.set(a.x, height(a.x, a.z) + 0.02, a.z);
+        q.setFromAxisAngle(up, a.yaw);
+        scl.setScalar(a.scale);
+        m.setMatrixAt(i, mtx.compose(pos, q, scl));
+        for (const key of ['cSkin', 'cHair', 'cTop', 'cBottom']) m.geometry.getAttribute(key).array.set(a.lc[key], i * 3);
+      }
+      meshes.forEach((m) => {
+        if (!m.count) return;
+        m.instanceMatrix.needsUpdate = true;
+        ['cSkin', 'cHair', 'cTop', 'cBottom'].forEach((key) => { m.geometry.getAttribute(key).needsUpdate = true; });
+      });
+    }
+    const prev = scene.onBeforeRender;
+    scene.onBeforeRender = function (renderer, sc, camera, target) {
+      step(camera);
+      if (prev) prev.call(this, renderer, sc, camera, target);
+    };
+    return { actors, routes, meshes, triangles: K.triangles };
+  }
+
+  IJC.FieldModel = { load, geometry, merge, draw, backdrop, withLayout, people, crowd };
 })();

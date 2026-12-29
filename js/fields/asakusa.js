@@ -25,7 +25,10 @@
       F.draw(T, scene, ctx, m, { seed: 31, touchKeep: { bush: 2, 'bush-b': 2 } });
       const low = ctx.quality === 'low';
       const list = (m.layout.field.people || []).filter((p, i) => !low || i < 6);
-      F.people(T, scene, ctx, m, list, makeKit(T, ctx).put);
+      F.people(T, scene, ctx, m, list.filter((p) => (p.pose || 'stand') !== 'stand'), makeKit(T, ctx).put);
+      // 第 4 期：街の人（歩く人・立ち止まる人・店の人。field-model.js の crowd）。立っている人はその場で立ちの動き
+      F.crowd(T, scene, ctx, m, { walk: m.layout.walk, solid: m.layout.solid, stand: list.filter((p) => (p.pose || 'stand') === 'stand'),
+        spacing: 3.2, max: 40, busy: [{ rect: [-4, -130, 4, -2], k: 3 }, { rect: [-41, 2, 41, 35], k: 1.6 }], seed: 31 });
     },
     backdrop(T, ctx) {
       if (model()) return F.backdrop(T, ctx, model());

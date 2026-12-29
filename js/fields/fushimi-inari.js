@@ -31,7 +31,9 @@
           const praying = p.role === 'visitor' && Math.abs(p.z - L.points.honden.z + 2.6) < 0.6;
           return Object.assign({ pose: p.role === 'staff' ? 'miko' : praying ? 'pray' : 'stand' }, p);
         });
-        F.people(T, scene, ctx, m, list, makeKit(T, ctx).put);
+        F.people(T, scene, ctx, m, list.filter((p) => p.pose !== 'stand'), makeKit(T, ctx).put);
+        // 第 4 期：街の人（歩く人・立ち止まる人・店の人。field-model.js の crowd）。立っている人はその場で立ちの動き
+        F.crowd(T, scene, ctx, m, { walk: L.walk, solid: L.solid, stand: list.filter((p) => p.pose === 'stand'), spacing: 5.5, max: 38, busy: [{ rect: [-8, -3, 8, 40], k: 1.8 }], seed: 88 });
       },
       backdrop(T, ctx) {
         if (model()) return F.backdrop(T, ctx, model());

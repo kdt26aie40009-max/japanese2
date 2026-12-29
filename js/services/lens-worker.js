@@ -76,9 +76,9 @@ self.onmessage = async ({data})=>{
           if (!value || /(.{4,})\1{3}/u.test(value)) throw Error('unreliable');
           source=target;
         }
-        result.push(value);
+        result.push(value+(part.endsWith('\n')?'\n':' '));
       }
-      return postMessage({value:result.join(' ')});
+      return postMessage({value:result.join('').trim()});
     }
     const keys = new Set((await cache.keys()).map(req=>req.url));
     const ready = Object.keys(hashes).every(f=>keys.has(path(f)));

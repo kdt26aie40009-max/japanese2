@@ -82,6 +82,8 @@
       const F = window.IJC.FieldModel;
       const model = F && window.IJC.FieldModels && window.IJC.FieldModels.dotonbori;
       if (model) F.draw(T, scene, ctx, model, { seed: 16, touchKeep: { 'willow-s': 2 } });
+      // 第 4 期：街の人（歩く人・立ち止まる人。field-model.js の crowd）。道頓堀はいちばん賑やかに
+      if (model && F.crowd) F.crowd(T, scene, ctx, model, { walk: WALK_MODEL, solid, spacing: 3.0, max: 40, busy: [{ rect: [-4, -51, 4, 48], k: 2.2 }, { rect: [-57, 1, 57, 9], k: 1.6 }], seed: 16 });
 
       // 動かない街並みは、地域ごとに 1 つの形に結合して描く（箱を 1 個ずつ置く InstancedMesh は、ソフト描画で
       // 部品の数だけ重くなった。docs/field-07）。光の計算はせず、面の向きごとの明るさを掛けた色を頂点に持たせる

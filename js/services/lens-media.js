@@ -19,18 +19,19 @@
       errorHandler:()=>{}
     });
     return {
-      async read(canvas) {
+      async read(canvas,live=false) {
         const {data} = await worker.recognize(canvas);
-        return data.text.replace(/[ \t]/g,'').trim().slice(0,500);
+        const text=data.text.replace(/[ \t]/g,'').trim();
+        return live?text.slice(0,500):text;
       },
       close:()=>worker.terminate()
     };
   }
-  function frame(source) {
+  function frame(source,limit=2400) {
     const canvas = document.createElement('canvas');
     const w = source.videoWidth || source.width, h = source.videoHeight || source.height;
     if (!w || !h) throw Error('frame');
-    const scale = Math.min(1,1600/Math.max(w,h));
+    const scale = Math.min(1,limit/Math.max(w,h),Math.sqrt(3200000/(w*h)));
     canvas.width = Math.max(1,Math.round(w*scale));
     canvas.height = Math.max(1,Math.round(h*scale));
     const ctx = canvas.getContext('2d');

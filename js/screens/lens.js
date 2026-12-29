@@ -19,9 +19,11 @@
           <label><input type="checkbox" data-scene> 🏯 ⛰️ ResNet-18 · ${esc(possible)} · ↓ 23 MB</label>
           <div class="lens-view" hidden><video muted playsinline></video><output></output></div>
           <div class="lens-row" data-controls hidden>${btn('capture','◉ '+capture,true)}${btn('stop',stop)}</div>
-          <textarea lang="ja" maxlength="500" rows="3" autocomplete="off" spellcheck="false" placeholder="${esc(placeholder)}" aria-label="${esc(placeholder)}"></textarea>
+          <div data-photo hidden></div>
+          <textarea lang="ja" rows="3" autocomplete="off" spellcheck="false" placeholder="${esc(placeholder)}" aria-label="${esc(placeholder)}"></textarea>
           <div class="lens-row">日本語 → <select aria-label="${esc(translate)}">${IJC.data.languages.map(l=>`<option value="${l.code}">${esc(l.name)}</option>`).join('')}</select>
           ${btn('go',translate,true)}${btn('speak','🔊 '+listen)}</div>
+          <div data-photo-settings></div>
           <details data-model></details>
           <div data-pack hidden><p class="small">${esc(api.packLabel())}</p>
             ${btn('packText','↓ '+translate)} ${btn('packMic','↓ '+voice+' 日本語')}</div>
@@ -86,7 +88,14 @@
       list();
     }
     list();
+    let detector;
+    const photo=api.mountPhoto(host,(canvas,x,y)=>{
+      halt(); reset();
+      scan(canvas,run,false,x,y);
+    },()=>{halt();reset();});
     function halt() {
+      detector?.abort();
+      controller?.abort();
       ++run;
       clearTimeout(timer);
       clearTimeout(deadline);
@@ -254,22 +263,44 @@
       halt();
       status.textContent = failed;
     }
-    async function scan(canvas,id,live) {
+    async function scan(canvas,id,live,x,y) {
+      if (!live) {
+        reset();
+        input.value='';
+        if (x===undefined) photo.show(canvas);
+      }
       status.textContent = busy+'…';
       $('[data-controls]').hidden = false;
       $('[data-l=capture]').hidden = !live;
       deadline = setTimeout(()=>fail(id),60000);
       try {
-        const engine = await (worker ||= api.createOCR());
-        if (id!==run) return;
-        const text = await engine.read(canvas);
+        let text='', fallback=false;
+        const mode=live?'light':photo.mode();
+        if (mode!=='light') {
+          detector=new AbortController();
+          try {
+            const lines=await api.detect(canvas,mode,detector.signal);
+            if (id!==run) return;
+            photo.boxes(lines,x||0,y||0);
+            text=lines.map(l=>l.text).join('\n');
+          } catch {
+            if (id!==run) return;
+            fallback=true;
+          }
+        }
+        if (mode==='light'||fallback) {
+          if (!live) photo.boxes([],0,0);
+          const engine = await (worker ||= api.createOCR());
+          if (id!==run) return;
+          text = await engine.read(canvas,live);
+        }
         if (id!==run) return;
         clearTimeout(deadline);
         if (live) {
           previewText(text,$('output'));
           timer = setTimeout(()=>{
             if (id!==run) return;
-            try { scan(api.frame(video),id,true); } catch { fail(id); }
+            try { scan(api.frame(video,960),id,true); } catch { fail(id); }
           },650);
           return;
         }
@@ -284,8 +315,16 @@
         halt();
         const captured = run;
         input.value = text;
-        await analyze();
+        const model=text && target.value!=='ja' && $('[data-auto-mt]').checked ? await stopModel.photo() : null;
         if (captured!==run) return;
+        if (model) {
+          status.textContent='M2M100 …';
+          $('[data-controls]').hidden=false;
+        }
+        await analyze(true,model);
+        if (captured!==run) return;
+        $('[data-controls]').hidden=true;
+        status.textContent=fallback?'PaddleOCR → Tesseract':'';
         if (hint) {
           place.insertAdjacentHTML('afterbegin',btn('hint','📷 '+possible+' · '+hint));
           $('[data-l=hint]').onclick = ()=>showPlace(api.lookup(hint)[0]);
@@ -316,6 +355,7 @@
         return;
       }
       if (!['camera','capture','stop','mic','image','go'].includes(action) && !/^h\d+$/.test(action)) return;
+      if (!['go','stop'].includes(action)) photo.close();
       let shot;
       try { if (action==='capture') shot = api.frame(video); }
       catch { return fail(run); }
@@ -336,7 +376,7 @@
           $('.lens-view').hidden = $('[data-controls]').hidden = false;
           $('[data-l=capture]').hidden = false;
           await video.play();
-          if (id===run) scan(api.frame(video),id,true);
+          if (id===run) scan(api.frame(video,960),id,true);
         }
         if (action==='mic') {
           const device = await api.microphone();
@@ -447,16 +487,18 @@
     };
     const hide = ()=>{ if (document.hidden) { halt(); window.speechSynthesis?.cancel(); } };
     document.addEventListener('visibilitychange',hide);
-    window.addEventListener('pagehide',halt);
+    const leave=()=>{photo.close();halt();};
+    window.addEventListener('pagehide',leave);
     window.addEventListener('online',net);
     window.addEventListener('offline',net);
     return ()=>{
+      photo.close();
       stopModel();
       halt();
       reset();
       window.speechSynthesis?.cancel();
       document.removeEventListener('visibilitychange',hide);
-      window.removeEventListener('pagehide',halt);
+      window.removeEventListener('pagehide',leave);
       window.removeEventListener('online',net);
       window.removeEventListener('offline',net);
     };
