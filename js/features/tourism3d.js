@@ -1615,11 +1615,35 @@
     mapBox.setAttribute('role', 'dialog');
     mapBox.setAttribute('aria-label', (opts.mapText && opts.mapText.title) || 'Map');
     mapBox.innerHTML = '<canvas class="tour-map-canvas"></canvas><div class="tour-map-bar"><span class="tour-map-hint"></span>' +
-      '<button type="button" class="btn btn-secondary btn-small tour-map-close"></button></div>';
+      '<button type="button" class="btn btn-secondary btn-small tour-map-close"></button></div><div class="tour-map-warps" role="group"></div>';
     container.appendChild(mapBox);
     const mapCanvas = mapBox.querySelector('canvas');
     mapBox.querySelector('.tour-map-hint').textContent = (opts.mapText && opts.mapText.hint) || '';
     mapBox.querySelector('.tour-map-close').textContent = '✕ ' + ((opts.mapText && opts.mapText.close) || 'Close');
+    // 第 7 期：着いたことのある地点（スタンプのある地点）への無料のワープ。まだの地点は番号だけを見せて押せない
+    const warpBox = mapBox.querySelector('.tour-map-warps');
+    warpBox.setAttribute('aria-label', (opts.mapText && opts.mapText.warp) || 'Warp');
+    function drawWarps() {
+      warpBox.replaceChildren(...Object.keys(markers).map((id, k) => {
+        const b = document.createElement('button');
+        const on2 = markers[id].stamped;
+        b.type = 'button';
+        b.className = 'tour-map-warp';
+        b.dataset.warp = id;
+        b.disabled = !on2;
+        b.textContent = (on2 ? '✨ ' : (k + 1) + '. ') + (labels[id] || id);
+        if (on2) b.title = ((opts.mapText && opts.mapText.warp) || 'Warp') + '：' + (labels[id] || id);
+        b.addEventListener('click', () => warp(id));
+        return b;
+      }));
+    }
+    function warp(id) {
+      if (disposed || paused || !markers[id] || !markers[id].stamped) return false;
+      openMap(false);
+      api.goTo(id);
+      if (opts.onWarp) opts.onWarp(id);
+      return true;
+    }
     let mapTimer = 0;
     let mapView = null;   // { s, ox, oz, w, h }：地図の画素と m の対応
     let target = null;    // 道案内の目的地（地点の id）
@@ -1824,6 +1848,8 @@
       const font = Math.round(12 * dpr);
       c.font = `bold ${font}px system-ui, sans-serif`;
       c.textBaseline = 'middle';
+      // 名前は右・左・上・下の順に、ほかの名前や印と重ならない所へ置く
+      const used = Object.values(markers).map((m) => [X(m.p.x) - 9 * dpr, Z(m.p.z) - 9 * dpr, X(m.p.x) + 9 * dpr, Z(m.p.z) + 9 * dpr]);
       Object.keys(markers).forEach((id, k) => {
         const m = markers[id];
         const x = X(m.p.x), z = Z(m.p.z), r = (id === goal ? 11 : 9) * dpr;
@@ -1836,9 +1862,14 @@
         if (label) {
           c.textAlign = 'left';
           const tw = c.measureText(label).width;
-          const lx = Math.min(W - tw - 4, x + r + 4);
-          c.lineWidth = 3 * dpr; c.strokeStyle = 'rgba(0,0,0,0.75)'; c.strokeText(label, lx, z);
-          c.fillStyle = '#fff'; c.fillText(label, lx, z);
+          const gap = r + 4 * dpr, hh = font * 0.6;
+          const spots = [[x + gap, z], [x - gap - tw, z], [x - tw / 2, z - gap - hh], [x - tw / 2, z + gap + hh], [x + gap, z + 2 * hh], [x - gap - tw, z + 2 * hh]]
+            .map(([a2, b2]) => [Math.max(4, Math.min(W - tw - 4, a2)), Math.max(hh, Math.min(H - hh, b2))]);
+          const free = spots.find(([a2, b2]) => !used.some((u, n) => n !== k && a2 < u[2] && a2 + tw > u[0] && b2 - hh < u[3] && b2 + hh > u[1]));
+          const [lx, lz] = free || spots[0];
+          used.push([lx, lz - hh, lx + tw, lz + hh]);
+          c.lineWidth = 3 * dpr; c.strokeStyle = 'rgba(0,0,0,0.75)'; c.strokeText(label, lx, lz);
+          c.fillStyle = '#fff'; c.fillText(label, lx, lz);
         }
       });
       // 自分（向きの三角）
@@ -1860,6 +1891,7 @@
       clearInterval(mapTimer);
       mapTimer = 0;
       if (show) {
+        drawWarps();
         drawMap();
         mapTimer = setInterval(() => { if (!disposed && !mapBox.hidden) drawMap(); }, 250);
         mapBox.focus({ preventScroll: true });   // ボタンに合わせない（Space はダッシュのまま）
@@ -1880,7 +1912,8 @@
         const d = Math.hypot(mapView.ox + m.p.x * mapView.sc - mx, mapView.oz + m.p.z * mapView.sc - mz);
         if (d < bd) { bd = d; best = id; }
       });
-      if (best) {
+      if (best && markers[best].stamped) warp(best);
+      else if (best) {
         target = best;
         if (opts.onPick) opts.onPick(best);
         drawMap();
@@ -2102,6 +2135,7 @@
         if (!m || m.stamped) return;
         m.stamped = true;
         m.gem.material = stampedMat;
+        if (!mapBox.hidden) drawWarps();
         m.ring.material = ringDoneMat;
         renderer.render(scene, camera);
       },
@@ -2136,6 +2170,8 @@
 
       /** 地図を開く・閉じる（v を省くと切り替え）。開いているか */
       toggleMap: (v) => openMap(v),
+      /** 着いたことのある地点へワープする（無料）。まだの地点・ない地点は false */
+      warp: (id) => warp(id),
       mapOpen: () => !mapBox.hidden,
       /** タッチのダッシュ（押している間・切り替え） */
       setDash(v) { dash = !!v; wake(); },

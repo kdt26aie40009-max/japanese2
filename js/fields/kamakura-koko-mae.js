@@ -104,7 +104,7 @@
     if (d > sh.r) return null;
     return [sh.r - d + 1e-3, sh.ya + (sh.yb - sh.ya) * t];
   }
-  const stairY = (x) => (x <= STAIR.x0 ? 0 : x >= STAIR.x1 ? STAIR.y : STAIR.y * (x - STAIR.x0) / (STAIR.x1 - STAIR.x0));
+  const stairY = (x) => (x <= STAIR.x0 ? 0 : x >= STAIR.x1 ? STAIR.y : STAIR.y * Math.floor((x - STAIR.x0) / (STAIR.x1 - STAIR.x0) * 32) / 32);
   const beachY = (z) => STAIR.y - 0.1 * (z - WALL_Z1);
   /** 歩ける所の高さ（Python の walk_y と同じ式）。重なる形の高さを、ふちからの距離の重みで混ぜる */
   function heightAt(x, z) {

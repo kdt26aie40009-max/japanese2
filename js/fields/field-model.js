@@ -567,7 +567,7 @@ vec3 vatN(float r) { return texelFetch(uVatNor, ivec2(int(vs.x), int(r + 0.5)), 
         .replace('#include <begin_vertex>', `vec3 transformed = mix(mix(vatP(aA.x), vatP(aA.y), aA.z), mix(vatP(aB.x), vatP(aB.y), aB.z), aA.w);
 float sl = vs.y;
 if (sl < 0.5) vPart = base;
-else if (sl < 1.5) vPart = unpackC(aCol.x) * base.x;
+else if (sl < 1.5) vPart = unpackC(aCol.x) * base;
 else if (sl < 2.5) vPart = unpackC(aCol.y) * base.x;
 else if (sl < 3.5) vPart = unpackC(aCol.z) * base.x;
 else if (sl < 4.5) vPart = unpackC(aCol.w) * base.x;
@@ -577,11 +577,16 @@ else {
   if (bit(aExt.z, k < 0.5 ? 1.0 : k < 1.5 ? 2.0 : k < 2.5 ? 4.0 : 8.0) < 0.5) transformed = vec3(0.0, -60.0, 0.0);
   vPart = sl > 19.5 ? unpackC(aExt.x) * base : base;
 }`);
+      // three.js は normal の入力がない形を角ばった陰にする（FLAT_SHADED）。法線はテクスチャにあるので、なめらかな陰に戻す
+      if (nor && !flat) {
+        sh.vertexShader = '#undef FLAT_SHADED\n' + sh.vertexShader;
+        sh.fragmentShader = '#undef FLAT_SHADED\n' + sh.fragmentShader;
+      }
       sh.fragmentShader = sh.fragmentShader
         .replace('#include <common>', '#include <common>\nvarying vec3 vPart;')
         .replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb *= vPart;');
     };
-    m.customProgramCacheKey = () => 'ijc-vat-' + (flat ? 'f' : 's') + (nor ? 'n' : '');
+    m.customProgramCacheKey = () => 'ijc-vat3-' + (flat ? 'f' : 's') + (nor ? 'n' : '');
     return m;
   }
 
@@ -642,7 +647,8 @@ else {
       for (let v = 0; v < nv; v++) {
         const name = D.parts[m.part[v]];
         const k = (m.shade ? m.shade[v] : 100) / 100;
-        if (slotOf[name]) { slot.push(slotOf[name]); base.push(k, 0, 0); } else {
+        const t = D.tint && D.tint[name];   // ほお・口：人ごとの肌の色に掛ける
+        if (t) { slot.push(1); base.push(k * t[0], k * t[1], k * t[2]); } else if (slotOf[name]) { slot.push(slotOf[name]); base.push(k, k, k); } else {
           slot.push(0);
           const c = D.palette[name];
           base.push(c[0] * k, c[1] * k, c[2] * k);

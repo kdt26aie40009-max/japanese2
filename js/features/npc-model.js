@@ -102,6 +102,12 @@
       const c = colors || {};
       const color = new Float32Array(n * 3);
       const pal = D.parts.map((p) => {
+        const t = D.tint && D.tint[p];            // ほお・口：その人の肌の色に掛ける
+        if (t) {
+          if (c.skin == null) return D.palette[p];
+          lin.set(c.skin);
+          return [lin.r * t[0], lin.g * t[1], lin.b * t[2]];
+        }
         const v = p === 'sleeve' && c.sleeve == null ? c.skin : c[p];
         if (v == null) return D.palette[p === 'sleeve' ? 'skin' : p];
         lin.set(v); // three.js の色は線形の値

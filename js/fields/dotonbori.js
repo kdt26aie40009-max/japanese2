@@ -94,7 +94,11 @@
         for (let z = -20; z > -50; z -= 9) clerks.push({ x: -3.8, z, ry: Math.PI / 2 }, { x: 3.8, z: z - 4.5, ry: -Math.PI / 2 });
         clerks.forEach((c, i) => Object.assign(c, { role: 'clerk', top: tops[i % tops.length], bottom: 0x2a2c30 }));
       }
-      if (model && F.crowd) F.crowd(T, scene, ctx, model, { walk: WALK_MODEL, solid, stand: clerks, spacing: 3.0, max: 44, hi: 10, busy: [{ rect: [-4, -51, 4, 48], k: 2.2 }, { rect: [-57, 1, 57, 9], k: 1.6 }], seed: 16 });
+      // 第 7 期：配置で決まっている人（道を教える人・店員さん・行列など）も、街の人と同じ形と動きで描く
+      const placed = !model || !F.crowd ? [] : FIELD.people.map((p) => ({ ...p, keep: p.role !== 'visitor' && p.role !== 'tourist',
+        role: p.role === 'staff' || p.role === 'vendor' ? 'clerk' : p.role,
+        pose: p.role === 'tourist' ? 'photo' : p.role === 'local' || p.role === 'guide' ? 'talk' : undefined }));
+      if (model && F.crowd) F.crowd(T, scene, ctx, model, { walk: WALK_MODEL, solid, stand: clerks.concat(placed), spacing: 3.0, max: 44, hi: 10, busy: [{ rect: [-4, -51, 4, 48], k: 2.2 }, { rect: [-57, 1, 57, 9], k: 1.6 }], seed: 16 });
       // 第 5 期：戎橋筋の南の端の先の通り（千日前の方）を走る車（タクシーの色もまじる）と、横断歩道の信号
       if (model && F.traffic) F.traffic(T, scene, ctx, {
         lanes: [F.road(-100, 100, 51.3, { stop: -5.4, cars: 4, speed: 8, bus: 0.12 }), F.road(100, -100, 55.3, { stop: 5.4, cars: 4, speed: 8, bus: 0.12 })],
@@ -502,12 +506,14 @@
           if (clothing) mesh.setColorAt(i, tint.setHex(p[clothing]));
         });
       }
-      personPart(new T.CylinderGeometry(0.26, 0.3, 0.9, 8), 0.45, 0xffffff, 'bottom');
-      personPart(new T.CylinderGeometry(0.22, 0.27, 0.7, 8), 1.25, 0xffffff, 'top');
-      personPart(new T.SphereGeometry(0.17, 10, 8), 1.78, 0xe8c9a4);
-      personPart(new T.SphereGeometry(0.18, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2), 1.8, 0x2e2622);
-      const cam = FIELD.people.find((p) => p.role === 'tourist');
-      bx(0x2b2b2b, 0.3, 0.2, 0.15, cam.x + Math.sin(cam.ry) * 0.3, 1.4, cam.z + Math.cos(cam.ry) * 0.3, cam.ry);
+      if (!placed.length) {   // モデルを読めなかったときだけ、簡単な形で描く
+        personPart(new T.CylinderGeometry(0.26, 0.3, 0.9, 8), 0.45, 0xffffff, 'bottom');
+        personPart(new T.CylinderGeometry(0.22, 0.27, 0.7, 8), 1.25, 0xffffff, 'top');
+        personPart(new T.SphereGeometry(0.17, 10, 8), 1.78, 0xe8c9a4);
+        personPart(new T.SphereGeometry(0.18, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2), 1.8, 0x2e2622);
+        const cam = FIELD.people.find((p) => p.role === 'tourist');
+        bx(0x2b2b2b, 0.3, 0.2, 0.15, cam.x + Math.sin(cam.ry) * 0.3, 1.4, cam.z + Math.cos(cam.ry) * 0.3, cam.ry);
+      }
 
       // ---------- まとめて描く（地域ごとに 1 つの形に結合） ----------
       // 地域：商店街・西・中央・東・長い物（柵など）・地面。画面の外と霧の先の地域は描かれない。

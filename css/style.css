@@ -881,6 +881,11 @@ a.menu-row:hover { background: var(--surface-2); }
 .tour-map-canvas { flex: 1; min-height: 0; width: 100%; touch-action: manipulation; cursor: pointer; }
 .tour-map-bar { display: flex; gap: var(--space-2); align-items: center; padding: 6px 10px; color: #fff; font-size: var(--fs-xs); }
 .tour-map-hint { flex: 1; min-width: 0; }
+/* 着いたことのある地点への無料のワープ */
+.tour-map-warps { flex: none; display: flex; gap: 6px; padding: 0 10px 10px; overflow-x: auto; scrollbar-width: thin; scrollbar-color: #ffffff80 transparent; }
+.tour-map-warp { flex: none; min-height: 40px; padding: 4px 12px; border-radius: 999px; border: 1px solid #ffffff66; background: #2e9d5b; color: #fff;
+  font: inherit; font-size: var(--fs-xs); font-weight: 700; white-space: nowrap; cursor: pointer; }
+.tour-map-warp:disabled { background: #ffffff1f; color: #ffffffb8; cursor: default; }
 /* ダッシュ（タッチの端末だけ）：スティックの右 */
 .tour-dash { position: absolute; left: calc(var(--space-4) + 124px); bottom: var(--space-4); display: none;
   width: 56px; height: 56px; border-radius: 50%; font-size: 1.4rem; padding: 0; }

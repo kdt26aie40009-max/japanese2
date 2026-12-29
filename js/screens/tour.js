@@ -44,7 +44,9 @@
     'tour.help.pc': ['移動：W A S D　視点：矢印キー・ドラッグ　ダッシュ：Space　地図：Shift　調べる：E　終わる：Esc', 'Move: W A S D   Look: arrow keys / drag   Dash: Space   Map: Shift   Examine: E   Exit: Esc', '移动：W A S D　视角：方向键・拖动　冲刺：Space　地图：Shift　查看：E　退出：Esc', '이동: W A S D  시점: 방향키·드래그  달리기: Space  지도: Shift  살펴보기: E  종료: Esc', 'Di chuyển: W A S D  Nhìn: phím mũi tên / kéo  Chạy: Space  Bản đồ: Shift  Xem: E  Thoát: Esc', 'हिँड्न: W A S D  हेर्न: एरो कुञ्जी / तान्नुहोस्  दौडिन: Space  नक्सा: Shift  जाँच्न: E  बन्द: Esc', 'Gerak: W A S D  Lihat: tombol panah / seret  Lari: Space  Peta: Shift  Periksa: E  Keluar: Esc'],
     'tour.help.touch': ['移動：左下のスティック　見回す：画面をドラッグ　🏃 ダッシュ　🗺️ 地図', 'Move: stick at bottom left   Look: drag the screen   🏃 Dash   🗺️ Map', '移动：左下摇杆　环顾：拖动画面　🏃 冲刺　🗺️ 地图', '이동: 왼쪽 아래 스틱  둘러보기: 화면 드래그  🏃 달리기  🗺️ 지도', 'Di chuyển: cần ở góc dưới trái  Nhìn: kéo màn hình  🏃 Chạy  🗺️ Bản đồ', 'हिँड्न: तल बायाँको स्टिक  हेर्न: स्क्रिन तान्नुहोस्  🏃 दौड  🗺️ नक्सा', 'Gerak: stik di kiri bawah  Lihat: seret layar  🏃 Lari  🗺️ Peta'],
     'tour.map': ['地図', 'Map', '地图', '지도', 'Bản đồ', 'नक्सा', 'Peta'],
-    'tour.mapHint': ['地点を押すと、そこへの道を案内します。', 'Tap a stop to get directions to it.', '点击地点即可导航前往。', '지점을 누르면 그곳까지 길을 안내합니다.', 'Chạm vào một điểm để được chỉ đường đến đó.', 'कुनै स्थानमा थिच्नुहोस्, त्यहाँसम्मको बाटो देखाउँछ।', 'Ketuk titik untuk mendapat petunjuk jalan ke sana.'],
+    'tour.mapHint': ['✓ の地点を押すと無料でワープ。ほかの地点は道を案内します。', 'Tap a ✓ stop to warp there for free. Tap any other stop for directions.', '点击 ✓ 地点可免费传送，点击其他地点可导航前往。', '✓ 지점을 누르면 무료로 워프하고, 다른 지점은 길을 안내합니다.', 'Chạm điểm có ✓ để dịch chuyển miễn phí. Điểm khác: được chỉ đường.', '✓ भएको स्थान थिच्दा निःशुल्क वार्प हुन्छ। अरू स्थान थिच्दा बाटो देखाउँछ।', 'Ketuk titik ✓ untuk berpindah gratis. Titik lain: petunjuk jalan.'],
+    'tour.warp': ['無料でワープ', 'Warp for free', '免费传送', '무료 워프', 'Dịch chuyển miễn phí', 'निःशुल्क वार्प', 'Pindah gratis'],
+    'tour.warped': ['{name}へワープしました', 'Warped to {name}', '已传送到{name}', '{name}(으)로 워프했습니다', 'Đã dịch chuyển đến {name}', '{name} मा वार्प भयो', 'Berpindah ke {name}'],
     'tour.dash': ['ダッシュ', 'Dash', '冲刺', '달리기', 'Chạy', 'दौड', 'Lari'],
     'tour.people': ['人の数', 'People', '人数', '사람 수', 'Số người', 'मानिसको संख्या', 'Jumlah orang'],
     'tour.people.many': ['多い', 'Many', '多', '많음', 'Nhiều', 'धेरै', 'Banyak'],
@@ -261,6 +263,40 @@ html.tour-expanded .topbar{visibility:hidden}
 .tour-loading ol{margin:0;padding-left:1.4em;text-align:left;font-weight:400;max-width:560px}
 .tour-cards-actions{display:flex;gap:8px;flex-wrap:wrap}
 .tour-cards-actions>*{flex:1 1 140px}
+
+/* 第 7 期：全画面でないときの配置。3D の枠は画面の高さに合わせ（縦につぶさない）、操作の列は枠の幅で折り返す（画面の幅ではなく）。
+   --hud-b は操作の列の下の端（JS が測る）。話しかけるボタン・地図はその下から始まるので重ならない */
+.tour-view.is-3d:not(.is-expanded){height:clamp(260px,calc(100vh - var(--header-h,52px) - 40px),680px);height:clamp(260px,calc(100svh - var(--header-h,52px) - 40px),680px);min-height:0}
+.tour-view .tour-hud{flex-wrap:wrap;justify-content:flex-end;gap:6px;container-type:inline-size}
+.tour-hud-btns{display:flex;flex:0 1 auto;flex-wrap:wrap;justify-content:flex-end;gap:6px;max-width:100%;margin-left:auto}
+.tour-view .tour-hud .tour-help{position:static;flex:0 1 auto;width:auto;max-width:100%;margin-right:auto;box-sizing:border-box}
+.tour-view .tour-hud .btn{display:inline-flex;align-items:center;justify-content:center;line-height:1.2}
+.tour-view.is-map .tour-help{display:none}
+.tour-view .tour-npc-talk{top:max(22%,var(--hud-b,62px))}
+.tour-view .tour-map{top:var(--hud-b,56px)}
+.tour-map-bar{flex:none}
+.tour-map-canvas{min-height:0}
+@container (max-width:620px){.tour-hud .compact-label{display:none}}
+@container (max-width:380px){.tour-hud .tour-hud-btns{gap:4px}.tour-view .tour-hud .btn{padding:0 7px;font-size:.78rem}}
+@media (pointer:coarse),(max-width:720px){
+  .tour-view.is-3d:not(.is-expanded){height:max(260px,calc(100vh - var(--header-h,52px) - var(--nav-h,64px) - env(safe-area-inset-bottom,0px) - 32px));height:max(260px,calc(100svh - var(--header-h,52px) - var(--nav-h,64px) - env(safe-area-inset-bottom,0px) - 32px))}
+  .tour-view:not(.is-expanded) .tour-hud .tour-help{position:static;order:9;flex:1 1 100%;max-width:100%;font-size:.74rem;padding:4px 8px}
+  .tour-view .tour-hud [data-act=full]{max-width:none;white-space:nowrap}
+  .tour-view .tour-npc-talk{top:max(22%,var(--hud-b,62px))}
+}
+.tour-view.is-touch .tour-dash{display:block;left:auto;right:calc(10px + var(--tr,0px));bottom:calc(66px + var(--tb,0px))}
+@media (max-height:480px){
+  .tour-view:not(.is-expanded) .tour-stick{width:88px;height:88px;bottom:10px;left:10px}
+  .tour-view:not(.is-expanded) .tour-hud .tour-help{display:none}
+  .tour-view.is-touch:not(.is-expanded) .tour-near{left:auto;transform:none;right:76px;bottom:62px;max-width:55%}
+  .tour-view.is-touch:not(.is-expanded) .tour-guide{bottom:10px}
+  .tour-view.is-touch:not(.is-expanded) .tour-dash{bottom:58px;width:48px;height:48px}
+  .tour-map-hint{display:none}
+  .tour-view .tour-map:not([hidden]){display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr) auto}
+  .tour-map-canvas{grid-column:1/-1;height:100%}
+  .tour-map-warps{grid-row:2;grid-column:1;padding:6px 10px;align-items:center}
+  .tour-map-bar{grid-row:2;grid-column:2}
+}
 `;
 
   /** 共有の css/style.css に .tour-* が入ったら（Claude 1 のトークン --header-h があれば）基本の CSS は入れない */
@@ -648,6 +684,7 @@ html.tour-expanded .topbar{visibility:hidden}
       const has3d = !!layout;
       const hasPoint = (id) => !!(layout && layout.points[id]);
       let guideTimer = 0;
+      let hudWatch = null;
 
       function drawProgress() {
         if (disposed) return;
@@ -758,12 +795,17 @@ html.tour-expanded .topbar{visibility:hidden}
               checkpoints: spot.checkpoints.map((cp) => ({ id: cp.id, label: ui.plain(cp.name), stamped: T.hasStamp(stageId, cp.id) })),
               lowPower: T.lowPower(),
               people: T.people(),
-              mapText: { title: t('tour.map'), hint: t('tour.mapHint'), close: t('tour.close') },
+              mapText: { title: t('tour.map'), hint: t('tour.mapHint'), warp: t('tour.warp'), close: t('tour.close') },
               onPick: (id) => { chosen = id; updateGuide(); },
+              onWarp: (id) => ui.toast('✨ ' + t('tour.warped', { name: ui.plain(cpName(id)) }), 1800),
               onArrive: visit,
               onNear: showNear,
               onNpcNear: showNpc,
-              onMap: (open) => view.querySelector('[data-act="map"]')?.setAttribute('aria-pressed', String(open)),
+              onMap: (open) => {
+                view.classList.toggle('is-map', open);
+                view.querySelector('[data-act="map"]')?.setAttribute('aria-pressed', String(open));
+                measureHud();
+              },
               onTalk: () => view.querySelector('[data-talk-npc]')?.click(),
               guidance: (id) => {
                 const cp = spot.checkpoints.find(c => c.id === id);
@@ -788,18 +830,24 @@ html.tour-expanded .topbar{visibility:hidden}
           const hud = ui.html(`
             <div class="tour-hud">
               <div class="tour-help">${ui.esc(t(coarse ? 'tour.help.touch' : 'tour.help.pc'))}</div>
-              <span class="spacer"></span>
+              <div class="tour-hud-btns">
               <button type="button" class="btn btn-secondary btn-small" data-act="people" title="${ui.esc(t('tour.peopleHint'))}">👥<span class="compact-label"> ${ui.esc(t('tour.people'))}：</span><span data-people-label>${ui.esc(t('tour.people.' + T.people()))}</span></button>
               <button type="button" class="btn btn-secondary btn-small" data-act="map" aria-pressed="false" aria-label="${ui.esc(t('tour.map'))}">🗺️<span class="compact-label"> ${ui.esc(t('tour.map'))}</span></button>
               <button type="button" class="btn btn-secondary btn-small" data-act="light" aria-label="${ui.esc(t('tour.light'))}" aria-pressed="${T.lowPower()}" title="${ui.esc(t('tour.lightHint'))}">🪶<span class="compact-label"> ${ui.esc(t('tour.light'))}</span></button>
               <button type="button" class="btn btn-secondary btn-small" data-act="full" aria-pressed="false">⛶ ${ui.esc(t('tour.fullscreen'))}</button>
               <button type="button" class="btn btn-secondary btn-small" data-act="exit" aria-label="${ui.esc(t('tour.exit3d'))}">✕<span class="compact-label"> ${ui.esc(t('tour.exit3d'))}</span></button>
+              </div>
             </div>
             <button type="button" class="btn btn-primary btn-small tour-npc-talk" data-talk-npc hidden></button>
             <button type="button" class="btn btn-secondary tour-dash" data-act="dash" aria-pressed="false" aria-label="${ui.esc(t('tour.dash'))}">🏃</button>
             <button type="button" class="btn btn-primary tour-near" data-near hidden></button>
             <button type="button" class="tour-guide" data-guide></button>`);
           view.appendChild(hud);
+          measureHud();
+          if (window.ResizeObserver) {
+            hudWatch = new ResizeObserver(measureHud);
+            hudWatch.observe(view.querySelector('.tour-hud'));
+          }
           const npcButton = view.querySelector('[data-talk-npc]');
           npcButton.addEventListener('click', () => {
             if (practiceDialog || npcButton.hidden) return;
@@ -853,6 +901,12 @@ html.tour-expanded .topbar{visibility:hidden}
           console.warn('[tour] 3D load failed', e);
           if (!disposed && mode === 'loading') start2d('load');
         });
+      }
+
+      /** 操作の列の下の端（CSS の --hud-b）：ボタンが 2 段になっても、下の物と重ならない */
+      function measureHud() {
+        const h = view.querySelector('.tour-hud');
+        if (h) view.style.setProperty('--hud-b', (h.offsetTop + h.offsetHeight + 8) + 'px');
       }
 
       function showNear(id) {
@@ -912,7 +966,9 @@ html.tour-expanded .topbar{visibility:hidden}
         if (ctrl) ctrl.dispose();
         ctrl = null;
         near = null;
-        view.classList.remove('is-3d', 'is-touch');
+        hudWatch?.disconnect();
+        hudWatch = null;
+        view.classList.remove('is-3d', 'is-touch', 'is-map');
       }
 
       // ---- 地点のパネル（解説・ミッション） ----
