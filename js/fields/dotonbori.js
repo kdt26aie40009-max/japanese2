@@ -83,7 +83,26 @@
       const model = F && window.IJC.FieldModels && window.IJC.FieldModels.dotonbori;
       if (model) F.draw(T, scene, ctx, model, { seed: 16, touchKeep: { 'willow-s': 2 } });
       // 第 4 期：街の人（歩く人・立ち止まる人。field-model.js の crowd）。道頓堀はいちばん賑やかに
-      if (model && F.crowd) F.crowd(T, scene, ctx, model, { walk: WALK_MODEL, solid, spacing: 3.0, max: 40, busy: [{ rect: [-4, -51, 4, 48], k: 2.2 }, { rect: [-57, 1, 57, 9], k: 1.6 }], seed: 16 });
+      // 第 5 期：店の人（店先の入口に立ち、接客・品出しをする。人の数の設定でも消えない）。
+      // 通りの南と北の岸の表の建物（model.fronts）は 1 軒おき、屋根のある商店街は両側に 9 m ごと
+      const clerks = [];
+      if (model && model.fronts) {
+        const tops = [0xf2eee6, 0x2b2b30, 0xa8322a, 0x2f4f7f];
+        model.fronts.s.forEach(([x, w], i) => { if (i % 2 === 0 && w > 3.5 && Math.abs(x) < 56) clerks.push({ x: x + w * 0.22, z: 8.15, ry: Math.PI }); });
+        model.fronts.n.forEach(([x, w], i) => { if (i % 2 === 1 && w > 3.5 && Math.abs(x) < 50) clerks.push({ x: x - w * 0.22, z: -16.55, ry: 0 }); });
+        for (let z = 12; z < 47; z += 9) clerks.push({ x: -3.8, z, ry: Math.PI / 2 }, { x: 3.6, z: z + 4.5, ry: -Math.PI / 2 });
+        for (let z = -20; z > -50; z -= 9) clerks.push({ x: -3.8, z, ry: Math.PI / 2 }, { x: 3.8, z: z - 4.5, ry: -Math.PI / 2 });
+        clerks.forEach((c, i) => Object.assign(c, { role: 'clerk', top: tops[i % tops.length], bottom: 0x2a2c30 }));
+      }
+      if (model && F.crowd) F.crowd(T, scene, ctx, model, { walk: WALK_MODEL, solid, stand: clerks, spacing: 3.0, max: 44, hi: 10, busy: [{ rect: [-4, -51, 4, 48], k: 2.2 }, { rect: [-57, 1, 57, 9], k: 1.6 }], seed: 16 });
+      // 第 5 期：戎橋筋の南の端の先の通り（千日前の方）を走る車（タクシーの色もまじる）と、横断歩道の信号
+      if (model && F.traffic) F.traffic(T, scene, ctx, {
+        lanes: [F.road(-100, 100, 51.3, { stop: -5.4, cars: 4, speed: 8, bus: 0.12 }), F.road(100, -100, 55.3, { stop: 5.4, cars: 4, speed: 8, bus: 0.12 })],
+        signals: [{ kind: 'car', x: -5.8, z: 48.9, ry: -Math.PI / 2, group: 'A' }, { kind: 'car', x: 5.8, z: 57.6, ry: Math.PI / 2, group: 'A' },
+          { kind: 'walk', x: -4.5, z: 48.9, ry: 0, group: 'B' }, { kind: 'walk', x: 4.5, z: 48.9, ry: 0, group: 'B' },
+          { kind: 'walk', x: -4.5, z: 57.6, ry: Math.PI, group: 'B' }, { kind: 'walk', x: 4.5, z: 57.6, ry: Math.PI, group: 'B' }],
+        cycle: { A: 20, B: 12 }, seed: 16
+      });
 
       // 動かない街並みは、地域ごとに 1 つの形に結合して描く（箱を 1 個ずつ置く InstancedMesh は、ソフト描画で
       // 部品の数だけ重くなった。docs/field-07）。光の計算はせず、面の向きごとの明るさを掛けた色を頂点に持たせる
@@ -285,7 +304,7 @@
         const side = nPic % 2 ? 1 : -1;
         const sh = 3 + Math.round(rand() * 2);
         const sy = 4.9 + sh / 2 + rand();
-        if (sy + sh / 2 < h + 0.6) {
+        if (!opt.noUpper && sy + sh / 2 < h + 0.6) {
           f.lightBox(accent, 0.26, sh, 1.15, side * (w / 2 - 0.5), sy, 0.72);
           f.lightBox(0xfff6e0, 0.32, sh - 0.3, 0.85, side * (w / 2 - 0.5), sy, 0.72);
           for (let i = 0; i < sh; i++) f.lightBox(i % 2 ? accent : 0x3b3550, 0.38, 0.36, 0.5, side * (w / 2 - 0.5), sy - sh / 2 + 0.55 + i * ((sh - 0.8) / Math.max(1, sh - 1)), 0.72);
@@ -304,7 +323,11 @@
       // 川の北（川に向いた面）。モデルがあるときは、戎橋の北の心斎橋筋の入口（x = ±4.25 の内）をあける
       // モデルが表の建物（PLATEAU の間口と高さ）を持つときは、その位置に店先と看板だけを付ける（model.fronts）
       const fronts = model && model.fronts;
-      if (fronts) fronts.n.forEach(([x, w, h], i) => building(x, w, h, -17, -1, { noBody: true, roofSign: i % 3 === 1 }));
+      // 第 5 期：戎橋の北西の大きな看板（model.moonSign：x0, x1, 下の高さ, 高さ）の前は、一階の店先と横の看板だけ
+      const moonSign = model && model.moonSign;
+      const underMoonSign = (x, w) => moonSign && x + w / 2 > moonSign[0] - 0.5 && x - w / 2 < moonSign[1] + 0.5;
+      if (fronts) fronts.n.forEach(([x, w, h], i) => building(x, w, h, -17, -1, underMoonSign(x, w)
+        ? { noBody: true, noUpper: true } : { noBody: true, roofSign: i % 3 === 1 }));
       let bi = 0;
       if (!fronts) for (let x = -46; x <= 46; bi++) {
         const w = 5.4 + rand() * 2.6;
@@ -580,9 +603,10 @@
       get spawn() { return hasModel() ? { x: 0, z: 36, yaw: 0 } : { x: 0, z: 16, yaw: 0 }; },
       get fogFar() { return hasModel() ? 110 : 80; },
       sky: 0x6d7099,
+      map: { roads: [{ rect: [-60, 49, 60, 57.5] }] },   // 第 5 期：地図（Space）に描く車道
       get walk() { return hasModel() ? WALK_MODEL : WALK_BASE; },
       solid,
-      preload: () => (window.IJC.FieldModel ? window.IJC.FieldModel.load('dotonbori') : Promise.resolve(null)),
+      preload: () => (window.IJC.FieldModel ? Promise.all([window.IJC.FieldModel.load('dotonbori'), window.IJC.FieldModel.load('traffic')]).then((r) => r[0]) : Promise.resolve(null)),
       points: {
         ebisubashi: { x: 0, z: -8, view: { yaw: Math.PI / 2, back: 1.6, pitch: -0.05 } },
         riverwalk: { x: -17, z: -1.4, view: { yaw: -Math.PI / 2, back: 2, pitch: -0.05 } },

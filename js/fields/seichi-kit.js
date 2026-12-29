@@ -181,7 +181,7 @@
     let makeKit = null;
     let farInner = null;
     let detail = [];
-    let townsfolk = null;
+    let townsfolk = null, cars = null;
     const DETAIL_NEAR = opts.detailNear || 46;
     const inZone = (x, z) => zones.length > 0 && zones.some((zn) => inShape(zn, x, z));
     const levelAt = (x, z) => (S && inZone(x, z) ? S.level : 1);
@@ -271,12 +271,17 @@
           role: p.role || 'local', top: p.top, bottom: p.bottom }))
           .concat(C.spots || []);
         const co = opts.crowd || {};
-        townsfolk = co === false ? null : crowd(T, scene, ctx, {
-          shapes: L.walk, height, spots, walkers: co.walkers != null ? co.walkers : (C.walkers || 12),
+        // 人が多い所：目的地（作品の場面の場所・駅・社寺）のまわり 25 m
+        const busy = ((L.map && L.map.dest) || []).map((d) => ({ rect: [d.x - 25, d.z - 25, d.x + 25, d.z + 25], k: d.kind === 'anime' ? 2.5 : 1.8 }));
+        townsfolk = co === false ? null : townCrowd(T, scene, ctx, {
+          shapes: L.walk, solid: L.solid, busy, height, spots, roads: (L.map && L.map.roads) || [], walkers: co.walkers != null ? co.walkers : (C.walkers || 12),
           maxVisible: co.maxVisible || C.maxVisible || 22, seed: co.seed || 5, students: !!co.students,
           focus: [[L.spawn.x, L.spawn.z]].concat(Object.values(L.points || {}).map((q) => [q.x, q.z])), radius: co.radius || 75
         });
         api.crowd = townsfolk;
+        // 車・信号・横断歩道と撮影の位置（town_prep.py のデータ）
+        cars = traffic(T, ctx, L.traffic, (x, z) => height(x, z, 1));
+        shotMarks(T, ctx, L.shots, height);
         api.kit = makeKit ? makeKit(T, ctx) : null;
         if (opts.build) opts.build(T, scene, ctx, api);
       },
@@ -293,6 +298,7 @@
         S.player.z = pos.z;
         for (const [d, c, r] of detail) d.visible = Math.hypot(c.x - pos.x, c.z - pos.z) - r < DETAIL_NEAR;
         if (townsfolk) townsfolk.update(dt, pos);
+        if (cars) cars.update(dt, pos);
         if (farInner && farInner.parent) {
           farInner.position.y = (heightAt(pos.x, pos.z) + opts.backdropEye) / (farInner.parent.scale.x || 1);
         }
@@ -311,7 +317,7 @@
       },
       /** テスト用：いまの階など */
       state: () => S && Object.assign({ level: S.level, detail: detail.length, detailOn: detail.filter((e) => e[0].visible).length,
-        crowd: townsfolk ? townsfolk.state() : null },
+        crowd: townsfolk ? townsfolk.state() : null, traffic: cars ? cars.state() : null },
         opts.state ? opts.state(S) : {})
     };
     E.registerLayout(ID, (kit) => { makeKit = kit.makeKit; return layout; });
@@ -337,6 +343,15 @@
   };
   const CROWD_BOTTOMS = [0x30343a, 0x3a3a46, 0x4a4440, 0x5c5248, 0x26303f, 0x6f6a60, 0x8a7d6a];
   const CROWD_HAIR = [0x231d1a, 0x2e2622, 0x3b2c22, 0x15120f, 0x5a4636, 0x8c8a86];
+  /** 人物の表示の設定（Claude 3 の IJC.Tourism3D.peopleLevel / peopleShare）：1（多い）・0.35（少ない）・0（なし）。古い版では 1 */
+  function peopleShare() {
+    const E = window.IJC && IJC.Tourism3D;
+    if (!E || typeof E.peopleLevel !== 'function') return 1;
+    const lv = E.peopleLevel();
+    if (typeof E.peopleShare === 'function') return E.peopleShare(lv);
+    return lv === 'none' ? 0 : lv === 'few' ? 0.35 : 1;
+  }
+
   function crowdRng(seed) {
     let s = (seed >>> 0) || 1;
     return () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; };
@@ -380,7 +395,8 @@
       if (kid) mesh.scale.setScalar(0.72);
       mesh.visible = false;
       scene.add(mesh);
-      const p = { mesh, role, kid: !!kid, k, x: 0, z: 0, y: 0, ry: 0, level: 1, props: [], phase: rnd() * 6.28, clip: 'idle' };
+      const p = { mesh, role, kid: !!kid, k, x: 0, z: 0, y: 0, ry: 0, level: 1, props: [], phase: rnd() * 6.28, clip: 'idle',
+        rank: rnd(), keep: role === 'clerk' || role === 'staff' || !!(fix && fix.keep) };
       people.push(p);
       return p;
     }
@@ -590,7 +606,10 @@
       sortT -= dt;
       if (sortT <= 0) {
         sortT = 0.25;
-        const list = people.map((p) => [p, Math.hypot(pos.x - p.x, pos.z - p.z)]).filter((e) => e[1] < NEAR).sort((a, b) => a[1] - b[1]);
+        // 人物の表示の設定（多い・少ない・なし）。店の人（clerk・staff）と keep の人はいつも出す
+        const share = peopleShare();
+        const list = people.map((p) => [p, Math.hypot(pos.x - p.x, pos.z - p.z)])
+          .filter((e) => e[1] < NEAR && (e[0].keep || e[0].rank < share)).sort((a, b) => a[1] - b[1]);
         people.forEach((p) => { p.show = false; });
         list.slice(0, maxVisible).forEach((e) => { e[0].show = true; });
         shown = Math.min(list.length, maxVisible);
@@ -636,5 +655,309 @@
     return api;
   }
 
-  IJC.SeichiKit = { stage, inShape, segT, groundOf, heightOf, people, crowd };
+  // ---------------------------------------------------------------------------------------------
+  // 第 5 期：町の人は Claude 3 の共通の群衆（IJC.FieldModel.crowd：描画 2 回・接客や写真の動き）があればそれを使う。
+  // なければ上の crowd()（人物の表示の設定にも合わせる）
+  // ---------------------------------------------------------------------------------------------
+  function townCrowd(T, scene, ctx, o) {
+    const FM = IJC.FieldModel;
+    const D = IJC.NpcModelData;
+    if (FM && typeof FM.crowd === 'function' && FM.bakeVat && D && D.lod && D.props && !o.ownKit) {
+      const shapes = o.shapes || [];
+      // sharedSkip：共通の群衆では歩かせない道（止まる仕組み blockedAt がないため。鎌倉の踏切など）
+      const lv1 = shapes.filter((sh) => (sh.level || 1) === 1 && !(o.sharedSkip && o.sharedSkip(sh)));
+      const upper = shapes.filter((sh) => (sh.level || 1) > 1);
+      // 高さ：橋の上（上の階だけの所）はその階、ほかは 1 階
+      const hf = (x, z) => {
+        for (const sh of upper) if (inShape(sh, x, z) && !lv1.some((s) => inShape(s, x, z))) return o.height(x, z, sh.level);
+        return o.height(x, z, 1);
+      };
+      const stand = (o.spots || []).map((s) => ({
+        // 立つ姿（Claude 3 の第 5 期：pray・photo・phone・talk・shop。古い版は pray 以外をふつうの立ち方にする）
+        x: s.x, z: s.z, ry: s.ry || 0, pose: { pray: 'pray', photo: 'photo', phone: 'phone', talk: 'talk', shop: 'shop' }[s.act],
+        role: s.act === 'clerk' || s.role === 'clerk' || s.role === 'staff' ? 'staff' : s.role,
+        top: s.top, bottom: s.bottom, keep: !!s.keep
+      }));
+      // opts.height が使えない古い版のために、高さだけを持つ model も渡す（opts.height があればそちらが使われる）
+      const model = { layout: { heights: true, walk: [] }, _height: hf };
+      const r = FM.crowd(T, scene, ctx, model, {
+        walk: lv1, solid: o.solid || [], stand, height: hf, seed: o.seed || 5, busy: o.busy || [],
+        spacing: o.spacing || 9, max: Math.round((o.maxVisible || 22) * 1.6), hi: 10, near: o.near || 55,
+        // 車道には立ち止まらない・立ち話の輪を作らない（road）。closed(x, z)：歩く人がそこへ入り始めない（踏切が閉まっているなど）
+        // 道の真ん中 6 割だけ（端は店先・歩く所。店の人を消さない）
+        road: (o.roads || []).length ? (() => {
+          const core = o.roads.map((sh) => (sh.seg ? { seg: sh.seg, r: sh.r * 0.6 } : sh));
+          return (x, z) => core.some((sh) => inShape(sh, x, z));
+        })() : undefined,
+        closed: o.blockedAt
+      });
+      if (r) {
+        const api = { shared: true, update() {}, state: () => ({ shared: true, people: r.actors.length, routes: r.routes.length }) };
+        IJC.SeichiKit.lastCrowd = api;
+        return api;
+      }
+    }
+    return crowd(T, scene, ctx, o);
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // 車・信号・横断歩道・停止線（data：layout.traffic。tools/blender/fields/town_prep.py が OSM の車道と信号から作る）
+  // ---------------------------------------------------------------------------------------------
+  // - 車は左側通行。前の車・赤と黄の信号の停止線・遊ぶ人（前 7 m、横 2.2 m 以内）で止まる。道の端で消え、遊ぶ人から遠い所で出直す
+  // - 信号は横向きの灯器（青・黄・赤）。組 0 と組 1 が交互に青。描画は車 1 回・信号 2 回・白線 1 回
+  // - 車に当たり判定はない（車の方が止まる）。車の形に実在の車種・会社の名前やマークは付けない
+  const CAR_COLORS = [0xf2f2ee, 0xe9e9e4, 0x1f2124, 0x8a9096, 0x3a4a62, 0x7d2a2a, 0xc9c3b4, 0x2f4a3a, 0xd8d2c4, 0x4d4f54];
+  function carGeometry(T) {
+    const parts = [];
+    const color = new T.Color();
+    const add = (w, h, d, x, y, z, c) => {
+      const g = new T.BoxGeometry(w, h, d).toNonIndexed();
+      g.translate(x, y, z);
+      color.setHex(c);
+      const n = g.attributes.position.count;
+      const col = new Float32Array(n * 3);
+      for (let i = 0; i < n; i++) { col[i * 3] = color.r; col[i * 3 + 1] = color.g; col[i * 3 + 2] = color.b; }
+      g.setAttribute('color', new T.BufferAttribute(col, 3));
+      parts.push(g);
+    };
+    add(1.7, 0.62, 4.2, 0, 0.62, 0, 0xffffff);           // 車体（色は車ごと）
+    add(1.5, 0.5, 2.1, 0, 1.17, -0.25, 0xffffff);        // 屋根
+    add(1.52, 0.42, 2.0, 0, 1.15, -0.25, 0x2a3138);      // 窓
+    add(1.62, 0.1, 0.06, 0, 0.75, 2.11, 0xfff4d8);       // 前の灯
+    add(1.62, 0.1, 0.06, 0, 0.78, -2.11, 0x8a1a16);      // 後ろの灯
+    [[-0.78, 1.35], [0.78, 1.35], [-0.78, -1.35], [0.78, -1.35]].forEach(([x, z]) => add(0.22, 0.6, 0.6, x, 0.3, z, 0x1b1c1e));
+    let total = 0;
+    parts.forEach((g) => { total += g.attributes.position.count; });
+    const pos = new Float32Array(total * 3), nor = new Float32Array(total * 3), col = new Float32Array(total * 3);
+    let o = 0;
+    parts.forEach((g) => {
+      pos.set(g.attributes.position.array, o * 3);
+      nor.set(g.attributes.normal.array, o * 3);
+      col.set(g.attributes.color.array, o * 3);
+      o += g.attributes.position.count;
+      g.dispose();
+    });
+    const g = new T.BufferGeometry();
+    g.setAttribute('position', new T.BufferAttribute(pos, 3));
+    g.setAttribute('normal', new T.BufferAttribute(nor, 3));
+    g.setAttribute('color', new T.BufferAttribute(col, 3));
+    return g;
+  }
+
+  function traffic(T, ctx, data, height) {
+    if (!data || !(data.lanes || []).length) return null;
+    const low = ctx.quality === 'low';
+    const rnd = crowdRng(907);
+    const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const lanes = data.lanes.map((ln) => {
+      const P = ln.pts;
+      const acc = [0];
+      for (let i = 1; i < P.length; i++) acc.push(acc[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]));
+      return { P, acc, L: acc[acc.length - 1], speed: ln.speed || 5, stops: [], w: ln.w || 5 };
+    });
+    (data.stops || []).forEach((st) => { if (lanes[st.lane]) lanes[st.lane].stops.push(st); });
+    const at = (ln, s, out) => {
+      const A = ln.acc, P = ln.P;
+      let i = 1;
+      while (i < A.length - 1 && A[i] < s) i++;
+      const t = Math.max(0, Math.min(1, (s - A[i - 1]) / ((A[i] - A[i - 1]) || 1)));
+      const a = P[i - 1], b = P[i];
+      out.x = a[0] + (b[0] - a[0]) * t;
+      out.z = a[1] + (b[1] - a[1]) * t;
+      out.dx = (b[0] - a[0]) / ((A[i] - A[i - 1]) || 1);
+      out.dz = (b[1] - a[1]) / ((A[i] - A[i - 1]) || 1);
+      const ya = a.length > 2 ? a[2] : null, yb = b.length > 2 ? b[2] : null;
+      out.y = ya != null && yb != null ? ya + (yb - ya) * t : height(out.x, out.z);
+      return out;
+    };
+    // 車：道の長さ 45 m に 1 台（太い道）・70 m に 1 台。1 本に 5 台まで。軽い画質では半分
+    const cars = [];
+    lanes.forEach((ln, li) => {
+      const n = Math.min(5, Math.max(1, Math.round(ln.L / (ln.speed > 6 ? 45 : 70) * (low ? 0.5 : 1))));
+      for (let k = 0; k < n; k++) {
+        cars.push({ ln, li, s: ln.L * (k + rnd() * 0.6) / n, v: ln.speed * (0.8 + rnd() * 0.3), want: ln.speed * (0.85 + rnd() * 0.3),
+          c: CAR_COLORS[Math.floor(rnd() * CAR_COLORS.length)], len: 0.9 + rnd() * 0.22, hidden: false, p: {} });
+      }
+    });
+    const gCar = carGeometry(T);
+    const matCar = ctx.mat(0xffffff).clone();
+    matCar.vertexColors = true;
+    const carMesh = new T.InstancedMesh(gCar, matCar, Math.max(1, cars.length));
+    carMesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
+    carMesh.frustumCulled = false;
+    const col = new T.Color();
+    cars.forEach((c, i) => carMesh.setColorAt(i, col.setHex(c.c)));
+    carMesh.name = 'traffic-cars';
+    ctx.add(carMesh);
+
+    // 信号：柱・腕・灯器の箱（灰色の箱 4 つ）と灯（3 つ）
+    const sigs = data.signals || [];
+    const box = new T.BoxGeometry(1, 1, 1);
+    const sigMesh = new T.InstancedMesh(box, ctx.mat(0x6c6f72), Math.max(1, sigs.length * 4));
+    const lampMesh = new T.InstancedMesh(new T.CylinderGeometry(0.15, 0.15, 0.08, 10).rotateX(Math.PI / 2), ctx.basic(0xffffff),
+      Math.max(1, sigs.length * 3));
+    const m4 = new T.Matrix4(), q = new T.Quaternion(), v = new T.Vector3(), sc = new T.Vector3(), up = new T.Vector3(0, 1, 0);
+    const put = (mesh, i, x, y, z, ry, w, h, d) => {
+      q.setFromAxisAngle(up, ry);
+      mesh.setMatrixAt(i, m4.compose(v.set(x, y, z), q, sc.set(w, h, d)));
+    };
+    sigs.forEach((s, i) => {
+      const y0 = height(s.x, s.z);
+      const rx = Math.cos(s.ry), rz = -Math.sin(s.ry);           // 車から見て右（道の真ん中の方）
+      const arm = Math.max(1.6, s.arm || 2.5);
+      const hx = s.x + rx * arm, hz = s.z + rz * arm;
+      put(sigMesh, i * 4, s.x, y0 + 2.75, s.z, s.ry, 0.2, 5.5, 0.2);                                  // 柱
+      put(sigMesh, i * 4 + 1, s.x + rx * arm / 2, y0 + 5.35, s.z + rz * arm / 2, s.ry, arm, 0.1, 0.1); // 腕
+      put(sigMesh, i * 4 + 2, hx, y0 + 5.2, hz, s.ry, 1.25, 0.42, 0.28);                               // 灯器
+      put(sigMesh, i * 4 + 3, hx - Math.sin(s.ry) * 0.16, y0 + 5.2, hz - Math.cos(s.ry) * 0.16, s.ry, 1.4, 0.56, 0.04);  // 背板
+      // 灯：車から見て左から青・黄・赤
+      [-0.4, 0, 0.4].forEach((o, k) => {
+        put(lampMesh, i * 3 + k, hx - rx * o + Math.sin(s.ry) * 0.16, y0 + 5.2, hz - rz * o + Math.cos(s.ry) * 0.16, s.ry, 1, 1, 1);
+      });
+    });
+    sigMesh.name = 'traffic-signals';
+    lampMesh.name = 'traffic-lamps';
+    if (sigs.length) { ctx.add(sigMesh); ctx.add(lampMesh); }
+
+    // 白線：横断歩道のしま（0.45 m・すき間 0.45 m）と停止線
+    const lines = [];
+    (data.crossings || []).forEach((c) => {
+      const n = Math.max(2, Math.floor(c.w / 0.9));
+      const ax = Math.cos(c.ry), az = -Math.sin(c.ry);           // 道を横切る向き
+      for (let k = 0; k < n; k++) {
+        const o = (k - (n - 1) / 2) * 0.9;
+        lines.push([c.x + ax * o, c.z + az * o, c.ry, 0.45, c.len || 3]);
+      }
+    });
+    lanes.forEach((ln) => ln.stops.forEach((st) => {
+      const p = at(ln, st.s, {});
+      lines.push([p.x, p.z, Math.atan2(p.dx, p.dz), (ln.w / 2) - 0.2, 0.3]);
+    }));
+    const lineMesh = new T.InstancedMesh(box, ctx.mat(0xe9e6dc), Math.max(1, lines.length));
+    lines.forEach(([x, z, ry, w, d], i) => put(lineMesh, i, x, height(x, z) + 0.085, z, ry, w, 0.02, d));
+    lineMesh.name = 'traffic-lines';
+    if (lines.length) ctx.add(lineMesh);
+    [sigMesh, lampMesh, lineMesh].forEach((m) => { m.instanceMatrix.needsUpdate = true; });
+
+    // 信号の時間：組 0 青 18 秒 → 黄 3 → 全部赤 2 → 組 1 青 14 → 黄 3 → 全部赤 2
+    const CYCLE = 42;
+    const lightOf = (g, t) => {
+      const u = ((t % CYCLE) + CYCLE) % CYCLE;
+      if (g === 0) return u < 18 ? 'g' : u < 21 ? 'y' : 'r';
+      return u < 23 ? 'r' : u < 37 ? 'g' : u < 40 ? 'y' : 'r';
+    };
+    const LAMP = { g: 0x35d07f, y: 0xffc23a, r: 0xff3b30, off: 0x2a2d30 };
+    let clock = rnd() * CYCLE, lastLights = '';
+    function update(dt, pos) {
+      if (!reduce) clock += dt;
+      // 灯の色（変わったときだけ書く）
+      const key = lightOf(0, clock) + lightOf(1, clock);
+      if (key !== lastLights && sigs.length) {
+        lastLights = key;
+        sigs.forEach((s, i) => {
+          const L = lightOf(s.g, clock);
+          ['g', 'y', 'r'].forEach((k, j) => lampMesh.setColorAt(i * 3 + j, col.setHex(L === k ? LAMP[k] : LAMP.off)));
+        });
+        lampMesh.instanceColor.needsUpdate = true;
+      }
+      const tmp = {};
+      // 同じ線の車を前から順に
+      for (const c of cars) {
+        if (reduce) break;
+        const ln = c.ln;
+        if (c.hidden) {
+          at(ln, 0, tmp);
+          if (Math.hypot(tmp.x - pos.x, tmp.z - pos.z) > 32 && !cars.some((o) => o !== c && o.ln === ln && !o.hidden && o.s < 10)) {
+            c.hidden = false;
+            c.s = 0;
+            c.v = c.want * 0.7;
+          } else continue;
+        }
+        let limit = c.want;
+        // 前の車
+        for (const o of cars) {
+          if (o === c || o.ln !== ln || o.hidden || o.s <= c.s) continue;
+          const gap = o.s - c.s - 4.6 * Math.max(o.len, c.len);
+          if (gap < 10) limit = Math.min(limit, Math.max(0, gap - 1.5) * 0.9);
+        }
+        // 信号の停止線（黄は止まれる距離なら止まる）
+        for (const st of ln.stops) {
+          const d = st.s - c.s - 2.2;
+          if (d < -0.5 || d > 30) continue;
+          const L = lightOf(st.g, clock);
+          if (L === 'r' || (L === 'y' && d > 3)) limit = Math.min(limit, Math.max(0, d) * 0.6);
+        }
+        // 遊ぶ人（前 7 m・横 2.2 m）
+        at(ln, c.s, tmp);
+        const px = pos.x - tmp.x, pz = pos.z - tmp.z;
+        const ahead = px * tmp.dx + pz * tmp.dz, side = Math.abs(px * tmp.dz - pz * tmp.dx);
+        if (ahead > 0 && ahead < 7 + c.v * 0.6 && side < 2.2) limit = 0;
+        c.v += Math.max(-6 * dt, Math.min(2.2 * dt, limit - c.v));
+        c.s += Math.max(0, c.v) * dt;
+        if (c.s >= ln.L) c.hidden = true;
+      }
+      cars.forEach((c, i) => {
+        if (c.hidden) { put(carMesh, i, 0, -50, 0, 0, 0.001, 0.001, 0.001); return; }
+        const p = at(c.ln, c.s, c.p);
+        put(carMesh, i, p.x, p.y + 0.02, p.z, Math.atan2(p.dx, p.dz), 1, 1, c.len);
+      });
+      carMesh.instanceMatrix.needsUpdate = true;
+    }
+    update(0, { x: 1e6, z: 1e6 });
+    return {
+      update,
+      state: () => ({ cars: cars.length, moving: cars.filter((c) => !c.hidden && c.v > 0.3).length, lanes: lanes.length,
+        signals: sigs.length, lights: lastLights, lines: lines.length })
+    };
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // 撮影の位置（data：layout.shots [{ id, x, z, ry }]）：足もとの丸い板と向きの矢印（文字・作品の絵はない）。描画 1 回
+  // ---------------------------------------------------------------------------------------------
+  function shotMarks(T, ctx, shots, height) {
+    if (!(shots || []).length) return null;
+    const disc = new T.CylinderGeometry(0.75, 0.75, 0.04, 24).toNonIndexed();
+    const arrow = new T.BufferGeometry();
+    arrow.setAttribute('position', new T.BufferAttribute(new Float32Array([0.32, 0.05, 0.55, -0.32, 0.05, 0.55, 0, 0.05, 1.25]), 3));
+    arrow.computeVertexNormals();
+    const paint = (g, c) => {
+      const n = g.attributes.position.count;
+      const a = new Float32Array(n * 3);
+      const cc = new T.Color(c);
+      for (let i = 0; i < n; i++) { a[i * 3] = cc.r; a[i * 3 + 1] = cc.g; a[i * 3 + 2] = cc.b; }
+      g.setAttribute('color', new T.BufferAttribute(a, 3));
+      return g;
+    };
+    paint(disc, 0x2aa7b8);
+    paint(arrow, 0xf4f1e8);
+    const pos = new Float32Array(disc.attributes.position.count * 3 + 9);
+    pos.set(disc.attributes.position.array, 0);
+    pos.set(arrow.attributes.position.array, disc.attributes.position.count * 3);
+    const nor = new Float32Array(pos.length), colA = new Float32Array(pos.length);
+    nor.set(disc.attributes.normal.array, 0);
+    for (let i = disc.attributes.position.count * 3 + 1; i < pos.length; i += 3) nor[i] = 1;
+    colA.set(disc.attributes.color.array, 0);
+    colA.set(arrow.attributes.color.array, disc.attributes.position.count * 3);
+    const g = new T.BufferGeometry();
+    g.setAttribute('position', new T.BufferAttribute(pos, 3));
+    g.setAttribute('normal', new T.BufferAttribute(nor, 3));
+    g.setAttribute('color', new T.BufferAttribute(colA, 3));
+    disc.dispose();
+    arrow.dispose();
+    const mat = ctx.basic(0xffffff).clone();
+    mat.vertexColors = true;
+    mat.transparent = true;
+    mat.opacity = 0.85;
+    const mesh = new T.InstancedMesh(g, mat, shots.length);
+    const m4 = new T.Matrix4(), q = new T.Quaternion(), up = new T.Vector3(0, 1, 0);
+    shots.forEach((s, i) => {
+      q.setFromAxisAngle(up, s.ry || 0);
+      mesh.setMatrixAt(i, m4.compose(new T.Vector3(s.x, height(s.x, s.z, s.level || 1) + 0.06, s.z), q, new T.Vector3(1, 1, 1)));
+    });
+    mesh.name = 'shot-marks';
+    ctx.add(mesh);
+    return mesh;
+  }
+
+  IJC.SeichiKit = { stage, inShape, segT, groundOf, heightOf, people, crowd, townCrowd, traffic, shotMarks, peopleShare };
 })();

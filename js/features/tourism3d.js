@@ -1474,6 +1474,9 @@
     let raf = 0;
     let last = 0;
     let near = null;
+    let eyeY = null;
+    let dash = false;          // タッチの「ダッシュ」ボタン
+    if (opts.people) setPeopleLevel(opts.people);
     const arrived = new Set();
     const frameTimes = [];
     let lastAdjust = 0;
@@ -1484,6 +1487,7 @@
       listeners.push([target, type, fn, o]);
     }
 
+    // W A S D：移動、矢印キー：視点（左右で向きを変え、上下で見上げる・見下ろす）、Shift：ダッシュ、Space：地図
     const MOVE_KEYS = ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ShiftLeft', 'ShiftRight', 'KeyQ'];
     on(document, 'keydown', (e) => {
       if (paused || e.altKey || e.ctrlKey || e.metaKey) return;
@@ -1497,6 +1501,11 @@
         // At a stop, E examines it. The separate talk button remains available.
         if (near && opts.onInteract) return opts.onInteract(near);
         if (npcNear && opts.onTalk) return opts.onTalk();
+        return;
+      }
+      if (e.code === 'Space' && !onControl) {
+        e.preventDefault();
+        if (!e.repeat) toggleMap();
         return;
       }
       if (MOVE_KEYS.includes(e.code)) {
@@ -1583,6 +1592,274 @@
     on(stick, 'pointerup', stickEnd);
     on(stick, 'pointercancel', stickEnd);
 
+
+    // ---------- 地図（Space・地図ボタン）と目的地への道案内 ----------
+    // 歩ける所（walk）・通れない所（solid）・layout.map の道路・巡礼の道すじ・目的地と、立ち寄り地点・自分・次の目的地を描く。
+    // 地図の地点を押すと、そこを目的地にする（opts.onPick）。案内の矢印は歩ける所を通る道（A*）の先を指す
+    const labels = {};
+    (opts.checkpoints || []).forEach((c) => { labels[c.id] = c.label; });
+    const extra = layout.map || {};
+    const mapBox = document.createElement('div');
+    mapBox.className = 'tour-map';
+    mapBox.hidden = true;
+    mapBox.setAttribute('role', 'dialog');
+    mapBox.setAttribute('aria-label', (opts.mapText && opts.mapText.title) || 'Map');
+    mapBox.innerHTML = '<canvas class="tour-map-canvas"></canvas><div class="tour-map-bar"><span class="tour-map-hint"></span>' +
+      '<button type="button" class="btn btn-secondary btn-small tour-map-close"></button></div>';
+    container.appendChild(mapBox);
+    const mapCanvas = mapBox.querySelector('canvas');
+    mapBox.querySelector('.tour-map-hint').textContent = (opts.mapText && opts.mapText.hint) || '';
+    mapBox.querySelector('.tour-map-close').textContent = '✕ ' + ((opts.mapText && opts.mapText.close) || 'Close');
+    let mapTimer = 0;
+    let mapView = null;   // { s, ox, oz, w, h }：地図の画素と m の対応
+    let target = null;    // 道案内の目的地（地点の id）
+    const bounds = (() => {
+      let x0 = Infinity, z0 = Infinity, x1 = -Infinity, z1 = -Infinity;
+      const add = (sh) => {
+        if (sh.rect) { x0 = Math.min(x0, sh.rect[0]); z0 = Math.min(z0, sh.rect[1]); x1 = Math.max(x1, sh.rect[2]); z1 = Math.max(z1, sh.rect[3]); }
+        else if (sh.seg) {
+          const r = sh.r || 0;
+          x0 = Math.min(x0, sh.seg[0] - r, sh.seg[2] - r); x1 = Math.max(x1, sh.seg[0] + r, sh.seg[2] + r);
+          z0 = Math.min(z0, sh.seg[1] - r, sh.seg[3] - r); z1 = Math.max(z1, sh.seg[1] + r, sh.seg[3] + r);
+        }
+      };
+      (layout.walk || []).forEach(add);
+      if (!isFinite(x0)) return [-20, -20, 20, 20];
+      return [x0 - 3, z0 - 3, x1 + 3, z1 + 3];
+    })();
+
+    // 道案内の格子（最初に使うときに作る）。1 マスは 0.6〜数 m（全体で 16 万マスまで）
+    let grid = null;
+    function makeGrid() {
+      const [x0, z0, x1, z1] = bounds;
+      const cs = Math.max(0.6, Math.sqrt(((x1 - x0) * (z1 - z0)) / 160000));
+      const nx = Math.ceil((x1 - x0) / cs), nz = Math.ceil((z1 - z0) / cs);
+      const ok = new Uint8Array(nx * nz);
+      const shapes = layout.walk || [], sol = layout.solid || [];
+      for (let j = 0; j < nz; j++) {
+        for (let i = 0; i < nx; i++) {
+          const x = x0 + (i + 0.5) * cs, z = z0 + (j + 0.5) * cs;
+          ok[j * nx + i] = walkable(shapes, x, z) && !walkable(sol, x, z) ? 1 : 0;
+        }
+      }
+      return { x0, z0, cs, nx, nz, ok };
+    }
+    function cellOf(g, x, z) {
+      let i = Math.floor((x - g.x0) / g.cs), j = Math.floor((z - g.z0) / g.cs);
+      if (i < 0 || j < 0 || i >= g.nx || j >= g.nz) return -1;
+      if (g.ok[j * g.nx + i]) return j * g.nx + i;
+      // 近くの歩けるマス（地点が台の上などにあるとき）
+      for (let r = 1; r <= 4; r++) {
+        for (let dj = -r; dj <= r; dj++) {
+          for (let di = -r; di <= r; di++) {
+            const a = i + di, b = j + dj;
+            if (a >= 0 && b >= 0 && a < g.nx && b < g.nz && g.ok[b * g.nx + a]) return b * g.nx + a;
+          }
+        }
+      }
+      return -1;
+    }
+    /** A*：自分から (tx, tz) までの道（[[x, z], ...]、近い順）。見つからなければ null */
+    function findPath(tx, tz) {
+      if (!grid) grid = makeGrid();
+      const g = grid;
+      const s0 = cellOf(g, pos.x, pos.z), t0 = cellOf(g, tx, tz);
+      if (s0 < 0 || t0 < 0) return null;
+      const n = g.nx * g.nz;
+      const cost = new Float32Array(n).fill(Infinity);
+      const from = new Int32Array(n).fill(-1);
+      const heap = [];
+      const ti = t0 % g.nx, tj = (t0 / g.nx) | 0;
+      const h = (c) => Math.hypot((c % g.nx) - ti, ((c / g.nx) | 0) - tj);
+      const push = (c, f) => {
+        heap.push([f, c]);
+        let k = heap.length - 1;
+        while (k > 0) { const pa = (k - 1) >> 1; if (heap[pa][0] <= heap[k][0]) break; [heap[pa], heap[k]] = [heap[k], heap[pa]]; k = pa; }
+      };
+      const pop = () => {
+        const top = heap[0], end = heap.pop();
+        if (heap.length) {
+          heap[0] = end;
+          let k = 0;
+          for (;;) {
+            const l = k * 2 + 1, r = l + 1;
+            let m = k;
+            if (l < heap.length && heap[l][0] < heap[m][0]) m = l;
+            if (r < heap.length && heap[r][0] < heap[m][0]) m = r;
+            if (m === k) break;
+            [heap[m], heap[k]] = [heap[k], heap[m]];
+            k = m;
+          }
+        }
+        return top;
+      };
+      cost[s0] = 0;
+      push(s0, h(s0));
+      const D = [[1, 0, 1], [-1, 0, 1], [0, 1, 1], [0, -1, 1], [1, 1, 1.414], [1, -1, 1.414], [-1, 1, 1.414], [-1, -1, 1.414]];
+      let steps = 0;
+      while (heap.length && steps++ < n * 2) {
+        const [, c] = pop();
+        if (c === t0) break;
+        const ci = c % g.nx, cj = (c / g.nx) | 0;
+        for (const [di, dj, w] of D) {
+          const a = ci + di, b = cj + dj;
+          if (a < 0 || b < 0 || a >= g.nx || b >= g.nz) continue;
+          const k = b * g.nx + a;
+          if (!g.ok[k]) continue;
+          if (di && dj && (!g.ok[cj * g.nx + a] || !g.ok[b * g.nx + ci])) continue;   // 角をすり抜けない
+          const nc = cost[c] + w;
+          if (nc < cost[k]) { cost[k] = nc; from[k] = c; push(k, nc + h(k)); }
+        }
+      }
+      if (from[t0] < 0 && t0 !== s0) return null;
+      const out = [];
+      for (let c = t0; c >= 0; c = from[c]) {
+        out.push([g.x0 + ((c % g.nx) + 0.5) * g.cs, g.z0 + (((c / g.nx) | 0) + 0.5) * g.cs]);
+        if (c === s0) break;
+      }
+      out.reverse();
+      out[out.length - 1] = [tx, tz];
+      // まっすぐ見通せる点は省く（歩ける所の中で）
+      const simple = [[pos.x, pos.z]];
+      const clear = (a, b) => {
+        const L = Math.hypot(b[0] - a[0], b[1] - a[1]);
+        const k = Math.max(1, Math.ceil(L / (g.cs * 0.5)));
+        for (let q2 = 1; q2 < k; q2++) {
+          const x = a[0] + ((b[0] - a[0]) * q2) / k, z = a[1] + ((b[1] - a[1]) * q2) / k;
+          if (cellOf(g, x, z) < 0 || !g.ok[Math.floor((z - g.z0) / g.cs) * g.nx + Math.floor((x - g.x0) / g.cs)]) return false;
+        }
+        return true;
+      };
+      for (let k = 1; k < out.length; k++) {
+        if (k === out.length - 1 || !clear(simple[simple.length - 1], out[k + 1])) simple.push(out[k]);
+      }
+      return simple;
+    }
+    let path = null, pathFor = null, pathAt = { x: Infinity, z: Infinity, t: 0 };
+    function pathTo(id) {
+      const m = markers[id];
+      if (!m) return null;
+      const now = performance.now();
+      if (pathFor !== id || Math.hypot(pos.x - pathAt.x, pos.z - pathAt.z) > 1.5 || now - pathAt.t > 3000) {
+        path = findPath(m.p.x, m.p.z);
+        pathFor = id;
+        pathAt = { x: pos.x, z: pos.z, t: now };
+      }
+      return path;
+    }
+
+    function drawMap() {
+      const box = mapCanvas.getBoundingClientRect();
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const W = Math.max(50, Math.round(box.width * dpr)), H = Math.max(50, Math.round(box.height * dpr));
+      if (mapCanvas.width !== W || mapCanvas.height !== H) { mapCanvas.width = W; mapCanvas.height = H; }
+      const c = mapCanvas.getContext('2d');
+      const [x0, z0, x1, z1] = bounds;
+      const sc = Math.min(W / (x1 - x0), H / (z1 - z0));
+      const ox = (W - (x1 - x0) * sc) / 2 - x0 * sc, oz = (H - (z1 - z0) * sc) / 2 - z0 * sc;
+      mapView = { sc, ox, oz, dpr };
+      const X = (x) => ox + x * sc, Z = (z) => oz + z * sc;
+      c.clearRect(0, 0, W, H);
+      c.fillStyle = 'rgba(28,36,30,0.88)';
+      c.fillRect(0, 0, W, H);
+      const shape = (sh, fill) => {
+        c.fillStyle = fill;
+        c.strokeStyle = fill;
+        if (sh.rect) c.fillRect(X(sh.rect[0]), Z(sh.rect[1]), (sh.rect[2] - sh.rect[0]) * sc, (sh.rect[3] - sh.rect[1]) * sc);
+        else if (sh.seg) {
+          c.lineWidth = Math.max(1, (sh.r || 1) * 2 * sc);
+          c.lineCap = 'round';
+          c.beginPath(); c.moveTo(X(sh.seg[0]), Z(sh.seg[1])); c.lineTo(X(sh.seg[2]), Z(sh.seg[3])); c.stroke();
+        }
+      };
+      (extra.roads || []).forEach((sh) => shape(sh, '#5d6066'));
+      (layout.walk || []).forEach((sh) => shape(sh, '#e9e1cc'));
+      (layout.solid || []).forEach((sh) => shape(sh, '#8b7b66'));
+      const line = (pts, color, w, dash) => {
+        if (!pts || pts.length < 2) return;
+        c.strokeStyle = color; c.lineWidth = w * dpr; c.lineJoin = 'round'; c.lineCap = 'round';
+        c.setLineDash(dash ? dash.map((v) => v * dpr) : []);
+        c.beginPath();
+        pts.forEach((p2, k) => (k ? c.lineTo(X(p2[0]), Z(p2[1])) : c.moveTo(X(p2[0]), Z(p2[1]))));
+        c.stroke();
+        c.setLineDash([]);
+      };
+      line(extra.route, '#7a5cc8', 3, [6, 5]);
+      (extra.dest || []).forEach((d) => {
+        c.fillStyle = '#7a5cc8';
+        c.beginPath(); c.arc(X(d.x), Z(d.z), 4 * dpr, 0, Math.PI * 2); c.fill();
+      });
+      const goal = target && markers[target] ? target : null;
+      if (goal) line(pathTo(goal), '#ff7a1a', 4, null);
+      const font = Math.round(12 * dpr);
+      c.font = `bold ${font}px system-ui, sans-serif`;
+      c.textBaseline = 'middle';
+      Object.keys(markers).forEach((id, k) => {
+        const m = markers[id];
+        const x = X(m.p.x), z = Z(m.p.z), r = (id === goal ? 11 : 9) * dpr;
+        c.fillStyle = m.stamped ? '#2e9d5b' : id === goal ? '#ff7a1a' : '#c0392b';
+        c.beginPath(); c.arc(x, z, r, 0, Math.PI * 2); c.fill();
+        c.lineWidth = 2 * dpr; c.strokeStyle = '#fff'; c.stroke();
+        c.fillStyle = '#fff'; c.textAlign = 'center';
+        c.fillText(m.stamped ? '✓' : String(k + 1), x, z + 0.5);
+        const label = labels[id];
+        if (label) {
+          c.textAlign = 'left';
+          const tw = c.measureText(label).width;
+          const lx = Math.min(W - tw - 4, x + r + 4);
+          c.lineWidth = 3 * dpr; c.strokeStyle = 'rgba(0,0,0,0.75)'; c.strokeText(label, lx, z);
+          c.fillStyle = '#fff'; c.fillText(label, lx, z);
+        }
+      });
+      // 自分（向きの三角）
+      const px = X(pos.x), pz = Z(pos.z), a = -yaw;
+      c.save();
+      c.translate(px, pz); c.rotate(a);
+      c.fillStyle = '#1e88e5'; c.strokeStyle = '#fff'; c.lineWidth = 2 * dpr;
+      c.beginPath(); c.moveTo(0, -12 * dpr); c.lineTo(8 * dpr, 8 * dpr); c.lineTo(0, 4 * dpr); c.lineTo(-8 * dpr, 8 * dpr); c.closePath();
+      c.fill(); c.stroke();
+      c.restore();
+      // 北
+      c.fillStyle = '#fff'; c.textAlign = 'center';
+      c.fillText('N ▲', W - 24 * dpr, 16 * dpr);
+    }
+    function openMap(v) {
+      const show = v === undefined ? mapBox.hidden : !!v;
+      if (show === !mapBox.hidden) return;
+      mapBox.hidden = !show;
+      clearInterval(mapTimer);
+      mapTimer = 0;
+      if (show) {
+        drawMap();
+        mapTimer = setInterval(() => { if (!disposed && !mapBox.hidden) drawMap(); }, 250);
+        mapBox.querySelector('.tour-map-close').focus({ preventScroll: true });
+      } else {
+        canvas.focus({ preventScroll: true });
+      }
+      if (opts.onMap) opts.onMap(show);
+    }
+    function toggleMap() { openMap(); }
+    mapBox.querySelector('.tour-map-close').addEventListener('click', () => openMap(false));
+    on(mapCanvas, 'pointerup', (e) => {
+      if (!mapView) return;
+      const r = mapCanvas.getBoundingClientRect();
+      const mx = (e.clientX - r.left) * mapView.dpr, mz = (e.clientY - r.top) * mapView.dpr;
+      let best = null, bd = 26 * mapView.dpr;
+      Object.keys(markers).forEach((id) => {
+        const m = markers[id];
+        const d = Math.hypot(mapView.ox + m.p.x * mapView.sc - mx, mapView.oz + m.p.z * mapView.sc - mz);
+        if (d < bd) { bd = d; best = id; }
+      });
+      if (best) {
+        target = best;
+        if (opts.onPick) opts.onPick(best);
+        drawMap();
+      }
+    });
+    on(mapBox, 'keydown', (e) => {
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); openMap(false); }
+    });
+
     // 画面の大きさ
     function resize() {
       const w = Math.max(1, container.clientWidth);
@@ -1608,24 +1885,33 @@
       let fwd = 0;
       let side = 0;
       let turn = 0;
-      if (keys.has('KeyW') || keys.has('ArrowUp')) fwd += 1;
-      if (keys.has('KeyS') || keys.has('ArrowDown')) fwd -= 1;
+      let tilt = 0;
+      if (keys.has('KeyW')) fwd += 1;
+      if (keys.has('KeyS')) fwd -= 1;
       if (keys.has('KeyA')) side -= 1;
       if (keys.has('KeyD')) side += 1;
       if (keys.has('ArrowLeft') || keys.has('KeyQ')) turn += 1;
       if (keys.has('ArrowRight')) turn -= 1;
+      if (keys.has('ArrowUp')) tilt += 1;
+      if (keys.has('ArrowDown')) tilt -= 1;
       fwd -= joy.y;
       side += joy.x;
       yaw += turn * 1.9 * dt;
+      if (tilt) pitch = Math.max(-0.9, Math.min(0.6, pitch + tilt * 1.1 * dt));
       const mag = Math.hypot(fwd, side);
       if (mag < 0.08) return false;
       if (mag > 1) {
         fwd /= mag;
         side /= mag;
       }
-      const speed = (keys.has('ShiftLeft') || keys.has('ShiftRight')) ? RUN : WALK;
+      let speed = (keys.has('ShiftLeft') || keys.has('ShiftRight') || dash) ? RUN : WALK;
       const sn = Math.sin(yaw);
       const cs = Math.cos(yaw);
+      // 坂・階段：上り下りの急な所は少しゆっくり（高さの変わり方から。段差で目の高さが跳ねないよう下でなめらかにする）
+      const probe = 0.35;
+      const gx = pos.x + (-sn * fwd + cs * side) * probe, gz = pos.z + (-cs * fwd - sn * side) * probe;
+      const rise = Math.abs(groundAt(layout, gx, gz) - groundAt(layout, pos.x, pos.z)) / probe;
+      if (rise > 0.15) speed *= Math.max(0.6, 1 - (rise - 0.15) * 0.6);
       const dx = (-sn * fwd + cs * side) * speed * dt;
       const dz = (-cs * fwd - sn * side) * speed * dt;
       // 歩ける場所の外には出ない（壁に沿って滑る）
@@ -1658,9 +1944,16 @@
       npcKit.update(dt);
       const x = pos.x, z = pos.z;
       const moving = !paused && move(dt);
-      camera.position.set(pos.x, EYE + groundAt(layout, pos.x, pos.z), pos.z);
+      // 目の高さ：段差・階段で跳ねないよう、地面の高さへなめらかに近づける（上りは速め、下りはやや遅め）
+      const eyeWant = EYE + groundAt(layout, pos.x, pos.z);
+      if (relocate || eyeY === null || Math.abs(eyeWant - eyeY) > 3) eyeY = eyeWant;
+      else eyeY += (eyeWant - eyeY) * Math.min(1, dt * (eyeWant > eyeY ? 14 : 9));
+      camera.position.set(pos.x, eyeY, pos.z);
       // 動く物（電車など）。止めている間（パネルを開いている間）は進めない
       if (layout.update && !paused) layout.update(dt, now, pos);
+      // 第 5 期：ステージの部品の毎フレームの動き（field-model.js の traffic など。scene.userData.updates に足す）
+      const ups = scene.userData.updates;
+      if (ups && !paused) for (let i = 0; i < ups.length; i++) ups[i](dt, now, pos);
       updateWalkers(dt, now);
       camera.rotation.set(pitch, yaw, 0);
       placeGuide(pos.x - x, pos.z - z, dt, relocate);
@@ -1779,15 +2072,34 @@
       guide(id) {
         const m = markers[id];
         if (!m) return null;
-        const dx = m.p.x - pos.x;
-        const dz = m.p.z - pos.z;
+        target = id;
+        // 歩ける所を通る道があれば、その 3m 先の点を指し、距離は道のりにする
+        let ax = m.p.x, az = m.p.z, dist = Math.hypot(ax - pos.x, az - pos.z);
+        const pth = dist > 3 ? pathTo(id) : null;
+        if (pth && pth.length > 1) {
+          dist = 0;
+          for (let k = 1; k < pth.length; k++) dist += Math.hypot(pth[k][0] - pth[k - 1][0], pth[k][1] - pth[k - 1][1]);
+          let k = 1;
+          while (k < pth.length - 1 && Math.hypot(pth[k][0] - pos.x, pth[k][1] - pos.z) < 2.5) k++;
+          ax = pth[k][0]; az = pth[k][1];
+        }
+        const dx = ax - pos.x;
+        const dz = az - pos.z;
         let turn = Math.atan2(-Math.sin(yaw), -Math.cos(yaw)) - Math.atan2(dx, dz);
         turn = Math.atan2(Math.sin(turn), Math.cos(turn));
-        return { dist: Math.hypot(dx, dz), turn };
+        return { dist, turn };
       },
 
       /** 地点に 3D の目印があるか */
       hasPoint: (id) => !!markers[id],
+
+      /** 地図を開く・閉じる（v を省くと切り替え）。開いているか */
+      toggleMap: (v) => openMap(v),
+      mapOpen: () => !mapBox.hidden,
+      /** タッチのダッシュ（押している間・切り替え） */
+      setDash(v) { dash = !!v; wake(); },
+      /** 人の数（'many'・'few'・'none'）。すぐに描き直す */
+      setPeople(v) { setPeopleLevel(v); renderer.render(scene, camera); wake(); },
 
       /** 軽量表示：画素の密度を 0.75 倍にし、霧を近くして遠くを描かない */
       setLowPower(v) {
@@ -1816,6 +2128,15 @@
       },
 
       position: () => ({ x: pos.x, z: pos.z, yaw }),
+      /** その場所に立つ（テスト・確認用。歩ける所かは見ない） */
+      place(x, z, y, p) {
+        pos.x = x; pos.z = z;
+        if (y !== undefined) yaw = y;
+        if (p !== undefined) pitch = p;
+        update(0, performance.now(), true);
+        renderer.render(scene, camera);
+        wake();
+      },
 
       /** 計測用（描画回数・三角形の数など） */
       info() {
@@ -1848,6 +2169,8 @@
         renderer.forceContextLoss();
         renderer.domElement.remove();
         stick.remove();
+        clearInterval(mapTimer);
+        mapBox.remove();
         if (IJC.Tourism3D.active === api) IJC.Tourism3D.active = null;
       }
     };
@@ -1858,5 +2181,23 @@
   // Field modules can replace a layout while retaining engine materials and instancing helpers.
   function registerLayout(stageId, define) { LAYOUTS[stageId] = define({ COLORS, rng, makeKit }); }
 
-  IJC.Tourism3D = { load, check, quality, create, walkable, canWalk, groundAt, layoutFor, registerLayout, LAYOUTS, THREE_URL };
+  // ---------- 人の数（全ステージ共通の設定：多い・少ない・なし） ----------
+  // 保存は画面側（js/core/tourism-progress.js の people）。3D は今の値を持ち、変わったら window に 'ijc-tour-people' を送る。
+  // 街の人（field-model.js の crowd、聖地巡礼の町の人）が読む。店の人・話せる人・鹿・しばこしは減らさない
+  const PEOPLE_SHARE = { many: 1, few: 0.35, none: 0 };
+  let peopleNow = 'many';
+  function peopleLevel() { return peopleNow; }
+  function peopleShare(level) {
+    const v = PEOPLE_SHARE[level || peopleNow];
+    return v == null ? 1 : v;
+  }
+  function setPeopleLevel(level) {
+    const v = PEOPLE_SHARE[level] == null ? 'many' : level;
+    if (v === peopleNow) return;
+    peopleNow = v;
+    try { window.dispatchEvent(new CustomEvent('ijc-tour-people', { detail: { level: v } })); } catch (e) { /* 古い環境 */ }
+  }
+
+  IJC.Tourism3D = { load, check, quality, create, walkable, canWalk, groundAt, layoutFor, registerLayout, LAYOUTS, THREE_URL,
+    peopleLevel, peopleShare, setPeopleLevel };
 })();

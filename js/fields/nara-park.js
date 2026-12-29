@@ -16,6 +16,7 @@
   const base = E && E.LAYOUTS[ID];
   if (!E || !F || !base) return;
   const model = () => window.IJC.FieldModels[ID];
+  const ANIM = { stand: 1, pray: 1 };   // 動く街の人（F.crowd）で描く姿。ほか（巫女さんなど）は今までの形（F.people）
 
   E.registerLayout(ID, ({ makeKit }) => F.withLayout(base, ID, {
     preload: () => F.load(ID),
@@ -24,11 +25,13 @@
       if (!m) { base.build(T, scene, ctx); return; }
       F.draw(T, scene, ctx, m, { seed: 52, touchKeep: { bush: 2 } });
       const low = ctx.quality === 'low';
-      const list = (m.layout.field.people || []).filter((p, i) => !low || i < 5);
-      F.people(T, scene, ctx, m, list.filter((p) => (p.pose || 'stand') !== 'stand'), makeKit(T, ctx).put);
+      const list = (m.layout.field.people || []).filter((p, i) => !low || i < 5 || p.role === 'clerk');
+      F.people(T, scene, ctx, m, list.filter((p) => !ANIM[p.pose || 'stand']), makeKit(T, ctx).put);
       // 第 4 期：街の人（歩く人・立ち止まる人・店の人。field-model.js の crowd）。立っている人はその場で立ちの動き
-      F.crowd(T, scene, ctx, m, { walk: m.layout.walk, solid: m.layout.solid, stand: list.filter((p) => (p.pose || 'stand') === 'stand'),
-        spacing: 8, max: 44, seed: 52 });
+      // 第 4 期：鹿（歩く・草を食べる・見回す・耳と尾を動かす・座って休む。field-model.js の herd）
+      if (F.herd) F.herd(T, scene, ctx, m);
+      F.crowd(T, scene, ctx, m, { walk: m.layout.walk, solid: m.layout.solid, stand: list.filter((p) => ANIM[p.pose || 'stand']),
+        spacing: 8, max: 44, hi: 8, seed: 52 });
     },
     backdrop(T, ctx) {
       if (model()) return F.backdrop(T, ctx, model());

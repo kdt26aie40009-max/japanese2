@@ -4,7 +4,7 @@
  */
 // 同じオリジンで動く他のアプリや、別の設置場所のキャッシュは保持する。
 const PREFIX = 'ijc-cod2-play:' + self.registration.scope + ':v';
-const CACHE = PREFIX + '73';
+const CACHE = PREFIX + '76';
 const FILES = [
   './',
   './index.html',
@@ -170,7 +170,7 @@ self.addEventListener('activate', (e) => {
 const CULTURE_PHOTOS = ["anime","bukatsu","bushi","densha","fujisan","gomi","hanami","hashi","hokkaido","iccard","jihanki","karaoke","kimono","koban","konbini","kutsu","kyoto","kyushoku","matsuri","obon","ojigi","okinawa","onigiri","onsen","ramen","sado","shiro","shiyakusho","shogatsu","souji","sushi","tanabata","undokai","washoku"].map((id) => './images/culture/' + id + '.webp');
 
 // Three.js は初回の 3D 起動で取得し、次回以降オフラインでも使えるようにする。
-const ASSETS = new Set([...FILES, ...CULTURE_PHOTOS, './vendor/three/three.classic.js', './js/fields/fushimi-inari.model.js', './js/fields/asakusa.model.js', './js/fields/nara-park.model.js', './js/fields/himeji-castle.model.js', './js/fields/dotonbori.model.js', './js/fields/mt-fuji.model.js', './js/fields/kamakura-koko-mae.model.js', './js/fields/suga-jinja.model.js', './js/fields/toyosato-school.model.js', './js/fields/shimokitazawa.model.js', './js/fields/chichibu-bridge.model.js']
+const ASSETS = new Set([...FILES, ...CULTURE_PHOTOS, './vendor/three/three.classic.js', './js/fields/fushimi-inari.model.js', './js/fields/asakusa.model.js', './js/fields/nara-park.model.js', './js/fields/himeji-castle.model.js', './js/fields/dotonbori.model.js', './js/fields/mt-fuji.model.js', './js/fields/kamakura-koko-mae.model.js', './js/fields/suga-jinja.model.js', './js/fields/toyosato-school.model.js', './js/fields/shimokitazawa.model.js', './js/fields/chichibu-bridge.model.js', './js/fields/traffic.model.js']
   .concat(['det.onnx','rec.onnx','japan.txt','ort.min.js'].map(name=>'./vendor/ocr/paddle/'+name))
   .concat(['./data/lens-places.gz','./data/lens-readings.gz','./vendor/lens/transformers.min.js','./vendor/lens/ort-wasm-simd.wasm'])
   .concat(['config.json','preprocessor_config.json','model_quantized.onnx'].map(f=>'./vendor/lens/scene/'+f))

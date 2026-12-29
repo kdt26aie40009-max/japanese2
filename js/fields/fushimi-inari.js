@@ -17,10 +17,12 @@
   const base = E && E.LAYOUTS[ID];
   if (!E || !F || !base) return;
   const model = () => window.IJC.FieldModels[ID];
+  const ANIM = { stand: 1, pray: 1 };   // 動く街の人（F.crowd）で描く姿。ほか（巫女さんなど）は今までの形（F.people）
 
   E.registerLayout(ID, ({ makeKit }) => {
     const L = F.withLayout(base, ID, {
-      preload: () => F.load(ID),
+      preload: () => Promise.all([F.load(ID), F.load('traffic')]).then((r) => r[0]),   // 第 5 期：走る車の形も読む
+      map: { roads: [{ rect: [-60, 65.2, 60, 76] }] },   // 第 5 期：地図（Space）に描く車道
       build(T, scene, ctx) {
         const m = model();
         if (!m) { base.build(T, scene, ctx); return; }
@@ -31,9 +33,17 @@
           const praying = p.role === 'visitor' && Math.abs(p.z - L.points.honden.z + 2.6) < 0.6;
           return Object.assign({ pose: p.role === 'staff' ? 'miko' : praying ? 'pray' : 'stand' }, p);
         });
-        F.people(T, scene, ctx, m, list.filter((p) => p.pose !== 'stand'), makeKit(T, ctx).put);
+        F.people(T, scene, ctx, m, list.filter((p) => !ANIM[p.pose]), makeKit(T, ctx).put);
         // 第 4 期：街の人（歩く人・立ち止まる人・店の人。field-model.js の crowd）。立っている人はその場で立ちの動き
-        F.crowd(T, scene, ctx, m, { walk: L.walk, solid: L.solid, stand: list.filter((p) => p.pose === 'stand'), spacing: 5.5, max: 38, busy: [{ rect: [-8, -3, 8, 40], k: 1.8 }], seed: 88 });
+        F.crowd(T, scene, ctx, m, { walk: L.walk, solid: L.solid, stand: list.filter((p) => ANIM[p.pose]), spacing: 5.5, max: 40, hi: 10, busy: [{ rect: [-8, -3, 8, 40], k: 1.8 }], seed: 88 });
+        // 第 5 期：大鳥居の前の通りを走る車（左側通行）と、横断歩道の信号
+        if (F.traffic) F.traffic(T, scene, ctx, {
+          lanes: [F.road(-100, 100, 67.9, { stop: -5.6, cars: 4, speed: 9, bus: 0.1 }), F.road(100, -100, 73.3, { stop: 5.6, cars: 4, speed: 9, bus: 0.1 })],
+          signals: [{ kind: 'car', x: -6.2, z: 65.0, ry: -Math.PI / 2, group: 'A' }, { kind: 'car', x: 6.2, z: 76.2, ry: Math.PI / 2, group: 'A' },
+            { kind: 'walk', x: -4.9, z: 65.0, ry: 0, group: 'B' }, { kind: 'walk', x: 4.9, z: 65.0, ry: 0, group: 'B' },
+            { kind: 'walk', x: -4.9, z: 76.2, ry: Math.PI, group: 'B' }, { kind: 'walk', x: 4.9, z: 76.2, ry: Math.PI, group: 'B' }],
+          cycle: { A: 22, B: 14 }, seed: 88
+        });
       },
       backdrop(T, ctx) {
         if (model()) return F.backdrop(T, ctx, model());

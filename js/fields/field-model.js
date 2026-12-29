@@ -366,94 +366,253 @@
   }
 
 
-  // ---------- 第 4 期：街の人（通行人・観光客・買い物客・店の人） ----------
-  // 形と動きは共通の NPC（npc-model.data.js、元は tools/blender/npc.py）。骨で動かすと 1 人 1 回の描画になるので、
-  // 歩き 8 コマ・立ち 4 コマの形を最初に CPU で計算しておき、コマごとに InstancedMesh で全員をまとめて描く（描画は最大 12 回）。
-  // 人ごとの色（肌・髪・上着・ズボン）は instance の属性で渡し、素材の色の計算に足す。
+  // ---------- 第 4 期：骨で動く形を、まとめて安く描く（頂点アニメーションのテクスチャ） ----------
+  // Blender で作った形と動き（骨・重み・動きの鍵）を、最初に一度だけ CPU で全部の鍵の姿勢に動かし、頂点の位置（と法線）を
+  // テクスチャに書く（横：頂点、縦：鍵）。描くときは頂点シェーダーがテクスチャから位置を読み、鍵の間と、2 つの動きの間
+  // （歩く → 止まる など）をなめらかにつなぐ。何人・何頭いても 1 種類の形につき描画は 1 回。
+
+  /** mesh：{ pos, skin, index, slot, base }（slot・base は色の決め方、下の vatMaterial）。normals：法線もテクスチャに書く */
+  function bakeVat(T, D, mesh, normals) {
+    const bones = D.bones.map((b) => {
+      const o = new T.Bone();
+      o.position.fromArray(b.t);
+      o.quaternion.fromArray(b.q);
+      return o;
+    });
+    D.bones.forEach((b, i) => { if (b.p >= 0) bones[b.p].add(bones[i]); });
+    bones[0].updateMatrixWorld(true);
+    const inv = bones.map((b) => b.matrixWorld.clone().invert());
+    const nv = mesh.pos.length / 3;
+    const clips = {};
+    let rows = 0;
+    Object.keys(D.clips).forEach((k) => {
+      const c = D.clips[k];
+      clips[k] = { row: rows, n: c.times.length, dur: c.times[c.times.length - 1] };
+      rows += c.times.length;
+    });
+    const P = new Uint16Array(nv * rows * 4);
+    const N = normals ? new Uint8Array(nv * rows * 4) : null;
+    const row = new Float32Array(nv * 3);
+    const nrm = normals ? new Float32Array(nv * 3) : null;
+    const mats = bones.map(() => new T.Matrix4());
+    const half = T.DataUtils.toHalfFloat;
+    const idx = mesh.index;
+    Object.keys(D.clips).forEach((k) => {
+      const c = D.clips[k];
+      for (let f = 0; f < c.times.length; f++) {
+        bones.forEach((b, i) => b.quaternion.fromArray(c.q[i], f * 4));
+        bones[0].position.fromArray(c.hips, f * 3);
+        bones[0].updateMatrixWorld(true);
+        bones.forEach((b, i) => mats[i].multiplyMatrices(b.matrixWorld, inv[i]));
+        for (let v = 0; v < nv; v++) {
+          const x = mesh.pos[v * 3], y = mesh.pos[v * 3 + 1], z = mesh.pos[v * 3 + 2];
+          let ox = 0, oy = 0, oz = 0;
+          for (let j = 0; j < 2; j++) {
+            const w = mesh.skin[v * 4 + 2 + j];
+            if (!w) continue;
+            const e = mats[mesh.skin[v * 4 + j]].elements;
+            ox += (e[0] * x + e[4] * y + e[8] * z + e[12]) * w;
+            oy += (e[1] * x + e[5] * y + e[9] * z + e[13]) * w;
+            oz += (e[2] * x + e[6] * y + e[10] * z + e[14]) * w;
+          }
+          row[v * 3] = ox; row[v * 3 + 1] = oy; row[v * 3 + 2] = oz;
+        }
+        const off = (clips[k].row + f) * nv * 4;
+        for (let v = 0; v < nv; v++) {
+          P[off + v * 4] = half(row[v * 3]);
+          P[off + v * 4 + 1] = half(row[v * 3 + 1]);
+          P[off + v * 4 + 2] = half(row[v * 3 + 2]);
+          P[off + v * 4 + 3] = 15360; // 1.0
+        }
+        if (!N) continue;
+        nrm.fill(0);
+        for (let t = 0; t < idx.length; t += 3) {
+          const a = idx[t] * 3, b = idx[t + 1] * 3, cc = idx[t + 2] * 3;
+          const ux = row[b] - row[a], uy = row[b + 1] - row[a + 1], uz = row[b + 2] - row[a + 2];
+          const vx = row[cc] - row[a], vy = row[cc + 1] - row[a + 1], vz = row[cc + 2] - row[a + 2];
+          const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+          for (const q of [a, b, cc]) { nrm[q] += nx; nrm[q + 1] += ny; nrm[q + 2] += nz; }
+        }
+        for (let v = 0; v < nv; v++) {
+          const l = Math.hypot(nrm[v * 3], nrm[v * 3 + 1], nrm[v * 3 + 2]) || 1;
+          N[off + v * 4] = Math.round((nrm[v * 3] / l * 0.5 + 0.5) * 255);
+          N[off + v * 4 + 1] = Math.round((nrm[v * 3 + 1] / l * 0.5 + 0.5) * 255);
+          N[off + v * 4 + 2] = Math.round((nrm[v * 3 + 2] / l * 0.5 + 0.5) * 255);
+          N[off + v * 4 + 3] = 255;
+        }
+      }
+    });
+    const posTex = new T.DataTexture(P, nv, rows, T.RGBAFormat, T.HalfFloatType);
+    posTex.needsUpdate = true;
+    let norTex = null;
+    if (N) {
+      norTex = new T.DataTexture(N, nv, rows, T.RGBAFormat, T.UnsignedByteType);
+      norTex.needsUpdate = true;
+    }
+    const geo = new T.BufferGeometry();
+    geo.setAttribute('position', new T.Float32BufferAttribute(mesh.pos, 3));
+    const vs = new Float32Array(nv * 2);
+    for (let v = 0; v < nv; v++) { vs[v * 2] = v; vs[v * 2 + 1] = mesh.slot[v]; }
+    geo.setAttribute('vs', new T.BufferAttribute(vs, 2));
+    geo.setAttribute('base', new T.Float32BufferAttribute(mesh.base, 3));
+    geo.setIndex(new T.BufferAttribute(nv > 65535 ? new Uint32Array(idx) : new Uint16Array(idx), 1));
+    return { geo, posTex, norTex, clips, triangles: idx.length / 3 };
+  }
+
+  /**
+   * 頂点アニメーションの素材（Lambert：ほかの物と同じ光）。頂点の slot で色を決める：
+   *   0 は base の色そのまま、1〜5 は人ごとの肌・髪・上着・ズボン・腕（半袖は肌、長袖は上着）に base.x（陰）を掛ける、
+   *   10〜13 は小物（人ごとに出す・隠す）、20〜23 は人ごとの色を付ける小物
+   * 人ごとの値（instance）：aA（今の動きの鍵 2 つ・その間・前の動きの重み）、aB（前の動きの鍵 2 つ・その間）、
+   *   aCol（肌・髪・上着・ズボンの色。1 つの数に 8 ビット × 3 を詰める）、aExt（小物の色・長袖・小物を出すビット）。
+   *   頂点の入力の数を少なくする（スマホの WebGL は 16 個まで、内部で使う分もある）
+   */
+  function vatMaterial(T, vat, flat) {
+    const m = new T.MeshLambertMaterial({ color: 0xffffff, flatShading: !!flat });
+    const nor = !!vat.norTex;
+    m.onBeforeCompile = (sh) => {
+      sh.uniforms.uVatPos = { value: vat.posTex };
+      sh.uniforms.uVatNor = { value: vat.norTex || vat.posTex };
+      sh.vertexShader = sh.vertexShader
+        .replace('#include <common>', `#include <common>
+uniform highp sampler2D uVatPos;
+uniform highp sampler2D uVatNor;
+attribute vec2 vs;
+attribute vec3 base;
+attribute vec4 aA;
+attribute vec3 aB;
+attribute vec4 aCol;
+attribute vec4 aExt;
+varying vec3 vPart;
+vec3 unpackC(float f) {
+  f = floor(f + 0.5);
+  float r = floor(f / 65536.0);
+  float g = floor((f - r * 65536.0) / 256.0);
+  return vec3(r, g, f - r * 65536.0 - g * 256.0) / 255.0;
+}
+float bit(float f, float k) { return mod(floor(f / k), 2.0); }
+vec3 vatP(float r) { return texelFetch(uVatPos, ivec2(int(vs.x), int(r + 0.5)), 0).xyz; }
+vec3 vatN(float r) { return texelFetch(uVatNor, ivec2(int(vs.x), int(r + 0.5)), 0).xyz * 2.0 - 1.0; }`)
+        .replace('#include <beginnormal_vertex>', nor
+          ? 'vec3 objectNormal = normalize(mix(mix(vatN(aA.x), vatN(aA.y), aA.z), mix(vatN(aB.x), vatN(aB.y), aB.z), aA.w));'
+          : '#include <beginnormal_vertex>')
+        .replace('#include <begin_vertex>', `vec3 transformed = mix(mix(vatP(aA.x), vatP(aA.y), aA.z), mix(vatP(aB.x), vatP(aB.y), aB.z), aA.w);
+float sl = vs.y;
+if (sl < 0.5) vPart = base;
+else if (sl < 1.5) vPart = unpackC(aCol.x) * base.x;
+else if (sl < 2.5) vPart = unpackC(aCol.y) * base.x;
+else if (sl < 3.5) vPart = unpackC(aCol.z) * base.x;
+else if (sl < 4.5) vPart = unpackC(aCol.w) * base.x;
+else if (sl < 5.5) vPart = (aExt.y > 0.5 ? unpackC(aCol.z) : unpackC(aCol.x)) * base.x;
+else {
+  float k = mod(sl, 10.0);
+  if (bit(aExt.z, k < 0.5 ? 1.0 : k < 1.5 ? 2.0 : k < 2.5 ? 4.0 : 8.0) < 0.5) transformed = vec3(0.0, -60.0, 0.0);
+  vPart = sl > 19.5 ? unpackC(aExt.x) * base : base;
+}`);
+      sh.fragmentShader = sh.fragmentShader
+        .replace('#include <common>', '#include <common>\nvarying vec3 vPart;')
+        .replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb *= vPart;');
+    };
+    m.customProgramCacheKey = () => 'ijc-vat-' + (flat ? 'f' : 's') + (nor ? 'n' : '');
+    return m;
+  }
+
+  const VAT_ATTRS = [['aA', 4], ['aB', 3], ['aCol', 4], ['aExt', 4]];
+  /** 線形の色 [r, g, b]（0〜1）を 1 つの数に（vatMaterial の unpackC） */
+  const packC = (c) => Math.round(c[0] * 255) * 65536 + Math.round(c[1] * 255) * 256 + Math.round(c[2] * 255);
+  /** 頂点アニメーションの形を cap 個まで描く InstancedMesh。set(i, 値) で人ごとの値を書く */
+  function vatMesh(T, vat, material, cap) {
+    const g = new T.BufferGeometry();
+    ['position', 'vs', 'base'].forEach((a) => g.setAttribute(a, vat.geo.getAttribute(a)));
+    g.setIndex(vat.geo.getIndex());
+    const at = {};
+    VAT_ATTRS.forEach(([name, size]) => {
+      const a = new T.InstancedBufferAttribute(new Float32Array(cap * size), size);
+      a.setUsage(T.DynamicDrawUsage);
+      g.setAttribute(name, a);
+      at[name] = a;
+    });
+    const m = new T.InstancedMesh(g, material, cap);
+    m.instanceMatrix.setUsage(T.DynamicDrawUsage);
+    m.frustumCulled = false;
+    m.count = 0;
+    m.visible = false;
+    m.userData.at = at;
+    return m;
+  }
+  /** 動き c の時刻 t の鍵（2 つの行と間の割合）。ループする動きは最後の鍵 = 最初の鍵 */
+  function vatRows(c, t, out, o) {
+    const f = ((t % c.dur) + c.dur) % c.dur / c.dur * (c.n - 1);
+    const r0 = Math.min(c.n - 2, Math.floor(f));
+    out[o] = c.row + r0;
+    out[o + 1] = c.row + r0 + 1;
+    out[o + 2] = f - r0;
+  }
+
+  // ---------- 第 4 期：街の人（通行人・観光客・買い物客・店の人・参拝の人） ----------
+  // 形と動きは共通の NPC（npc-model.data.js、元は tools/blender/npc.py）。近くは細かい形、遠くは軽い形（lod）。
+  // 人ごとの色（肌・髪・上着・ズボン・長袖か半袖か）と小物（カメラ・スマホ・買い物袋・リュック）
   const PAL = {
     skin: [0xf1cfae, 0xe8bf98, 0xdcae86, 0xc99a72, 0xf5d9bd, 0xb98a63],
     hair: [0x1d1714, 0x2b211b, 0x3a2a20, 0x4a3426, 0x6b6460, 0x9a948f, 0x5a3a26, 0x7a5a3a],
     top: [0xf2f0ea, 0x2f3b4f, 0x23272e, 0x8a99a8, 0x6d7f5a, 0xb24a3c, 0xd9c7a8, 0x3c6e9f, 0x9b4f6a, 0xe2b04a, 0x5d5f63,
       0x8c5a3a, 0x4f8f8a, 0xc9d3dc, 0x7a2f35, 0x3a4a3a],
     bottom: [0x2a2d33, 0x3a4458, 0x1f2a3c, 0x6b5a48, 0xbfb6a2, 0x4a4a4a, 0x2c3e50, 0x7f7468, 0x3b3530, 0x52606e],
-    staff: [0x2f3b4f, 0xf2f0ea, 0x7a2f35, 0x23272e, 0x3a4a3a]
+    staff: [0x2f3b4f, 0xf2f0ea, 0x7a2f35, 0x23272e, 0x3a4a3a],
+    prop: [0xe7dcc6, 0xb43a32, 0x3d6c9a, 0x2f2f2f, 0xd9b46a, 0x2f3b4c, 0x4c5a3a, 0x8c2f2a, 0xf0ece4]
   };
+  const PROP_KEYS = ['camera', 'phone', 'bag', 'backpack'];
   let CROWD_KIT = null;
   function crowdKit(T) {
     const D = window.IJC.NpcModelData;
-    if (!D) return null;
+    if (!D || !D.lod || !D.props) return null;
     if (CROWD_KIT && CROWD_KIT.T === T) return CROWD_KIT;
-    const n = D.pos.length / 3;
-    const bones = D.bones.map((b) => {
-      const bone = new T.Bone();
-      bone.position.fromArray(b.t);
-      bone.quaternion.fromArray(b.q);
-      return bone;
-    });
-    D.bones.forEach((b, i) => { if (b.p >= 0) bones[b.p].add(bones[i]); });
-    bones[0].updateMatrixWorld(true);
-    const inv = bones.map((b) => b.matrixWorld.clone().invert());
-    const index = new T.Uint16BufferAttribute(D.index, 1);
-    const part = new Float32Array(n);
-    for (let i = 0; i < n; i++) part[i] = D.part[i];
-    const partAttr = new T.Float32BufferAttribute(part, 1);
-    const qs = D.bones.map(() => new T.Quaternion());
-    const mats = D.bones.map(() => new T.Matrix4());
-    const v = new T.Vector3(), acc = new T.Vector3();
-    /** 動き name の時刻 t の形 */
-    function pose(name, t) {
-      const c = D.clips[name];
-      let k = 0;
-      while (k < c.times.length - 2 && c.times[k + 1] <= t) k++;
-      const t0 = c.times[k], t1 = c.times[k + 1];
-      const a = t1 > t0 ? Math.min(1, Math.max(0, (t - t0) / (t1 - t0))) : 0;
-      bones.forEach((b, i) => {
-        const q = c.q[i];
-        const q0 = new T.Quaternion(q[k * 4], q[k * 4 + 1], q[k * 4 + 2], q[k * 4 + 3]);
-        const q1 = new T.Quaternion(q[k * 4 + 4], q[k * 4 + 5], q[k * 4 + 6], q[k * 4 + 7]);
-        qs[i].slerpQuaternions(q0, q1, a);
-        b.quaternion.copy(qs[i]);
-      });
-      bones[0].position.set(
-        c.hips[k * 3] + (c.hips[k * 3 + 3] - c.hips[k * 3]) * a,
-        c.hips[k * 3 + 1] + (c.hips[k * 3 + 4] - c.hips[k * 3 + 1]) * a,
-        c.hips[k * 3 + 2] + (c.hips[k * 3 + 5] - c.hips[k * 3 + 2]) * a);
-      bones[0].updateMatrixWorld(true);
-      bones.forEach((b, i) => mats[i].multiplyMatrices(b.matrixWorld, inv[i]));
-      const out = new Float32Array(n * 3);
-      for (let i = 0; i < n; i++) {
-        v.fromArray(D.pos, i * 3);
-        acc.set(0, 0, 0);
-        for (let j = 0; j < 2; j++) {
-          const w = D.skin[i * 4 + 2 + j];
-          if (w > 0) acc.add(v.clone().applyMatrix4(mats[D.skin[i * 4 + j]]).multiplyScalar(w));
+    const slotOf = { skin: 1, hair: 2, top: 3, bottom: 4, sleeve: 5 };
+    const build = (m, far) => {
+      const pos = [...m.pos], skin = [...m.skin], index = [...m.index], slot = [], base = [];
+      const nv = m.pos.length / 3;
+      for (let v = 0; v < nv; v++) {
+        const name = D.parts[m.part[v]];
+        const k = (m.shade ? m.shade[v] : 100) / 100;
+        if (slotOf[name]) { slot.push(slotOf[name]); base.push(k, 0, 0); } else {
+          slot.push(0);
+          const c = D.palette[name];
+          base.push(c[0] * k, c[1] * k, c[2] * k);
         }
-        out.set([acc.x, acc.y, acc.z], i * 3);
       }
-      const g = new T.BufferGeometry();
-      g.setAttribute('position', new T.Float32BufferAttribute(out, 3));
-      g.setAttribute('part', partAttr);
-      g.setIndex(index);
-      g.computeVertexNormals();
-      return g;
-    }
-    const walkDur = D.clips.walk.times[D.clips.walk.times.length - 1];
-    const idleDur = D.clips.idle.times[D.clips.idle.times.length - 1];
-    const frames = [];
-    for (let k = 0; k < 8; k++) frames.push({ kind: 'walk', geo: pose('walk', walkDur * k / 8) });
-    for (let k = 0; k < 4; k++) frames.push({ kind: 'idle', geo: pose('idle', idleDur * k / 4) });
-    const shoes = D.palette.shoes, eyes = D.palette.eyes;
-    CROWD_KIT = { T, frames, walkDur, idleDur, walkSpeed: D.walkSpeed, triangles: D.index.length / 3, shoes, eyes };
+      PROP_KEYS.forEach((key, pi) => {      // 小物：骨に付けて動かす（人ごとに出す・隠す）。遠くの形は袋とリュックの箱 1 つだけ
+        const pr = D.props[key];
+        if (far && !pr.tint) return;
+        const o = pos.length / 3;
+        const nvp = far ? 8 : pr.pos.length / 3;
+        for (let v = 0; v < nvp; v++) {
+          pos.push(pr.pos[v * 3], pr.pos[v * 3 + 1], pr.pos[v * 3 + 2]);
+          skin.push(pr.bone, 0, 1, 0);
+          slot.push((pr.tint ? 20 : 10) + pi);
+          base.push(pr.col[v * 3], pr.col[v * 3 + 1], pr.col[v * 3 + 2]);
+        }
+        (far ? pr.index.slice(0, 36) : pr.index).forEach((i) => index.push(o + i));
+      });
+      return bakeVat(T, D, { pos, skin, index, slot, base }, true);
+    };
+    CROWD_KIT = { T, hi: build(D, false), lo: build(D.lod, true), walkSpeed: D.walkSpeed };
     return CROWD_KIT;
   }
 
   /**
-   * 街の人を置いて動かす。opts：
-   *   walk・solid（地図の形）、stand（立っている人 [{ x, z, ry, top, bottom }]、店の人など：その場で立ちの動き）、
-   *   spacing（道すじの何 m に 1 人：PC）、busy（[{ rect, k }]：その中の道すじは k 倍の人）、near（描く距離 m、既定 42）、max（一度に描く人の上限：三角形の数を抑える）
-   * 歩く人は歩ける場所の中の道すじ（長方形は長い向きの線、線の形はその線）を行き来し、ときどき立ち止まって
-   * 店や景色の方を見る。通れない場所（店先・看板）の近くでは道すじを切る。動きを止める設定のときは立ったまま
+   * 街の人を置いて動かす（描画は近くの形・遠くの形の 2 回だけ）。opts：
+   *   walk・solid（地図の形）、stand（立っている人 [{ x, z, ry, pose, role, top, bottom }]：店の人は接客・品出し、
+   *   pose 'pray' は参拝、'photo'・'phone'・'talk'・'shop' はその動きを主に、ほかは立ち話・スマホ）、spacing（道すじの何 m に 1 人：PC）、busy（[{ rect, k }]：その中は k 倍）、
+   *   max（一度に描く人の上限）、hi（そのうち細かい形で描く人の上限）、budget（人の三角形の上限）、near（描く距離 m）、seed、
+   *   height（(x, z) → 地面の高さ。あれば model より優先。model は null でもよい）、
+   *   closed（(x, z) → 今は入れない所か。赤信号の横断歩道など。歩く人はその手前で待つ）、
+   *   road（(x, z) → 車道の上か。立ち話・立ち止まりをしない）
+   * 人の数の設定（IJC.Tourism3D.peopleLevel：多い・少ない・なし）を毎回見て、すぐに減らす・戻す。
+   * 店の人（role 'staff'・'clerk'・店先に立つ人）と keep: true の人は減らさない
+   * 歩く人は道すじを行き来し、ときどき立ち止まる：観光客は写真を撮り、買い物客は店先の品を手に取り、スマホを見る人もいる。
+   * 広い所には立ち話の人の輪。動きを止める設定（prefers-reduced-motion）のときは歩かず、立ったまま
    */
+  const HOLD = { photo: ['photo', 'photo', 'idle'], phone: ['phone', 'phone', 'idle'], talk: ['talk', 'talk', 'idle'], shop: ['shop', 'shop', 'idle'] };
   function crowd(T, scene, ctx, model, opts) {
     const K = crowdKit(T);
     if (!K) return null;
@@ -461,15 +620,17 @@
     const low = ctx.quality === 'low';
     const touch = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
     const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    const height = heightOf(model) || (() => 0);
+    const height = o.height || heightOf(model) || (() => 0);
     const walk = o.walk || [], solid = o.solid || [];
     const rand = rng(o.seed || 101);
+    const share = () => (IJC.Tourism3D && IJC.Tourism3D.peopleShare ? IJC.Tourism3D.peopleShare() : 1);
     const pick = (a) => a[Math.floor(rand() * a.length)];
-    const free = (x, z, pad) => walk.some((sh) => inside(sh, x, z)) &&
-      !solid.some((sh) => (sh.rect ? x > sh.rect[0] - pad && x < sh.rect[2] + pad && z > sh.rect[1] - pad && z < sh.rect[3] + pad
-        : inside(sh, x, z)));
+    const blocked = (x, z, pad) => solid.some((sh) => (sh.rect
+      ? x > sh.rect[0] - pad && x < sh.rect[2] + pad && z > sh.rect[1] - pad && z < sh.rect[3] + pad : inside(sh, x, z)));
+    const free = (x, z, pad) => walk.some((sh) => inside(sh, x, z)) && !blocked(x, z, pad);
+    const C = K.hi.clips;
 
-    // 道すじ：[x0, z0, x1, z1]
+    // 道すじ：[x0, z0, x1, z1]（長方形は長い向きに 2.6m ごと、線の形はその線）。通れない所の 0.7m 手前で切る
     const lines = [];
     walk.forEach((sh) => {
       if (sh.rect) {
@@ -490,7 +651,7 @@
       }
     });
     const routes = [];
-    lines.forEach(([x0, z0, x1, z1, width]) => {   // 通れない所で切る
+    lines.forEach(([x0, z0, x1, z1, width]) => {
       const L = Math.hypot(x1 - x0, z1 - z0);
       const steps = Math.max(2, Math.ceil(L / 0.5));
       let start = null;
@@ -502,147 +663,261 @@
           const t1 = ok ? t : (i - 1) / steps;
           if ((t1 - start) * L >= 4) {
             routes.push({ x0: x0 + (x1 - x0) * start, z0: z0 + (z1 - z0) * start, x1: x0 + (x1 - x0) * t1, z1: z0 + (z1 - z0) * t1,
-              L: (t1 - start) * L, lane: Math.max(0, Math.min(0.9, width / 2 - 0.7)) });
+              L: (t1 - start) * L, lane: Math.max(0, Math.min(0.9, width / 2 - 0.7)), width });
           }
           start = null;
         }
       }
     });
-    // 賑やかな所（opts.busy：[{ rect, k }]、商店街など）は k 倍の人
     routes.forEach((r) => {
       const mx = (r.x0 + r.x1) / 2, mz = (r.z0 + r.z1) / 2;
       const b = (o.busy || []).find((z) => mx >= z.rect[0] && mx <= z.rect[2] && mz >= z.rect[1] && mz <= z.rect[3]);
       r.w = r.L * (b ? b.k : 1);
+      r.busy = !!b;
     });
     const total = routes.reduce((s, r) => s + r.L, 0);
     const weight = routes.reduce((s, r) => s + r.w, 0);
-    // 人の数：道すじ spacing m に 1 人（PC）。指の端末は 6 割、軽量表示は 3.5 割。計算が重くならないよう 260 人まで
-    const want = Math.round(Math.min(260, total / (o.spacing || 8)) * (low ? 0.35 : touch ? 0.6 : 1));
-    const actors = [];
-    function colors(staff) {
-      return { skin: pick(PAL.skin), hair: pick(PAL.hair), top: staff ? pick(PAL.staff) : pick(PAL.top), bottom: pick(PAL.bottom) };
+    const scale = low ? 0.35 : touch ? 0.6 : 1;
+    const want = Math.round(Math.min(260, total / (o.spacing || 8)) * scale);
+    const lin = new T.Color();
+    const linear = (hex) => { lin.set(hex); return [lin.r, lin.g, lin.b]; };
+    function person(staff, top, bottom) {
+      const a = {
+        skin: linear(pick(PAL.skin)), hair: linear(pick(PAL.hair)),
+        top: linear(top != null ? top : staff ? pick(PAL.staff) : pick(PAL.top)),
+        bottom: linear(bottom != null ? bottom : pick(PAL.bottom)), prop: linear(pick(PAL.prop)),
+        sleeve: staff ? 1 : rand() < 0.4 ? 1 : 0, has: [0, 0, 0, 0], scale: 0.93 + rand() * 0.13,
+        clip: 'idle', t: rand() * 10, prev: 'idle', pt: 0, fade: 1, x: 0, z: 0, yaw: 0
+      };
+      return a;
     }
+    const actors = [];
+    function setClip(a, name, from0) {
+      if (a.clip === name) return;
+      a.prev = a.clip;
+      a.pt = a.t;
+      a.clip = name;
+      a.t = from0 ? 0 : rand() * C[name].dur;
+      a.fade = 0;
+    }
+    // 歩く人：観光客（カメラ・リュック）、買い物客（袋）、スマホを見る人、ふつうの人
     if (total > 0) {
       for (let i = 0; i < want; i++) {
         let s = rand() * weight, r = routes[0];
         for (const rr of routes) { if (s <= rr.w) { r = rr; break; } s -= rr.w; }
         const lane = (rand() * 2 - 1) * r.lane;
         const nx = -(r.z1 - r.z0) / r.L, nz = (r.x1 - r.x0) / r.L;
-        // その道すじで、横にずれても通れる所だけを使う
         const ok = [0.1, 0.5, 0.9].every((t) => free(r.x0 + (r.x1 - r.x0) * t + nx * lane, r.z0 + (r.z1 - r.z0) * t + nz * lane, 0.35));
-        const speed = K.walkSpeed * (0.82 + rand() * 0.36);
-        actors.push({
-          r, lane: ok ? lane : 0, nx, nz, s: rand() * r.L, dir: rand() < 0.5 ? 1 : -1, speed,
-          phase: rand(), idle: rand(), wait: rand() < 0.25 ? rand() * 4 : 0, browse: rand() < 0.3,
-          scale: 0.93 + rand() * 0.13, c: colors(false), x: 0, z: 0, yaw: 0, look: 0
-        });
+        const a = person(false);
+        const u = rand();
+        a.kind = u < 0.3 ? 'tourist' : u < 0.58 ? 'shopper' : u < 0.7 ? 'phone' : 'plain';
+        if (a.kind === 'tourist') { a.has[0] = 1; a.has[3] = rand() < 0.55 ? 1 : 0; }
+        if (a.kind === 'shopper') a.has[2] = r.busy || rand() < 0.6 ? 1 : 0;
+        if (a.kind === 'plain' && rand() < 0.25) a.has[3] = 1;
+        Object.assign(a, { r, lane: ok ? lane : 0, nx, nz, s: rand() * r.L, dir: rand() < 0.5 ? 1 : -1,
+          speed: K.walkSpeed * (0.82 + rand() * 0.36), wait: 0, look: 0, clip: 'walk', prev: 'walk' });
+        if (rand() < 0.2) { a.wait = rand() * 5; a.clip = a.prev = 'idle'; }
+        actors.push(a);
       }
     }
-    (o.stand || []).forEach((p) => {    // 店の人・立ち止まっている人（その場で立ちの動き）
-      actors.push({ fixed: true, x: p.x, z: p.z, yaw: p.ry || 0, idle: rand(), scale: 0.95 + rand() * 0.08,
-        c: p.top != null ? { skin: pick(PAL.skin), hair: pick(PAL.hair), top: p.top, bottom: p.bottom } : colors(true) });
-    });
-    if (!actors.length) return null;
-
-    // 素材：Lambert（ほかの人と同じ光）に、人ごとの色を足す
-    const material = new T.MeshLambertMaterial({ color: 0xffffff });
-    material.onBeforeCompile = (sh) => {
-      sh.vertexShader = sh.vertexShader
-        .replace('#include <common>', '#include <common>\nattribute float part;\nattribute vec3 cSkin;\nattribute vec3 cHair;\n' +
-          'attribute vec3 cTop;\nattribute vec3 cBottom;\nvarying vec3 vPart;')
-        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvPart = part < 0.5 ? cSkin : part < 1.5 ? cHair : part < 2.5 ? cTop :' +
-          ' part < 3.5 ? cBottom : part < 4.5 ? vec3(' + K.shoes.join(',') + ') : vec3(' + K.eyes.join(',') + ');');
-      sh.fragmentShader = sh.fragmentShader
-        .replace('#include <common>', '#include <common>\nvarying vec3 vPart;')
-        .replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb *= vPart;');
-    };
-    material.customProgramCacheKey = () => 'ijc-crowd-1';
-    const cap = actors.length;
-    const lin = new T.Color();
-    const meshes = K.frames.map((f) => {
-      const g = new T.BufferGeometry();
-      ['position', 'normal', 'part'].forEach((a) => g.setAttribute(a, f.geo.getAttribute(a)));
-      g.setIndex(f.geo.getIndex());
-      ['cSkin', 'cHair', 'cTop', 'cBottom'].forEach((a) => {
-        const at = new T.InstancedBufferAttribute(new Float32Array(cap * 3), 3);
-        at.setUsage(T.DynamicDrawUsage);
-        g.setAttribute(a, at);
-      });
-      const m = new T.InstancedMesh(g, material, cap);
-      m.instanceMatrix.setUsage(T.DynamicDrawUsage);
-      m.frustumCulled = false;
-      m.count = 0;
-      m.name = 'crowd';
-      ctx.add(m);
-      return m;
-    });
-    const linear = (hex) => { lin.set(hex); return [lin.r, lin.g, lin.b]; };
-    actors.forEach((a) => { a.lc = { cSkin: linear(a.c.skin), cHair: linear(a.c.hair), cTop: linear(a.c.top), cBottom: linear(a.c.bottom) }; });
-    const near = Math.min(o.near || 42, (scene.fog && scene.fog.far) || 80);
-    const maxDraw = Math.min(o.max || 40, Math.round((o.max || 40) * (low ? 0.4 : touch ? 0.65 : 1)));
-    const mtx = new T.Matrix4(), q = new T.Quaternion(), pos = new T.Vector3(), scl = new T.Vector3(), up = new T.Vector3(0, 1, 0);
-    let last = performance.now();
-    const place = (a) => {
+    const placeWalker = (a) => {
       const r = a.r;
       const t = a.s / r.L;
       a.x = r.x0 + (r.x1 - r.x0) * t + a.nx * a.lane;
       a.z = r.z0 + (r.z1 - r.z0) * t + a.nz * a.lane;
       a.yaw = Math.atan2((r.x1 - r.x0) * a.dir, (r.z1 - r.z0) * a.dir) + a.look;
     };
-    actors.forEach((a) => { if (!a.fixed) place(a); });
-    const vis = [];
+    actors.forEach(placeWalker);
+    const onRoad = (x, z) => !!(o.road && o.road(x, z));
+    actors.forEach((a) => { if (a.wait > 0 && onRoad(a.x, a.z)) { a.wait = 0; a.clip = a.prev = 'walk'; } });
+    // 立ち話の輪（広い道すじの端に 2〜3 人。お互いの方を向く）
+    const groups = Math.round(total / 70 * scale);
+    for (let g = 0, tries = 0; g < groups && tries < groups * 8; tries++) {
+      const r = routes[Math.floor(rand() * routes.length)];
+      if (!r || r.width < 3.6) continue;
+      const t = 0.15 + rand() * 0.7;
+      const side = rand() < 0.5 ? 1 : -1;
+      const nx = -(r.z1 - r.z0) / r.L, nz = (r.x1 - r.x0) / r.L;
+      const off = r.width / 2 - 0.75;
+      const cx = r.x0 + (r.x1 - r.x0) * t + nx * off * side, cz = r.z0 + (r.z1 - r.z0) * t + nz * off * side;
+      const n = rand() < 0.6 ? 2 : 3;
+      const ring = [];
+      for (let k = 0; k < n; k++) {
+        const ang = rand() * 0.6 + (k / n) * Math.PI * 2;
+        ring.push([cx + Math.sin(ang) * 0.5, cz + Math.cos(ang) * 0.5, ang + Math.PI]);
+      }
+      if (!ring.every(([x, z]) => free(x, z, 0.4) && !onRoad(x, z))) continue;
+      ring.forEach(([x, z, yaw], k) => {
+        const a = person(false);
+        if (rand() < 0.3) a.has[3] = 1;
+        Object.assign(a, { fixed: true, x, z, yaw, clip: k === n - 1 && rand() < 0.5 ? 'idle' : 'talk', cycle: ['talk', 'idle', 'talk'] });
+        a.prev = a.clip;
+        a.next = 4 + rand() * 8;
+        actors.push(a);
+      });
+      g++;
+    }
+    // 店の人・参拝の人・立っている人
+    (o.stand || []).forEach((p) => {
+      const pray = p.pose === 'pray';
+      const clerk = !pray && (p.role === 'staff' || p.role === 'clerk' || p.clerk || blocked(p.x + Math.sin(p.ry || 0) * -1.2, p.z + Math.cos(p.ry || 0) * -1.2, 0) ||
+        blocked(p.x, p.z, 1.0));
+      const a = person(clerk, p.top, p.bottom);
+      Object.assign(a, { fixed: true, x: p.x, z: p.z, yaw: p.ry || 0, keep: clerk || !!p.keep });
+      const held = !pray && !clerk && HOLD[p.pose];   // 第 5 期：決まった姿（写真を撮る・スマホ・立ち話・品定め）
+      a.cycle = pray ? ['pray'] : clerk ? ['serve', 'idle', 'stock', 'idle', 'serve'] : held || ['idle', 'talk', 'idle', 'phone'];
+      a.clip = a.prev = held ? held[0] : a.cycle[Math.floor(rand() * a.cycle.length)];
+      a.next = pray ? 1e9 : 3 + rand() * 9;
+      if (p.pose === 'photo') a.has[0] = 1;     // カメラ（写真の動きの間だけ手に持つ）
+      if (a.clip === 'phone') a.has[1] = 1;
+      actors.push(a);
+    });
+    if (!actors.length) return null;
+    // 人の数の設定で残す順番（ばらばらに減るよう、決まった乱数で）
+    actors.forEach((a) => { a.lot = rand(); });
+
+    const near = Math.min(o.near || 42, (scene.fog && scene.fog.far) || 80);
+    const maxDraw = Math.max(4, Math.round((o.max || 40) * (low ? 0.4 : touch ? 0.65 : 1)));
+    const hiMax = Math.min(maxDraw, Math.round((o.hi || 10) * (low ? 0.3 : touch ? 0.6 : 1)));
+    const hiNear = low ? 8 : touch ? 11 : 15;
+    const budget = (o.budget || 40000) * (low ? 0.5 : 1);   // 一度に描く人の三角形の上限
+    const matHi = vatMaterial(T, K.hi), matLo = vatMaterial(T, K.lo);
+    const meshHi = vatMesh(T, K.hi, matHi, Math.max(1, hiMax));
+    const meshLo = vatMesh(T, K.lo, matLo, Math.max(1, maxDraw));
+    meshHi.name = 'crowd'; meshLo.name = 'crowd-far';
+    ctx.add(meshHi); ctx.add(meshLo);
+
+    const mtx = new T.Matrix4(), q = new T.Quaternion(), pos = new T.Vector3(), scl = new T.Vector3(), up = new T.Vector3(0, 1, 0);
     const fwd = new T.Vector3();
+    const rows = new Float32Array(3);
+    let last = performance.now();
+    const vis = [];
+    const shopSide = (a) => {          // 店先：左右 2.4m 以内に通れない所（店・屋台）がある側
+      const dx = (a.r.x1 - a.r.x0) / a.r.L * a.dir, dz = (a.r.z1 - a.r.z0) / a.r.L * a.dir;
+      for (const side of [1, -1]) {
+        const lx = dz * side, lz = -dx * side;      // 進む向きの左（side 1）・右
+        for (const d of [1.2, 1.8, 2.4]) if (blocked(a.x + lx * d, a.z + lz * d, 0)) return side;
+      }
+      return 0;
+    };
+    function stopWalker(a) {
+      let clip = 'idle', wait = 1 + rand() * 2, look = (rand() < 0.5 ? 1 : -1) * 0.6;
+      if (a.kind === 'shopper') {
+        const side = shopSide(a);
+        if (side) { clip = 'shop'; wait = 5 + rand() * 6; look = side * Math.PI / 2; } else { wait = 2 + rand() * 3; }
+      } else if (a.kind === 'tourist' && rand() < 0.75) {
+        clip = 'photo'; wait = 4 + rand() * 5; look = pick([0, Math.PI / 2, -Math.PI / 2, 0.5, -0.5]);
+      } else if (a.kind === 'phone' || rand() < 0.08) {
+        clip = 'phone'; wait = 4 + rand() * 6; look = (rand() - 0.5) * 0.8;
+      }
+      a.wait = wait;
+      a.look = look;
+      setClip(a, clip, clip === 'shop');
+      placeWalker(a);
+    }
+    // 第 5 期：時間はエンジンの毎フレームの処理（scene.userData.updates）で進める（止めている間は止まり、テストの tick でも進む）
+    const external = !!(IJC.Tourism3D && IJC.Tourism3D.peopleLevel);
+    let pending = 0;
+    if (external) (scene.userData.updates = scene.userData.updates || []).push((d) => { pending = Math.min(5, pending + d); });
     function step(camera) {
+      const now = performance.now();
+      let dt = Math.min(0.1, (now - last) / 1000);
+      last = now;
+      if (external) { dt = pending; pending = 0; }
       const cam = camera.position;
       camera.getWorldDirection(fwd);
       const fl = Math.hypot(fwd.x, fwd.z) || 1;
-      const now = performance.now();
-      const dt = Math.min(0.1, (now - last) / 1000);
-      last = now;
-      for (const a of actors) {
-        a.idle = (a.idle + dt / K.idleDur) % 1;
-        if (a.fixed || reduce) continue;
-        if (a.wait > 0) {
-          a.wait -= dt;
-          if (a.wait <= 0) { a.look = 0; place(a); }
-          continue;
+      const advance = (dt) => {
+        for (const a of actors) {
+          if (reduce) continue;
+          a.fade = Math.min(1, a.fade + dt / 0.4);
+          a.pt += dt;
+          if (a.fixed) {
+            a.t += dt;
+            a.next -= dt;
+            if (a.next <= 0) {
+              const c = a.cycle[Math.floor(rand() * a.cycle.length)];
+              const pr = a.clip;
+              setClip(a, c, c !== 'idle' && c !== 'talk');
+              if (pr !== a.clip) a.has[1] = c === 'phone' ? 1 : 0;
+              a.next = c === 'serve' || c === 'stock' ? C[c].dur * (1 + Math.floor(rand() * 2)) : 4 + rand() * 8;
+            }
+            continue;
+          }
+          if (a.wait > 0) {
+            a.t += dt;
+            a.wait -= dt;
+            if (a.wait <= 0) { a.look = 0; setClip(a, 'walk'); placeWalker(a); }
+            continue;
+          }
+          if (a.clip !== 'walk') setClip(a, 'walk');
+          const s0 = a.s, ox = a.x, oz = a.z;
+          a.s += a.dir * a.speed * dt;
+          if (o.closed) {   // 第 5 期：赤信号の横断歩道には入らず、手前で待つ
+            placeWalker(a);
+            const atEnd = s0 <= 1e-3 || s0 >= a.r.L - 1e-3;   // 道すじの端（横断歩道の両はし）で待っている人も、閉じている間は渡らない
+            if (o.closed(a.x, a.z) && (atEnd || !o.closed(ox, oz))) {
+              a.s = s0;
+              placeWalker(a);
+              a.wait = 0.8 + rand() * 0.6;
+              setClip(a, 'idle');
+              continue;
+            }
+          }
+          a.t += dt * a.speed / K.walkSpeed;   // 足がすべらない速さ
+          if (a.s <= 0 || a.s >= a.r.L) {
+            a.s = Math.max(0, Math.min(a.r.L, a.s));
+            a.dir = -a.dir;
+            a.wait = 0.8 + rand() * 1.6;
+            setClip(a, 'idle');
+          } else if (rand() < dt * (a.kind === 'shopper' ? 0.14 : a.kind === 'tourist' ? 0.07 : a.kind === 'phone' ? 0.08 : 0.03) && !onRoad(a.x, a.z)) {
+            placeWalker(a);
+            stopWalker(a);
+            continue;
+          }
+          placeWalker(a);
         }
-        a.s += a.dir * a.speed * dt;
-        a.phase = (a.phase + dt * a.speed / K.walkSpeed / K.walkDur) % 1;
-        if (a.s <= 0 || a.s >= a.r.L) {                  // 端で向きを変える
-          a.s = Math.max(0, Math.min(a.r.L, a.s));
-          a.dir = -a.dir;
-          a.wait = 0.8 + rand() * 1.6;
-        } else if (rand() < dt * (a.browse ? 0.12 : 0.03)) {   // 立ち止まって店や景色の方を見る
-          a.wait = a.browse ? 3 + rand() * 6 : 1 + rand() * 2;
-          a.look = (rand() < 0.5 ? 1 : -1) * (a.browse ? Math.PI / 2 : 0.6);
-        }
-        place(a);
-      }
-      // 見ている向きの、近い人から描く（上限 maxDraw。後ろの人は 4 m より近いときだけ）
+      };
+      if (external) { let left = dt; while (left > 1e-4) { const d = Math.min(0.1, left); advance(d); left -= d; } } else advance(dt);
+      // 見ている向きの、近い人から描く（後ろの人は 4m より近いときだけ）。近い hiMax 人は細かい形
       vis.length = 0;
+      const sh = share();
       for (const a of actors) {
+        if (!a.keep && a.lot >= sh) continue;        // 人の数の設定（店の人は残す）
         const dx = a.x - cam.x, dz = a.z - cam.z;
         const d = Math.hypot(dx, dz);
         if (d < near && (d < 4 || (dx * fwd.x + dz * fwd.z) / fl > d * 0.35)) vis.push([d, a]);
       }
-      if (vis.length > maxDraw) vis.sort((p1, p2) => p1[0] - p2[0]).length = maxDraw;
-      meshes.forEach((m) => { m.count = 0; });
-      for (const [, a] of vis) {
-        const walking = !a.fixed && !reduce && a.wait <= 0;
-        const fi = walking ? Math.floor(a.phase * 8) % 8 : 8 + (reduce ? 0 : Math.floor(a.idle * 4) % 4);
-        const m = meshes[fi];
-        const i = m.count++;
-        pos.set(a.x, height(a.x, a.z) + 0.02, a.z);
+      vis.sort((p1, p2) => p1[0] - p2[0]);
+      if (vis.length > maxDraw) vis.length = maxDraw;
+      let nh = 0, nl = 0, used = 0;
+      for (const [d, a] of vis) {
+        const hi = nh < hiMax && d < hiNear;
+        used += hi ? K.hi.triangles : K.lo.triangles;
+        if (used > budget) break;
+        const m = hi ? meshHi : meshLo;
+        const i = hi ? nh++ : nl++;
+        const at = m.userData.at;
+        pos.set(a.x, height(a.x, a.z) + 0.01, a.z);
         q.setFromAxisAngle(up, a.yaw);
         scl.setScalar(a.scale);
         m.setMatrixAt(i, mtx.compose(pos, q, scl));
-        for (const key of ['cSkin', 'cHair', 'cTop', 'cBottom']) m.geometry.getAttribute(key).array.set(a.lc[key], i * 3);
+        vatRows(C[a.clip], a.t, rows, 0);
+        at.aA.setXYZW(i, rows[0], rows[1], rows[2], a.fade < 1 ? 1 - a.fade : 0);
+        vatRows(C[a.prev], a.pt, rows, 0);
+        at.aB.setXYZ(i, rows[0], rows[1], rows[2]);
+        if (!a.pc) a.pc = [packC(a.skin), packC(a.hair), packC(a.top), packC(a.bottom), packC(a.prop)];
+        at.aCol.setXYZW(i, a.pc[0], a.pc[1], a.pc[2], a.pc[3]);
+        const now2 = a.fade < 0.5 ? a.prev : a.clip;   // カメラ・スマホはその動きの間だけ手に持つ
+        const bits = (a.has[0] && now2 === 'photo' ? 1 : 0) + (now2 === 'phone' ? 2 : 0) + a.has[2] * 4 + a.has[3] * 8;
+        at.aExt.setXYZW(i, a.pc[4], a.sleeve, bits, 0);
       }
-      meshes.forEach((m) => {
-        if (!m.count) return;
+      [[meshHi, nh], [meshLo, nl]].forEach(([m, n]) => {
+        m.count = n;
+        m.visible = n > 0;
+        if (!n) return;
         m.instanceMatrix.needsUpdate = true;
-        ['cSkin', 'cHair', 'cTop', 'cBottom'].forEach((key) => { m.geometry.getAttribute(key).needsUpdate = true; });
+        Object.values(m.userData.at).forEach((x) => { x.needsUpdate = true; });
       });
     }
     const prev = scene.onBeforeRender;
@@ -650,8 +925,368 @@
       step(camera);
       if (prev) prev.call(this, renderer, sc, camera, target);
     };
-    return { actors, routes, meshes, triangles: K.triangles };
+    return { actors, routes, meshes: [meshHi, meshLo], triangles: K.hi.triangles };
   }
 
-  IJC.FieldModel = { load, geometry, merge, draw, backdrop, withLayout, people, crowd };
+
+  // ---------- 第 5 期：道路を走る車と信号機（形は tools/blender/fields/traffic_kit.py → traffic.model.js） ----------
+  /**
+   * 頂点の材質 12（車体の塗装）に車ごとの色（aPaint）を掛け、13〜17（信号の灯）は今の灯（aLamp）だけ明るくする
+   */
+  function trafficMaterial(T) {
+    const m = new T.MeshLambertMaterial({ vertexColors: true });
+    m.onBeforeCompile = (shader) => {
+      shader.vertexShader = 'attribute vec3 aPaint;\nattribute float aLamp;\nattribute float mat;\n' + shader.vertexShader.replace(
+        '#include <color_vertex>',
+        '#include <color_vertex>\n  if (mat > 11.5 && mat < 12.5) vColor.rgb *= aPaint;\n' +
+        '  else if (mat > 12.5) vColor.rgb *= abs(mat - aLamp) < 0.5 ? 2.6 : 0.22;');
+    };
+    m.customProgramCacheKey = () => 'ijc-traffic-1';
+    return m;
+  }
+
+  /**
+   * 車を道に沿って走らせ、信号を動かす。opts：
+   *   lanes：[{ path: [[x, z], ...]（走る向きの順。端まで行くと始めに戻る）, cars（台数）, speed（m/秒）,
+   *            stops: [{ at: [x, z], group: 'A' | 'B' }]（停止線。その組の信号が青でないと止まる）, bus（バスの割合） }]
+   *   signals：[{ kind: 'car' | 'walk', x, z, ry（灯の面の向き。0 で +z）, group, y（台の高さ） }]
+   *     walk の信号は group の車の信号が青の間だけ青（終わりの 3 秒は点滅）。横断歩道は B の組にすると、車（A）が止まる間に渡れる
+   *   cycle：{ A: 青の秒, B: 青の秒 }（黄 3 秒、全部赤 2 秒をはさむ）、height（(x, z) → 地面の高さ）、seed、near（描く距離）、
+   *   avoid（街の人の一覧。道に入った人の手前でも止まる）。返り値の state(group) で今の信号（'g'・'y'・'r'）がわかる
+   * 車は前の車・停止線・道に立っている人（カメラ）の手前で止まる。人の数の設定とは関係なく走る
+   */
+  /** まっすぐな道の車線（x0 → x1 を z で走る。stop は停止線の x） */
+  function road(x0, x1, z, o) {
+    return Object.assign({ path: [[x0, z], [x1, z]], stops: o && o.stop !== undefined ? [{ at: [o.stop, z], group: o.group || 'A' }] : [] }, o || {});
+  }
+
+  function traffic(T, scene, ctx, opts) {
+    const model = IJC.FieldModels.traffic;
+    const o = opts || {};
+    if (!model || !o.lanes || !o.lanes.length) return null;
+    const rand = rng(o.seed || 7);
+    const low = ctx.quality === 'low';
+    const height = o.height || (() => 0);
+    const near = Math.min(o.near || 90, (scene.fog && scene.fog.far) || 120);
+    const cyc = Object.assign({ A: 20, B: 12 }, o.cycle || {});
+    const P = cyc.A + 5 + cyc.B + 5;
+    const avoid = o.avoid || null;    // 街の人（crowd の actors。x, z を持つ）
+    const mat = trafficMaterial(T);
+    const make = (name, n) => {
+      const g = geometry(T, model, name).clone();
+      g.setAttribute('aPaint', new T.InstancedBufferAttribute(new Float32Array(n * 3).fill(1), 3));
+      g.setAttribute('aLamp', new T.InstancedBufferAttribute(new Float32Array(n), 1));
+      const mesh = new T.InstancedMesh(g, mat, Math.max(1, n));
+      mesh.frustumCulled = false;
+      mesh.count = 0;
+      mesh.name = 'traffic-' + name;
+      scene.add(mesh);
+      return mesh;
+    };
+    // 道（長さの累計）と停止線の位置
+    const lanes = o.lanes.map((l) => {
+      const pts = l.path;
+      const cum = [0];
+      for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+      const L = cum[cum.length - 1];
+      const at = (s, out) => {
+        s = ((s % L) + L) % L;
+        let i = 1;
+        while (i < pts.length - 1 && cum[i] < s) i++;
+        const k = (s - cum[i - 1]) / Math.max(1e-6, cum[i] - cum[i - 1]);
+        out.x = pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * k;
+        out.z = pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * k;
+        out.dx = (pts[i][0] - pts[i - 1][0]) / Math.max(1e-6, cum[i] - cum[i - 1]);
+        out.dz = (pts[i][1] - pts[i - 1][1]) / Math.max(1e-6, cum[i] - cum[i - 1]);
+        return out;
+      };
+      const proj = ([x, z]) => {      // 点に最も近い道の位置（m）
+        let best = 0, bd = Infinity;
+        for (let i = 1; i < pts.length; i++) {
+          const ax = pts[i - 1][0], az = pts[i - 1][1], bx = pts[i][0], bz = pts[i][1];
+          const len2 = (bx - ax) ** 2 + (bz - az) ** 2;
+          const k = len2 ? Math.max(0, Math.min(1, ((x - ax) * (bx - ax) + (z - az) * (bz - az)) / len2)) : 0;
+          const d = Math.hypot(ax + (bx - ax) * k - x, az + (bz - az) * k - z);
+          if (d < bd) { bd = d; best = cum[i - 1] + k * Math.sqrt(len2); }
+        }
+        return best;
+      };
+      return { L, at, speed: l.speed || 8, stops: (l.stops || []).map((st) => ({ s: proj(st.at), group: st.group || 'A' })),
+        n: Math.max(1, Math.round((l.cars || 3) * (low ? 0.6 : 1))), bus: l.bus || 0 };
+    });
+    const KINDS = ['car-sedan', 'car-kei', 'car-bus'];
+    const PAINTS = [[0.95, 0.95, 0.94], [0.1, 0.1, 0.11], [0.55, 0.57, 0.6], [0.72, 0.12, 0.1], [0.16, 0.24, 0.42],
+      [0.92, 0.92, 0.9], [0.3, 0.32, 0.3], [0.85, 0.7, 0.25], [0.95, 0.95, 0.94], [0.45, 0.5, 0.55]];
+    const BUS_PAINTS = [[0.9, 0.9, 0.86], [0.2, 0.45, 0.7], [0.75, 0.3, 0.25]];
+    const cars = [];
+    lanes.forEach((ln, li) => {
+      for (let k = 0; k < ln.n; k++) {
+        const kind = rand() < ln.bus ? 2 : rand() < 0.38 ? 1 : 0;
+        const size = model.sizes[KINDS[kind]];
+        cars.push({ ln, li, kind, len: size[1], s: (ln.L * (k + rand() * 0.5)) / ln.n, v: ln.speed * (0.6 + rand() * 0.4),
+          vmax: ln.speed * (0.85 + rand() * 0.25), paint: kind === 2 ? BUS_PAINTS[k % 3] : PAINTS[Math.floor(rand() * PAINTS.length)] });
+      }
+    });
+    const counts = [0, 0, 0];
+    cars.forEach((c) => counts[c.kind]++);
+    const meshes = KINDS.map((k, i) => make(k, counts[i]));
+    const sigs = (o.signals || []).filter((sg) => sg.kind === 'car' || sg.kind === 'walk');
+    const sigMesh = { car: make('sig-car', sigs.filter((sg) => sg.kind === 'car').length), walk: make('sig-walk', sigs.filter((sg) => sg.kind === 'walk').length) };
+
+    const state = (group, t) => {   // 'g'（青）・'y'（黄）・'r'（赤）
+      const a0 = group === 'A' ? 0 : cyc.A + 5, g = group === 'A' ? cyc.A : cyc.B;
+      const u = ((t - a0) % P + P) % P;
+      return u < g ? 'g' : u < g + 3 ? 'y' : 'r';
+    };
+    const mtx = new T.Matrix4(), q = new T.Quaternion(), pos = new T.Vector3(), scl = new T.Vector3(1, 1, 1), up = new T.Vector3(0, 1, 0);
+    const pt = {};
+    let last = performance.now();
+    // 信号は動かないので、置く所を 1 回だけ決める
+    const placeSig = () => {
+      const idx = { car: 0, walk: 0 };
+      sigs.forEach((sg) => {
+        const m = sigMesh[sg.kind];
+        const i = idx[sg.kind]++;
+        pos.set(sg.x, (sg.y || 0) + height(sg.x, sg.z), sg.z);
+        q.setFromAxisAngle(up, sg.ry || 0);
+        m.setMatrixAt(i, mtx.compose(pos, q, scl));
+      });
+      Object.values(sigMesh).forEach((m) => { m.count = idx[m.name === 'traffic-sig-car' ? 'car' : 'walk']; m.visible = m.count > 0; m.instanceMatrix.needsUpdate = true; });
+    };
+    placeSig();
+    // 時間はエンジンの毎フレームの処理（scene.userData.updates）で進める：止めている間は車も止まり、テストの tick でも進む
+    let clock = 0;
+    const cam = { x: 0, z: 0 };
+    function simulate(dt, now, player) {
+      clock += dt;
+      if (player) { cam.x = player.x; cam.z = player.z; }
+      const t = clock;
+      // 信号の灯
+      const idx = { car: 0, walk: 0 };
+      sigs.forEach((sg) => {
+        const st = state(sg.group || 'A', t);
+        let lamp;
+        if (sg.kind === 'car') lamp = st === 'g' ? 13 : st === 'y' ? 14 : 15;
+        else lamp = st === 'g' ? 16 : st === 'y' ? ((t * 2) % 1 < 0.5 ? 16 : 0) : 17;   // 青の終わりは点滅
+        sigMesh[sg.kind].geometry.attributes.aLamp.setX(idx[sg.kind]++, lamp);
+      });
+      Object.values(sigMesh).forEach((m) => { m.geometry.attributes.aLamp.needsUpdate = true; });
+      // 車：前の車・停止線・道に立つ人の手前で止まる
+      for (const c of cars) {
+        const ln = c.ln;
+        let want = c.vmax;
+        let gap = Infinity;
+        for (const d of cars) {
+          if (d === c || d.ln !== ln) continue;
+          let ds = d.s - c.s;
+          if (ds <= 0) ds += ln.L;
+          gap = Math.min(gap, ds - (d.len + c.len) / 2);
+        }
+        want = Math.min(want, Math.max(0, (gap - 2.2) * 0.9));
+        const front = c.s + c.len / 2;
+        for (const st of ln.stops) {
+          let ds = st.s - front;
+          if (ds < -0.5) ds += ln.L;
+          if (ds < 0 || ds > 40) continue;
+          const sg = state(st.group, t);
+          if (sg === 'g') continue;
+          if (sg === 'y' && ds < (c.v * c.v) / (2 * 6)) continue;   // 黄で止まれない近さなら行く
+          want = Math.min(want, Math.max(0, (ds - 0.6) * 0.8));
+        }
+        ln.at(c.s, pt);
+        const px = cam.x - pt.x, pz = cam.z - pt.z;
+        const along = px * pt.dx + pz * pt.dz, side = Math.abs(px * pt.dz - pz * pt.dx);
+        if (along > 0 && along < 12 && side < 2.0) want = Math.min(want, Math.max(0, (along - c.len / 2 - 1.8) * 0.9));
+        if (avoid) for (const a of avoid) {     // 道を渡っている街の人
+          const ax = a.x - pt.x, az = a.z - pt.z;
+          const al = ax * pt.dx + az * pt.dz;
+          if (al > 0 && al < 12 && Math.abs(ax * pt.dz - az * pt.dx) < 1.8) want = Math.min(want, Math.max(0, (al - c.len / 2 - 1.8) * 0.9));
+        }
+        const acc = want > c.v ? 2.2 : 5.5;
+        c.v += Math.max(-acc * dt, Math.min(acc * dt, want - c.v));
+        c.s = (c.s + c.v * dt) % ln.L;
+      }
+    }
+    function draw(camera) {
+      const cp = camera.position;
+      if (!external) {   // エンジンが updates を呼ばないとき（古いエンジン）は、描くときに時間を進める
+        const now = performance.now();
+        simulate(Math.min(0.1, (now - last) / 1000), now, cp);
+        last = now;
+      }
+      // 近い車だけ描く（90m 以内）
+      const n = [0, 0, 0];
+      for (const c of cars) {
+        c.ln.at(c.s, pt);
+        const dx = pt.x - cp.x, dz = pt.z - cp.z;
+        if (dx * dx + dz * dz > near * near) continue;
+        const m = meshes[c.kind];
+        const i = n[c.kind]++;
+        pos.set(pt.x, height(pt.x, pt.z) + 0.01, pt.z);
+        q.setFromAxisAngle(up, Math.atan2(pt.dx, pt.dz));
+        m.setMatrixAt(i, mtx.compose(pos, q, scl));
+        m.geometry.attributes.aPaint.setXYZ(i, c.paint[0], c.paint[1], c.paint[2]);
+      }
+      meshes.forEach((m, k) => {
+        m.count = n[k];
+        m.visible = n[k] > 0;
+        if (!n[k]) return;
+        m.instanceMatrix.needsUpdate = true;
+        m.geometry.attributes.aPaint.needsUpdate = true;
+      });
+    }
+    const external = !!(IJC.Tourism3D && IJC.Tourism3D.peopleLevel);   // 第 5 期のエンジン（updates を呼ぶ）
+    if (external) (scene.userData.updates = scene.userData.updates || []).push(simulate);
+    const prev = scene.onBeforeRender;
+    scene.onBeforeRender = function (renderer, sc, camera, target) {
+      draw(camera);
+      if (prev) prev.call(this, renderer, sc, camera, target);
+    };
+    const keeper = new T.Object3D();
+    keeper.name = 'traffic-dispose';
+    keeper.geometry = { dispose() { meshes.concat(Object.values(sigMesh)).forEach((m) => m.geometry.dispose()); mat.dispose(); } };
+    scene.add(keeper);
+    const api = { cars, lanes, signals: sigs, state: (g) => state(g, clock), meshes,
+      /** テスト用：車の今の位置・向き（x, z, 向きの x・z, 速さ） */
+      where: () => cars.map((c) => { c.ln.at(c.s, pt); return { lane: c.li, x: +pt.x.toFixed(1), z: +pt.z.toFixed(1), dx: +pt.dx.toFixed(2), dz: +pt.dz.toFixed(2), v: +c.v.toFixed(1) }; }) };
+    IJC.FieldModel.lastTraffic = api;   // テスト・確認用（今のステージの車）
+    return api;
+  }
+
+  // ---------- 第 4 期：奈良公園の鹿（骨で動く形。tools/blender/fields/deer_rig.py） ----------
+  /**
+   * model.deer（形と動き）と model.herd（[x, z, 向き, 姿, 大きさ, 歩いて行ける所]）の鹿を動かす。描画は近く・遠くの 2 回。
+   * 座っている鹿（rest）はずっと座ったまま首と耳を動かす。ほかは立つ・見回す・草を食べるを繰り返し、道から離れた鹿は
+   * ときどき近くの決まった所（Blender で道・建物・木から離れていることを確かめた点）までゆっくり歩く。
+   * 道の近くの鹿は歩かない（遊ぶ人がぶつかる「通れない場所」の位置が変わらない）。雄は角を出す
+   */
+  function herd(T, scene, ctx, model) {
+    const data = model && model.deer;
+    const list = model && model.herd;
+    if (!data || !list || !list.length) return null;
+    const low = ctx.quality === 'low';
+    const touch = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+    const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const height = heightOf(model) || (() => 0);
+    if (!model._deerVat) model._deerVat = { hi: bakeVat(T, data, data.hi, false), lo: bakeVat(T, data, data.lo, false) };
+    const V = model._deerVat;
+    const C = V.hi.clips;
+    const rand = rng(77);
+    const deer = list.map(([x, z, ry, kind, s, pts]) => ({
+      x, z, yaw: ry, s, kind, home: [x, z], pts: pts || [], stag: kind === 'stag' ? 1 : 0,
+      clip: kind === 'rest' ? 'rest' : kind === 'graze' ? 'graze' : 'stand', prev: null, t: rand() * 8, pt: 0, fade: 1,
+      next: 2 + rand() * 10, target: null
+    }));
+    deer.forEach((d) => { d.prev = d.clip; });
+    const near = Math.min(70, (scene.fog && scene.fog.far) || 80);
+    const hiNear = low ? 10 : touch ? 14 : 20;
+    const cap = list.length;
+    const matHi = vatMaterial(T, V.hi, true), matLo = vatMaterial(T, V.lo, true);
+    const meshHi = vatMesh(T, V.hi, matHi, cap), meshLo = vatMesh(T, V.lo, matLo, cap);
+    meshHi.name = 'deer'; meshLo.name = 'deer-far';
+    ctx.add(meshHi); ctx.add(meshLo);
+    function setClip(d, name) {
+      if (d.clip === name) return;
+      d.prev = d.clip;
+      d.pt = d.t;
+      d.clip = name;
+      d.t = name === 'walk' ? rand() : 0;
+      d.fade = 0;
+    }
+    function decide(d) {
+      if (d.kind === 'rest') { d.next = 1e9; return; }
+      const u = rand();
+      if (d.pts.length && u < 0.22) {             // 近くの決まった所か、元の所へ歩く
+        const atHome = Math.hypot(d.x - d.home[0], d.z - d.home[1]) < 0.3;
+        d.target = atHome ? d.pts[Math.floor(rand() * d.pts.length)] : d.home;
+        setClip(d, 'walk');
+        d.next = 30;
+        return;
+      }
+      const c = u < 0.55 ? 'graze' : u < 0.8 ? 'stand' : 'look';
+      setClip(d, c);
+      d.next = c === 'look' ? C.look.dur : c === 'graze' ? 6 + rand() * 14 : 4 + rand() * 6;
+    }
+    const mtx = new T.Matrix4(), q = new T.Quaternion(), pos = new T.Vector3(), scl = new T.Vector3(), up = new T.Vector3(0, 1, 0);
+    const fwd = new T.Vector3();
+    const rows = new Float32Array(3);
+    const vis = [];
+    let last = performance.now();
+    function step(camera) {
+      const now = performance.now();
+      const dt = Math.min(0.1, (now - last) / 1000);
+      last = now;
+      if (!reduce) {
+        for (const d of deer) {
+          d.fade = Math.min(1, d.fade + dt / 0.6);
+          d.pt += dt;
+          d.t += dt;
+          d.next -= dt;
+          if (d.clip === 'walk' && d.target) {
+            const dx = d.target[0] - d.x, dz = d.target[1] - d.z;
+            const dist = Math.hypot(dx, dz);
+            if (dist < 0.08) {
+              d.target = null;
+              d.next = 0;
+            } else {
+              const want = Math.atan2(-dz, dx);      // 前（+x）を target の方へ
+              let diff = ((want - d.yaw + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
+              const turn = Math.max(-1.1 * dt, Math.min(1.1 * dt, diff));
+              d.yaw += turn;
+              diff -= turn;
+              const sp = data.walkSpeed * Math.max(0.25, Math.cos(diff)) * d.s;
+              const stepLen = Math.min(dist, sp * dt);
+              d.x += Math.cos(d.yaw) * stepLen;
+              d.z -= Math.sin(d.yaw) * stepLen;
+              d.t += dt * (Math.max(0.25, Math.cos(diff)) - 1);   // ゆっくりのときは足もゆっくり
+            }
+          }
+          if (d.next <= 0) decide(d);
+        }
+      }
+      const cam = camera.position;
+      camera.getWorldDirection(fwd);
+      const fl = Math.hypot(fwd.x, fwd.z) || 1;
+      vis.length = 0;
+      for (const d of deer) {
+        const dx = d.x - cam.x, dz = d.z - cam.z;
+        const dd = Math.hypot(dx, dz);
+        if (dd < near && (dd < 5 || (dx * fwd.x + dz * fwd.z) / fl > dd * 0.3)) vis.push([dd, d]);
+      }
+      vis.sort((a, b) => a[0] - b[0]);
+      let nh = 0, nl = 0;
+      for (const [dd, d] of vis) {
+        const hi = dd < hiNear;
+        const m = hi ? meshHi : meshLo;
+        const i = hi ? nh++ : nl++;
+        const at = m.userData.at;
+        pos.set(d.x, height(d.x, d.z), d.z);
+        q.setFromAxisAngle(up, d.yaw);
+        scl.setScalar(d.s);
+        m.setMatrixAt(i, mtx.compose(pos, q, scl));
+        vatRows(C[d.clip], d.t, rows, 0);
+        at.aA.setXYZW(i, rows[0], rows[1], rows[2], d.fade < 1 ? 1 - d.fade : 0);
+        vatRows(C[d.prev], d.pt, rows, 0);
+        at.aB.setXYZ(i, rows[0], rows[1], rows[2]);
+        at.aExt.setXYZW(i, 0, 0, d.stag, 0);
+      }
+      [[meshHi, nh], [meshLo, nl]].forEach(([m, n]) => {
+        m.count = n;
+        m.visible = n > 0;
+        if (!n) return;
+        m.instanceMatrix.needsUpdate = true;
+        m.userData.at.aA.needsUpdate = true;
+        m.userData.at.aB.needsUpdate = true;
+        m.userData.at.aExt.needsUpdate = true;
+      });
+    }
+    const prev = scene.onBeforeRender;
+    scene.onBeforeRender = function (renderer, sc, camera, target) {
+      step(camera);
+      if (prev) prev.call(this, renderer, sc, camera, target);
+    };
+    return { deer, meshes: [meshHi, meshLo] };
+  }
+
+  IJC.FieldModel = { load, geometry, merge, draw, backdrop, withLayout, people, crowd, herd, traffic, road, bakeVat, vatMaterial, vatMesh, vatRows };
 })();

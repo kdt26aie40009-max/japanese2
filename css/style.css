@@ -872,8 +872,22 @@ a.menu-row:hover { background: var(--surface-2); }
   margin: calc(var(--tap) / -2) 0 0 calc(var(--tap) / -2); border-radius: 50%;
   background: rgba(255, 255, 255, .92); box-shadow: 0 2px 8px rgba(0, 0, 0, .25);
 }
+/* 地図（Space・地図ボタン）：3D の上に重ね、歩きながらでも見られる */
+.tour-map {
+  position: absolute; inset: 56px var(--space-3) var(--space-3); z-index: 6; display: flex; flex-direction: column;
+  background: rgba(20, 26, 22, .9); border-radius: 12px; box-shadow: var(--shadow-pop); overflow: hidden;
+}
+.tour-map[hidden] { display: none; }
+.tour-map-canvas { flex: 1; min-height: 0; width: 100%; touch-action: manipulation; cursor: pointer; }
+.tour-map-bar { display: flex; gap: var(--space-2); align-items: center; padding: 6px 10px; color: #fff; font-size: var(--fs-xs); }
+.tour-map-hint { flex: 1; min-width: 0; }
+/* ダッシュ（タッチの端末だけ）：スティックの右 */
+.tour-dash { position: absolute; left: calc(var(--space-4) + 124px); bottom: var(--space-4); display: none;
+  width: 56px; height: 56px; border-radius: 50%; font-size: 1.4rem; padding: 0; }
+.tour-dash[aria-pressed="true"] { background: var(--primary); color: #fff; }
 @media (pointer: coarse) {
   .tour-stick { display: block; }
+  .tour-dash { display: block; }
   .tour-near { bottom: 146px; } /* スティック（112px）の上の中央。上の 2 段の操作ボタンと重ならない */
 }
 .tour-route { display: grid; gap: var(--space-3); }

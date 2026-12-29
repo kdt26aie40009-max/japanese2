@@ -43,7 +43,7 @@
       const low = ctx.quality === 'low';
           // 第 4 期：街の人（歩く人・立ち止まる人・店の人。field-model.js の crowd）。立っている人はその場で立ちの動き
       F.crowd(T, scene, ctx, model(), { walk: WALK_MODEL, solid: SOLID_MODEL, stand: PEOPLE.filter((p, i) => !low || i < 3),
-        spacing: 7, max: 34, seed: 37 });
+        spacing: 7, max: 36, hi: 8, seed: 37 });
     },
     backdrop(T, ctx) {
       return model() ? F.backdrop(T, ctx, model()) : base.backdrop(T, ctx);

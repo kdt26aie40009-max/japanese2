@@ -404,6 +404,22 @@
       slope: { x: 126.4, z: -32 },
       beach: { x: 142, z: 27 }
     },
+    // 地図・ナビ（Claude 3 の地図が読む）：巡礼ルート・目的地・車道。名前・解説・出典は data/tourism-seichi.js の destinations
+    map: {
+      route: [[12.4, -7.6], [-12, -3.5], [12.4, -7.6], [34.3, -6.0], [80.5, -5.6], [120.5, -6.0], [126.0, -9.0], [127.2, -17.1],
+        [126.4, -32], [127.2, -17.1], [125.7, -3.0], [125.7, 4.8], [115.5, 4.8], [115.5, 14.3], [117.5, 16.2], [131.0, 16.2],
+        [133.2, 18.0], [142, 27]],
+      dest: [
+        { id: 'station', x: -12, z: -3.5, kind: 'station', label: '鎌倉高校前駅（無人駅）' },
+        { id: 'crossing', x: 125.6, z: 0, kind: 'anime', label: '鎌倉高校前1号踏切（アニメの聖地として知られる）' },
+        { id: 'slope', x: 126.4, z: -32, kind: 'view', label: '坂道（踏切と海が見える）' },
+        { id: 'beach', x: 142, z: 27, kind: 'beach', label: '七里ヶ浜の海岸' }
+      ],
+      roads: [{ rect: [-60.0, 6.6, 200.0, 13.4] }, { seg: [125.7, -3.0, 127.2, -17.1], r: 2.4 }, { seg: [127.2, -17.1, 124.5, -46.1], r: 2.4 },
+        { seg: [124.5, -46.1, 119.2, -98.0], r: 2.4 }, { seg: [127.2, -17.1, 151.2, -27.9], r: 2.4 }]
+    },
+    // 撮影の位置：坂道の歩道から踏切と海の方を見る（車道・踏切の中に立たない）
+    shots: [{ id: 'crossing', x: 124.0, z: -13.0, ry: Math.atan2(125.6 - 124.0, 0 + 13.0) }],
     heightAt,
     /** 遮断機が下りている間は踏切に入れない（中にいたときは外へ出られる） */
     blocked(x, z) {
@@ -443,16 +459,20 @@
       }
       // 立っている人と町の人：共通の人物モデル（seichi-kit.js の crowd）。読み込めないときは簡単な形
       const SK = window.IJC.SeichiKit;
-      S.crowd = SK && SK.crowd ? SK.crowd(T, scene, ctx, {
-        shapes: WALK.filter((sh) => sh.seg).concat(CROWD_PATHS), height: (x, z) => heightAt(x, z),
+      S.crowd = SK && SK.townCrowd ? SK.townCrowd(T, scene, ctx, {
+        shapes: WALK.filter((sh) => sh.seg).concat(CROWD_PATHS), height: (x, z) => heightAt(x, z), solid: SOLID,
+        roads: layout.map.roads,
+        busy: layout.map.dest.map((d) => ({ rect: [d.x - 20, d.z - 20, d.x + 20, d.z + 20], k: d.kind === 'anime' ? 2.5 : 1.6 })),
         spots: PEOPLE.map((p, i) => ({ x: p.x, z: p.z, ry: p.face, act: ['wait', 'look', 'look', 'look'][i], role: i === 2 ? 'local' : 'tourist',
           top: p.top, bottom: p.bottom })).concat(CROWD_SPOTS),
         walkers: 14, maxVisible: 22, seed: 1192, students: true, radius: 95,
         focus: [[12.4, -7.6], [-12, -3.5], [120.5, -6], [126.4, -32], [142, 27]],
         // 遮断機が下りている間は踏切に入らない
+        sharedSkip: (sh) => sh === CROWD_PATHS[1],   // 共通の群衆は踏切を渡らない（遮断機で止まれないため）
         blockedAt: (x, z) => S.gate > 0.05 && x > CROSS.x0 - 0.4 && x < CROSS.x1 + 0.4 && z > CROSS.z0 - 0.4 && z < CROSS.z1 + 0.4
       }) : null;
       if (!S.crowd) people(T, ctx);
+      if (SK && SK.shotMarks) SK.shotMarks(T, ctx, layout.shots, (x, z) => heightAt(x, z));
       buildMoving(T, ctx);
     },
     update(dt, now, pos) {

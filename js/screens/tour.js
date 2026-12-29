@@ -41,8 +41,16 @@
     'tour.loading': ['3D を読み込んでいます…', 'Loading 3D…', '正在加载 3D…', '3D를 불러오는 중…', 'Đang tải 3D…', '3D लोड हुँदैछ…', 'Memuat 3D…'],
     'tour.fb.webgl': ['この端末では 3D を表示できないため、2D で表示しています。', '3D is not available on this device, so the 2D view is shown.', '此设备无法显示 3D，因此以 2D 显示。', '이 기기에서는 3D를 표시할 수 없어 2D로 표시합니다.', 'Thiết bị này không hiển thị được 3D nên đang hiển thị dạng 2D.', 'यो उपकरणमा 3D देखाउन नसकिने भएकाले 2D मा देखाइएको छ।', 'Perangkat ini tidak mendukung 3D, jadi ditampilkan dalam 2D.'],
     'tour.fb.load': ['3D を読み込めなかったため、2D で表示しています。', '3D could not be loaded, so the 2D view is shown.', '无法加载 3D，因此以 2D 显示。', '3D를 불러오지 못해 2D로 표시합니다.', 'Không tải được 3D nên đang hiển thị dạng 2D.', '3D लोड हुन नसकेकाले 2D मा देखाइएको छ।', '3D tidak dapat dimuat, jadi ditampilkan dalam 2D.'],
-    'tour.help.pc': ['移動：W A S D／矢印キー　見回す：ドラッグ　調べる：E', 'Move: W A S D / arrow keys   Look: drag   Examine: E', '移动：W A S D／方向键　环顾：拖动　查看：E', '이동: W A S D/방향키  둘러보기: 드래그  살펴보기: E', 'Di chuyển: W A S D / phím mũi tên  Nhìn: kéo  Xem: E', 'हिँड्न: W A S D / एरो कुञ्जी  हेर्न: तान्नुहोस्  जाँच्न: E', 'Gerak: W A S D / tombol panah  Lihat: seret  Periksa: E'],
-    'tour.help.touch': ['移動：左下のスティック　見回す：画面をドラッグ', 'Move: stick at bottom left   Look: drag the screen', '移动：左下摇杆　环顾：拖动画面', '이동: 왼쪽 아래 스틱  둘러보기: 화면 드래그', 'Di chuyển: cần ở góc dưới trái  Nhìn: kéo màn hình', 'हिँड्न: तल बायाँको स्टिक  हेर्न: स्क्रिन तान्नुहोस्', 'Gerak: stik di kiri bawah  Lihat: seret layar'],
+    'tour.help.pc': ['移動：W A S D　視点：矢印キー・ドラッグ　ダッシュ：Shift　地図：Space　調べる：E', 'Move: W A S D   Look: arrow keys / drag   Dash: Shift   Map: Space   Examine: E', '移动：W A S D　视角：方向键・拖动　冲刺：Shift　地图：Space　查看：E', '이동: W A S D  시점: 방향키·드래그  달리기: Shift  지도: Space  살펴보기: E', 'Di chuyển: W A S D  Nhìn: phím mũi tên / kéo  Chạy: Shift  Bản đồ: Space  Xem: E', 'हिँड्न: W A S D  हेर्न: एरो कुञ्जी / तान्नुहोस्  दौडिन: Shift  नक्सा: Space  जाँच्न: E', 'Gerak: W A S D  Lihat: tombol panah / seret  Lari: Shift  Peta: Space  Periksa: E'],
+    'tour.help.touch': ['移動：左下のスティック　見回す：画面をドラッグ　🏃 ダッシュ　🗺️ 地図', 'Move: stick at bottom left   Look: drag the screen   🏃 Dash   🗺️ Map', '移动：左下摇杆　环顾：拖动画面　🏃 冲刺　🗺️ 地图', '이동: 왼쪽 아래 스틱  둘러보기: 화면 드래그  🏃 달리기  🗺️ 지도', 'Di chuyển: cần ở góc dưới trái  Nhìn: kéo màn hình  🏃 Chạy  🗺️ Bản đồ', 'हिँड्न: तल बायाँको स्टिक  हेर्न: स्क्रिन तान्नुहोस्  🏃 दौड  🗺️ नक्सा', 'Gerak: stik di kiri bawah  Lihat: seret layar  🏃 Lari  🗺️ Peta'],
+    'tour.map': ['地図', 'Map', '地图', '지도', 'Bản đồ', 'नक्सा', 'Peta'],
+    'tour.mapHint': ['地点を押すと、そこへの道を案内します。', 'Tap a stop to get directions to it.', '点击地点即可导航前往。', '지점을 누르면 그곳까지 길을 안내합니다.', 'Chạm vào một điểm để được chỉ đường đến đó.', 'कुनै स्थानमा थिच्नुहोस्, त्यहाँसम्मको बाटो देखाउँछ।', 'Ketuk titik untuk mendapat petunjuk jalan ke sana.'],
+    'tour.dash': ['ダッシュ', 'Dash', '冲刺', '달리기', 'Chạy', 'दौड', 'Lari'],
+    'tour.people': ['人の数', 'People', '人数', '사람 수', 'Số người', 'मानिसको संख्या', 'Jumlah orang'],
+    'tour.people.many': ['多い', 'Many', '多', '많음', 'Nhiều', 'धेरै', 'Banyak'],
+    'tour.people.few': ['少ない', 'Few', '少', '적음', 'Ít', 'थोरै', 'Sedikit'],
+    'tour.people.none': ['なし', 'None', '无', '없음', 'Không', 'छैन', 'Tidak ada'],
+    'tour.peopleHint': ['街を歩く人の数を変えます。店の人・案内の人・鹿・しばこしはそのままです。', 'Change how many people walk around. Shop staff, guides, deer and Shibakoshi always stay.', '更改街上行人的数量。店员、向导、鹿和柴犬始终保留。', '거리를 걷는 사람 수를 바꿉니다. 점원·안내원·사슴·시바코시는 그대로입니다.', 'Thay đổi số người đi lại. Nhân viên cửa hàng, hướng dẫn viên, hươu và Shibakoshi luôn ở lại.', 'हिँड्ने मानिसको संख्या बदल्नुहोस्। पसलका कर्मचारी, गाइड, मृग र शिबाकोशी सधैं रहन्छन्।', 'Ubah jumlah orang yang berjalan. Penjaga toko, pemandu, rusa, dan Shibakoshi tetap ada.'],
     'tour.open': ['{name} を調べる', 'Examine {name}', '查看{name}', '{name} 살펴보기', 'Xem {name}', '{name} हेर्नुहोस्', 'Periksa {name}'],
     'tour.exit3d': ['3D を終わる', 'Exit 3D', '退出 3D', '3D 종료', 'Thoát 3D', '3D बन्द गर्नुहोस्', 'Keluar 3D'],
     'tour.points': ['立ち寄り地点とスタンプ', 'Stops and stamps', '停留点与印章', '들르는 곳과 스탬프', 'Điểm dừng và con dấu', 'रोकिने ठाउँ र छाप', 'Tempat singgah dan stempel'],
@@ -575,6 +583,7 @@ html.tour-expanded .topbar{visibility:hidden}
       let panel = null;
       let lastFocus = null;
       let practiceDialog = null;
+      let chosen = null; // 地図で選んだ目的地（スタンプを押すまで）
 
       const cpName = (id) => {
         const cp = spot.checkpoints.find((c) => c.id === id);
@@ -736,9 +745,13 @@ html.tour-expanded .topbar{visibility:hidden}
               ariaLabel: ui.plain(spot.title) + ' 3D',
               checkpoints: spot.checkpoints.map((cp) => ({ id: cp.id, label: ui.plain(cp.name), stamped: T.hasStamp(stageId, cp.id) })),
               lowPower: T.lowPower(),
+              people: T.people(),
+              mapText: { title: t('tour.map'), hint: t('tour.mapHint'), close: t('tour.close') },
+              onPick: (id) => { chosen = id; updateGuide(); },
               onArrive: visit,
               onNear: showNear,
               onNpcNear: showNpc,
+              onMap: (open) => view.querySelector('[data-act="map"]')?.setAttribute('aria-pressed', String(open)),
               onTalk: () => view.querySelector('[data-talk-npc]')?.click(),
               guidance: (id) => {
                 const cp = spot.checkpoints.find(c => c.id === id);
@@ -764,11 +777,14 @@ html.tour-expanded .topbar{visibility:hidden}
             <div class="tour-hud">
               <div class="tour-help">${ui.esc(t(coarse ? 'tour.help.touch' : 'tour.help.pc'))}</div>
               <span class="spacer"></span>
+              <button type="button" class="btn btn-secondary btn-small" data-act="people" title="${ui.esc(t('tour.peopleHint'))}">👥<span class="compact-label"> ${ui.esc(t('tour.people'))}：</span><span data-people-label>${ui.esc(t('tour.people.' + T.people()))}</span></button>
+              <button type="button" class="btn btn-secondary btn-small" data-act="map" aria-pressed="false" aria-label="${ui.esc(t('tour.map'))}">🗺️<span class="compact-label"> ${ui.esc(t('tour.map'))}</span></button>
               <button type="button" class="btn btn-secondary btn-small" data-act="light" aria-label="${ui.esc(t('tour.light'))}" aria-pressed="${T.lowPower()}" title="${ui.esc(t('tour.lightHint'))}">🪶<span class="compact-label"> ${ui.esc(t('tour.light'))}</span></button>
               <button type="button" class="btn btn-secondary btn-small" data-act="full" aria-pressed="false">⛶ ${ui.esc(t('tour.fullscreen'))}</button>
               <button type="button" class="btn btn-secondary btn-small" data-act="exit" aria-label="${ui.esc(t('tour.exit3d'))}">✕<span class="compact-label"> ${ui.esc(t('tour.exit3d'))}</span></button>
             </div>
             <button type="button" class="btn btn-primary btn-small tour-npc-talk" data-talk-npc hidden></button>
+            <button type="button" class="btn btn-secondary tour-dash" data-act="dash" aria-pressed="false" aria-label="${ui.esc(t('tour.dash'))}">🏃</button>
             <button type="button" class="btn btn-primary tour-near" data-near hidden></button>
             <button type="button" class="tour-guide" data-guide></button>`);
           view.appendChild(hud);
@@ -793,6 +809,22 @@ html.tour-expanded .topbar{visibility:hidden}
             drawRoute();
           });
           view.querySelector('[data-near]').addEventListener('click', () => near && openPanel(near));
+          const peopleBtn = view.querySelector('[data-act="people"]');
+          peopleBtn.addEventListener('click', () => {
+            const order = ['many', 'few', 'none'];
+            const v = order[(order.indexOf(T.people()) + 1) % order.length];
+            T.setPeople(v);
+            if (ctrl) ctrl.setPeople(v);
+            peopleBtn.querySelector('[data-people-label]').textContent = t('tour.people.' + v);
+          });
+          const mapBtn = view.querySelector('[data-act="map"]');
+          mapBtn.addEventListener('click', () => ctrl?.toggleMap());
+          const dashBtn = view.querySelector('[data-act="dash"]');
+          dashBtn.addEventListener('click', () => {
+            const v = dashBtn.getAttribute('aria-pressed') !== 'true';
+            dashBtn.setAttribute('aria-pressed', String(v));
+            ctrl?.setDash(v);
+          });
           view.querySelector('[data-act="light"]').addEventListener('click', (e) => {
             const v = !T.lowPower();
             T.setLowPower(v);
@@ -830,6 +862,8 @@ html.tour-expanded .topbar{visibility:hidden}
 
       /** 次に行く地点（順番どおりで、まだスタンプのない、3D に目印のある地点） */
       function nextPoint() {
+        if (chosen && !T.hasStamp(stageId, chosen) && hasPoint(chosen)) return chosen;
+        chosen = null;
         const cp = spot.checkpoints.find((c) => !T.hasStamp(stageId, c.id) && hasPoint(c.id));
         return cp ? cp.id : null;
       }

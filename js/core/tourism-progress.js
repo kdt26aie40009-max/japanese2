@@ -100,6 +100,17 @@
       IJC.Store.save();
     },
 
+    /** 3D の街の人の数（全ステージ共通）：'many'（多い・初めの値）・'few'（少ない）・'none'（なし）。店の人・話せる人・鹿・しばこしは減らない */
+    people() {
+      const v = data().people;
+      return v === 'few' || v === 'none' ? v : 'many';
+    },
+
+    setPeople(v) {
+      data().people = v === 'few' || v === 'none' ? v : 'many';
+      IJC.Store.save();
+    },
+
     isUnlocked(stageId) {
       return !!S().tourism?.unlocked?.[stageId];
     },

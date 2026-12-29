@@ -2,6 +2,9 @@
  * 共通 NPC（人物）を three.js で組み立てる。担当：Claude 3
  *
  * - 形と動きは npc-model.data.js（tools/blender/npc.py で Blender から書き出す。手で直さない）。
+ * - 動き（kit.clips）：walk・idle と、その場の talk・photo・phone・shop・pray・serve（接客）・stock（品出し）。
+ *   photo は両手でカメラを顔の前（約 1.5m）に、phone は右手でスマホを胸の前（約 1.24m）に構える形
+ * - data の lod（遠く用の軽い形）と props（カメラ・スマホ・袋・リュック）は街の人（js/fields/field-model.js）だけが使う
  * - three.js の標準機能だけを使う（SkinnedMesh・Skeleton・AnimationMixer）。外部の読み込み器は要らない。
  * - 軽くするための仕組み
  *   - 形（位置・骨の重み・三角形）は全員で共有し、人ごとに持つのは色だけ
@@ -91,17 +94,27 @@
       return r;
     }
 
-    /** 人を 1 人作る。colors：{ top, bottom, hair, skin, shoes }（16 進の色。省略は既定の色） */
+    /**
+     * 人を 1 人作る。colors：{ top, bottom, hair, skin, shoes, sleeve }（16 進の色。省略は既定の色）。
+     * sleeve は腕（ひじから先と二の腕）の色：省略すると肌の色（半袖）。上着と同じ色にすると長袖
+     */
     function make(colors, r) {
       const c = colors || {};
       const color = new Float32Array(n * 3);
       const pal = D.parts.map((p) => {
-        const v = c[p];
-        if (v == null) return D.palette[p];
+        const v = p === 'sleeve' && c.sleeve == null ? c.skin : c[p];
+        if (v == null) return D.palette[p === 'sleeve' ? 'skin' : p];
         lin.set(v); // three.js の色は線形の値
         return [lin.r, lin.g, lin.b];
       });
-      for (let i = 0; i < n; i++) color.set(pal[D.part[i]], i * 3);
+      const shade = D.shade;   // 頂点ごとの明るさ（わきの下・襟元などの陰。0〜100）
+      for (let i = 0; i < n; i++) {
+        const k = shade ? shade[i] / 100 : 1;
+        const q = pal[D.part[i]];
+        color[i * 3] = q[0] * k;
+        color[i * 3 + 1] = q[1] * k;
+        color[i * 3 + 2] = q[2] * k;
+      }
       const g = hold(new T.BufferGeometry());
       g.setAttribute('position', position);
       g.setAttribute('normal', normal);
