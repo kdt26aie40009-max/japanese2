@@ -1296,6 +1296,8 @@
         }
         return materials.get(k);
       },
+      /** 自分で作った材質を渡すと、画面を離れるときに片付ける */
+      own(m) { materials.set(m, m); return m; },
       add(obj) {
         scene.add(obj);
         return obj;
@@ -1313,6 +1315,7 @@
         return m;
       }
     };
+    if (IJC.SkyKit) scene.userData.sky = 'common';   // 共通の空と葉を使う印（地点の側で二重に作らない）
     layout.build(T, scene, ctx);
 
     const {dog: shiba, feet} = IJC.ShibaModel.create(T, asset => {
@@ -1438,6 +1441,14 @@
         o.computeBoundingSphere();
       }
     });
+
+    // 第 8 期：空・光・影・水面（js/fields/sky-kit.js）。読み込めないときは今までの 1 色の空
+    const skyKit = IJC.SkyKit && IJC.SkyKit.attach({ T, scene, camera, renderer, stageId: opts.stageId, quality: q, backdrop, lowPower, reduceMotion, materials });
+    if (skyKit && opts.sky) skyKit.setMode(opts.sky);
+    function paintFrame() {
+      if (skyKit) skyKit.before();
+      renderer.render(scene, camera);
+    }
 
     // 立ち寄り地点の目印（光る輪・浮かぶ菱形・名前）
     const markerGeo = new T.OctahedronGeometry(0.32, 0);
@@ -2072,7 +2083,7 @@
       const dt = last ? Math.min(0.1, (now - last) / 1000) : 1 / 60;
       last = now;
       update(dt, now);
-      renderer.render(scene, camera);
+      paintFrame();
       adapt(dt, now);
       if (!paused) raf = requestAnimationFrame(frame);
     }
@@ -2085,7 +2096,7 @@
 
     resize();
     update(0, 0, true);
-    renderer.render(scene, camera);
+    paintFrame();
     wake();
 
     const api = {
@@ -2126,7 +2137,7 @@
         }
         pitch = -0.1;
         update(0, performance.now(), true);
-        renderer.render(scene, camera);
+        paintFrame();
         wake();
       },
 
@@ -2137,7 +2148,7 @@
         m.gem.material = stampedMat;
         if (!mapBox.hidden) drawWarps();
         m.ring.material = ringDoneMat;
-        renderer.render(scene, camera);
+        paintFrame();
       },
 
       near: () => near,
@@ -2176,13 +2187,18 @@
       /** タッチのダッシュ（押している間・切り替え） */
       setDash(v) { dash = !!v; wake(); },
       /** 人の数（'many'・'few'・'none'）。すぐに描き直す */
-      setPeople(v) { setPeopleLevel(v); renderer.render(scene, camera); wake(); },
+      setPeople(v) { setPeopleLevel(v); paintFrame(); wake(); },
+
+      /** 空の種類（'auto'・'clear'・'cloudy'・'sunset'・'night'）。すぐに描き直す。返り値は実際の種類 */
+      setSky(v) { const kind = skyKit ? skyKit.setMode(v) : null; paintFrame(); wake(); return kind; },
+      sky: () => (skyKit ? skyKit.state() : null),
 
       /** 軽量表示：画素の密度を 0.75 倍にし、霧を近くして遠くを描かない */
       setLowPower(v) {
         lowPower = !!v;
         pixelRatio = lowPower ? 0.75 : maxRatio();
         renderer.setPixelRatio(pixelRatio);
+        if (skyKit) skyKit.setLowPower(lowPower);
         scene.fog.near = lowPower ? 14 : 22;
         scene.fog.far = fogFar();
         camera.far = fogFar() + 10;
@@ -2190,7 +2206,7 @@
         fitBackdrop();
         frameTimes.length = 0;
         resize();
-        renderer.render(scene, camera);
+        paintFrame();
       },
 
       /** 時間を進める（テスト用。requestAnimationFrame が動かない環境でも 1/60 秒ずつ計算する） */
@@ -2201,7 +2217,7 @@
           now += 1000 / 60;
           update(1 / 60, now);
         }
-        if (!disposed) renderer.render(scene, camera);
+        if (!disposed) paintFrame();
       },
 
       position: () => ({ x: pos.x, z: pos.z, yaw }),
@@ -2211,13 +2227,13 @@
         if (y !== undefined) yaw = y;
         if (p !== undefined) pitch = p;
         update(0, performance.now(), true);
-        renderer.render(scene, camera);
+        paintFrame();
         wake();
       },
 
       /** 計測用（描画回数・三角形の数など） */
       info() {
-        renderer.render(scene, camera);
+        paintFrame();
         const r = renderer.info.render;
         const avg = frameTimes.length ? frameTimes.reduce((a, b) => a + b, 0) / frameTimes.length : 0;
         return {
@@ -2240,6 +2256,7 @@
           if (o.geometry) o.geometry.dispose();
           if (o.isInstancedMesh && o.dispose) o.dispose();
         });
+        if (skyKit) skyKit.dispose();
         materials.forEach((m) => m.dispose());
         disposables.forEach((d) => d.dispose());
         renderer.dispose();

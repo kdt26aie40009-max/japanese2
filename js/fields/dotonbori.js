@@ -327,11 +327,10 @@
       // 川の北（川に向いた面）。モデルがあるときは、戎橋の北の心斎橋筋の入口（x = ±4.25 の内）をあける
       // モデルが表の建物（PLATEAU の間口と高さ）を持つときは、その位置に店先と看板だけを付ける（model.fronts）
       const fronts = model && model.fronts;
-      // 第 5 期：戎橋の北西の大きな看板（model.moonSign：x0, x1, 下の高さ, 高さ）の前は、一階の店先と横の看板だけ
+      // 戎橋の南西の大きな看板（model.moonSign：x0, x1, 下の高さ, 高さ, 面の z）の前は、一階の店先と横の看板だけ
       const moonSign = model && model.moonSign;
       const underMoonSign = (x, w) => moonSign && x + w / 2 > moonSign[0] - 0.5 && x - w / 2 < moonSign[1] + 0.5;
-      if (fronts) fronts.n.forEach(([x, w, h], i) => building(x, w, h, -17, -1, underMoonSign(x, w)
-        ? { noBody: true, noUpper: true } : { noBody: true, roofSign: i % 3 === 1 }));
+      if (fronts) fronts.n.forEach(([x, w, h], i) => building(x, w, h, -17, -1, { noBody: true, roofSign: i % 3 === 1 }));
       let bi = 0;
       if (!fronts) for (let x = -46; x <= 46; bi++) {
         const w = 5.4 + rand() * 2.6;
@@ -342,10 +341,11 @@
         x += w;
       }
       // 通りの南。x = -7.4 はお好み焼き、14 はたこ焼きの店（下で店先を作る）、-24 は劇場
-      if (fronts) fronts.s.forEach(([x, w, h], i) => building(x, w, h, 8.6, 1, { noBody: true, roofSign: i % 3 === 0 && w > 4 }));
+      if (fronts) fronts.s.forEach(([x, w, h], i) => building(x, w, h, 8.6, 1, underMoonSign(x, w)
+        ? { noBody: true, noUpper: true } : { noBody: true, roofSign: i % 3 === 0 && w > 4 }));
       else [[-44.5, 6.4], [-37.5, 7], [-32.9, 2.2], [-14, 6], [7.3, 6.6], [21, 6.4], [27.6, 6.4], [34.2, 6.4], [41, 6.8]].forEach(([x, w], i) =>
         building(x, w - 0.15, 8 + rand() * 9, 8.6, 1, { roofSign: i % 3 === 0 && w > 4 }));
-      building(-7.4, 6.3, 12, 10.2, 1, { shop: true, noBoard: true });
+      building(-7.4, 6.3, 12, 10.2, 1, { shop: true, noBoard: true, noUpper: !!moonSign });
       building(14, 6.6, 11, 10.2, 1, { shop: true, noBoard: true });
 
       // ---------- 食べ物の店（たこ焼き・お好み焼き）：店の中が見える店先 ----------

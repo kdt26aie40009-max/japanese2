@@ -11,6 +11,7 @@
  */
 (function () {
   'use strict';
+  const SKY_ICON = { auto: '🌈', clear: '☀️', cloudy: '☁️', sunset: '🌇', night: '🌙' };   // 空のボタン（押すたびに次へ）
 
   const t = (k, v) => IJC.t(k, v);
   const LOAD_TIMEOUT = 20000; // 3D（three.js）の読み込みを待つ時間（ミリ秒）
@@ -53,6 +54,13 @@
     'tour.people.few': ['少ない', 'Few', '少', '적음', 'Ít', 'थोरै', 'Sedikit'],
     'tour.people.none': ['なし', 'None', '无', '없음', 'Không', 'छैन', 'Tidak ada'],
     'tour.peopleHint': ['街を歩く人の数を変えます。店の人・案内の人・鹿・しばこしはそのままです。', 'Change how many people walk around. Shop staff, guides, deer and Shibakoshi always stay.', '更改街上行人的数量。店员、向导、鹿和柴犬始终保留。', '거리를 걷는 사람 수를 바꿉니다. 점원·안내원·사슴·시바코시는 그대로입니다.', 'Thay đổi số người đi lại. Nhân viên cửa hàng, hướng dẫn viên, hươu và Shibakoshi luôn ở lại.', 'हिँड्ने मानिसको संख्या बदल्नुहोस्। पसलका कर्मचारी, गाइड, मृग र शिबाकोशी सधैं रहन्छन्।', 'Ubah jumlah orang yang berjalan. Penjaga toko, pemandu, rusa, dan Shibakoshi tetap ada.'],
+    'tour.sky': ['空', 'Sky', '天空', '하늘', 'Bầu trời', 'आकाश', 'Langit'],
+    'tour.sky.auto': ['おまかせ', 'Auto', '自动', '자동', 'Tự động', 'स्वचालित', 'Otomatis'],
+    'tour.sky.clear': ['晴れ', 'Sunny', '晴天', '맑음', 'Nắng', 'घाम', 'Cerah'],
+    'tour.sky.cloudy': ['くもり', 'Cloudy', '阴天', '흐림', 'Nhiều mây', 'बादल', 'Mendung'],
+    'tour.sky.sunset': ['夕焼け', 'Sunset', '晚霞', '노을', 'Hoàng hôn', 'सूर्यास्त', 'Senja'],
+    'tour.sky.night': ['夜', 'Night', '夜晚', '밤', 'Đêm', 'रात', 'Malam'],
+    'tour.skyHint': ['空と光を変えます。「おまかせ」は場所ごとの空です。', 'Change the sky and light. Auto uses the sky chosen for each place.', '更改天空和光线。“自动”会使用各地点专属的天空。', '하늘과 빛을 바꿉니다. "자동"은 장소마다 다른 하늘입니다.', 'Đổi bầu trời và ánh sáng. "Tự động" dùng bầu trời riêng của từng nơi.', 'आकाश र प्रकाश बदल्नुहोस्। "स्वचालित" मा हरेक ठाउँको आफ्नै आकाश हुन्छ।', 'Ubah langit dan cahaya. "Otomatis" memakai langit khas tiap tempat.'],
     'tour.open': ['{name} を調べる', 'Examine {name}', '查看{name}', '{name} 살펴보기', 'Xem {name}', '{name} हेर्नुहोस्', 'Periksa {name}'],
     'tour.exit3d': ['3D を終わる', 'Exit 3D', '退出 3D', '3D 종료', 'Thoát 3D', '3D बन्द गर्नुहोस्', 'Keluar 3D'],
     'tour.points': ['立ち寄り地点とスタンプ', 'Stops and stamps', '停留点与印章', '들르는 곳과 스탬프', 'Điểm dừng và con dấu', 'रोकिने ठाउँ र छाप', 'Tempat singgah dan stempel'],
@@ -277,7 +285,7 @@ html.tour-expanded .topbar{visibility:hidden}
 .tour-map-bar{flex:none}
 .tour-map-canvas{min-height:0}
 @container (max-width:620px){.tour-hud .compact-label{display:none}}
-@container (max-width:380px){.tour-hud .tour-hud-btns{gap:4px}.tour-view .tour-hud .btn{padding:0 7px;font-size:.78rem}}
+@container (max-width:380px){.tour-hud .full-label{display:none}.tour-hud .tour-hud-btns{gap:4px}.tour-view .tour-hud .btn{padding:0 5px;min-width:40px;font-size:.78rem}.tour-view .tour-hud [data-act=people]{padding:0 6px}}
 @media (pointer:coarse),(max-width:720px){
   .tour-view.is-3d:not(.is-expanded){height:max(260px,calc(100vh - var(--header-h,52px) - var(--nav-h,64px) - env(safe-area-inset-bottom,0px) - 32px));height:max(260px,calc(100svh - var(--header-h,52px) - var(--nav-h,64px) - env(safe-area-inset-bottom,0px) - 32px))}
   .tour-view:not(.is-expanded) .tour-hud .tour-help{position:static;order:9;flex:1 1 100%;max-width:100%;font-size:.74rem;padding:4px 8px}
@@ -533,7 +541,9 @@ html.tour-expanded .topbar{visibility:hidden}
       view.classList.toggle('is-expanded', expanded);
       document.documentElement.classList.toggle('tour-expanded', expanded);
       button.setAttribute('aria-pressed', String(expanded));
-      button.textContent = (expanded ? '↙ ' : '⛶ ') + t(expanded ? 'tour.restore' : 'tour.fullscreen');
+      const word = t(expanded ? 'tour.restore' : 'tour.fullscreen');
+      button.innerHTML = (expanded ? '↙' : '⛶') + '<span class="full-label"> ' + IJC.ui.esc(word) + '</span>';
+      button.setAttribute('aria-label', word);
       // Rotation can move the inline view above the visible part of the page.
       if (restoring) requestAnimationFrame(() => {
         if (active && !view.classList.contains('is-expanded')) view.scrollIntoView({ block: 'start' });
@@ -795,6 +805,7 @@ html.tour-expanded .topbar{visibility:hidden}
               checkpoints: spot.checkpoints.map((cp) => ({ id: cp.id, label: ui.plain(cp.name), stamped: T.hasStamp(stageId, cp.id) })),
               lowPower: T.lowPower(),
               people: T.people(),
+              sky: T.sky(),
               mapText: { title: t('tour.map'), hint: t('tour.mapHint'), warp: t('tour.warp'), close: t('tour.close') },
               onPick: (id) => { chosen = id; updateGuide(); },
               onWarp: (id) => ui.toast('✨ ' + t('tour.warped', { name: ui.plain(cpName(id)) }), 1800),
@@ -832,9 +843,10 @@ html.tour-expanded .topbar{visibility:hidden}
               <div class="tour-help">${ui.esc(t(coarse ? 'tour.help.touch' : 'tour.help.pc'))}</div>
               <div class="tour-hud-btns">
               <button type="button" class="btn btn-secondary btn-small" data-act="people" title="${ui.esc(t('tour.peopleHint'))}">👥<span class="compact-label"> ${ui.esc(t('tour.people'))}：</span><span data-people-label>${ui.esc(t('tour.people.' + T.people()))}</span></button>
+              <button type="button" class="btn btn-secondary btn-small" data-act="sky" aria-label="${ui.esc(t('tour.sky') + '：' + t('tour.sky.' + T.sky()))}" title="${ui.esc(t('tour.skyHint'))}"><span data-sky-icon>${SKY_ICON[T.sky()]}</span><span class="compact-label"> <span data-sky-label>${ui.esc(t('tour.sky.' + T.sky()))}</span></span></button>
               <button type="button" class="btn btn-secondary btn-small" data-act="map" aria-pressed="false" aria-label="${ui.esc(t('tour.map'))}">🗺️<span class="compact-label"> ${ui.esc(t('tour.map'))}</span></button>
               <button type="button" class="btn btn-secondary btn-small" data-act="light" aria-label="${ui.esc(t('tour.light'))}" aria-pressed="${T.lowPower()}" title="${ui.esc(t('tour.lightHint'))}">🪶<span class="compact-label"> ${ui.esc(t('tour.light'))}</span></button>
-              <button type="button" class="btn btn-secondary btn-small" data-act="full" aria-pressed="false">⛶ ${ui.esc(t('tour.fullscreen'))}</button>
+              <button type="button" class="btn btn-secondary btn-small" data-act="full" aria-pressed="false" aria-label="${ui.esc(t('tour.fullscreen'))}">⛶<span class="full-label"> ${ui.esc(t('tour.fullscreen'))}</span></button>
               <button type="button" class="btn btn-secondary btn-small" data-act="exit" aria-label="${ui.esc(t('tour.exit3d'))}">✕<span class="compact-label"> ${ui.esc(t('tour.exit3d'))}</span></button>
               </div>
             </div>
@@ -875,6 +887,16 @@ html.tour-expanded .topbar{visibility:hidden}
             T.setPeople(v);
             if (ctrl) ctrl.setPeople(v);
             peopleBtn.querySelector('[data-people-label]').textContent = t('tour.people.' + v);
+          });
+          const skyBtn = view.querySelector('[data-act="sky"]');
+          skyBtn.addEventListener('click', () => {
+            const order = Object.keys(SKY_ICON);
+            const v = order[(order.indexOf(T.sky()) + 1) % order.length];
+            T.setSky(v);
+            if (ctrl) ctrl.setSky(v);
+            skyBtn.querySelector('[data-sky-icon]').textContent = SKY_ICON[v];
+            skyBtn.querySelector('[data-sky-label]').textContent = t('tour.sky.' + v);
+            skyBtn.setAttribute('aria-label', t('tour.sky') + '：' + t('tour.sky.' + v));
           });
           const mapBtn = view.querySelector('[data-act="map"]');
           mapBtn.addEventListener('click', () => ctrl?.toggleMap());

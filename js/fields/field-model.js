@@ -80,6 +80,7 @@
     let nv = 0, ni = 0;
     protos.forEach((g) => { nv += g.attributes.position.count; ni += g.index.count; });
     const mats = protos.some((g) => g.attributes.mat) ? new Float32Array(nv) : null;
+    const uvs = protos[0].attributes.uv ? new Float32Array(nv * 2) : null;   // 葉の板
     const pos = new Float32Array(nv * 3);
     const col = new Uint16Array(nv * 3);
     const idx = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni);
@@ -101,6 +102,7 @@
       }
       for (let i = 0; i < ix.length; i++) idx[io + i] = ix[i] + vo;
       if (mats && g.attributes.mat) mats.set(g.attributes.mat.array, vo);
+      if (uvs) uvs.set(g.attributes.uv.array, vo * 2);
       vo += n;
       io += ix.length;
     });
@@ -108,6 +110,7 @@
     out.setAttribute('position', new T.BufferAttribute(pos, 3));
     out.setAttribute('color', new T.BufferAttribute(col, 3, true));
     if (mats) out.setAttribute('mat', new T.BufferAttribute(mats, 1));
+    if (uvs) out.setAttribute('uv', new T.BufferAttribute(uvs, 2));
     out.setIndex(new T.BufferAttribute(idx, 1));
     out.computeBoundingSphere();
     return out;
@@ -162,7 +165,7 @@
         float w = sin(vWp.x * 1.7 + uTime * 1.1) * sin(vWp.z * 1.3 - uTime * 0.8) + 0.5 * sin((vWp.x + vWp.z) * 3.1 + uTime * 1.7);
         k = 0.93 + 0.07 * w + 0.12 * smoothstep(1.2, 1.45, w);
       } else if (m < 7.5) {                // 7 葉：明るさのむら
-        k = 0.82 + 0.3 * vnoise(vWp.xz * 1.7 + vWp.y * 1.3);
+        k = 0.62 + 0.34 * vnoise(vWp.xz * 1.7 + vWp.y * 1.3) + 0.42 * vnoise(vWp.xz * 6.5 + vWp.y * 5.1);
       } else if (m < 8.5) {                // 8 ガラス：上が明るい映り込みと、桟
         k = 0.85 + 0.35 * smoothstep(0.2, 1.0, fract(vWp.y * 0.36 + 0.1)) - 0.25 * line(uv.x * 1.2, 0.46, fw * 1.2);
       } else if (m < 9.5) {                // 9 芝・土：むら
@@ -232,6 +235,7 @@
 
     // 木・小物：区画ごとにまとめる（木 24m・下草と小物 16m）
     const groups = new Map();
+    const leafCells = [];
     const STONE = model.stone || {};
     Object.entries(model.scatter || {}).forEach(([name, rows]) => {
       const kind = (model.group && model.group[name]) || 'tree';
@@ -247,6 +251,29 @@
         groups.get(key).push([name, r, tint]);
       });
     });
+    // 第 8 期：近くの木と茂みに、葉の絵の板を足す（遠くは今までの形だけ。軽い画質では足さない）
+    const K = !low && IJC.SkyKit;
+    const LEAF = { tree: touch ? 34 : 84, under: touch ? 10 : 22 };
+    const leafMat = K ? K.leafMaterial(T, ctx, time) : null;
+    const cards = (name, kind) => {
+      const id = 'leaf:' + kind + ':' + name;
+      if (!model._geo) geometry(T, model, name);
+      if (!model._geo.has(id)) model._geo.set(id, K.leafCards(T, name, geometry(T, model, name), LEAF[kind]));
+      return model._geo.get(id) ? id : null;
+    };
+    if (K) groups.forEach((items, key) => {
+      const kind = key.split(':')[0];
+      if (!LEAF[kind]) return;
+      const near = new Map();                          // 16 m 四方ずつ（近い所だけ描く）
+      items.forEach(([name, r, tint]) => {
+        const id = cards(name, kind);
+        if (!id) return;
+        const k = Math.floor(r[0] / 16) + ',' + Math.floor(r[2] / 16);
+        if (!near.has(k)) near.set(k, []);
+        near.get(k).push([id, r, tint]);
+      });
+      near.forEach((list) => leafCells.push([kind, list]));
+    });
     groups.forEach((items, key) => {
       const m = new T.Mesh(merge(T, model, items), paint);
       m.renderOrder = 4;
@@ -254,6 +281,13 @@
       meshes.push(m);
       culled.push([m, m.geometry.boundingSphere.center, m.geometry.boundingSphere.radius,
         key.startsWith('tree') ? 6 : key.startsWith('prop') ? -14 : -40]);
+    });
+
+    const leafy = [];   // [mesh, 中心, 半径, 種類]：近づいたときに初めて形を作る
+    leafCells.forEach(([kind, list]) => {
+      let x = 0, z = 0;
+      list.forEach(([, r]) => { x += r[0] / list.length; z += r[2] / list.length; });
+      leafy.push({ kind, list, x, z, m: null });
     });
 
     meshes.forEach((m) => { m.updateMatrix(); m.matrixAutoUpdate = false; });   // 動かない物
@@ -267,6 +301,19 @@
         const dx = c.x - p.x, dz = c.z - p.z, far = (extra === null ? near : fogEnd + extra) + r;
         m.visible = far > 0 && dx * dx + dz * dz < far * far;
       }
+      const reach = (touch ? 20 : o.leafReach || 34) * (scene.userData.detail || 1);
+      let made = 0;
+      for (const c of leafy) {
+        const d = Math.hypot(c.x - p.x, c.z - p.z), on = fogEnd > 41 && d < (c.kind === 'tree' ? reach : reach * 0.6) + 8;
+        if (on && !c.m && made < 3) {                  // 1 回に 3 区画まで作る（歩いているときに止まらない）
+          made++;
+          c.m = new T.Mesh(merge(T, model, c.list), leafMat);
+          c.m.renderOrder = 5;
+          c.m.matrixAutoUpdate = false;
+          scene.add(c.m);
+        }
+        if (c.m) c.m.visible = on;
+      }
       if (prev) prev.call(this, renderer, sc, camera, target);
     };
     return { meshes };
@@ -278,7 +325,16 @@
     far.vertexColors = true;
     const g = new T.Group();
     Object.keys(model.meshes).filter((n) => n.startsWith('far:')).forEach((name) => {
-      const m = new T.Mesh(geometry(T, model, name), far);
+      const geo = geometry(T, model, name);
+      // 空の形（白い丸い天井）を持つ古い景色は、共通の空があるときは天井を描かない
+      if (IJC.SkyKit && model.meshes[name].sz[1] > 100 && !geo.userData.cut) {
+        const c = geo.attributes.color.array, ix = geo.index.array, keep = [];
+        const white = (k) => c[k * 3] > 50000 && c[k * 3 + 1] > 50000 && c[k * 3 + 2] > 50000;
+        for (let i = 0; i < ix.length; i += 3) if (!(white(ix[i]) && white(ix[i + 1]) && white(ix[i + 2]))) keep.push(ix[i], ix[i + 1], ix[i + 2]);
+        geo.setIndex(keep);
+        geo.userData.cut = true;
+      }
+      const m = new T.Mesh(geo, far);
       m.renderOrder = -10;
       m.frustumCulled = false;
       g.add(m);
@@ -997,7 +1053,8 @@ else {
         else a.fy += (a.floor - a.fy) * Math.min(1, dt * 12);
         pos.set(a.x, a.fy + 0.01, a.z);
         q.setFromAxisAngle(up, a.yaw);
-        scl.setScalar(a.scale);
+        // カメラと重なった人は描かない（体の内側が破片のように見える）
+        scl.setScalar(Math.hypot(a.x - camera.position.x, a.z - camera.position.z) < 0.42 ? 1e-4 : a.scale);
         m.setMatrixAt(i, mtx.compose(pos, q, scl));
         vatRows(C[a.clip], a.t, rows, 0);
         at.aA.setXYZW(i, rows[0], rows[1], rows[2], a.fade < 1 ? 1 - a.fade : 0);

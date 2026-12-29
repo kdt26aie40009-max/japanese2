@@ -111,6 +111,17 @@
       IJC.Store.save();
     },
 
+    /** 3D の空（全ステージ共通）：'auto'（おまかせ＝地点ごとの空・初めの値）・'clear'・'cloudy'・'sunset'・'night' */
+    sky() {
+      const v = data().sky;
+      return ['clear', 'cloudy', 'sunset', 'night'].includes(v) ? v : 'auto';
+    },
+
+    setSky(v) {
+      data().sky = ['clear', 'cloudy', 'sunset', 'night'].includes(v) ? v : 'auto';
+      IJC.Store.save();
+    },
+
     isUnlocked(stageId) {
       return !!S().tourism?.unlocked?.[stageId];
     },
