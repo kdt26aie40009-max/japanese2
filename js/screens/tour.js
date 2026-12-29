@@ -41,7 +41,7 @@
     'tour.loading': ['3D を読み込んでいます…', 'Loading 3D…', '正在加载 3D…', '3D를 불러오는 중…', 'Đang tải 3D…', '3D लोड हुँदैछ…', 'Memuat 3D…'],
     'tour.fb.webgl': ['この端末では 3D を表示できないため、2D で表示しています。', '3D is not available on this device, so the 2D view is shown.', '此设备无法显示 3D，因此以 2D 显示。', '이 기기에서는 3D를 표시할 수 없어 2D로 표시합니다.', 'Thiết bị này không hiển thị được 3D nên đang hiển thị dạng 2D.', 'यो उपकरणमा 3D देखाउन नसकिने भएकाले 2D मा देखाइएको छ।', 'Perangkat ini tidak mendukung 3D, jadi ditampilkan dalam 2D.'],
     'tour.fb.load': ['3D を読み込めなかったため、2D で表示しています。', '3D could not be loaded, so the 2D view is shown.', '无法加载 3D，因此以 2D 显示。', '3D를 불러오지 못해 2D로 표시합니다.', 'Không tải được 3D nên đang hiển thị dạng 2D.', '3D लोड हुन नसकेकाले 2D मा देखाइएको छ।', '3D tidak dapat dimuat, jadi ditampilkan dalam 2D.'],
-    'tour.help.pc': ['移動：W A S D　視点：矢印キー・ドラッグ　ダッシュ：Shift　地図：Space　調べる：E', 'Move: W A S D   Look: arrow keys / drag   Dash: Shift   Map: Space   Examine: E', '移动：W A S D　视角：方向键・拖动　冲刺：Shift　地图：Space　查看：E', '이동: W A S D  시점: 방향키·드래그  달리기: Shift  지도: Space  살펴보기: E', 'Di chuyển: W A S D  Nhìn: phím mũi tên / kéo  Chạy: Shift  Bản đồ: Space  Xem: E', 'हिँड्न: W A S D  हेर्न: एरो कुञ्जी / तान्नुहोस्  दौडिन: Shift  नक्सा: Space  जाँच्न: E', 'Gerak: W A S D  Lihat: tombol panah / seret  Lari: Shift  Peta: Space  Periksa: E'],
+    'tour.help.pc': ['移動：W A S D　視点：矢印キー・ドラッグ　ダッシュ：Space　地図：Shift　調べる：E　終わる：Esc', 'Move: W A S D   Look: arrow keys / drag   Dash: Space   Map: Shift   Examine: E   Exit: Esc', '移动：W A S D　视角：方向键・拖动　冲刺：Space　地图：Shift　查看：E　退出：Esc', '이동: W A S D  시점: 방향키·드래그  달리기: Space  지도: Shift  살펴보기: E  종료: Esc', 'Di chuyển: W A S D  Nhìn: phím mũi tên / kéo  Chạy: Space  Bản đồ: Shift  Xem: E  Thoát: Esc', 'हिँड्न: W A S D  हेर्न: एरो कुञ्जी / तान्नुहोस्  दौडिन: Space  नक्सा: Shift  जाँच्न: E  बन्द: Esc', 'Gerak: W A S D  Lihat: tombol panah / seret  Lari: Space  Peta: Shift  Periksa: E  Keluar: Esc'],
     'tour.help.touch': ['移動：左下のスティック　見回す：画面をドラッグ　🏃 ダッシュ　🗺️ 地図', 'Move: stick at bottom left   Look: drag the screen   🏃 Dash   🗺️ Map', '移动：左下摇杆　环顾：拖动画面　🏃 冲刺　🗺️ 地图', '이동: 왼쪽 아래 스틱  둘러보기: 화면 드래그  🏃 달리기  🗺️ 지도', 'Di chuyển: cần ở góc dưới trái  Nhìn: kéo màn hình  🏃 Chạy  🗺️ Bản đồ', 'हिँड्न: तल बायाँको स्टिक  हेर्न: स्क्रिन तान्नुहोस्  🏃 दौड  🗺️ नक्सा', 'Gerak: stik di kiri bawah  Lihat: seret layar  🏃 Lari  🗺️ Peta'],
     'tour.map': ['地図', 'Map', '地图', '지도', 'Bản đồ', 'नक्सा', 'Peta'],
     'tour.mapHint': ['地点を押すと、そこへの道を案内します。', 'Tap a stop to get directions to it.', '点击地点即可导航前往。', '지점을 누르면 그곳까지 길을 안내합니다.', 'Chạm vào một điểm để được chỉ đường đến đó.', 'कुनै स्थानमा थिच्नुहोस्, त्यहाँसम्मको बाटो देखाउँछ।', 'Ketuk titik untuk mendapat petunjuk jalan ke sana.'],
@@ -487,8 +487,11 @@ html.tour-expanded .topbar{visibility:hidden}
   // ---------- ステージ ----------
 
   // Keep the renderer and pointer handlers alive in both fullscreen modes.
-  function bindFullscreen(view, button) {
+  // Esc は 3D を終わる（onExit）。ブラウザーの全画面では Esc が全画面の解除に使われるので、ボタン以外で解除されたら Esc とみなす。
+  function bindFullscreen(view, button, onExit) {
     let active = true;
+    let byButton = false;
+    const busy = () => !!document.querySelector('.tour-dialogue[open],.tour-panel');
     function display(expanded) {
       const restoring = !expanded && active && view.classList.contains('is-expanded');
       view.classList.toggle('is-expanded', expanded);
@@ -501,9 +504,15 @@ html.tour-expanded .topbar{visibility:hidden}
       });
     }
     function sync() {
-      display(document.fullscreenElement === view);
+      const on = document.fullscreenElement === view;
+      const escaped = !on && active && !byButton && view.classList.contains('is-expanded') && !busy();
+      display(on);
+      if (on) navigator.keyboard?.lock?.(['Escape']).catch(() => {});   // 使えるブラウザーでは Esc をそのまま受け取る
+      else byButton = false;
+      if (escaped) onExit();
     }
     function leave() {
+      byButton = !!document.fullscreenElement;
       if (document.fullscreenElement === view) document.exitFullscreen().catch(sync);
       else display(false);
     }
@@ -520,8 +529,11 @@ html.tour-expanded .topbar{visibility:hidden}
       if (active) display(true);
     }
     function escape(event) {
-      if (event.key === 'Escape' && !document.fullscreenElement &&
-          view.classList.contains('is-expanded') && !document.querySelector('.tour-dialogue[open],.tour-panel')) leave();
+      if (event.key !== 'Escape' || event.defaultPrevented || event.isComposing || !active || busy()) return;
+      const el = event.target;
+      if (el && el.closest && el.closest('dialog[open],input,textarea,select')) return;
+      event.preventDefault();
+      onExit();
     }
     button.addEventListener('click', toggle);
     document.addEventListener('fullscreenchange', sync);
@@ -802,11 +814,10 @@ html.tour-expanded .topbar{visibility:hidden}
           });
           updateGuide();
           guideTimer = setInterval(updateGuide, 250);
-          view.querySelector('[data-act="exit"]').addEventListener('click', () => {
-            stop3d();
-            mode = 'start';
-            drawStart();
-            drawRoute();
+          view.querySelector('[data-act="exit"]').addEventListener('click', exit3d);
+          // マウスで押したあとは 3D に戻す（ボタンに残ると Space がダッシュにならない）
+          hud.addEventListener('click', (e) => {
+            if (e.detail && mode === '3d' && !panel && !practiceDialog) view.querySelector('.tour-canvas')?.focus({ preventScroll: true });
           });
           view.querySelector('[data-near]').addEventListener('click', () => near && openPanel(near));
           const peopleBtn = view.querySelector('[data-act="people"]');
@@ -831,7 +842,7 @@ html.tour-expanded .topbar{visibility:hidden}
             if (ctrl) ctrl.setLowPower(v);
             e.currentTarget.setAttribute('aria-pressed', String(v));
           });
-          unbindFullscreen = bindFullscreen(view, view.querySelector('[data-act="full"]'));
+          unbindFullscreen = bindFullscreen(view, view.querySelector('[data-act="full"]'), exit3d);
           drawRoute();
           // ヘッダーとスマートフォンの下のナビに隠れないよう、3D の枠を画面に合わせる
           view.scrollIntoView({ block: 'start' });
@@ -879,6 +890,16 @@ html.tour-expanded .topbar{visibility:hidden}
         b.innerHTML = g
           ? `<span class="tour-guide-arrow" aria-hidden="true" style="transform:rotate(${Math.round((g.turn * 180) / Math.PI)}deg)">▲</span><span class="tour-guide-dist">${Math.round(g.dist)} m</span><span>${ui.esc(t('tour.next', { name: ui.plain(cpName(id)) }))}</span>`
           : `<span class="tour-guide-arrow" aria-hidden="true">✓</span><span>${ui.esc(t('tour.allVisited'))}</span>`;
+      }
+
+      /** 3D を終わって、始める前の画面に戻る（終わるボタン・Esc） */
+      function exit3d() {
+        if (mode !== '3d') return;
+        stop3d();
+        mode = 'start';
+        drawStart();
+        drawRoute();
+        view.querySelector('[data-act="3d"]')?.focus({ preventScroll: true });
       }
 
       function stop3d() {

@@ -27,7 +27,6 @@
   const PLAT = { x0: -44, x1: 10.6, y: 0.7 };
   const STAIR = { x0: 117, x1: 131, y: -5.4 };
   const WALL_Z0 = 15.2, WALL_Z1 = 20;
-  const DETAIL_NEAR = 46;     // 細部（'d:'）を描く距離
   const STATION_X = -17;      // 電車が止まる位置（2 両の真ん中）
   const TRAIN_HALF = 12.6;    // 電車の長さの半分
   const TRAIN_W = -240, TRAIN_E = 280;   // 電車が見えなくなる所（ここで向きを変えて戻ってくる）
@@ -38,7 +37,7 @@
     { seg: [34.3, -6.0, 80.5, -5.6], r: 1.7, ya: 0.7, yb: 0.7 },
     { seg: [80.5, -5.6, 122.6, -6.2], r: 1.7, ya: 0.7, yb: 0.36 },  // 線路沿いの道（→ 踏切の北）
     { rect: [122.6, -2.0, 128.6, 2.0], y: 0.36 },          // 踏切（板の上＝レールの高さ）
-    { rect: [122.6, 2.0, 128.6, 6.6], y: 0 },              // 踏切の南（国道の歩道へ）
+    { rect: [122.6, 2.0, 128.6, 6.6], y: 0.13 },              // 踏切の南（国道の歩道へ）
     { seg: [125.7, -3.0, 127.2, -17.1], r: 3.0, ya: 0.36, yb: 1.6 },  // 坂道（踏切 → 北）
     { seg: [127.2, -17.1, 124.5, -46.1], r: 3.0, ya: 1.6, yb: 4.8 },
     { seg: [124.5, -46.1, 121.0, -69.5], r: 3.0, ya: 4.8, yb: 8.3 },
@@ -48,9 +47,9 @@
     { seg: [168.5, -28.5, 184.7, -25.9], r: 2.5, ya: 8.5, yb: 9.4 },
     { seg: [124.5, -46.1, 132.2, -38.2], r: 2.5, ya: 4.8, yb: 4.4 },  // 坂の途中から東への道
     { seg: [132.2, -38.2, 151.2, -27.9], r: 2.5, ya: 4.4, yb: 6.5 },
-    { rect: [-60.0, 3.0, 200.0, 6.6], y: 0 },              // 国道の北の歩道
+    { rect: [-60.0, 3.0, 200.0, 6.6], y: 0.13 },              // 国道の北の歩道
     { rect: [113.5, 6.6, 117.5, 13.4], y: 0 },             // 横断歩道
-    { rect: [-60.0, 13.4, 200.0, 15.2], y: 0 },            // 国道の南の歩道（護岸の上）
+    { rect: [-60.0, 13.4, 200.0, 15.2], y: 0.13 },            // 国道の南の歩道（護岸の上）
     { rect: [115.5, 15.2, 132.5, 17.2], stairs: true },    // 海岸へ下りる階段（東へ下る）
     { rect: [131.2, 15.2, 135.3, 20.5], y: -5.4, low: true },  // 階段の下の踊り場
     { rect: [-40.0, 20.0, 200.0, 37.0], beach: true }      // 砂浜
@@ -109,6 +108,10 @@
   const beachY = (z) => STAIR.y - 0.1 * (z - WALL_Z1);
   /** 歩ける所の高さ（Python の walk_y と同じ式）。重なる形の高さを、ふちからの距離の重みで混ぜる */
   function heightAt(x, z) {
+    const h = plainHeight(x, z);
+    return F && F.snap ? F.snap(model(), x, z, h, 0.5) : h;   // モデルの実際の面（歩道・階段）に合わせる
+  }
+  function plainHeight(x, z) {
     if (z > WALL_Z0) {
       const st = WALK[19].rect, ld = WALK[20].rect;
       if (x >= st[0] && x <= st[2] && z >= st[1] && z <= st[3]) return stairY(x);
@@ -137,7 +140,6 @@
       blink: 0,
       trapped: false,     // 遮断機が下りたとき踏切の中にいた（外へ出られるようにする）
       cars: [],
-      detail: [],         // 近くだけ描く細部の形：[形, 中心, 半径]
       arms: [], lampsA: null, lampsB: null, onMat: null, offMat: null
     };
   }
@@ -442,18 +444,7 @@
           sea.renderOrder = -20;
           ctx.add(sea);
         }
-        // 細部（'d:'：窓わく・室外機・点字ブロックなど）は近くだけ描く。省電力の画質では描かない
-        if (ctx.quality !== 'low') {
-          const paint = ctx.basic(0xfffffd);
-          paint.vertexColors = true;
-          Object.keys(m.meshes).filter((n) => n.startsWith('d:')).forEach((name) => {
-            const d = new T.Mesh(F.geometry(T, m, name), paint);
-            const bs = d.geometry.boundingSphere;
-            d.visible = false;
-            ctx.add(d);
-            S.detail.push([d, bs.center, bs.radius]);
-          });
-        }
+        // 細部（'d:'）は F.draw が近くだけ描く（ここで重ねて描かない）
       } else if (K) {
         buildPlain(T, scene, ctx, K);
       }
@@ -483,7 +474,6 @@
       updateGate(dt);
       updateCars(dt);
       if (S.crowd) S.crowd.update(dt, pos);
-      for (const [d, c, r] of S.detail) d.visible = Math.hypot(c.x - pos.x, c.z - pos.z) - r < DETAIL_NEAR;
     },
     backdrop(T, ctx) {
       const m = model();
@@ -491,7 +481,7 @@
     },
     /** テスト用：電車と遮断機の様子 */
     state: () => S && ({ train: { x: S.train.x, v: S.train.v, dir: S.train.dir, phase: S.train.phase }, gate: S.gate, trapped: S.trapped,
-      detail: S.detail.length, detailOn: S.detail.filter((e) => e[0].visible).length, crowd: S.crowd ? S.crowd.state() : null })
+      crowd: S.crowd ? S.crowd.state() : null })
   };
 
   let makeKit = null;

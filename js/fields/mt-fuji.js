@@ -49,6 +49,7 @@
       return model() ? F.backdrop(T, ctx, model()) : base.backdrop(T, ctx);
     }
   }), { // Object.assign は getter を値にしてしまうので、ここで getter を付ける
+    heightAt: { enumerable: true, get: () => F.footing(model()) || base.heightAt },   // 石の台などの面に足を合わせる
     walk: { enumerable: true, get: () => (model() ? WALK_MODEL : base.walk) },
     solid: { enumerable: true, get: () => (model() ? SOLID_MODEL : base.solid) }
   }));

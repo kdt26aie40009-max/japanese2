@@ -47,6 +47,27 @@
     return segT(sh.seg, x, z)[1] <= sh.r;
   }
 
+  /** 形の一覧を 4 m 四方の区画に分け、(x, z) の区画にかかる形だけを元の順で返す関数を作る（毎フレーム何度も呼ぶため） */
+  const EMPTY = [];
+  function cellIndex(shapes) {
+    const cells = new Map();
+    shapes.forEach((sh) => {
+      let b = sh.rect;
+      if (!b) {
+        const pts = sh.poly || [[sh.seg[0], sh.seg[1]], [sh.seg[2], sh.seg[3]]], r = sh.poly ? 0 : sh.r;
+        const xs = pts.map((p) => p[0]), zs = pts.map((p) => p[1]);
+        b = [Math.min(...xs) - r, Math.min(...zs) - r, Math.max(...xs) + r, Math.max(...zs) + r];
+      }
+      for (let i = Math.floor(b[0] / 4); i <= Math.floor(b[2] / 4); i++) {
+        for (let j = Math.floor(b[1] / 4); j <= Math.floor(b[3] / 4); j++) {
+          const k = i * 65536 + j, list = cells.get(k);
+          if (list) list.push(sh); else cells.set(k, [sh]);
+        }
+      }
+    });
+    return (x, z) => cells.get(Math.floor(x / 4) * 65536 + Math.floor(z / 4)) || EMPTY;
+  }
+
   /** 地形の格子（cm の整数）の高さ（Python の Spec.ground と同じ） */
   function groundOf(t) {
     if (!t) return () => 0;
@@ -60,18 +81,70 @@
     };
   }
 
-  /** 高さ（Python の Spec.height と同じ順：初めに当たった上書きを使い、なければ地形） */
+  /** 階段の上の割合 t → 段の踏み面の高さの割合（Python の _tread と同じ。段の初めの 35% で上がる） */
+  function tread(t, n, up) {
+    if (!up) return 1 - tread(1 - t, n, true);
+    const k = Math.min(Math.floor(t * n), n - 1);
+    return (k + Math.min(1, (t * n - k) / 0.35)) / n;
+  }
+  function boundsOf(sh) {
+    if (sh.rect) return sh.rect;
+    if (sh.poly) {
+      const xs = sh.poly.map((p) => p[0]), zs = sh.poly.map((p) => p[1]);
+      return [Math.min(...xs), Math.min(...zs), Math.max(...xs), Math.max(...zs)];
+    }
+    const [ax, az, bx, bz] = sh.seg;
+    return [Math.min(ax, bx) - sh.r, Math.min(az, bz) - sh.r, Math.max(ax, bx) + sh.r, Math.max(az, bz) + sh.r];
+  }
+  /** 8 m の格子の索引（形の順番は元のまま）。毎フレームの高さの計算で、近くの形だけを見る */
+  function indexOf(list) {
+    const g = new Map();
+    list.forEach((sh) => {
+      const b = boundsOf(sh);
+      for (let i = Math.floor(b[0] / 8); i <= Math.floor(b[2] / 8); i++) {
+        for (let j = Math.floor(b[1] / 8); j <= Math.floor(b[3] / 8); j++) {
+          const k = i * 4096 + j;
+          if (!g.has(k)) g.set(k, []);
+          g.get(k).push(sh);
+        }
+      }
+    });
+    const none = [];
+    return (x, z) => g.get(Math.floor(x / 8) * 4096 + Math.floor(z / 8)) || none;
+  }
+
+  /** 高さ（Python の Spec.height と同じ順：初めに当たった上書きを使い、なければ地形。縁石のある歩道は kerbs の分だけ高い） */
   function heightOf(L) {
     const ground = groundOf(L.terrain);
-    return (x, z, level) => {
-      for (const p of L.pads) {
+    const near = indexOf(L.pads);
+    const kerbs = indexOf(L.kerbs || []);
+    const base = (x, z, level) => {
+      let sw = 0, sy = 0;
+      for (const p of near(x, z)) {
         if (p.level != null && p.level !== level) continue;
         if (p.ya != null) {
           const [t, hit] = onPad(p, x, z);
-          if (hit) return p.ya + (p.yb - p.ya) * t;
-        } else if (inShape(p, x, z)) return p.y;
+          if (!hit) continue;
+          if (!(p.n || p.sq || p.link || p.level != null)) {
+            // ふつうの道：重なる道どうしは、真ん中に近いほど強くまぜる（交差点で段にならない）
+            const q = 1 - segT(p.seg, x, z)[1] / p.r, w = (p.top ? 30 * Math.min(1, 3 * q) : q * q) + 1e-4;
+            sw += w;
+            sy += w * (p.ya + (p.yb - p.ya) * t);
+          } else if (!sw) return p.ya + (p.yb - p.ya) * (p.n ? tread(t, p.n, p.yb >= p.ya) : t);
+        } else if (!sw && inShape(p, x, z)) return p.y;
       }
-      return ground(x, z);
+      return sw ? sy / sw : ground(x, z);
+    };
+    return (x, z, level) => {
+      let h = 0;
+      if (level === 1 || level == null) {
+        for (const k of kerbs(x, z)) {
+          const d = segT(k.seg, x, z)[1];
+          if (d <= k.a) { h = 0; break; }
+          if (d <= k.r) h = k.h;
+        }
+      }
+      return base(x, z, level) + h;
     };
   }
 
@@ -166,7 +239,6 @@
    *  - backdropEye：目の高さ（m）。あると遠くの景色（far:）の高さを歩く人の目の高さに合わせて動かす
    *    （谷の底と台地のように高さの違う所を歩くステージ用。far: は目の高さを 0 として作る）
    *  - colors：{ ground, walk }（モデルがないときの色）
-   *  - detailNear：細部（'d:' の形）を描く距離（m、既定 46）。'd:' は区画ごとの形で、画質が low のときは描かない
    *  - init(S)・build(T, scene, ctx, api)・update(dt, S, pos, api)・blocked(x, z, S)：ステージ固有の動き
    */
   function stage(ID, opts) {
@@ -174,15 +246,18 @@
     if (!E || !L) return null;
     opts = opts || {};
     const model = () => (IJC.FieldModels || {})[ID] || null;
-    const height = heightOf(L);
+    // 計算の高さを、モデルの実際の面（歩道の縁・石段）に合わせる（足が埋まる・浮くのを防ぐ）
+    const plainHeight = heightOf(L);
+    const height = (x, z, level) => {
+      const h = plainHeight(x, z, level);
+      return F && F.snap ? F.snap(model(), x, z, h, 0.5) : h;
+    };
     const zones = L.zones || [];
     const links = L.pads.filter((p) => p.link);
     let S = null;
     let makeKit = null;
     let farInner = null;
-    let detail = [];
     let townsfolk = null, cars = null;
-    const DETAIL_NEAR = opts.detailNear || 46;
     const inZone = (x, z) => zones.length > 0 && zones.some((zn) => inShape(zn, x, z));
     const levelAt = (x, z) => (S && inZone(x, z) ? S.level : 1);
     const heightAt = (x, z) => height(x, z, levelAt(x, z));
@@ -247,19 +322,7 @@
             w.renderOrder = -20;
             ctx.add(w);
           });
-          // 細部（'d:'：窓わく・室外機・雨どいなど）は近くだけ描く。省電力の画質では描かない
-          detail = [];
-          if (ctx.quality !== 'low') {
-            const paint = ctx.basic(0xfffffd);
-            paint.vertexColors = true;
-            Object.keys(m.meshes).filter((n) => n.startsWith('d:')).forEach((name) => {
-              const d = new T.Mesh(F.geometry(T, m, name), paint);
-              const bs = d.geometry.boundingSphere;
-              d.visible = false;
-              ctx.add(d);
-              detail.push([d, bs.center, bs.radius]);
-            });
-          }
+          // 細部（'d:'：窓わく・室外機・雨どいなど）は F.draw が近くだけ描く（ここで重ねて描かない）
         } else {
           plain(T, ctx, L, height, opts.colors || {});
         }
@@ -296,7 +359,6 @@
         }
         S.player.x = pos.x;
         S.player.z = pos.z;
-        for (const [d, c, r] of detail) d.visible = Math.hypot(c.x - pos.x, c.z - pos.z) - r < DETAIL_NEAR;
         if (townsfolk) townsfolk.update(dt, pos);
         if (cars) cars.update(dt, pos);
         if (farInner && farInner.parent) {
@@ -316,8 +378,7 @@
         return outer;
       },
       /** テスト用：いまの階など */
-      state: () => S && Object.assign({ level: S.level, detail: detail.length, detailOn: detail.filter((e) => e[0].visible).length,
-        crowd: townsfolk ? townsfolk.state() : null, traffic: cars ? cars.state() : null },
+      state: () => S && Object.assign({ level: S.level, crowd: townsfolk ? townsfolk.state() : null, traffic: cars ? cars.state() : null },
         opts.state ? opts.state(S) : {})
     };
     E.registerLayout(ID, (kit) => { makeKit = kit.makeKit; return layout; });
@@ -668,8 +729,9 @@
       const lv1 = shapes.filter((sh) => (sh.level || 1) === 1 && !(o.sharedSkip && o.sharedSkip(sh)));
       const upper = shapes.filter((sh) => (sh.level || 1) > 1);
       // 高さ：橋の上（上の階だけの所）はその階、ほかは 1 階
+      const nearUpper = cellIndex(upper), nearLv1 = cellIndex(lv1);
       const hf = (x, z) => {
-        for (const sh of upper) if (inShape(sh, x, z) && !lv1.some((s) => inShape(s, x, z))) return o.height(x, z, sh.level);
+        for (const sh of nearUpper(x, z)) if (inShape(sh, x, z) && !nearLv1(x, z).some((s) => inShape(s, x, z))) return o.height(x, z, sh.level);
         return o.height(x, z, 1);
       };
       const stand = (o.spots || []).map((s) => ({
@@ -687,7 +749,8 @@
         // 道の真ん中 6 割だけ（端は店先・歩く所。店の人を消さない）
         road: (o.roads || []).length ? (() => {
           const core = o.roads.map((sh) => (sh.seg ? { seg: sh.seg, r: sh.r * 0.6 } : sh));
-          return (x, z) => core.some((sh) => inShape(sh, x, z));
+          const near = cellIndex(core);
+          return (x, z) => near(x, z).some((sh) => inShape(sh, x, z));
         })() : undefined,
         closed: o.blockedAt
       });
@@ -834,7 +897,7 @@
       lines.push([p.x, p.z, Math.atan2(p.dx, p.dz), (ln.w / 2) - 0.2, 0.3]);
     }));
     const lineMesh = new T.InstancedMesh(box, ctx.mat(0xe9e6dc), Math.max(1, lines.length));
-    lines.forEach(([x, z, ry, w, d], i) => put(lineMesh, i, x, height(x, z) + 0.085, z, ry, w, 0.02, d));
+    lines.forEach(([x, z, ry, w, d], i) => put(lineMesh, i, x, height(x, z) + 0.022, z, ry, w, 0.02, d));
     lineMesh.name = 'traffic-lines';
     if (lines.length) ctx.add(lineMesh);
     [sigMesh, lampMesh, lineMesh].forEach((m) => { m.instanceMatrix.needsUpdate = true; });

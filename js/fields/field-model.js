@@ -137,6 +137,7 @@
       vec3 t = normalize(vec3(-n.z, 0.0, n.x) + vec3(1e-4, 0.0, 0.0));
       vec2 uv = isFlat ? vWp.xz : vec2(dot(vWp, t), vWp.y);
       float fw = length(fwidth(uv));
+      if (fw > 0.96) return 1.0;           // 遠く：模様は見えないので計算しない
       float k = 1.0;
       if (m < 1.5) {                       // 1 瓦：横の段と、縦の溝（屋根の傾きの向きに）
         float row = isFlat ? 0.0 : line(vWp.y * 3.6, 0.36, fw * 3.6);
@@ -185,7 +186,7 @@
       shader.fragmentShader = SURFACE_FRAG + '\n' + shader.fragmentShader.replace('#include <color_fragment>',
         '#include <color_fragment>\n  if (vMat > 0.5) diffuseColor.rgb *= surface(floor(vMat + 0.5), normalize(cross(dFdx(vWp), dFdy(vWp))));');
     };
-    material.customProgramCacheKey = () => 'ijc-surface-1';
+    material.customProgramCacheKey = () => 'ijc-surface-2';
     material.needsUpdate = true;
     return material;
   }
@@ -255,14 +256,16 @@
         key.startsWith('tree') ? 6 : key.startsWith('prop') ? -14 : -40]);
     });
 
+    meshes.forEach((m) => { m.updateMatrix(); m.matrixAutoUpdate = false; });   // 動かない物
     const prev = scene.onBeforeRender;
     scene.onBeforeRender = function (renderer, sc, camera, target) {
       const p = camera.position;
       const fogEnd = (scene.fog && scene.fog.far) || 80;
-      const near = Math.min(fogEnd, low ? 28 : 48); // 細部を描く距離
+      const near = Math.min(fogEnd, low ? 28 : 48) * (scene.userData.detail || 1); // 細部を描く距離（重いときはエンジンが縮める）
       time.value = (performance.now() / 1000) % 1000;
       for (const [m, c, r, extra] of culled) {
-        m.visible = Math.hypot(c.x - p.x, c.z - p.z) - r < (extra === null ? near : fogEnd + extra);
+        const dx = c.x - p.x, dz = c.z - p.z, far = (extra === null ? near : fogEnd + extra) + r;
+        m.visible = far > 0 && dx * dx + dz * dz < far * far;
       }
       if (prev) prev.call(this, renderer, sc, camera, target);
     };
@@ -321,12 +324,76 @@
     }
     return model._height;
   }
+  /**
+   * 足の置ける面の高さ：地図の高さ h（坂・段の計算値。なければ 0）の近くにある、モデルの上向きの面（石の台・石段・橋・歩道）に合わせる。
+   * h より 0.35 m 下から rise m 上までの、いちばん高い面。面がなければ h のまま。
+   * 上向きの三角形を 2 m 四方の区画に分けておき（最初の 1 回だけ）、その場所の区画だけを調べる
+   */
+  const SURF = 2;
+  function surfaces(model) {
+    if (model._surf) return model._surf;
+    const cells = new Map();
+    const tri = [];
+    Object.keys(model.meshes).forEach((name) => {
+      if (!name.startsWith('s:') || !model._geo || !model._geo.has(name)) return;
+      const g = model._geo.get(name), P = g.attributes.position.array, ix = g.index.array;
+      for (let t = 0; t < ix.length; t += 3) {
+        const a = ix[t] * 3, b = ix[t + 1] * 3, c = ix[t + 2] * 3;
+        const ux = P[b] - P[a], uy = P[b + 1] - P[a + 1], uz = P[b + 2] - P[a + 2];
+        const vx = P[c] - P[a], vy = P[c + 1] - P[a + 1], vz = P[c + 2] - P[a + 2];
+        const ny = uz * vx - ux * vz;
+        if (ny <= 1e-7 || ny < 0.7 * Math.hypot(uy * vz - uz * vy, ny, ux * vy - uy * vx)) continue;
+        const n = tri.length;
+        tri.push(P[a], P[a + 1], P[a + 2], P[b], P[b + 1], P[b + 2], P[c], P[c + 1], P[c + 2]);
+        const x1 = Math.floor(Math.max(P[a], P[b], P[c]) / SURF), z1 = Math.floor(Math.max(P[a + 2], P[b + 2], P[c + 2]) / SURF);
+        for (let i = Math.floor(Math.min(P[a], P[b], P[c]) / SURF); i <= x1; i++) {
+          for (let j = Math.floor(Math.min(P[a + 2], P[b + 2], P[c + 2]) / SURF); j <= z1; j++) {
+            const k = i * 65536 + j, list = cells.get(k);
+            if (list) list.push(n); else cells.set(k, [n]);
+          }
+        }
+      }
+    });
+    model._surf = { cells, tri: new Float32Array(tri) };
+    return model._surf;
+  }
+  function snap(model, x, z, h, rise) {
+    if (!model || !model._geo) return h;      // 描く前（モデルを広げていないとき）は計算値のまま
+    const { cells, tri } = surfaces(model);
+    const list = cells.get(Math.floor(x / SURF) * 65536 + Math.floor(z / SURF));
+    if (!list) return h;
+    const top = h + (rise === undefined ? 0.75 : rise);
+    let best = -Infinity;
+    for (let n = 0; n < list.length; n++) {
+      const t = list[n];
+      const cx = tri[t + 6], cz = tri[t + 8];
+      const ax = tri[t] - cx, az = tri[t + 2] - cz, bx = tri[t + 3] - cx, bz = tri[t + 5] - cz;
+      const det = bz * ax - bx * az;
+      if (det < 1e-9 && det > -1e-9) continue;
+      const u = (bz * (x - cx) - bx * (z - cz)) / det;
+      if (u < -1e-3) continue;
+      const v = (ax * (z - cz) - az * (x - cx)) / det;
+      if (v < -1e-3 || u + v > 1.001) continue;
+      const y = u * tri[t + 1] + v * tri[t + 4] + (1 - u - v) * tri[t + 7];
+      if (y > best && y <= top) best = y;
+    }
+    return best >= h - 0.35 ? best : h;
+  }
+  /** モデルの地図の高さ（計算値）を、実際の面に合わせた関数。モデルごとに 1 つ */
+  function footing(model) {
+    if (!model) return null;
+    if (!model._foot) {
+      const h = heightOf(model) || (() => 0);
+      model._foot = (x, z) => snap(model, x, z, h(x, z));
+    }
+    return model._foot;
+  }
   function withLayout(base, id, extra) {
     const L = Object.assign({}, base, extra);
-    Object.defineProperty(L, 'heightAt', { // 坂と段のある地図だけ（モデルの layout.heights が true）
+    Object.defineProperty(L, 'heightAt', { // 坂と段（モデルの layout.heights）と、石の台・石段などの面
       enumerable: true,
       configurable: true,
-      get() { return heightOf(IJC.FieldModels[id]) || base.heightAt; }
+      get() { return footing(IJC.FieldModels[id]) || base.heightAt; }
     });
     LAYOUT_KEYS.forEach((k) => Object.defineProperty(L, k, {
       enumerable: true,
@@ -347,7 +414,8 @@
     const paint = ctx.basic(0xfffffd);
     paint.vertexColors = true;
     const tint = new T.Color();
-    const height = heightOf(model) || (() => 0);
+    const logical = heightOf(model) || (() => 0);
+    const height = (x, z) => snap(model, x, z, logical(x, z), 0.3);
     const poses = {};
     list.forEach((p) => {
       const pose = p.pose || 'stand';
@@ -620,7 +688,8 @@ else {
     const low = ctx.quality === 'low';
     const touch = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
     const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    const height = o.height || heightOf(model) || (() => 0);
+    const height = o.height || footing(model) || (() => 0);
+    const logical = heightOf(model) || (() => 0);
     const walk = o.walk || [], solid = o.solid || [];
     const rand = rng(o.seed || 101);
     const share = () => (IJC.Tourism3D && IJC.Tourism3D.peopleShare ? IJC.Tourism3D.peopleShare() : 1);
@@ -763,7 +832,9 @@ else {
       const clerk = !pray && (p.role === 'staff' || p.role === 'clerk' || p.clerk || blocked(p.x + Math.sin(p.ry || 0) * -1.2, p.z + Math.cos(p.ry || 0) * -1.2, 0) ||
         blocked(p.x, p.z, 1.0));
       const a = person(clerk, p.top, p.bottom);
-      Object.assign(a, { fixed: true, x: p.x, z: p.z, yaw: p.ry || 0, keep: clerk || !!p.keep });
+      Object.assign(a, { fixed: true, x: p.x, z: p.z, yaw: p.ry || 0, keep: clerk || !!p.keep, clerk });
+      // 店の中・台のうしろの人：売り台や棚の上ではなく、床に立つ
+      if (!o.height && !walk.some((sh) => inside(sh, p.x, p.z))) a.y = snap(model, p.x, p.z, logical(p.x, p.z), 0.3);
       const held = !pray && !clerk && HOLD[p.pose];   // 第 5 期：決まった姿（写真を撮る・スマホ・立ち話・品定め）
       a.cycle = pray ? ['pray'] : clerk ? ['serve', 'idle', 'stock', 'idle', 'serve'] : held || ['idle', 'talk', 'idle', 'phone'];
       a.clip = a.prev = held ? held[0] : a.cycle[Math.floor(rand() * a.cycle.length)];
@@ -774,7 +845,7 @@ else {
     });
     if (!actors.length) return null;
     // 人の数の設定で残す順番（ばらばらに減るよう、決まった乱数で）
-    actors.forEach((a) => { a.lot = rand(); });
+    actors.forEach((a) => { a.lot = rand(); a.home = a.yaw; });
 
     const near = Math.min(o.near || 42, (scene.fog && scene.fog.far) || 80);
     const maxDraw = Math.max(4, Math.round((o.max || 40) * (low ? 0.4 : touch ? 0.65 : 1)));
@@ -825,10 +896,23 @@ else {
       last = now;
       if (external) { dt = pending; pending = 0; }
       const cam = camera.position;
+      const thin = scene.userData.detail || 1;   // 重いとき（エンジンが決める）は、細かい形の人を減らす
       camera.getWorldDirection(fwd);
       const fl = Math.hypot(fwd.x, fwd.z) || 1;
       const advance = (dt) => {
         for (const a of actors) {
+          if (a.talk) {                       // 話しかけられる人：立ち止まってこちらを向く
+            const want = Math.atan2(cam.x - a.x, cam.z - a.z) - a.yaw;
+            a.yaw += Math.atan2(Math.sin(want), Math.cos(want)) * Math.min(1, dt * 6);
+            if (a.clip !== 'idle' && a.clip !== 'talk') setClip(a, 'idle');
+            if (!reduce) { a.fade = Math.min(1, a.fade + dt / 0.4); a.pt += dt; a.t += dt; }
+            a.turned = true;
+            continue;
+          }
+          if (a.turned) {                     // 話が終わったら元の向きへ
+            a.turned = false;
+            if (a.fixed) a.yaw = a.home; else placeWalker(a);
+          }
           if (reduce) continue;
           a.fade = Math.min(1, a.fade + dt / 0.4);
           a.pt += dt;
@@ -892,13 +976,20 @@ else {
       if (vis.length > maxDraw) vis.length = maxDraw;
       let nh = 0, nl = 0, used = 0;
       for (const [d, a] of vis) {
-        const hi = nh < hiMax && d < hiNear;
+        const hi = nh < hiMax * thin && d < hiNear * thin;
         used += hi ? K.hi.triangles : K.lo.triangles;
         if (used > budget) break;
         const m = hi ? meshHi : meshLo;
         const i = hi ? nh++ : nl++;
         const at = m.userData.at;
-        pos.set(a.x, height(a.x, a.z) + 0.01, a.z);
+        // 足元の高さ：段差ではなめらかに近づける。動いていない人は計算し直さない
+        if (a.gx !== a.x || a.gz !== a.z) {
+          a.floor = a.fixed && a.y !== undefined ? a.y : height(a.x, a.z);
+          a.gx = a.x; a.gz = a.z;
+        }
+        if (a.fy === undefined || a.fixed || Math.abs(a.floor - a.fy) > 1) a.fy = a.floor;
+        else a.fy += (a.floor - a.fy) * Math.min(1, dt * 12);
+        pos.set(a.x, a.fy + 0.01, a.z);
         q.setFromAxisAngle(up, a.yaw);
         scl.setScalar(a.scale);
         m.setMatrixAt(i, mtx.compose(pos, q, scl));
@@ -925,6 +1016,24 @@ else {
       step(camera);
       if (prev) prev.call(this, renderer, sc, camera, target);
     };
+    // 話せる人（エンジンの updateTalk が呼ぶ）：立っている人・店の人は 3.2 m、歩いている人は目の前 1.7 m。今の相手は少し離れるまで続ける
+    (scene.userData.talkers = scene.userData.talkers || []).push((p, yaw, current) => {
+      const sh = share(), fx = -Math.sin(yaw), fz = -Math.cos(yaw);
+      let best = null, bd = Infinity;
+      for (const a of actors) {
+        const dx = a.x - p.x, dz = a.z - p.z;
+        if (dx > 4 || dx < -4 || dz > 4 || dz < -4 || (!a.keep && a.lot >= sh)) continue;
+        const d = Math.hypot(dx, dz), mine = a === current;
+        const still = a.fixed || a.wait > 0;
+        if (d > (still ? 3.2 : 1.7) + (mine ? 0.6 : 0)) continue;
+        if (d > 0.8 && dx * fx + dz * fz < d * (mine ? 0 : 0.35)) continue;         // 見ている向きの人だけ
+        if (a.cycle && a.cycle[0] === 'pray') continue;                            // お参りの人には話しかけない
+        if (!mine && onRoad(a.x, a.z)) continue;
+        const score = mine ? d - 1 : d;
+        if (score < bd) { bd = score; best = a; }
+      }
+      return best ? { kind: best.clerk ? 'shop' : 'person', d: bd, actor: best } : null;
+    });
     return { actors, routes, meshes: [meshHi, meshLo], triangles: K.hi.triangles };
   }
 
@@ -1288,5 +1397,5 @@ else {
     return { deer, meshes: [meshHi, meshLo] };
   }
 
-  IJC.FieldModel = { load, geometry, merge, draw, backdrop, withLayout, people, crowd, herd, traffic, road, bakeVat, vatMaterial, vatMesh, vatRows };
+  IJC.FieldModel = { snap, footing, load, geometry, merge, draw, backdrop, withLayout, people, crowd, herd, traffic, road, bakeVat, vatMaterial, vatMesh, vatRows };
 })();

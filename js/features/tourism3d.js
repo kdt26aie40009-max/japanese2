@@ -115,8 +115,38 @@
     return px * px + pz * pz <= sh.r * sh.r;
   }
 
+  // 形の一覧は 4 m 四方の区画ごとに分けておき、その区画にかかる形だけを調べる（毎フレーム何度も呼ぶため）
+  const CELL = 4;
+  const indexes = new WeakMap();
+  function indexOf(shapes) {
+    let ix = indexes.get(shapes);
+    if (ix && ix.n === shapes.length) return ix;
+    ix = { n: shapes.length, cells: new Map(), rest: [] };
+    shapes.forEach((sh) => {
+      let b = sh.rect;
+      if (!b && sh.seg) {
+        const [ax, az, bx, bz] = sh.seg;
+        b = [Math.min(ax, bx) - sh.r, Math.min(az, bz) - sh.r, Math.max(ax, bx) + sh.r, Math.max(az, bz) + sh.r];
+      }
+      if (!b) { ix.rest.push(sh); return; }
+      for (let i = Math.floor(b[0] / CELL); i <= Math.floor(b[2] / CELL); i++) {
+        for (let j = Math.floor(b[1] / CELL); j <= Math.floor(b[3] / CELL); j++) {
+          const k = i * 65536 + j;
+          const list = ix.cells.get(k);
+          if (list) list.push(sh); else ix.cells.set(k, [sh]);
+        }
+      }
+    });
+    indexes.set(shapes, ix);
+    return ix;
+  }
+  const NONE = [];
   function walkable(shapes, x, z) {
-    return shapes.some((sh) => inShape(sh, x, z));
+    if (shapes.length < 8) return shapes.some((sh) => inShape(sh, x, z));
+    const ix = indexOf(shapes);
+    const list = ix.cells.get(Math.floor(x / CELL) * 65536 + Math.floor(z / CELL));
+    if (list) for (let i = 0; i < list.length; i++) if (inShape(list[i], x, z)) return true;
+    return ix.rest.length > 0 && ix.rest.some((sh) => inShape(sh, x, z));
   }
 
   /**
@@ -124,7 +154,7 @@
    * 地図に blocked(x, z) があれば、そのときだけ通れない場所（下りた踏切の遮断機など）も見る
    */
   function canWalk(layout, x, z) {
-    return walkable(layout.walk, x, z) && !walkable(layout.solid || [], x, z) && !(layout.blocked && layout.blocked(x, z));
+    return walkable(layout.walk, x, z) && !walkable(layout.solid || NONE, x, z) && !(layout.blocked && layout.blocked(x, z));
   }
 
   /** 地面の高さ（m）。地図に heightAt(x, z) がなければ 0（坂道・階段のある地図だけが持つ） */
@@ -1294,6 +1324,7 @@
     // 65% of the old walking pace. Blend into a trot only when left behind.
     const followWalk = WALK * 1.05 * 0.65;
     const followMax = RUN * 1.15;
+    let shibaY = null;   // 段差でもなめらかに上り下りする
     let stride = 0, chasing = false, followSpeed = 0;
     const trail = [];
     let pathLength = 0;
@@ -1361,7 +1392,9 @@
       const trot = Math.max(0, (followSpeed - followWalk) / (followMax - followWalk));
       stride += travel * (7 - 2 * trot);
       const step = travel && !reduceMotion ? Math.sin(stride) : 0;
-      p.y = groundAt(layout, p.x, p.z) + 0.5 + Math.abs(step) * (0.055 + 0.03 * trot);
+      const floor = groundAt(layout, p.x, p.z);
+      shibaY = relocate || shibaY === null ? floor : shibaY + (floor - shibaY) * Math.min(1, dt * 12);
+      p.y = shibaY + 0.5 + Math.abs(step) * (0.055 + 0.03 * trot);
       feet[0].position.z = 0.56 + step * 0.22;
       feet[1].position.z = 0.56 - step * 0.22;
       camera.updateMatrixWorld();
@@ -1373,58 +1406,26 @@
       bubble.style.top = 'calc(' + (50 - 50 * headPoint.y) + '% - 9px)';
     }
 
-    if (!IJC.NpcModel) throw new Error('3D NPC model is unavailable');
-    const npcKit = IJC.NpcModel.kit(T, asset => { disposables.push(asset); return asset; });
-    const walkers = [
-      { kind: 'person', color: ctx.mat(0x548c88), seed: 91 },
-      { kind: 'shop', color: ctx.mat(0xb75b4a), seed: 137 }
-    ].map((cfg, i) => {
-      const phase = i * 0.5;
-      const rig = npcKit.rig('walk', phase);
-      const group = npcKit.make({ top: i ? 0xb75b4a : 0x548c88, bottom: i ? 0x49372f : 0x30343a }, rig);
-      group.position.set(layout.spawn.x + (i ? 1.1 : -0.65), 0, layout.spawn.z - 2.8);
-      if (!canWalk(layout, group.position.x, group.position.z)) {
-        // 出発点の前が歩けない地図（ホームの上など）：出発点のまわりで歩ける所に立たせる
-        const fx = -Math.sin(layout.spawn.yaw), fz = -Math.cos(layout.spawn.yaw);
-        for (const [f, s] of [[2.8, i ? 0.6 : -0.6], [2.2, 0], [1.6, i ? 0.4 : -0.4], [3.4, 0], [-2.2, 0]]) {
-          const x = layout.spawn.x + fx * f - fz * s, z = layout.spawn.z + fz * f + fx * s;
-          if (canWalk(layout, x, z)) { group.position.set(x, 0, z); break; }
-        }
-      }
-      group.position.y = groundAt(layout, group.position.x, group.position.z);
-      scene.add(group);
-      return { ...cfg, group, rig, x: group.position.x, z: group.position.z, target: null, wait: 1 + i * 1.2, random: rng(cfg.seed) };
-    });
+    // 話せる人：街の人・店の人（field-model.js の crowd）が scene.userData.talkers に入れた関数で、近くの人を探す。
+    // 関数は (pos, yaw, 今の相手) → { kind: 'person' | 'shop', d, actor } か null。相手になった人は立ち止まってこちらを向く
     let npcNear = null;
-    function chooseWalkerTarget(actor) {
-      for (let n = 0; n < 18; n++) {
-        const x = layout.spawn.x + (actor.random() - 0.5) * 8;
-        const z = layout.spawn.z - 1 + (actor.random() - 0.5) * 8;
-        if (canWalk(layout, x, z)) return { x, z };
+    let talking = null;
+    function updateTalk() {
+      const list = scene.userData.talkers;
+      if (!list) return;
+      let best = null;
+      for (let i = 0; i < list.length; i++) {
+        const c = list[i](pos, yaw, talking);
+        if (c && (!best || c.d < best.d)) best = c;
       }
-      return { x: layout.spawn.x, z: layout.spawn.z };
-    }
-    function updateWalkers(dt, now) {
-      for (const actor of walkers) {
-        if (actor.kind === npcNear && Math.hypot(actor.x - pos.x, actor.z - pos.z) < 3.5) {
-          actor.group.rotation.y = Math.atan2(pos.x - actor.x, pos.z - actor.z);
-          continue;
-        }
-        if (actor.wait > 0) { actor.wait -= dt; continue; }
-        if (!actor.target) actor.target = chooseWalkerTarget(actor);
-        const dx = actor.target.x - actor.x, dz = actor.target.z - actor.z, distance = Math.hypot(dx, dz);
-        if (distance < 0.16) { actor.target = null; actor.wait = 1.2 + actor.random() * 2.4; continue; }
-        const step = Math.min(distance, dt * npcKit.walkSpeed);
-        if (!canWalk(layout, actor.x + dx / distance * step, actor.z + dz / distance * step)) {
-          actor.target = null;
-          continue;
-        }
-        actor.x += dx / distance * step; actor.z += dz / distance * step;
-        actor.group.position.set(actor.x, groundAt(layout, actor.x, actor.z), actor.z); actor.group.rotation.y = Math.atan2(dx, dz);
+      const actor = best ? best.actor : null;
+      if (actor !== talking) {
+        if (talking) talking.talk = false;
+        talking = actor;
+        if (talking) talking.talk = true;
       }
-      let best = null, distance = 3.5;
-      walkers.forEach(actor => { const d = Math.hypot(actor.x - pos.x, actor.z - pos.z); if (d < distance) { distance = d; best = actor.kind; } });
-      if (best !== npcNear) { npcNear = best; opts.onNpcNear?.(npcNear); }
+      const kind = best ? best.kind : null;
+      if (kind !== npcNear) { npcNear = kind; opts.onNpcNear?.(npcNear); }
     }
     // 遠くの景色（富士山など）：カメラについて動く。描く距離の 8 割の所に置き、大きさを合わせる（見かけの大きさは同じ）
     const backdrop = layout.backdrop ? ctx.add(layout.backdrop(T, ctx)) : null;
@@ -1487,8 +1488,9 @@
       listeners.push([target, type, fn, o]);
     }
 
-    // W A S D：移動、矢印キー：視点（左右で向きを変え、上下で見上げる・見下ろす）、Shift：ダッシュ、Space：地図
-    const MOVE_KEYS = ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ShiftLeft', 'ShiftRight', 'KeyQ'];
+    // W A S D：移動、矢印キー：視点（左右で向きを変え、上下で見上げる・見下ろす）、Space：ダッシュ（押している間）、Shift：地図の開閉。Esc は画面側（js/screens/tour.js）が 3D を終わる
+    const MOVE_KEYS = ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'KeyQ'];
+    let shiftTap = false;      // Shift だけを押して離したときに地図を開閉する（Shift+Tab などでは開かない）
     on(document, 'keydown', (e) => {
       if (paused || e.altKey || e.ctrlKey || e.metaKey) return;
       const el = e.target;
@@ -1503,19 +1505,26 @@
         if (npcNear && opts.onTalk) return opts.onTalk();
         return;
       }
-      if (e.code === 'Space' && !onControl) {
-        e.preventDefault();
-        if (!e.repeat) toggleMap();
+      if (e.key === 'Shift' || e.code === 'ShiftLeft' || e.code === 'ShiftRight') {
+        if (!e.repeat) shiftTap = true;
         return;
       }
-      if (MOVE_KEYS.includes(e.code)) {
+      if (e.code === 'Space' && onControl) return;
+      if (!MOVE_KEYS.includes(e.code)) shiftTap = false;
+      else {
         keys.add(e.code);
-        if (e.code.startsWith('Arrow')) e.preventDefault();
+        if (e.code.startsWith('Arrow') || e.code === 'Space') e.preventDefault();
         wake();
       }
     });
-    on(document, 'keyup', (e) => keys.delete(e.code));
-    on(window, 'blur', () => keys.clear());
+    on(document, 'keyup', (e) => {
+      keys.delete(e.code);
+      if (e.key !== 'Shift' && e.code !== 'ShiftLeft' && e.code !== 'ShiftRight') return;
+      if (shiftTap && !paused) toggleMap();
+      shiftTap = false;
+    });
+    on(document, 'pointerdown', () => { shiftTap = false; });
+    on(window, 'blur', () => { keys.clear(); shiftTap = false; });
 
     // ドラッグで見回す（マウス・タッチ。スティックの指は含めない）
     const drags = new Map();
@@ -1593,7 +1602,7 @@
     on(stick, 'pointercancel', stickEnd);
 
 
-    // ---------- 地図（Space・地図ボタン）と目的地への道案内 ----------
+    // ---------- 地図（Shift・地図ボタン）と目的地への道案内 ----------
     // 歩ける所（walk）・通れない所（solid）・layout.map の道路・巡礼の道すじ・目的地と、立ち寄り地点・自分・次の目的地を描く。
     // 地図の地点を押すと、そこを目的地にする（opts.onPick）。案内の矢印は歩ける所を通る道（A*）の先を指す
     const labels = {};
@@ -1602,6 +1611,7 @@
     const mapBox = document.createElement('div');
     mapBox.className = 'tour-map';
     mapBox.hidden = true;
+    mapBox.tabIndex = -1;
     mapBox.setAttribute('role', 'dialog');
     mapBox.setAttribute('aria-label', (opts.mapText && opts.mapText.title) || 'Map');
     mapBox.innerHTML = '<canvas class="tour-map-canvas"></canvas><div class="tour-map-bar"><span class="tour-map-hint"></span>' +
@@ -1659,65 +1669,70 @@
       }
       return -1;
     }
-    /** A*：自分から (tx, tz) までの道（[[x, z], ...]、近い順）。見つからなければ null */
-    function findPath(tx, tz) {
+    /**
+     * 目的地までの道のり（全部のマス）を、目的地ごとに 1 回だけ計算する（縦横 5・斜め 7 の重み。値は小さい順の箱で処理）。
+     * 歩いている間は、今いるマスから値の小さい方へたどるだけなので、動くたびに探し直さない
+     */
+    const DI = [1, -1, 0, 0, 1, 1, -1, -1], DJ = [0, 0, 1, -1, 1, -1, 1, -1];
+    const fields = new Map();
+    function fieldTo(tx, tz) {
+      const key = tx + ',' + tz;
+      if (fields.has(key)) return fields.get(key);
       if (!grid) grid = makeGrid();
       const g = grid;
-      const s0 = cellOf(g, pos.x, pos.z), t0 = cellOf(g, tx, tz);
-      if (s0 < 0 || t0 < 0) return null;
-      const n = g.nx * g.nz;
-      const cost = new Float32Array(n).fill(Infinity);
-      const from = new Int32Array(n).fill(-1);
-      const heap = [];
-      const ti = t0 % g.nx, tj = (t0 / g.nx) | 0;
-      const h = (c) => Math.hypot((c % g.nx) - ti, ((c / g.nx) | 0) - tj);
-      const push = (c, f) => {
-        heap.push([f, c]);
-        let k = heap.length - 1;
-        while (k > 0) { const pa = (k - 1) >> 1; if (heap[pa][0] <= heap[k][0]) break; [heap[pa], heap[k]] = [heap[k], heap[pa]]; k = pa; }
-      };
-      const pop = () => {
-        const top = heap[0], end = heap.pop();
-        if (heap.length) {
-          heap[0] = end;
-          let k = 0;
-          for (;;) {
-            const l = k * 2 + 1, r = l + 1;
-            let m = k;
-            if (l < heap.length && heap[l][0] < heap[m][0]) m = l;
-            if (r < heap.length && heap[r][0] < heap[m][0]) m = r;
-            if (m === k) break;
-            [heap[m], heap[k]] = [heap[k], heap[m]];
-            k = m;
+      const t0 = cellOf(g, tx, tz);
+      let dist = null;
+      if (t0 >= 0) {
+        dist = new Int32Array(g.nx * g.nz).fill(1e9);
+        const rings = Array.from({ length: 8 }, () => []);
+        dist[t0] = 0;
+        rings[0].push(t0);
+        let left = 1;
+        for (let d = 0; left > 0; d++) {
+          const ring = rings[d & 7];
+          for (let q2 = 0; q2 < ring.length; q2++) {
+            const c = ring[q2];
+            left--;
+            if (dist[c] !== d) continue;
+            const ci = c % g.nx, cj = (c / g.nx) | 0;
+            for (let n = 0; n < 8; n++) {
+              const a = ci + DI[n], b = cj + DJ[n];
+              if (a < 0 || b < 0 || a >= g.nx || b >= g.nz) continue;
+              const k = b * g.nx + a;
+              if (!g.ok[k]) continue;
+              if (n > 3 && (!g.ok[cj * g.nx + a] || !g.ok[b * g.nx + ci])) continue;   // 角をすり抜けない
+              const nd = d + (n > 3 ? 7 : 5);
+              if (nd < dist[k]) { dist[k] = nd; rings[nd & 7].push(k); left++; }
+            }
           }
+          ring.length = 0;
         }
-        return top;
-      };
-      cost[s0] = 0;
-      push(s0, h(s0));
-      const D = [[1, 0, 1], [-1, 0, 1], [0, 1, 1], [0, -1, 1], [1, 1, 1.414], [1, -1, 1.414], [-1, 1, 1.414], [-1, -1, 1.414]];
-      let steps = 0;
-      while (heap.length && steps++ < n * 2) {
-        const [, c] = pop();
-        if (c === t0) break;
+      }
+      fields.set(key, dist);
+      return dist;
+    }
+    /** 自分から (tx, tz) までの道（[[x, z], ...]、近い順）。見つからなければ null */
+    function findPath(tx, tz) {
+      const dist = fieldTo(tx, tz);
+      const g = grid;
+      const s0 = dist ? cellOf(g, pos.x, pos.z) : -1;
+      if (s0 < 0 || dist[s0] >= 1e9) return null;
+      const out = [];
+      for (let c = s0; ;) {
+        out.push([g.x0 + ((c % g.nx) + 0.5) * g.cs, g.z0 + (((c / g.nx) | 0) + 0.5) * g.cs]);
+        if (dist[c] === 0) break;
         const ci = c % g.nx, cj = (c / g.nx) | 0;
-        for (const [di, dj, w] of D) {
-          const a = ci + di, b = cj + dj;
+        let next = -1;
+        for (let n = 0; n < 8; n++) {
+          const a = ci + DI[n], b = cj + DJ[n];
           if (a < 0 || b < 0 || a >= g.nx || b >= g.nz) continue;
           const k = b * g.nx + a;
-          if (!g.ok[k]) continue;
-          if (di && dj && (!g.ok[cj * g.nx + a] || !g.ok[b * g.nx + ci])) continue;   // 角をすり抜けない
-          const nc = cost[c] + w;
-          if (nc < cost[k]) { cost[k] = nc; from[k] = c; push(k, nc + h(k)); }
+          if (n > 3 && (!g.ok[cj * g.nx + a] || !g.ok[b * g.nx + ci])) continue;
+          if (g.ok[k] && dist[k] === dist[c] - (n > 3 ? 7 : 5)) { next = k; break; }
         }
+        if (next < 0) return null;
+        c = next;
       }
-      if (from[t0] < 0 && t0 !== s0) return null;
-      const out = [];
-      for (let c = t0; c >= 0; c = from[c]) {
-        out.push([g.x0 + ((c % g.nx) + 0.5) * g.cs, g.z0 + (((c / g.nx) | 0) + 0.5) * g.cs]);
-        if (c === s0) break;
-      }
-      out.reverse();
       out[out.length - 1] = [tx, tz];
       // まっすぐ見通せる点は省く（歩ける所の中で）
       const simple = [[pos.x, pos.z]];
@@ -1726,12 +1741,15 @@
         const k = Math.max(1, Math.ceil(L / (g.cs * 0.5)));
         for (let q2 = 1; q2 < k; q2++) {
           const x = a[0] + ((b[0] - a[0]) * q2) / k, z = a[1] + ((b[1] - a[1]) * q2) / k;
-          if (cellOf(g, x, z) < 0 || !g.ok[Math.floor((z - g.z0) / g.cs) * g.nx + Math.floor((x - g.x0) / g.cs)]) return false;
+          const i = Math.floor((x - g.x0) / g.cs), j = Math.floor((z - g.z0) / g.cs);
+          if (i < 0 || j < 0 || i >= g.nx || j >= g.nz || !g.ok[j * g.nx + i]) return false;
         }
         return true;
       };
       for (let k = 1; k < out.length; k++) {
-        if (k === out.length - 1 || !clear(simple[simple.length - 1], out[k + 1])) simple.push(out[k]);
+        const from = simple[simple.length - 1];
+        // 長い直線を何度も調べ直さないよう、60 m ごとに区切る
+        if (k === out.length - 1 || Math.hypot(out[k][0] - from[0], out[k][1] - from[1]) > 60 || !clear(from, out[k + 1])) simple.push(out[k]);
       }
       return simple;
     }
@@ -1748,20 +1766,27 @@
       return path;
     }
 
+    let mapBase = null;   // 動かない部分（道・建物）の絵。大きさが変わったときだけ描き直す
     function drawMap() {
       const box = mapCanvas.getBoundingClientRect();
       const dpr = Math.min(2, window.devicePixelRatio || 1);
       const W = Math.max(50, Math.round(box.width * dpr)), H = Math.max(50, Math.round(box.height * dpr));
       if (mapCanvas.width !== W || mapCanvas.height !== H) { mapCanvas.width = W; mapCanvas.height = H; }
-      const c = mapCanvas.getContext('2d');
+      const screen = mapCanvas.getContext('2d');
+      let c = screen;
       const [x0, z0, x1, z1] = bounds;
       const sc = Math.min(W / (x1 - x0), H / (z1 - z0));
       const ox = (W - (x1 - x0) * sc) / 2 - x0 * sc, oz = (H - (z1 - z0) * sc) / 2 - z0 * sc;
       mapView = { sc, ox, oz, dpr };
       const X = (x) => ox + x * sc, Z = (z) => oz + z * sc;
-      c.clearRect(0, 0, W, H);
+      const fresh = !mapBase || mapBase.width !== W || mapBase.height !== H;
+      if (fresh) {
+        mapBase = document.createElement('canvas');
+        mapBase.width = W; mapBase.height = H;
+        c = mapBase.getContext('2d');
+      }
       c.fillStyle = 'rgba(28,36,30,0.88)';
-      c.fillRect(0, 0, W, H);
+      if (fresh) c.fillRect(0, 0, W, H);
       const shape = (sh, fill) => {
         c.fillStyle = fill;
         c.strokeStyle = fill;
@@ -1772,9 +1797,14 @@
           c.beginPath(); c.moveTo(X(sh.seg[0]), Z(sh.seg[1])); c.lineTo(X(sh.seg[2]), Z(sh.seg[3])); c.stroke();
         }
       };
-      (extra.roads || []).forEach((sh) => shape(sh, '#5d6066'));
-      (layout.walk || []).forEach((sh) => shape(sh, '#e9e1cc'));
-      (layout.solid || []).forEach((sh) => shape(sh, '#8b7b66'));
+      if (fresh) {
+        (extra.roads || []).forEach((sh) => shape(sh, '#5d6066'));
+        (layout.walk || []).forEach((sh) => shape(sh, '#e9e1cc'));
+        (layout.solid || []).forEach((sh) => shape(sh, '#8b7b66'));
+      }
+      c = screen;
+      c.clearRect(0, 0, W, H);
+      c.drawImage(mapBase, 0, 0);
       const line = (pts, color, w, dash) => {
         if (!pts || pts.length < 2) return;
         c.strokeStyle = color; c.lineWidth = w * dpr; c.lineJoin = 'round'; c.lineCap = 'round';
@@ -1832,7 +1862,7 @@
       if (show) {
         drawMap();
         mapTimer = setInterval(() => { if (!disposed && !mapBox.hidden) drawMap(); }, 250);
-        mapBox.querySelector('.tour-map-close').focus({ preventScroll: true });
+        mapBox.focus({ preventScroll: true });   // ボタンに合わせない（Space はダッシュのまま）
       } else {
         canvas.focus({ preventScroll: true });
       }
@@ -1855,9 +1885,6 @@
         if (opts.onPick) opts.onPick(best);
         drawMap();
       }
-    });
-    on(mapBox, 'keydown', (e) => {
-      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); openMap(false); }
     });
 
     // 画面の大きさ
@@ -1904,7 +1931,7 @@
         fwd /= mag;
         side /= mag;
       }
-      let speed = (keys.has('ShiftLeft') || keys.has('ShiftRight') || dash) ? RUN : WALK;
+      let speed = (keys.has('Space') || dash) ? RUN : WALK;
       const sn = Math.sin(yaw);
       const cs = Math.cos(yaw);
       // 坂・階段：上り下りの急な所は少しゆっくり（高さの変わり方から。段差で目の高さが跳ねないよう下でなめらかにする）
@@ -1941,7 +1968,6 @@
     }
 
     function update(dt, now, relocate = false) {
-      npcKit.update(dt);
       const x = pos.x, z = pos.z;
       const moving = !paused && move(dt);
       // 目の高さ：段差・階段で跳ねないよう、地面の高さへなめらかに近づける（上りは速め、下りはやや遅め）
@@ -1954,7 +1980,7 @@
       // 第 5 期：ステージの部品の毎フレームの動き（field-model.js の traffic など。scene.userData.updates に足す）
       const ups = scene.userData.updates;
       if (ups && !paused) for (let i = 0; i < ups.length; i++) ups[i](dt, now, pos);
-      updateWalkers(dt, now);
+      updateTalk();
       camera.rotation.set(pitch, yaw, 0);
       placeGuide(pos.x - x, pos.z - z, dt, relocate);
       if (backdrop) backdrop.position.set(pos.x, 0, pos.z);
@@ -1977,17 +2003,32 @@
       return moving;
     }
 
-    // 重いときは画素の密度を下げる（2 秒ごとに確認、最低 0.75）
+    // 重いときは、画素の密度と、細部・人を描く距離（scene.userData.detail：1〜0.6）を少しずつ下げ、余裕が続けば戻す。
+    // 建物・地形・遠くの景色と地図の広さは変えない
+    let smooth = 0;
+    const full = () => (lowPower ? 0.75 : maxRatio());
+    function setRatio(v) {
+      pixelRatio = v;
+      renderer.setPixelRatio(v);
+      resize();
+    }
     function adapt(dt, now) {
       frameTimes.push(dt);
       if (frameTimes.length > 90) frameTimes.shift();
       if (now - lastAdjust < 2000 || frameTimes.length < 60) return;
       lastAdjust = now;
       const avg = frameTimes.reduce((a, b) => a + b, 0) / frameTimes.length;
-      if (avg > 1 / 28 && pixelRatio > 0.75) {
-        pixelRatio = Math.max(0.75, pixelRatio - 0.25);
-        renderer.setPixelRatio(pixelRatio);
-        resize();
+      const detail = scene.userData.detail || 1;
+      if (avg > 1 / 45) {
+        smooth = 0;
+        const floor = avg > 1 / 28 ? 0.75 : 1;      // 少し重いだけなら、画面の粗さが目立つ所までは下げない
+        if (detail > 0.6) scene.userData.detail = Math.max(0.6, detail - 0.2);
+        if (pixelRatio > floor) setRatio(Math.max(floor, pixelRatio - 0.25));
+        frameTimes.length = 0;
+      } else if (avg < 1 / 57 && ++smooth >= 5) {   // 10 秒ほど軽いままなら 1 段だけ戻す
+        smooth = -10;
+        if (pixelRatio < full()) setRatio(Math.min(full(), pixelRatio + 0.25));
+        else if (detail < 1) scene.userData.detail = Math.min(1, detail + 0.2);
         frameTimes.length = 0;
       }
     }
