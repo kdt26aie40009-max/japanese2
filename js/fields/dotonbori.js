@@ -248,14 +248,15 @@
       const FOOD = ['noodles', 'tea', 'skewer', 'note', 'okonomiyaki', 'takoyaki'];
       let nPic = 0;
 
-      /** x：中心、w：幅、h：高さ、front：正面の z、dir：建物が伸びる向き（-1 は北の岸、1 は通りの南） */
+      /** x：中心、w：幅、h：高さ、front：正面の z、dir：建物が伸びる向き（-1 は北の岸、1 は通りの南）。
+       *  o.noBody：建物の体と上の階の窓はモデル（Blender）が作る。ここでは一階の店先と看板だけ */
       function building(x, w, h, front, dir, o) {
         const opt = o || {};
         const ry = dir > 0 ? Math.PI : 0;
-        block(opt.color || WALLS[nPic % WALLS.length], w, h, 10, x, h / 2, front + dir * 5);
+        if (!opt.noBody) block(opt.color || WALLS[nPic % WALLS.length], w, h, 10, x, h / 2, front + dir * 5);
         const f = face(x, 0, front, ry);
         // 窓：階ごとに暗い帯 1 枚と、明かりのついた窓
-        for (let y = 5.6; y < h - 1; y += 2.9) {
+        if (!opt.noBody) for (let y = 5.6; y < h - 1; y += 2.9) {
           f.flat(0x2e3442, w * 0.84, 1.15, 0, y, 0.07);
           const n = low ? 1 : 2;
           for (let i = 0; i < n; i++) f.glow(pick([0xffd98f, 0xffe9bd, 0xf3c777, 0xbfdcf0]), w * 0.17, 0.95, (-0.31 + (i * 2 + Math.floor(rand() * 2)) * 0.205) * w, y, 0.11);
@@ -299,8 +300,11 @@
       }
 
       // 川の北（川に向いた面）。モデルがあるときは、戎橋の北の心斎橋筋の入口（x = ±4.25 の内）をあける
+      // モデルが表の建物（PLATEAU の間口と高さ）を持つときは、その位置に店先と看板だけを付ける（model.fronts）
+      const fronts = model && model.fronts;
+      if (fronts) fronts.n.forEach(([x, w, h], i) => building(x, w, h, -17, -1, { noBody: true, roofSign: i % 3 === 1 }));
       let bi = 0;
-      for (let x = -46; x <= 46; bi++) {
+      if (!fronts) for (let x = -46; x <= 46; bi++) {
         const w = 5.4 + rand() * 2.6;
         const h = 9 + rand() * 10;
         if (!model || x > 4.25 || x + w < -4.25) building(x + w / 2, w - 0.15, h, -17, -1, { roofSign: bi % 3 === 1 });
@@ -309,7 +313,8 @@
         x += w;
       }
       // 通りの南。x = -7.4 はお好み焼き、14 はたこ焼きの店（下で店先を作る）、-24 は劇場
-      [[-44.5, 6.4], [-37.5, 7], [-32.9, 2.2], [-14, 6], [7.3, 6.6], [21, 6.4], [27.6, 6.4], [34.2, 6.4], [41, 6.8]].forEach(([x, w], i) =>
+      if (fronts) fronts.s.forEach(([x, w, h], i) => building(x, w, h, 8.6, 1, { noBody: true, roofSign: i % 3 === 0 && w > 4 }));
+      else [[-44.5, 6.4], [-37.5, 7], [-32.9, 2.2], [-14, 6], [7.3, 6.6], [21, 6.4], [27.6, 6.4], [34.2, 6.4], [41, 6.8]].forEach(([x, w], i) =>
         building(x, w - 0.15, 8 + rand() * 9, 8.6, 1, { roofSign: i % 3 === 0 && w > 4 }));
       building(-7.4, 6.3, 12, 10.2, 1, { shop: true, noBoard: true });
       building(14, 6.6, 11, 10.2, 1, { shop: true, noBoard: true });

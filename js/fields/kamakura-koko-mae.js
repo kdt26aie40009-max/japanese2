@@ -1,6 +1,8 @@
 /**
- * 聖地巡礼：鎌倉高校前（江ノ電の駅・踏切・坂道・海岸・住宅街）の 3D の地図。担当：Claude 3
+ * 聖地巡礼：鎌倉高校前（江ノ電の駅・踏切・坂道・海岸・住宅街）の 3D の地図。担当：Claude 3（最初の版）・Claude 2（第 3 期）
  *
+ * - 第 3 期：実際の距離に作り直した（駅のホームは線路の北、踏切は駅から約 126 m 東、坂道・国道 134 号・護岸の階段も実際の位置）。
+ *   家・店は国土交通省 3D都市モデル（Project PLATEAU）鎌倉市（2024年度）の外形と高さから 1 棟ずつ作る。
  * - js/features/tourism3d.js と js/fields/field-model.js のあとに読み込む。
  * - 造形は Blender で作ったモデル（kamakura-koko-mae.model.js）。3D を開くときだけ読み込む（地図の preload）。
  *   読み込めなかったときは、ここの簡単な造形（箱と板）で同じ地図を歩ける。
@@ -8,7 +10,7 @@
  *   歩ける場所（WALK）と高さ（heightAt）は、その Python と同じ数字にする。
  * - 線路の中には入れない。踏切の上だけ通れる。電車が近づくと警報灯が光り、遮断機が下りて踏切に入れない。
  *   踏切の中にいるときに遮断機が下りても、外へは出られる（電車は踏切の手前で待つ）。
- * - 電車（2 両）は西と東から交互に来て、駅に止まる。国道の車は、横断歩道に人がいると止まる。
+ * - 電車（2 両）は西と東から交互に来て、駅に止まる。国道の車は、横断歩道（踏切の西）に人がいると止まる。
  * - アニメの絵・キャラクター・場面の画像は使わない。看板・電車・車に文字・番号・ロゴはない。
  */
 (function () {
@@ -20,62 +22,106 @@
   const model = () => (window.IJC.FieldModels || {})[ID] || null;
 
   // ---------- 地図（tools/blender/fields/kamakura_koko_mae.py の WALK と同じ） ----------
-  const CROSS = { x0: 16.5, x1: 22.5, z0: -2, z1: 2 };
-  const PLAT = { x0: -34, x1: -6, y: 0.6 };
-  const TOP = 9;
-  const STAIRS = [[32, 35.5], [-26, -22.5]];
-  const STATION_X = -20;      // 電車が止まる位置（2 両の真ん中）
+  // 実際の距離（駅 → 踏切 約 126 m）。z は線路からの距離（線路を東西のまっすぐな線に直した）。高さは線路を 0
+  const CROSS = { x0: 122.6, x1: 128.6, z0: -2, z1: 2 };
+  const PLAT = { x0: -44, x1: 10.6, y: 0.7 };
+  const STAIR = { x0: 117, x1: 131, y: -5.4 };
+  const WALL_Z0 = 15.2, WALL_Z1 = 20;
+  const DETAIL_NEAR = 46;     // 細部（'d:'）を描く距離
+  const STATION_X = -17;      // 電車が止まる位置（2 両の真ん中）
   const TRAIN_HALF = 12.6;    // 電車の長さの半分
+  const TRAIN_W = -240, TRAIN_E = 280;   // 電車が見えなくなる所（ここで向きを変えて戻ってくる）
   const WALK = [
-    { rect: [-33.5, 2.9, -6, 4.7] },      // ホーム（線路側の縁から 1 m は入らない）
-    { rect: [-6, 3.0, -2.6, 4.7] },       // ホームのスロープ
-    { rect: [-2.6, 3.0, 0.6, 7.6] },      // 駅の出入口
-    { rect: [-70, 5.3, 80, 7.6] },        // 国道の北の歩道
-    { rect: [7, 2.7, 15, 5.3] },          // 踏切の前の撮影場所
-    { rect: [16.5, 2.0, 22.5, 5.3] },     // 踏切の南
-    { rect: [16.5, -2.0, 22.5, 2.0] },    // 踏切
-    { rect: [16.5, -64, 22.5, -2.0] },    // 坂道
-    { rect: [-50, -70, 70, -64] },        // 坂の上の道
-    { rect: [-50, -37.6, 16.5, -33.6] },  // 西の路地
-    { rect: [22.5, -27.6, 60, -23.6] },   // 東の路地
-    { rect: [26, 7.6, 30, 12.6] },        // 横断歩道
-    { rect: [-70, 12.6, 80, 15] },        // 国道の南の歩道
-    { rect: [32, 15, 35.5, 20] },         // 海岸へ下りる階段（東）
-    { rect: [-26, 15, -22.5, 20] },       // 海岸へ下りる階段（西）
-    { rect: [-70, 20, 80, 33] }           // 砂浜
+    { rect: [-43.5, -4.6, 10.6, -2.6], y: 0.7 },           // ホーム（線路側の縁から 1 m は入らない）
+    { rect: [10.6, -9.4, 14.4, -2.6], y: 0.7 },            // 駅の出入口
+    { seg: [13.8, -8.4, 34.3, -6.0], r: 1.7, ya: 0.7, yb: 0.7 },    // 線路沿いの道（駅 → 東）
+    { seg: [34.3, -6.0, 80.5, -5.6], r: 1.7, ya: 0.7, yb: 0.7 },
+    { seg: [80.5, -5.6, 122.6, -6.2], r: 1.7, ya: 0.7, yb: 0.36 },  // 線路沿いの道（→ 踏切の北）
+    { rect: [122.6, -2.0, 128.6, 2.0], y: 0.36 },          // 踏切（板の上＝レールの高さ）
+    { rect: [122.6, 2.0, 128.6, 6.6], y: 0 },              // 踏切の南（国道の歩道へ）
+    { seg: [125.7, -3.0, 127.2, -17.1], r: 3.0, ya: 0.36, yb: 1.6 },  // 坂道（踏切 → 北）
+    { seg: [127.2, -17.1, 124.5, -46.1], r: 3.0, ya: 1.6, yb: 4.8 },
+    { seg: [124.5, -46.1, 121.0, -69.5], r: 3.0, ya: 4.8, yb: 8.3 },
+    { seg: [121.0, -69.5, 119.2, -98.0], r: 3.0, ya: 8.3, yb: 10.5 },
+    { seg: [127.2, -17.1, 151.2, -27.9], r: 3.0, ya: 1.6, yb: 6.5 },  // 東へ上る道
+    { seg: [151.2, -27.9, 168.5, -28.5], r: 3.0, ya: 6.5, yb: 8.5 },
+    { seg: [168.5, -28.5, 184.7, -25.9], r: 2.5, ya: 8.5, yb: 9.4 },
+    { seg: [124.5, -46.1, 132.2, -38.2], r: 2.5, ya: 4.8, yb: 4.4 },  // 坂の途中から東への道
+    { seg: [132.2, -38.2, 151.2, -27.9], r: 2.5, ya: 4.4, yb: 6.5 },
+    { rect: [-60.0, 3.0, 200.0, 6.6], y: 0 },              // 国道の北の歩道
+    { rect: [113.5, 6.6, 117.5, 13.4], y: 0 },             // 横断歩道
+    { rect: [-60.0, 13.4, 200.0, 15.2], y: 0 },            // 国道の南の歩道（護岸の上）
+    { rect: [115.5, 15.2, 132.5, 17.2], stairs: true },    // 海岸へ下りる階段（東へ下る）
+    { rect: [131.2, 15.2, 135.3, 20.5], y: -5.4, low: true },  // 階段の下の踊り場
+    { rect: [-40.0, 20.0, 200.0, 37.0], beach: true }      // 砂浜
   ];
-  // 国道の南の歩道のヤシ（Python と同じ並べ方）・ホームと歩道で立ち止まっている人
-  const PALMS = [];
-  for (let x = -118; x < 125; x += 14) {
-    if (Math.abs(x - 28) > 4 && Math.abs(x - 33.7) > 3 && Math.abs(x + 24.2) > 3) PALMS.push(x);
-  }
+  // 立ち止まっている人
   const PEOPLE = [
-    { x: -14.5, z: 4.2, top: 0x3f6f8f, bottom: 0x30343a, face: Math.PI },        // ホームで電車を待つ人
-    { x: 10.5, z: 4.6, top: 0xc06a4a, bottom: 0x3a3a46, face: Math.PI },         // 撮影場所の人
-    { x: 22.0, z: -45.0, top: 0x5a7a4a, bottom: 0x3a3430, face: -Math.PI / 2 },  // 坂道の端に立つ近所の人
-    { x: 38.0, z: 27.5, top: 0xe0b040, bottom: 0x2f4a6a, face: Math.PI }         // 浜の人
+    { x: -14.5, z: -3.4, top: 0x3f6f8f, bottom: 0x30343a, face: 0 },             // ホームで電車を待つ人
+    { x: 98.0, z: -6.9, top: 0xc06a4a, bottom: 0x3a3a46, face: 0 },              // 線路沿いの道で海を見る人
+    { x: 128.6, z: -30.0, top: 0x5a7a4a, bottom: 0x3a3430, face: -Math.PI / 2 }, // 坂道の端に立つ近所の人
+    { x: 150.0, z: 27.5, top: 0xe0b040, bottom: 0x2f4a6a, face: Math.PI }        // 浜の人
   ];
-  const SOLID = PALMS.map((x) => ({ seg: [x, 14.35, x, 14.35], r: 0.45 }))
-    .concat(PEOPLE.map((p) => ({ seg: [p.x, p.z, p.x, p.z], r: 0.4 })));
+  // 町の人（seichi-kit.js の crowd）。歩く人の道：歩ける所の線に、歩道・浜の真ん中の線を足す（端どうしがつながるように分ける）
+  const CROWD_PATHS = [
+    { seg: [122.6, -6.2, 125.7, -3.0], r: 1.4 },              // 線路沿いの道 → 踏切
+    { seg: [125.7, -3.0, 125.7, 4.8], r: 1.6 },               // 踏切を渡る（遮断機が下りている間は手前で待つ）
+    { seg: [-55.0, 4.8, 115.5, 4.8], r: 1.5 },                // 国道の北の歩道
+    { seg: [115.5, 4.8, 125.7, 4.8], r: 1.5 },
+    { seg: [125.7, 4.8, 195.0, 4.8], r: 1.5 },
+    { seg: [115.5, 4.8, 115.5, 14.3], r: 1.6 },               // 横断歩道（国道を渡る）
+    { seg: [-55.0, 14.3, 115.5, 14.3], r: 0.85 },             // 国道の南の歩道（護岸の上）
+    { seg: [115.5, 14.3, 195.0, 14.3], r: 0.85 },
+    { seg: [-30.0, 27.0, 190.0, 27.0], r: 5.0 },              // 浜を歩く人
+    { seg: [-40.0, -3.7, 10.0, -3.7], r: 0.9 }                // ホーム（電車を待つ間に歩く人）
+  ];
+  // 立っている人（手で決めた所）。写真を撮る人は歩道の上から（車道・踏切の中に立たない）
+  const CROWD_SPOTS = [
+    { x: -24.0, z: -3.8, ry: 0, act: 'phone', role: 'student' }, { x: -6.5, z: -3.6, ry: 0, act: 'wait', role: 'tourist' },
+    { x: -31.0, z: -3.9, ry: 0.3, act: 'wait', role: 'local', extra: true },
+    { x: 119.2, z: 5.6, ry: Math.atan2(126 - 119.2, -25 - 5.6), act: 'photo', role: 'tourist' },
+    { x: 120.8, z: 6.0, ry: Math.atan2(126 - 120.8, -25 - 6.0), act: 'photo', role: 'tourist' },
+    { x: 117.6, z: 5.2, ry: Math.atan2(126 - 117.6, -25 - 5.2), act: 'look', role: 'tourist', extra: true },
+    { x: 124.0, z: -13.0, ry: Math.atan2(125 - 124, 30 + 13), act: 'photo', role: 'tourist' },
+    { x: 100.0, z: 14.6, ry: 0.1, act: 'look', role: 'tourist' }, { x: 101.1, z: 14.5, ry: -0.2, act: 'talk', role: 'tourist', extra: true },
+    { x: 146.0, z: 26.0, ry: 0.2, act: 'look', role: 'tourist' }, { x: 146.7, z: 26.3, ry: 0.1, act: 'look', role: 'tourist', kid: true },
+    { x: 134.0, z: 19.2, ry: 0.1, act: 'photo', role: 'tourist' },
+    { x: 129.6, z: -36.0, ry: -2.0, act: 'talk', role: 'local' }, { x: 128.8, z: -36.9, ry: 1.1, act: 'talk', role: 'local' }
+  ];
+  const SOLID = PEOPLE.map((p) => ({ seg: [p.x, p.z, p.x, p.z], r: 0.4 }))
+    .concat([{ seg: [117.6, 15.32, 135.6, 15.32], r: 0.14 },   // 階段の上の手すり（歩道から落ちない）
+      { seg: [128.7, 2.85, 129.15, 2.55], r: 0.35 }, { seg: [122.5, -2.85, 122.05, -2.55], r: 0.35 }]);   // 遮断機の柱と箱
 
-  function hill(z) {
-    if (z >= -3) return 0;
-    const t = Math.min(1, (-3 - z) / 61);
-    return TOP * (0.5 * t + 0.5 * t * t * (3 - 2 * t));
+  function shapeW(sh, x, z) {
+    if (sh.rect) {
+      const [x0, z0, x1, z1] = sh.rect;
+      if (x < x0 || x > x1 || z < z0 || z > z1) return null;
+      return [Math.min(3, x - x0, x1 - x, z - z0, z1 - z) + 1e-3, sh.y];
+    }
+    const [ax, az, bx, bz] = sh.seg;
+    const dx = bx - ax, dz = bz - az, l2 = dx * dx + dz * dz;
+    const t = l2 ? Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / l2)) : 0;
+    const d = Math.hypot(ax + dx * t - x, az + dz * t - z);
+    if (d > sh.r) return null;
+    return [sh.r - d + 1e-3, sh.ya + (sh.yb - sh.ya) * t];
   }
-  /** 歩ける所の高さ（Python の walk_y と同じ式） */
+  const stairY = (x) => (x <= STAIR.x0 ? 0 : x >= STAIR.x1 ? STAIR.y : STAIR.y * (x - STAIR.x0) / (STAIR.x1 - STAIR.x0));
+  const beachY = (z) => STAIR.y - 0.1 * (z - WALL_Z1);
+  /** 歩ける所の高さ（Python の walk_y と同じ式）。重なる形の高さを、ふちからの距離の重みで混ぜる */
   function heightAt(x, z) {
-    if (z < -2) return hill(z);
-    if (z >= 15) {
-      if (z < 20 && STAIRS.some(([a, b]) => x >= a && x <= b)) return -3 * (z - 15) / 5;
-      if (z >= 20) return -3 - 0.04 * (z - 20);
-      return 0;
+    if (z > WALL_Z0) {
+      const st = WALK[19].rect, ld = WALK[20].rect;
+      if (x >= st[0] && x <= st[2] && z >= st[1] && z <= st[3]) return stairY(x);
+      if (x >= ld[0] && x <= ld[2] && z >= ld[1] && z <= ld[3]) return STAIR.y;
+      if (z >= WALL_Z1) return beachY(z);
     }
-    if (z > 1.9 && z < 5) {
-      if (x >= PLAT.x0 && x <= PLAT.x1) return PLAT.y;
-      if (x > PLAT.x1 && x < -2.6) return PLAT.y * (-2.6 - x) / 3.4;
+    let sw = 0, sy = 0;
+    for (const sh of WALK) {
+      if (sh.stairs || sh.beach || sh.low) continue;
+      const r = shapeW(sh, x, z);
+      if (r) { sw += r[0]; sy += r[0] * r[1]; }
     }
-    return 0;
+    return sw > 0 ? sy / sw : 0;
   }
 
   // ---------- 動く物の状態（3D を作るたびに初めに戻す） ----------
@@ -85,12 +131,13 @@
     S = {
       player: { x: 0, z: 0 },
       // 電車：dir +1 は東へ、-1 は西へ。phase：'in'（駅へ）→ 'dwell'（停車）→ 'out'（去る）→ 'gap'（次まで）
-      train: { x: -150, v: 0, dir: 1, phase: 'in', wait: 0, mesh: null },
+      train: { x: TRAIN_W + 10, v: 0, dir: 1, phase: 'in', wait: 0, mesh: null },
       gate: 0,            // 0：上がっている、1：下りている
       closing: false,
       blink: 0,
       trapped: false,     // 遮断機が下りたとき踏切の中にいた（外へ出られるようにする）
       cars: [],
+      detail: [],         // 近くだけ描く細部の形：[形, 中心, 半径]
       arms: [], lampsA: null, lampsB: null, onMat: null, offMat: null
     };
   }
@@ -135,12 +182,12 @@
       if (tr.wait <= 0) tr.phase = 'out';
     } else if (tr.phase === 'out') {
       drive(tr, holdAt, dt);
-      if (Math.abs(tr.x) > 160) { tr.phase = 'gap'; tr.wait = 9; tr.v = 0; }
+      if (tr.x > TRAIN_E || tr.x < TRAIN_W) { tr.phase = 'gap'; tr.wait = 9; tr.v = 0; }
     } else {
       tr.wait -= dt;
       if (tr.wait <= 0) {
         tr.dir = -tr.dir;
-        tr.x = -tr.dir * 160;
+        tr.x = tr.dir > 0 ? TRAIN_W : TRAIN_E;
         tr.phase = 'in';
         tr.v = MAX_V;
       }
@@ -166,13 +213,15 @@
     }
   }
 
-  const CAR_LANES = [{ z: 8.9, dir: 1 }, { z: 11.3, dir: -1 }];
+  // 国道 134 号の車（日本は左側通行：東へ行く車は北の車線）。横断歩道（踏切の西）に人がいると止まる
+  const CAR_LANES = [{ z: 8.3, dir: 1 }, { z: 11.7, dir: -1 }];
+  const CAR_X0 = -150, CAR_X1 = 330;
   function updateCars(dt) {
-    const onWalk = S.player.x > 25.4 && S.player.x < 30.6 && S.player.z > 7.4 && S.player.z < 12.8;
+    const onWalk = S.player.x > 112.9 && S.player.x < 118.1 && S.player.z > 6.2 && S.player.z < 13.8;
     S.cars.forEach((c) => {
       const lane = CAR_LANES[c.lane];
       const front = c.x + lane.dir * 2.4;
-      const stopLine = lane.dir > 0 ? 24.4 : 31.6;
+      const stopLine = lane.dir > 0 ? 112.4 : 118.6;
       const dist = (stopLine - front) * lane.dir;
       // 前の車
       let gap = Infinity;
@@ -186,8 +235,8 @@
       want = Math.min(want, Math.max(0, (gap - 7) * 1.2));
       c.v += Math.max(-6 * dt, Math.min(2.5 * dt, want - c.v));
       c.x += lane.dir * Math.max(0, c.v) * dt;
-      if (c.x > 135) c.x -= 270;
-      if (c.x < -135) c.x += 270;
+      if (c.x > CAR_X1) c.x -= CAR_X1 - CAR_X0;
+      if (c.x < CAR_X0) c.x += CAR_X1 - CAR_X0;
       c.mesh.position.set(c.x, 0.02, lane.z);
     });
   }
@@ -201,31 +250,33 @@
       m.position.set((x0 + x1) / 2, y, (z0 + z1) / 2);
       ctx.add(m);
     };
-    plane(-130, -130, 130, 15, -0.01, 0x7d9a5c);
-    plane(-130, 7.6, 130, 12.6, 0.005, 0x5d5f62);
-    plane(-130, 20, 130, 36, -3.2, 0xd6c7a4);
-    plane(-200, 36, 200, 200, -3.72, 0x3f7d9c);
-    // 坂道（傾けた板）・護岸
-    const slope = new T.Mesh(new T.PlaneGeometry(6, Math.hypot(62, TOP)), M(0x5d5f62));
-    slope.rotation.x = -Math.PI / 2 - Math.atan2(TOP, 62);
-    slope.position.set(19.5, TOP / 2, -33);
-    ctx.add(slope);
-    plane(-50, -70, 70, -64, TOP + 0.01, 0x5d5f62);
-    const wall = new T.Mesh(new T.PlaneGeometry(260, Math.hypot(5, 3)), M(0xb4b0a6));
-    wall.rotation.x = -Math.PI / 2 + Math.atan2(3, 5);
-    wall.position.set(0, -1.5, 17.5);
-    ctx.add(wall);
+    plane(-150, -150, 260, WALL_Z0, -0.01, 0x7d9a5c);
+    plane(-150, 6.6, 260, 13.4, 0.005, 0x5d5f62);
+    plane(-150, 3, 260, 6.6, 0.02, 0xa9a59c);
+    plane(-150, 13.4, 260, WALL_Z0, 0.02, 0xa9a59c);
+    plane(-150, WALL_Z1, 260, 40, -6.5, 0xd6c7a4);
+    plane(-250, 38, 350, 260, -7.6, 0x3f7d9c);
+    // 坂道・道（傾けた板を並べる）
+    WALK.forEach((sh) => {
+      if (!sh.seg) return;
+      const [ax, az, bx, bz] = sh.seg;
+      const L = Math.hypot(bx - ax, bz - az), dy = sh.yb - sh.ya;
+      const g = new T.Mesh(new T.PlaneGeometry(sh.r * 2, Math.hypot(L, dy)), M(0x5d5f62));
+      g.rotation.order = 'YXZ';
+      g.rotation.y = Math.atan2(-(bx - ax), -(bz - az));
+      g.rotation.x = -Math.PI / 2 + Math.atan2(dy, L);
+      g.position.set((ax + bx) / 2, (sh.ya + sh.yb) / 2 + 0.02, (az + bz) / 2);
+      ctx.add(g);
+    });
     K.boxes([
-      [360, 0.2, 3.2, 10, 0.1, 0],                       // 線路
-      [28, PLAT.y, 3.1, -20, PLAT.y / 2, 3.45],          // ホーム
-      [10.5, 0.12, 2.6, -20, PLAT.y + 2.9, 3.7]          // ホームの屋根
+      [TRAIN_E - TRAIN_W + 40, 0.2, 3.2, (TRAIN_E + TRAIN_W) / 2, 0.1, 0],   // 線路
+      [PLAT.x1 - PLAT.x0, PLAT.y, 3.6, (PLAT.x0 + PLAT.x1) / 2, PLAT.y / 2, -3.4],   // ホーム
+      [39, 0.12, 2.8, -10.5, PLAT.y + 2.9, -3.6],                          // ホームの屋根
+      [STAIR.x1 - STAIR.x0 + 1.5, 0.3, 2.2, (STAIR.x0 + STAIR.x1) / 2, -2.8, 16.3]   // 階段（簡単な板）
     ], M(0x8a857c));
-    // 家（坂道の両側）
     const houses = [];
-    for (let z = -8; z > -62; z -= 10) {
-      houses.push([7, 5.5, 7, 10, hill(z) + 2.75, z], [7, 5.5, 7, 29, hill(z) + 2.75, z]);
-    }
-    for (let x = -45; x < 60; x += 11) houses.push([7, 5.5, 7, x, TOP + 2.75, -76]);
+    for (let z = -12; z > -95; z -= 11) houses.push([7, 5.5, 7, 117, heightAt(125, z) + 2.75, z], [7, 5.5, 7, 135, heightAt(127, z) + 2.75, z]);
+    for (let x = 20; x < 110; x += 12) houses.push([8, 5.5, 7, x, 4.5, -18]);
     K.boxes(houses, M(0xe6dccb));
   }
 
@@ -341,17 +392,17 @@
   }
 
   const layout = {
-    // 駅の入り口（スロープの下）。線路と駅のほうを向いて始まる
-    spawn: { x: -0.8, z: 7.2, yaw: 0 },
+    // 駅の出入口（ホームの東の端。線路沿いの道に出た所）。北を向いて始まる
+    spawn: { x: 12.4, z: -7.6, yaw: 0 },
     fogFar: 160,
     sky: 0xc3dbec,
     walk: WALK,
     solid: SOLID,
     points: {
-      station: { x: -19, z: 3.8 },
-      crossing: { x: 19.5, z: 6.4 },
-      slope: { x: 19.5, z: -27 },
-      beach: { x: 30, z: 26 }
+      station: { x: -12, z: -3.5 },
+      crossing: { x: 120.5, z: -6.0 },
+      slope: { x: 126.4, z: -32 },
+      beach: { x: 142, z: 27 }
     },
     heightAt,
     /** 遮断機が下りている間は踏切に入れない（中にいたときは外へ出られる） */
@@ -375,10 +426,33 @@
           sea.renderOrder = -20;
           ctx.add(sea);
         }
+        // 細部（'d:'：窓わく・室外機・点字ブロックなど）は近くだけ描く。省電力の画質では描かない
+        if (ctx.quality !== 'low') {
+          const paint = ctx.basic(0xfffffd);
+          paint.vertexColors = true;
+          Object.keys(m.meshes).filter((n) => n.startsWith('d:')).forEach((name) => {
+            const d = new T.Mesh(F.geometry(T, m, name), paint);
+            const bs = d.geometry.boundingSphere;
+            d.visible = false;
+            ctx.add(d);
+            S.detail.push([d, bs.center, bs.radius]);
+          });
+        }
       } else if (K) {
         buildPlain(T, scene, ctx, K);
       }
-      people(T, ctx);
+      // 立っている人と町の人：共通の人物モデル（seichi-kit.js の crowd）。読み込めないときは簡単な形
+      const SK = window.IJC.SeichiKit;
+      S.crowd = SK && SK.crowd ? SK.crowd(T, scene, ctx, {
+        shapes: WALK.filter((sh) => sh.seg).concat(CROWD_PATHS), height: (x, z) => heightAt(x, z),
+        spots: PEOPLE.map((p, i) => ({ x: p.x, z: p.z, ry: p.face, act: ['wait', 'look', 'look', 'look'][i], role: i === 2 ? 'local' : 'tourist',
+          top: p.top, bottom: p.bottom })).concat(CROWD_SPOTS),
+        walkers: 14, maxVisible: 22, seed: 1192, students: true, radius: 95,
+        focus: [[12.4, -7.6], [-12, -3.5], [120.5, -6], [126.4, -32], [142, 27]],
+        // 遮断機が下りている間は踏切に入らない
+        blockedAt: (x, z) => S.gate > 0.05 && x > CROSS.x0 - 0.4 && x < CROSS.x1 + 0.4 && z > CROSS.z0 - 0.4 && z < CROSS.z1 + 0.4
+      }) : null;
+      if (!S.crowd) people(T, ctx);
       buildMoving(T, ctx);
     },
     update(dt, now, pos) {
@@ -388,13 +462,16 @@
       updateTrain(dt);
       updateGate(dt);
       updateCars(dt);
+      if (S.crowd) S.crowd.update(dt, pos);
+      for (const [d, c, r] of S.detail) d.visible = Math.hypot(c.x - pos.x, c.z - pos.z) - r < DETAIL_NEAR;
     },
     backdrop(T, ctx) {
       const m = model();
       return m && F ? F.backdrop(T, ctx, m) : new T.Group();
     },
     /** テスト用：電車と遮断機の様子 */
-    state: () => S && ({ train: { x: S.train.x, v: S.train.v, dir: S.train.dir, phase: S.train.phase }, gate: S.gate, trapped: S.trapped })
+    state: () => S && ({ train: { x: S.train.x, v: S.train.v, dir: S.train.dir, phase: S.train.phase }, gate: S.gate, trapped: S.trapped,
+      detail: S.detail.length, detailOn: S.detail.filter((e) => e[0].visible).length, crowd: S.crowd ? S.crowd.state() : null })
   };
 
   let makeKit = null;

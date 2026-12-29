@@ -67,6 +67,8 @@
     g.setAttribute('position', new T.BufferAttribute(pos, 3));
     g.setAttribute('color', new T.BufferAttribute(col, 3, true));
     g.setIndex(new T.BufferAttribute(new Uint16Array(bytes.buffer.slice(at, at + i * 2)), 1));
+    const mo = model.meshes[name].m; // 頂点ごとの材質（あれば。表面の模様に使う）
+    if (mo !== undefined) g.setAttribute('mat', new T.BufferAttribute(new Float32Array(bytes.subarray(mo, mo + v)), 1));
     g.computeBoundingSphere();
     model._geo.set(name, g);
     return g;
@@ -77,6 +79,7 @@
     const protos = items.map(([name]) => geometry(T, model, name));
     let nv = 0, ni = 0;
     protos.forEach((g) => { nv += g.attributes.position.count; ni += g.index.count; });
+    const mats = protos.some((g) => g.attributes.mat) ? new Float32Array(nv) : null;
     const pos = new Float32Array(nv * 3);
     const col = new Uint16Array(nv * 3);
     const idx = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni);
@@ -97,15 +100,94 @@
         col[o + 2] = Math.min(65535, c[v * 3 + 2] * tint[2]);
       }
       for (let i = 0; i < ix.length; i++) idx[io + i] = ix[i] + vo;
+      if (mats && g.attributes.mat) mats.set(g.attributes.mat.array, vo);
       vo += n;
       io += ix.length;
     });
     const out = new T.BufferGeometry();
     out.setAttribute('position', new T.BufferAttribute(pos, 3));
     out.setAttribute('color', new T.BufferAttribute(col, 3, true));
+    if (mats) out.setAttribute('mat', new T.BufferAttribute(mats, 1));
     out.setIndex(new T.BufferAttribute(idx, 1));
     out.computeBoundingSphere();
     return out;
+  }
+
+  /**
+   * 表面の模様（画像を使わないテクスチャ）。頂点の材質（tools/blender/fields/field_kit.py の MAT と同じ番号）ごとに、
+   * 世界の座標と面の向きから、瓦の列・漆喰のむら・木目・石の目地・石だたみ・水のゆらぎ・葉のむら・ガラスの映り込み・
+   * 芝のむら・金属の波板・外壁のタイルを、頂点の色に掛ける。遠く（模様が細かすぎる所）は模様を消す（ちらつき防止）。
+   * 軽い画質（quality 'low'）では使わない（頂点の色だけ）
+   */
+  const SURFACE_VERT = [
+    'attribute float mat;', 'varying float vMat;', 'varying vec3 vWp;'
+  ].join('\n');
+  const SURFACE_FRAG = `
+    varying float vMat;
+    varying vec3 vWp;
+    uniform float uTime;
+    float h21(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+    float vnoise(vec2 p) {
+      vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+      return mix(mix(h21(i), h21(i + vec2(1, 0)), f.x), mix(h21(i + vec2(0, 1)), h21(i + vec2(1, 1)), f.x), f.y);
+    }
+    float line(float v, float w, float fw) { float d = abs(fract(v) - 0.5); return smoothstep(0.5 - w - fw, 0.5 - w, d); }
+    float surface(float m, vec3 n) {
+      bool isFlat = abs(n.y) > 0.72;
+      vec3 t = normalize(vec3(-n.z, 0.0, n.x) + vec3(1e-4, 0.0, 0.0));
+      vec2 uv = isFlat ? vWp.xz : vec2(dot(vWp, t), vWp.y);
+      float fw = length(fwidth(uv));
+      float k = 1.0;
+      if (m < 1.5) {                       // 1 瓦：横の段と、縦の溝（屋根の傾きの向きに）
+        float row = isFlat ? 0.0 : line(vWp.y * 3.6, 0.36, fw * 3.6);
+        float groove = line(dot(vWp, t) * 3.4, 0.38, fw * 3.4);
+        k = 1.0 - 0.2 * row - 0.13 * groove;
+      } else if (m < 2.5) {                // 2 漆喰：ゆるいむら
+        k = 0.95 + 0.07 * vnoise(uv * 1.3) - 0.03 * vnoise(uv * 7.0);
+      } else if (m < 3.5) {                // 3 木：板の継ぎ目と木目
+        float plank = line(uv.x * 4.0, 0.47, fw * 4.0);
+        k = 0.9 + 0.08 * sin(uv.x * 40.0 + vnoise(uv * vec2(3.0, 0.6)) * 6.0) - 0.16 * plank;
+      } else if (m < 4.5) {                // 4 石：段をずらした石の目地と、石ごとの色
+        vec2 s = uv * vec2(1.6, 2.4);
+        s.x += step(1.0, mod(floor(s.y), 2.0)) * 0.5;
+        vec2 c = floor(s);
+        float j = max(line(s.x, 0.44, fw * 1.6), line(s.y, 0.42, fw * 2.4));
+        k = 0.86 + 0.2 * h21(c) - 0.3 * j;
+      } else if (m < 5.5) {                // 5 石だたみ：0.6 m の目地
+        vec2 s = uv / 0.6; vec2 c = floor(s);
+        float j = max(line(s.x, 0.46, fw / 0.6), line(s.y, 0.46, fw / 0.6));
+        k = 0.9 + 0.14 * h21(c) - 0.22 * j;
+      } else if (m < 6.5) {                // 6 水：ゆらぎと光
+        float w = sin(vWp.x * 1.7 + uTime * 1.1) * sin(vWp.z * 1.3 - uTime * 0.8) + 0.5 * sin((vWp.x + vWp.z) * 3.1 + uTime * 1.7);
+        k = 0.93 + 0.07 * w + 0.12 * smoothstep(1.2, 1.45, w);
+      } else if (m < 7.5) {                // 7 葉：明るさのむら
+        k = 0.82 + 0.3 * vnoise(vWp.xz * 1.7 + vWp.y * 1.3);
+      } else if (m < 8.5) {                // 8 ガラス：上が明るい映り込みと、桟
+        k = 0.85 + 0.35 * smoothstep(0.2, 1.0, fract(vWp.y * 0.36 + 0.1)) - 0.25 * line(uv.x * 1.2, 0.46, fw * 1.2);
+      } else if (m < 9.5) {                // 9 芝・土：むら
+        k = 0.88 + 0.16 * vnoise(vWp.xz * 0.6) + 0.08 * vnoise(vWp.xz * 4.0);
+      } else if (m < 10.5) {               // 10 金属の波板
+        k = 0.92 + 0.1 * sin(uv.x * 30.0);
+      } else {                             // 11 外壁のタイル（細かい目地）
+        vec2 s = uv * vec2(4.0, 6.0);
+        k = 0.95 + 0.06 * h21(floor(s)) - 0.12 * max(line(s.x, 0.45, fw * 4.0), line(s.y, 0.42, fw * 6.0));
+      }
+      return mix(k, 1.0, clamp(fw * 1.2 - 0.15, 0.0, 1.0));
+    }`;
+  const time = { value: 0 };
+  function surfaced(material) {
+    if (material.userData.surface) return material;
+    material.userData.surface = true;
+    material.onBeforeCompile = (shader) => {
+      shader.uniforms.uTime = time;
+      shader.vertexShader = SURFACE_VERT + '\n' + shader.vertexShader.replace('#include <project_vertex>',
+        '#include <project_vertex>\n  vMat = mat;\n  vWp = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+      shader.fragmentShader = SURFACE_FRAG + '\n' + shader.fragmentShader.replace('#include <color_fragment>',
+        '#include <color_fragment>\n  if (vMat > 0.5) diffuseColor.rgb *= surface(floor(vMat + 0.5), normalize(cross(dFdx(vWp), dFdy(vWp))));');
+    };
+    material.customProgramCacheKey = () => 'ijc-surface-1';
+    material.needsUpdate = true;
+    return material;
   }
 
   /** 同じ値になる乱数（色の個体差を毎回同じにする） */
@@ -127,6 +209,7 @@
     const touch = !low && !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
     const paint = ctx.basic(0xfffffd);
     paint.vertexColors = true;
+    if (!low) surfaced(paint);
     const rand = rng(o.seed || 7);
     const culled = []; // [mesh, 中心, 半径, 霧の終わりからの余り]
     const meshes = [];
@@ -137,6 +220,12 @@
         ctx.add(m);
         meshes.push(m);
         culled.push([m, m.geometry.boundingSphere.center, m.geometry.boundingSphere.radius, 12]);
+      } else if (name.startsWith('d:')) { // 細部（窓の桟・格子・飾り・小物）：近くだけ描く（LOD）
+        const m = new T.Mesh(geometry(T, model, name), paint);
+        m.renderOrder = 3;
+        ctx.add(m);
+        meshes.push(m);
+        culled.push([m, m.geometry.boundingSphere.center, m.geometry.boundingSphere.radius, null]);
       }
     });
 
@@ -170,7 +259,11 @@
     scene.onBeforeRender = function (renderer, sc, camera, target) {
       const p = camera.position;
       const fogEnd = (scene.fog && scene.fog.far) || 80;
-      for (const [m, c, r, extra] of culled) m.visible = Math.hypot(c.x - p.x, c.z - p.z) - r < fogEnd + extra;
+      const near = Math.min(fogEnd, low ? 28 : 48); // 細部を描く距離
+      time.value = (performance.now() / 1000) % 1000;
+      for (const [m, c, r, extra] of culled) {
+        m.visible = Math.hypot(c.x - p.x, c.z - p.z) - r < (extra === null ? near : fogEnd + extra);
+      }
       if (prev) prev.call(this, renderer, sc, camera, target);
     };
     return { meshes };

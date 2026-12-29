@@ -94,7 +94,11 @@ Select a prefecture on the map or use the regional buttons. All 47 prefectures a
 
 豊郷では中央階段で校舎の階を移動できます。秩父では橋の上と河原を歩けます。各モデルは最初に開く際に読み込み、端末のキャッシュに残っている間はオフラインでも利用できます。
 
-地図 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)。須賀神社・豊郷・下北沢・秩父の[加工済み地図データ](tools/blender/fields/geo/)は [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) で提供します。標高は[国土地理院の標高タイル](https://maps.gsi.go.jp/development/ichiran.html)を加工しました。各JSONは3D一覧の出典欄から取得できます。建物や道には推定・簡略化した部分があります。
+第3期では全11地点の建物や街並みを更新しました。聖地巡礼では通行人や買い物客を追加し、軽量表示では人数を抑えています。
+
+出典は国土交通省 [3D都市モデル（Project PLATEAU）](https://www.mlit.go.jp/plateau/) の鎌倉市（2024年度）、新宿区・世田谷区・秩父市・台東区・大阪市中央区（2025年度）です。建物の外形・高さなどを加工しました。屋根や地面の色などには国土地理院の地理院タイル（シームレス空中写真）を加工して使用しています。
+
+地図 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)。鎌倉高校前・須賀神社・豊郷・下北沢・秩父の[加工済み地図データ](tools/blender/fields/geo/)は [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) で提供します。標高は[国土地理院の標高タイル](https://maps.gsi.go.jp/development/ichiran.html)を加工しました。各JSONは3D一覧の出典欄から取得できます。建物や道には推定・簡略化した部分があります。
 
 開放した地点で「3D」を選び、矢印キーや画面のスティックで歩きます。ドラッグで周囲を見渡し、立ち寄り地点を巡ったり、散策中に出会う人に近づいて会話したりできます。
 

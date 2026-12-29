@@ -401,11 +401,12 @@ html.tour-expanded .topbar{visibility:hidden}
             ${['famous','anime'].map(cat => `<button type="button" class="btn btn-secondary" data-jump-tour="${cat}" style="flex:1 1 140px;white-space:normal;min-height:44px">${cat==='anime'?'🎬':'🗾'} ${ui.esc(t('tour.cat.'+cat))} (${T.stages(cat).length})</button>`).join('')}
           </div>
           <details class="small" style="margin:12px 0;overflow-wrap:anywhere">
-            <summary style="cursor:pointer;padding:8px 0">© OpenStreetMap contributors · 国土地理院</summary>
+            <summary style="cursor:pointer;padding:8px 0">© OpenStreetMap contributors · 国土地理院 · PLATEAU</summary>
             <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> ·
             <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>
-            <p>出典：<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">国土地理院（標高タイル）</a>を加工</p>
-            ${['suga-jinja','toyosato-school','shimokitazawa','chichibu-bridge'].filter(id => T.spot(id)).map(id => `<p><a download href="tools/blender/fields/geo/${id}.geo.json">${ui.esc(ui.plain(T.spot(id).title))} ↓ JSON (ODbL 1.0)</a></p>`).join('')}
+            <p>出典：<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">国土地理院（標高タイル・シームレス空中写真）</a>を加工</p>
+            <p>出典：<a href="https://www.mlit.go.jp/plateau/" target="_blank" rel="noopener">国土交通省 3D都市モデル（Project PLATEAU）</a> 鎌倉市（2024年度）、新宿区・世田谷区・秩父市・台東区・大阪市中央区（2025年度）。建物の形状・高さなどを加工して作成。</p>
+            ${['kamakura-koko-mae','suga-jinja','toyosato-school','shimokitazawa','chichibu-bridge'].filter(id => T.spot(id)).map(id => `<p><a download href="tools/blender/fields/geo/${id}.geo.json">${ui.esc(ui.plain(T.spot(id).title))} ↓ JSON (ODbL 1.0)</a></p>`).join('')}
           </details>
           <p class="small"><strong>🪙 ${ui.esc(t('tour.coins', { n: IJC.Coins.earned().toLocaleString(IJC.i18n.lang) }))}</strong></p>
           <div class="section">
