@@ -87,7 +87,8 @@
     { x: 134.0, z: 19.2, ry: 0.1, act: 'photo', role: 'tourist' },
     { x: 129.6, z: -36.0, ry: -2.0, act: 'talk', role: 'local' }, { x: 128.8, z: -36.9, ry: 1.1, act: 'talk', role: 'local' }
   ];
-  const SOLID = PEOPLE.map((p) => ({ seg: [p.x, p.z, p.x, p.z], r: 0.4 }))
+  const SOLID = [{ seg: [12.0, -2.7, 13.9, -2.7], r: 1.2 }]     // 出入口の横の白い小屋
+    .concat(PEOPLE.map((p) => ({ seg: [p.x, p.z, p.x, p.z], r: 0.4 })))
     .concat([{ seg: [117.6, 15.32, 135.6, 15.32], r: 0.14 },   // 階段の上の手すり（歩道から落ちない）
       { seg: [128.7, 2.85, 129.15, 2.55], r: 0.35 }, { seg: [122.5, -2.85, 122.05, -2.55], r: 0.35 }]);   // 遮断機の柱と箱
 

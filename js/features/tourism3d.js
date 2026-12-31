@@ -1270,7 +1270,7 @@
     const sky = layout.sky || COLORS.sky;
     scene.background = new T.Color(sky);
     const fogFar = () => (lowPower ? Math.min(40, layout.fogFar) : layout.fogFar);
-    scene.fog = new T.Fog(sky, lowPower ? 14 : 22, fogFar());
+    scene.fog = new T.Fog(sky, lowPower ? 14 : layout.fogNear || 22, fogFar());
     scene.add(new T.HemisphereLight(0xeef6ff, 0x6b5a3a, 1.6));
     const sun = new T.DirectionalLight(0xfff4e0, 1.6);
     sun.position.set(20, 30, 10);
@@ -2190,6 +2190,7 @@
       setPeople(v) { setPeopleLevel(v); paintFrame(); wake(); },
 
       /** 空の種類（'auto'・'clear'・'cloudy'・'sunset'・'night'）。すぐに描き直す。返り値は実際の種類 */
+      trees: () => (scene.userData.trees ? scene.userData.trees.stat : null),   // 確認用：木の数（LOD ごと）
       setSky(v) { const kind = skyKit ? skyKit.setMode(v) : null; paintFrame(); wake(); return kind; },
       sky: () => (skyKit ? skyKit.state() : null),
 
@@ -2199,7 +2200,7 @@
         pixelRatio = lowPower ? 0.75 : maxRatio();
         renderer.setPixelRatio(pixelRatio);
         if (skyKit) skyKit.setLowPower(lowPower);
-        scene.fog.near = lowPower ? 14 : 22;
+        scene.fog.near = lowPower ? 14 : layout.fogNear || 22;
         scene.fog.far = fogFar();
         camera.far = fogFar() + 10;
         camera.updateProjectionMatrix();

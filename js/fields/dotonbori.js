@@ -20,6 +20,148 @@
 (function () {
   'use strict';
 
+  // ---------- 第 9 期：店の中と看板の絵（計算で描く 1 枚の画像。文字・ロゴ・実在の意匠なし） ----------
+  // 置き場所は 16 × 16 のます。店の中 8、横の看板 8、縦の看板 8、大きな看板 6（正方形）と 2（横長）
+  const CELL = { inside: (i) => [(i % 4) * 4, Math.floor((i % 8) / 4) * 2, 4, 2], board: (i) => [(i % 4) * 4, 4 + Math.floor((i % 8) / 4), 4, 1],
+    tall: (i) => [i % 8, 6, 1, 4], big: (i) => (i % 6 < 2 ? [8 + (i % 6) * 4, 6, 4, 4] : [(i % 6 - 2) * 4, 10, 4, 4]), wide: (i) => [(i % 2) * 8, 14, 8, 2] };
+  /** 戎橋の南西の大きな看板「月の川」（独自の図案）：三日月、街の灯り、川に映る光 */
+  function moonArt(rng) {
+    const c = document.createElement('canvas'), W = 640, H = 1190, HOR = 800;
+    c.width = W; c.height = H;
+    const g = c.getContext('2d'), rnd = rng(77);
+    const lin = (y0, y1, ...cols) => { const q = g.createLinearGradient(0, y0, 0, y1); cols.forEach((k, i) => q.addColorStop(i / (cols.length - 1), k)); return q; };
+    g.fillStyle = lin(0, HOR, '#120a3c', '#33207a', '#8a3fa0', '#f07f8f'); g.fillRect(0, 0, W, HOR);
+    for (let i = 0; i < 110; i++) { g.globalAlpha = 0.35 + rnd() * 0.65; g.fillStyle = '#fff6d8'; g.beginPath(); g.arc(rnd() * W, rnd() * 560, 1 + rnd() * 2.4, 0, 7); g.fill(); }
+    g.globalAlpha = 1;
+    const mx = 350, my = 270, R = 165, halo = g.createRadialGradient(mx, my, 60, mx, my, 380);
+    halo.addColorStop(0, 'rgba(255,226,150,.65)'); halo.addColorStop(1, 'rgba(255,200,140,0)'); g.fillStyle = halo; g.fillRect(0, 0, W, 660);
+    g.fillStyle = lin(my - R, my + R, '#fffbe0', '#ffd45e'); g.beginPath(); g.arc(mx, my, R, -1.05, 2.65); g.arc(mx - 62, my - 36, R * 0.90, 2.25, -0.62, true); g.fill();
+    [['#5a2f8c', 150, 0], ['#321a66', 110, 1], ['#1a0d40', 74, 2]].forEach(([col, base, q]) => { for (let x = -20 + q * 13; x < W;) { const w = 34 + rnd() * 46, h = base * (0.7 + rnd() * 1.15); g.fillStyle = col; g.fillRect(x, HOR - h, w, h + 2); for (let yy = HOR - h + 9; yy < HOR - 8; yy += 15) for (let xx = x + 7; xx < x + w - 9; xx += 13) if (rnd() < 0.5) { g.fillStyle = ['#ffd98a', '#ffb87a', '#9fe4ff'][Math.floor(rnd() * 3)]; g.fillRect(xx, yy, 6, 8); } x += w + 3; } });
+    g.fillStyle = lin(HOR, H, '#f08a8f', '#5a3f9c', '#12306e', '#081a48'); g.fillRect(0, HOR, W, H);
+    for (let y = HOR + 8, k = 0; y < H; y += 9 + k * 0.5, k++) {
+      const f = (y - HOR) / (H - HOR), w = 46 + f * 120, x = mx + Math.sin(k * 1.7) * 16;
+      g.fillStyle = 'rgba(255,228,140,' + (0.95 - f * 0.35) + ')'; g.beginPath(); g.ellipse(x, y, w * (0.6 + rnd() * 0.5), 2 + f * 3.6, 0, 0, 7); g.fill();
+      for (let q = 0; q < 4; q++) { g.fillStyle = ['rgba(90,230,235,.6)', 'rgba(255,130,170,.6)', 'rgba(255,190,110,.55)'][Math.floor(rnd() * 3)]; g.beginPath(); g.ellipse(rnd() * W, y + rnd() * 6, 16 + rnd() * 46, 1.6 + f * 3, 0, 0, 7); g.fill(); }
+    }
+    g.lineWidth = 16; g.strokeStyle = '#ffd76a'; g.strokeRect(8, 8, W - 16, H - 16);
+    return c;
+  }
+  function signAtlas(size, rng) {
+    const c = document.createElement('canvas');
+    c.width = c.height = size;
+    const g = c.getContext('2d'), rnd = rng(909), U = size / 16;
+    const pick = (a) => a[Math.floor(rnd() * a.length)];
+    const cell = ([cx, cy, cw, ch], fn) => {                    // 中の座標は 1 ます = 128
+      g.save(); g.beginPath(); g.rect(cx * U, cy * U, cw * U, ch * U); g.clip();
+      g.translate(cx * U, cy * U); g.scale(U / 128, U / 128); fn(cw * 128, ch * 128); g.restore();
+    };
+    const grad = (x0, y0, x1, y1, ...cols) => { const q = g.createLinearGradient(x0, y0, x1, y1); cols.forEach((k, i) => q.addColorStop(i / (cols.length - 1), k)); return q; };
+    const glow = (x, y, r, col, a) => { const q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, col); q.addColorStop(1, 'rgba(0,0,0,0)'); g.globalAlpha = a; g.globalCompositeOperation = 'lighter'; g.fillStyle = q; g.fillRect(x - r, y - r, r * 2, r * 2); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; };
+    const oval = (x, y, a, b, col, rot) => { g.fillStyle = col; g.beginPath(); g.ellipse(x, y, a, b, rot || 0, 0, 7); g.fill(); };
+    const box = (x, y, w, h, col, r) => { g.fillStyle = col; g.beginPath(); g.roundRect(x, y, w, h, r || 0); g.fill(); };
+    /** ネオンの管：太いにじみの上に、白い芯 */
+    const neon = (col, w, path) => { g.lineCap = g.lineJoin = 'round'; [[w * 3.4, 0.22], [w * 1.9, 0.4], [w, 1]].forEach(([l, a]) => { g.globalAlpha = a; g.lineWidth = l; g.strokeStyle = col; g.beginPath(); path(); g.stroke(); }); g.globalAlpha = 1; g.lineWidth = w * 0.36; g.strokeStyle = 'rgba(255,255,255,.92)'; g.beginPath(); path(); g.stroke(); };
+    const FOOD = {
+      noodles(k) {
+        [-14, 0, 14].forEach((dx, i) => { g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 4 * k; g.beginPath(); g.moveTo(dx * k, -34 * k); g.bezierCurveTo((dx - 9) * k, -44 * k, (dx + 9) * k, -50 * k, dx * k, (-60 - i * 2) * k); g.stroke(); });
+        oval(0, -8 * k, 50 * k, 15 * k, '#8f1f18'); oval(0, -8 * k, 44 * k, 11 * k, '#d99a4e');
+        g.strokeStyle = '#f7dc93'; g.lineWidth = 3 * k; for (let i = 0; i < 7; i++) { g.beginPath(); g.arc((-24 + i * 8) * k, -7 * k, 8 * k, 3.3, 6.1); g.stroke(); }
+        oval(-20 * k, -13 * k, 9 * k, 6 * k, '#fff6e0'); oval(-20 * k, -13 * k, 4 * k, 3 * k, '#f2a22c'); oval(16 * k, -12 * k, 12 * k, 5 * k, '#b8694a', 0.2); oval(2 * k, -15 * k, 8 * k, 3 * k, '#4f9a4a');
+        g.fillStyle = grad(-50 * k, 0, 50 * k, 0, '#8f1f18', '#e04a34', '#a3261c'); g.beginPath(); g.moveTo(-50 * k, -7 * k); g.bezierCurveTo(-46 * k, 34 * k, -24 * k, 36 * k, 0, 36 * k); g.bezierCurveTo(24 * k, 36 * k, 46 * k, 34 * k, 50 * k, -7 * k); g.bezierCurveTo(30 * k, 10 * k, -30 * k, 10 * k, -50 * k, -7 * k); g.fill();
+        g.strokeStyle = '#5a3018'; g.lineWidth = 4.5 * k; [0, 9].forEach((d) => { g.beginPath(); g.moveTo((14 + d) * k, -12 * k); g.lineTo((48 + d) * k, -54 * k); g.stroke(); });
+      },
+      balls(k) {
+        g.fillStyle = '#e6c48c'; g.beginPath(); g.moveTo(-62 * k, 8 * k); g.lineTo(62 * k, 8 * k); g.lineTo(48 * k, 30 * k); g.lineTo(-48 * k, 30 * k); g.fill();
+        [-40, -13, 14, 41].forEach((x, i) => { const y = (i % 2 ? -2 : 0) * k; oval(x * k, y, 18 * k, 17 * k, grad(0, y - 17 * k, 0, y + 17 * k, '#e9a653', '#a55a22')); oval(x * k, y - 7 * k, 15 * k, 9 * k, '#5a2614'); g.strokeStyle = '#fff3cf'; g.lineWidth = 2.4 * k; g.beginPath(); for (let q = 0; q < 5; q++) g.lineTo((x - 11 + q * 5.5) * k, y - (q % 2 ? 12 : 4) * k); g.stroke(); for (let q = 0; q < 5; q++) oval((x - 9 + rnd() * 18) * k, y - (3 + rnd() * 9) * k, 1.8 * k, 1.2 * k, '#4f9a3f'); });
+      },
+      pancake(k) {
+        oval(0, 8 * k, 58 * k, 26 * k, '#2a2624'); oval(0, 3 * k, 50 * k, 21 * k, '#c98a42'); oval(0, 0, 45 * k, 17 * k, '#6a2c14');
+        g.strokeStyle = '#fff2cc'; g.lineWidth = 3 * k; g.beginPath(); for (let i = 0; i < 12; i++) g.lineTo((-38 + i * 7) * k, (i % 2 ? 9 : -9) * k); g.stroke();
+        for (let i = 0; i < 26; i++) oval((rnd() * 70 - 35) * k, (rnd() * 20 - 10) * k, 2.4 * k, 1.5 * k, pick(['#5fae4a', '#3f8a3a', '#e0503a']));
+      },
+      skewer(k) {
+        [-26, 0, 26].forEach((dx, j) => { g.strokeStyle = '#e9cf98'; g.lineWidth = 4 * k; g.beginPath(); g.moveTo((dx - 9) * k, 48 * k); g.lineTo((dx + 9) * k, -46 * k); g.stroke(); [-26, -4, 18].forEach((y, i) => oval((dx - y * 0.19) * k, y * k, 13 * k, 10 * k, grad(0, (y - 10) * k, 0, (y + 10) * k, ['#f0b45a', '#e9d8a8', '#d98a3c'][(i + j) % 3], '#8f4a1c'))); });
+      },
+      tea(k) {
+        [-9, 9].forEach((dx) => { g.strokeStyle = 'rgba(255,255,255,.7)'; g.lineWidth = 4 * k; g.beginPath(); g.moveTo(dx * k, -28 * k); g.bezierCurveTo((dx - 10) * k, -38 * k, (dx + 10) * k, -46 * k, dx * k, -56 * k); g.stroke(); });
+        g.fillStyle = grad(-28 * k, 0, 28 * k, 0, '#2f6a4a', '#6fb58a', '#2a5f42'); g.beginPath(); g.moveTo(-30 * k, -18 * k); g.lineTo(30 * k, -18 * k); g.quadraticCurveTo(30 * k, 34 * k, 16 * k, 36 * k); g.lineTo(-16 * k, 36 * k); g.quadraticCurveTo(-30 * k, 34 * k, -30 * k, -18 * k); g.fill(); oval(0, -18 * k, 30 * k, 8 * k, '#dff0c0');
+      },
+      sweets(k) {
+        [['#f2a5bd', -34, 6], ['#fff4dc', 0, -2], ['#9cc46a', 34, 6]].forEach(([col, x, y]) => { oval(x * k, (y + 2) * k, 21 * k, 18 * k, 'rgba(0,0,0,.18)'); oval(x * k, y * k, 20 * k, 17 * k, col); oval((x - 6) * k, (y - 6) * k, 6 * k, 4 * k, 'rgba(255,255,255,.6)'); });
+        box(-60 * k, 24 * k, 120 * k, 8 * k, '#7a4a2a', 3);
+      },
+      crab(k) {
+        const col = grad(0, -30 * k, 0, 30 * k, '#ff7a4a', '#c8321f');
+        g.strokeStyle = '#d8452c'; g.lineWidth = 7 * k; [-1, 1].forEach((s) => [0, 1, 2].forEach((i) => { g.beginPath(); g.moveTo(s * 26 * k, (4 + i * 7) * k); g.quadraticCurveTo(s * (52 + i * 2) * k, (-8 + i * 9) * k, s * (58 - i * 5) * k, (18 + i * 9) * k); g.stroke(); }));
+        [-1, 1].forEach((s) => { g.beginPath(); g.moveTo(s * 24 * k, -8 * k); g.lineTo(s * 42 * k, -26 * k); g.stroke(); oval(s * 46 * k, -34 * k, 14 * k, 9 * k, col, s * -0.8); });
+        oval(0, 4 * k, 36 * k, 22 * k, col); [-10, 10].forEach((x) => { oval(x * k, -22 * k, 4 * k, 4 * k, '#fff'); oval(x * k, -22 * k, 2 * k, 2 * k, '#111'); });
+      },
+      note(k) { neon('#ff6fae', 7 * k, () => { g.moveTo(-18 * k, 24 * k); g.lineTo(-18 * k, -32 * k); g.lineTo(28 * k, -42 * k); g.lineTo(28 * k, 14 * k); }); oval(-28 * k, 26 * k, 13 * k, 9 * k, '#ffb3d3', -0.3); oval(18 * k, 16 * k, 13 * k, 9 * k, '#ffb3d3', -0.3); }
+    };
+    const foods = Object.keys(FOOD);
+    const food = (n, x, y, k) => { g.save(); g.translate(x, y); FOOD[foods[n % foods.length]](k); g.restore(); };
+
+    // 店の中：天井の明かり、棚の品物、カウンター、客席、料理人の影。奥ほど暗く
+    for (let i = 0; i < 8; i++) cell(CELL.inside(i), (w, h) => {
+      const wall = ['#8a5a34', '#c9b08a', '#6f3f2a', '#dfe3df', '#a87848', '#b98a5a', '#e4d8c4', '#7a4a38'][i];
+      g.fillStyle = wall; g.fillRect(0, 0, w, h);
+      g.fillStyle = grad(0, 0, 0, h, 'rgba(255,226,170,.45)', 'rgba(255,214,150,.18)', 'rgba(30,14,6,.42)'); g.fillRect(0, 0, w, h);
+      for (let x = 0; x < w; x += i % 2 ? 64 : 38) { g.fillStyle = 'rgba(40,20,8,.16)'; g.fillRect(x, 0, 3, h); }
+      for (let r = 0; r < 3; r++) {                               // 棚と品物
+        const y = 74 + r * 34;
+        box(16, y, w - 32, 5, '#4a2c1a');
+        for (let x = 20; x < w - 36;) { const bw = 7 + rnd() * 13, bh = 12 + rnd() * 15; if (rnd() < 0.88) { const q = pick(['#c8372d', '#e9c46a', '#f3ecd8', '#3f7a52', '#2f5d8a', '#8a4a2a', '#d98aa0', '#5a3a26']); box(x, y - bh, bw, bh, q, 2); box(x + 1, y - bh + 2, 2, bh - 4, 'rgba(255,255,255,.4)'); } x += bw + 3; }
+      }
+      const seat = i % 3;
+      if (seat < 2) {                                             // カウンターと、働く人・客（後ろ姿の形だけ）
+        [[0.3, '#f2efe8'], [0.62, i % 2 ? '#2b2f3a' : '#f2efe8']].forEach(([f, col]) => { const x = w * f + rnd() * 30; oval(x, 112, 13, 15, '#d9a884'); g.fillStyle = '#2a211d'; g.beginPath(); g.arc(x, 108, 14, 3.1, 6.3); g.fill(); box(x - 22, 127, 44, 60, col, 12); });
+        box(0, 172, w, 84, grad(0, 172, 0, 256, '#a8703c', '#5a341c')); box(0, 168, w, 9, '#d9a868');
+        for (let x = 24; x < w; x += 62) { oval(x, 166, 13, 5, '#f7f3ea'); if (rnd() < 0.7) oval(x, 162, 9, 5, pick(['#d9803a', '#c8452f', '#6fa04a'])); }
+        for (let x = 40; x < w; x += 96) { oval(x, 218, 19, 6, '#7a2f22'); box(x - 3, 220, 6, 36, '#2a2422'); }
+      } else {                                                    // 品物の台
+        [0, 1, 2].forEach((r) => { box(12 + r * 4, 176 + r * 26, w - 24 - r * 8, 24, '#7a5434', 2); for (let x = 20; x < w - 34; x += 24) box(x, 164 + r * 26, 20, 18, pick(['#e7604a', '#f2c14e', '#f6efe0', '#6fae7a', '#5a94c4', '#e79ab5']), 3); });
+      }
+      for (let x = w / 8; x < w; x += w / 4) { box(x - 1, 0, 2, 26, '#2a1c14'); oval(x, 34, 15, 10, '#fff2cf'); glow(x, 38, 86, 'rgba(255,214,140,1)', 0.55); }
+      g.fillStyle = grad(0, 0, 0, 60, 'rgba(30,14,6,.55)', 'rgba(0,0,0,0)'); g.fillRect(0, 0, w, 26);
+      g.fillStyle = 'rgba(210,232,255,.07)'; g.beginPath(); g.moveTo(w * 0.1, h); g.lineTo(w * 0.34, 0); g.lineTo(w * 0.46, 0); g.lineTo(w * 0.22, h); g.fill();   // ガラスの映り込み
+    });
+    const BG = [['#fff6dc', '#ffd98a'], ['#c8241c', '#7a100c'], ['#fff', '#d6ecff'], ['#1d3f8f', '#0b1c4a'], ['#ffd23c', '#f2952a'], ['#0f5a46', '#06302a'], ['#ffe9f0', '#f7a8c0'], ['#2b1a4a', '#120a26']];
+    const NE = ['#ff4a3c', '#ffc83c', '#3cc8ff', '#ff6fb4', '#4fe09a', '#b98aff'];
+    const rays = (w, h, x, y, a, b, n) => { g.fillStyle = a; g.fillRect(0, 0, w, h); g.fillStyle = b; for (let i = 0; i < n; i++) { const t = i * 6.2832 / n; g.beginPath(); g.moveTo(x, y); g.arc(x, y, w + h, t, t + 3.1416 / n); g.fill(); } };
+    const waves = (x0, y0, w, h, r, a, b) => { for (let j = 0; j * r * 0.5 < h + r; j++) for (let i = -1; i * r * 2 < w + r * 2; i++) [1, 0.72, 0.44].forEach((k, q) => oval(x0 + i * r * 2 + (j % 2) * r, y0 + r + j * r * 0.5, r * k, r * k, q % 2 ? b : a)); };
+    for (let i = 0; i < 8; i++) cell(CELL.board(i), (w, h) => {     // 横の看板：食べ物の絵と、色の帯・もよう
+      const dark = i % 2 === 1;
+      if (i % 4 === 0) rays(w, h, w * 0.5, h * 0.55, BG[i][0], BG[i][1], 26); else { g.fillStyle = grad(0, 0, 0, h, ...BG[i]); g.fillRect(0, 0, w, h); }
+      if (i === 5 || i === 2) { g.globalAlpha = 0.35; waves(0, h * 0.55, w, h * 0.5, 26, dark ? '#2f8a6a' : '#8fc4e8', dark ? '#0f5a46' : '#ffffff'); g.globalAlpha = 1; }
+      food(i, w * 0.5, h * 0.52, 0.86);
+      [0.17, 0.83].forEach((f, s) => { if (i % 3 === 2) food(i, w * f, h * 0.55, 0.5); else [0, 1, 2].forEach((q) => oval(w * f + (q - 1) * 42, h * 0.5, 15, 15, [NE[(i + s) % 6], '#fff4d6', NE[(i + 3) % 6]][q])); });
+      g.lineWidth = 7; g.strokeStyle = dark ? '#ffcf5a' : NE[i % 6]; g.strokeRect(6, 6, w - 12, h - 12);
+      for (let x = 14; x < w; x += 25) { oval(x, 6, 3.4, 3.4, '#fffbe6'); oval(x, h - 6, 3.4, 3.4, '#fffbe6'); }
+    });
+    for (let i = 0; i < 8; i++) cell(CELL.tall(i), (w, h) => {      // 縦の看板：ちょうちん・食べ物・もようの段
+      g.fillStyle = grad(0, 0, 0, h, ...BG[(i * 3 + 1) % 8]); g.fillRect(0, 0, w, h);
+      const k = i % 4;
+      if (k === 0) for (let y = 50; y < h; y += 82) { oval(w / 2, y, 34, 32, grad(w / 2 - 34, 0, w / 2 + 34, 0, '#c8241c', '#ff6a4a', '#b81c16')); box(w / 2 - 16, y - 36, 32, 7, '#1c1614'); box(w / 2 - 16, y + 29, 32, 7, '#1c1614'); g.strokeStyle = 'rgba(80,0,0,.35)'; g.lineWidth = 2; [-16, 0, 16].forEach((d) => { g.beginPath(); g.moveTo(w / 2 - 32, y + d); g.lineTo(w / 2 + 32, y + d); g.stroke(); }); }
+      else if (k === 1) for (let y = 66, q = i; y < h; y += 126, q += 2) { oval(w / 2, y, 52, 52, '#fff6e0'); food(q, w / 2, y + 4, 0.68); }
+      else if (k === 2) { for (let y = 40, q = 0; y < h - 20; y += 62, q++) neon(NE[(q + i) % 6], 6, () => { g.moveTo(22, y); g.bezierCurveTo(48, y - 34, 80, y + 34, 106, y); }); }
+      else { waves(0, h * 0.46, w, h * 0.55, 22, '#2f8ac4', '#e8f6ff'); oval(w / 2, h * 0.24, 42, 42, '#ff5a3c'); }
+      g.lineWidth = 7; g.strokeStyle = NE[(i * 2) % 6]; g.strokeRect(5, 5, w - 10, h - 10);
+    });
+    const PIC = [
+      (w, h) => { rays(w, h, w / 2, h * 0.52, '#ffd23c', '#ffe88a', 36); food(6, w / 2, h * 0.54, 3.4); [0.12, 0.88].forEach((f) => food(1, w * f, h * 0.88, 0.7)); },
+      (w, h) => { g.fillStyle = grad(0, 0, 0, h, '#050824', '#1a1f6a', '#6a2f8a'); g.fillRect(0, 0, w, h); [[0.3, 0.3, 150, 0], [0.72, 0.24, 110, 3], [0.62, 0.56, 130, 1], [0.2, 0.62, 90, 4]].forEach(([x, y, r, q]) => { glow(w * x, h * y, r * 1.2, NE[q], 0.5); for (let a = 0; a < 28; a++) { const t = a * 0.2244; for (let d = 0.3; d <= 1; d += 0.14) oval(w * x + Math.cos(t) * r * d, h * y + Math.sin(t) * r * d + d * d * 12, 4.4 * d, 4.4 * d, d > 0.8 ? '#fff8dc' : NE[(q + (a % 2)) % 6]); } }); g.fillStyle = '#04061a'; for (let x = 0; x < w; x += 34) g.fillRect(x, h - 40 - rnd() * 70, 32, 120); },
+      (w, h) => { g.fillStyle = grad(0, 0, w, h, '#e8352a', '#8f0f1a'); g.fillRect(0, 0, w, h); g.globalAlpha = 0.25; waves(0, h * 0.62, w, h * 0.4, 46, '#ffb03c', '#c8241c'); g.globalAlpha = 1; food(0, w / 2, h * 0.52, 3.5); },
+      (w, h) => { g.fillStyle = grad(0, 0, 0, h, '#d8f4ff', '#4fb4e8', '#1467b0'); g.fillRect(0, 0, w, h); [[0.32, 0.36, 1.5, 0.5], [0.66, 0.58, 1.9, -0.4], [0.36, 0.8, 1.1, 0.2]].forEach(([x, y, k, r]) => { g.save(); g.translate(w * x, h * y); g.rotate(r); [-1, 0, 1].forEach((t) => { g.fillStyle = 'rgba(255,120,80,.85)'; g.beginPath(); g.moveTo(-30 * k, 0); g.quadraticCurveTo(-80 * k, (t * 46 - 10) * k, -104 * k, t * 40 * k); g.quadraticCurveTo(-70 * k, (t * 20 + 10) * k, -30 * k, 6 * k); g.fill(); }); oval(0, 0, 46 * k, 25 * k, grad(0, -25 * k, 0, 25 * k, '#ff8a4a', '#e8301f', '#ffd9c0')); oval(28 * k, -6 * k, 6 * k, 6 * k, '#fff'); oval(29 * k, -6 * k, 3 * k, 3 * k, '#111'); g.restore(); }); for (let i = 0; i < 26; i++) { g.strokeStyle = 'rgba(255,255,255,.7)'; g.lineWidth = 2; g.beginPath(); g.arc(rnd() * w, rnd() * h, 4 + rnd() * 12, 0, 7); g.stroke(); } },
+      (w, h) => { g.fillStyle = grad(0, 0, 0, h, '#fff', '#ffe3ee', '#ff9cc4'); g.fillRect(0, 0, w, h); for (let i = 0; i < 34; i++) { const x = rnd() * w, y = rnd() * h, r = 12 + rnd() * 34; for (let k = 0; k < 5; k++) { const t = k * 1.2566 + i; oval(x + Math.cos(t) * r * 0.62, y + Math.sin(t) * r * 0.62, r * 0.52, r * 0.36, i % 3 ? '#ff7fb0' : '#ffffff', t); } oval(x, y, r * 0.2, r * 0.2, '#ffd23c'); } food(5, w / 2, h * 0.55, 2.2); },
+      (w, h) => { g.fillStyle = '#0a0a18'; g.fillRect(0, 0, w, h); [0, 1, 2, 3, 4].forEach((q) => neon(NE[q], 9, () => g.arc(w / 2, h * 0.66, 60 + q * 40, 3.3, 6.12))); neon('#ffc83c', 9, () => { for (let k = 0; k <= 10; k++) { const t = k * 0.62832 - 1.5708, r = k % 2 ? 26 : 62; g.lineTo(w / 2 + Math.cos(t) * r, h * 0.70 + Math.sin(t) * r); } }); [0.2, 0.8].forEach((f) => neon('#3cc8ff', 7, () => { g.moveTo(w * f, h * 0.94); g.lineTo(w * f, h * 0.74); })); }
+    ];
+    const frame = (w, h, col) => { g.lineWidth = 12; g.strokeStyle = col; g.strokeRect(6, 6, w - 12, h - 12); };
+    PIC.forEach((fn, i) => cell(CELL.big(i), (w, h) => { fn(w, h); frame(w, h, ['#e8352a', '#3cc8ff', '#ffc83c', '#ffffff', '#ff4a8a', '#b98aff'][i]); }));
+    cell(CELL.wide(0), (w, h) => { rays(w, h, w * 0.5, h * 0.5, '#fff3c8', '#ffd98a', 40); [0, 1, 2, 3, 6].forEach((n, i) => { oval(w * (0.1 + i * 0.2), h * 0.52, 88, 88, ['#e8352a', '#1d4fa8', '#0f7a56', '#f2952a', '#7a2f9a'][i]); food(n, w * (0.1 + i * 0.2), h * 0.54, 1.25); }); frame(w, h, '#e8352a'); });
+    cell(CELL.wide(1), (w, h) => { g.fillStyle = grad(0, 0, 0, h, '#0a1440', '#24409a'); g.fillRect(0, 0, w, h); waves(0, h * 0.5, w, h * 0.55, 40, '#2f9ad8', '#e8f8ff'); oval(w * 0.76, h * 0.36, 66, 66, '#ff5a3c'); [0.2, 0.42].forEach((f) => { g.fillStyle = '#fff'; g.beginPath(); g.moveTo(w * f - 90, h * 0.66); g.lineTo(w * f, h * 0.2); g.lineTo(w * f + 90, h * 0.66); g.fill(); }); frame(w, h, '#ffc83c'); });
+    return c;
+  }
+
   function defineDotonbori({ COLORS, rng, makeKit }) {
     /**
      * 配置データ（造形と通れない場所 solid の両方で使う）。
@@ -116,6 +258,8 @@
       const walls = [];  // 建物の壁（同じ形）
       const discs = [];  // 看板の円（同じ形）
       const lamps = [];  // 提灯 [x, y, z, 大きさ, 色]
+      const panels = []; // 絵の板 [ます, 幅, 高さ, x, y, z, 向き, 明るさ]（第 9 期。signAtlas の絵）
+      const panel = (cell, w, h, x, y, z, ry, k) => panels.push([cell, w, h, x, y, z, ry, k || 1]);
       const floors = []; // 地面の上の面 [幅, 奥行き, x, y, z, 色]。先に入れた物ほど下
       const bx = (color, w, h, d, x, y, z, ry) => lit.push([w, h, d, x, y, z, ry || 0, color]);
       const gl = (color, w, h, d, x, y, z, ry) => glow.push([w, h, d, x, y, z, ry || 0, color]);
@@ -136,6 +280,7 @@
         const at = (dx, dz) => [x + dx * c + dz * s, z - dx * s + dz * c];
         return {
           /** 光っている板・光の当たる板（表だけ）、光っている箱、光の当たる箱、光っている円 */
+          pic(cell, w, h, dx, dy, dz, turn, k) { const [px, pz] = at(dx, dz); panel(cell, w, h, px, y + dy, pz, ry + (turn || 0), k); },
           glow(color, w, h, dx, dy, dz) { const [px, pz] = at(dx, dz); quads.push([w, h, 1, px, y + dy, pz, ry, color, 1]); },
           flat(color, w, h, dx, dy, dz) { const [px, pz] = at(dx, dz); quads.push([w, h, 1, px, y + dy, pz, ry, color, shade(ry)]); },
           lightBox(color, w, h, d, dx, dy, dz) { const [px, pz] = at(dx, dz); gl(color, w, h, d, px, y + dy, pz, ry); },
@@ -269,8 +414,6 @@
       // ---------- 建物：一階は明るい店先、上は窓、看板は絵と帯 ----------
       const WALLS = [0x948a88, 0x828a9c, 0x9c8a74, 0x757b8a, 0xa39084, 0x87798c];
       const NEON = [0xf05a4a, 0xf2c14e, 0x47b5e6, 0xf78fb3, 0x5fd39a, 0xb07fe0];
-      const BOARD = [0xfff1d0, 0xffd98a, 0xffe6ea, 0xd9f1ff, 0xe6f7df];
-      const FOOD = ['noodles', 'tea', 'skewer', 'note', 'okonomiyaki', 'takoyaki'];
       let nPic = 0;
 
       /** x：中心、w：幅、h：高さ、front：正面の z、dir：建物が伸びる向き（-1 は北の岸、1 は通りの南）。
@@ -288,20 +431,17 @@
         }
         if (!opt.shop) {
           // 一階：明るい店の中・戸の桟・ひさし・のれん
-          f.glow(pick([0xffcf8a, 0xffdfae, 0xffc27a]), w * 0.78, 2.3, 0, 1.2, 0.06);
-          [-0.26, 0, 0.26].forEach((k) => f.flat(0x4a3226, 0.1, 2.3, k * w, 1.2, 0.11));
+          f.pic(CELL.inside(nPic * 3 + (dir > 0 ? 1 : 0)), w * 0.78, 2.3, 0, 1.2, 0.06);
+          [-0.39, -0.13, 0.13, 0.39].forEach((k) => f.flat(0x3a261c, 0.08, 2.3, k * w, 1.2, 0.11));
           const cloth = pick([0xa8322a, 0x2f4f7f, 0x3a6b4a, 0x8a5a24]);
           f.solid(cloth, w * 0.88, 0.14, 0.75, 0, 2.62, 0.36);
           for (let i = 0; i < 4; i++) f.flat(cloth, w * 0.15, 0.55, (-0.255 + i * 0.17) * w, 2.22, 0.44);
         }
         // 横長の看板（絵つき）
-        const pic = opt.pic || FOOD[nPic % FOOD.length];
         const accent = NEON[(nPic * 5) % NEON.length];
         if (!opt.noBoard) {
           f.flat(0x33303a, w * 0.84, 1.3, 0, 3.6, 0.14);
-          f.glow(BOARD[nPic % BOARD.length], w * 0.8, 1.14, 0, 3.6, 0.17);
-          PICS[pic](face(x, 3.6, front, ry), 1.05, 0.2);
-          [-0.29, 0.29].forEach((k) => f.glow(accent, w * 0.16, 0.2, k * w, 3.6, 0.205));
+          f.pic(CELL.board((nPic * 3 + (dir > 0 ? 2 : 0)) % 8), w * 0.8, 1.14, 0, 3.6, 0.17);
           nPic++;
         } else nPic++;
         // 縦の看板（通りへ突き出す。色の枠と、明るい面に丸や帯）
@@ -310,17 +450,14 @@
         const sy = 4.9 + sh / 2 + rand();
         if (!opt.noUpper && sy + sh / 2 < h + 0.6) {
           f.lightBox(accent, 0.26, sh, 1.15, side * (w / 2 - 0.5), sy, 0.72);
-          f.lightBox(0xfff6e0, 0.32, sh - 0.3, 0.85, side * (w / 2 - 0.5), sy, 0.72);
-          for (let i = 0; i < sh; i++) f.lightBox(i % 2 ? accent : 0x3b3550, 0.38, 0.36, 0.5, side * (w / 2 - 0.5), sy - sh / 2 + 0.55 + i * ((sh - 0.8) / Math.max(1, sh - 1)), 0.72);
+          [-1, 1].forEach((s) => f.pic(CELL.tall((nPic * 3 + (s > 0 ? 1 : 0)) % 8), 1.05, sh - 0.12, side * (w / 2 - 0.5) + s * 0.145, sy, 0.72, s * Math.PI / 2));
         }
         // 屋上の看板（しま模様・丸）
         if (opt.roofSign) {
           const c2 = NEON[(nPic * 3 + 1) % NEON.length];
           [-0.3, 0.3].forEach((k) => f.solid(0x3a3a40, 0.14, 1, 0.14, k * w, h + 0.5, -0.6));
           f.glow(c2, w * 0.8, 3, 0, h + 2.4, -0.52);
-          f.glow(0x2b2740, w * 0.74, 2.7, 0, h + 2.4, -0.46);
-          if (nPic % 2) [0, 1, 2].forEach((i) => f.disc([accent, 0xfff1d0, c2][i], 1.9 - i * 0.6, 1.9 - i * 0.6, 0, h + 2.4, -0.42 + i * 0.05));
-          else for (let i = 0; i < 5; i++) f.glow(i % 2 ? c2 : 0xfff1d0, w * 0.09, 0.7 + (i % 3) * 0.6, (-0.26 + i * 0.13) * w, h + 2.4, -0.39);
+          f.pic(CELL.wide(nPic % 2), w * 0.77, 2.8, 0, h + 2.4, -0.46);
         }
       }
 
@@ -353,7 +490,7 @@
       /** x：店の中心。店先の台は z = 8.05〜8.75、店員は台の後ろ（z = 9.3） */
       function foodShop(x, cloth, kind) {
         const f = face(x, 0, 8.4, Math.PI);
-        f.glow(0xffd08a, 6, 2.7, 0, 1.35, -1.68);                                       // 明るい奥の壁
+        f.pic(CELL.inside(kind === 'takoyaki' ? 0 : 3), 6, 2.7, 0, 1.35, -1.68);                                       // 明るい奥の壁
         [-3.1, 3.1].forEach((k) => f.solid(0x5a3c2a, 0.3, 3.2, 1.8, k, 1.6, -0.9));           // 左右の柱と壁
         f.solid(0x5a3c2a, 6.5, 0.4, 2.0, 0, 3.1, -0.8);                                      // はり（店の上の看板を受ける）
         f.solid(0x7a5236, 5.4, 0.92, 0.66, 0, 0.46, 0);                                      // 台
@@ -389,16 +526,13 @@
       // ---------- 劇場（架空の外観）：やぐら・絵の看板・提灯の列・のぼり ----------
       block(0xc9b89e, 12, 11, 10, -24, 5.5, 13.6);
       K.roofs([[13.6, 11.6, 2.6, -24, 11, 13.6]], mat(0x34323a));
-      gl(0xffd08a, 4.6, 2.9, 0.06, -24, 1.5, 8.57);
+      panel(CELL.inside(2), 4.6, 2.9, -24, 1.5, 8.53, Math.PI);
       [-2.4, 0, 2.4].forEach((dx) => bx(0x5b2a22, 0.28, 3.2, 0.28, -24 + dx, 1.6, 8.4));
       bx(0x5b2a22, 12.6, 0.36, 1.6, -24, 4.3, 7.9);
       [-28.3, -19.7].forEach((px) => { // 絵の看板（山と日の抽象的な絵。実在の芝居の絵ではない）
         const f = face(px, 2.3, 8.5, Math.PI);
         f.solid(0x5b2a22, 2.6, 2.6, 0.1, 0, 0, 0.02);
-        f.glow(0xf3e3bd, 2.3, 2.3, 0, 0, 0.105);
-        f.disc(0xd1392c, 0.8, 0.8, 0.45, 0.5, 0.14);
-        f.glow(0x3a6b4a, 2.3, 0.55, 0, -0.85, 0.145);
-        f.glow(0x2f5d8a, 1.2, 0.5, -0.4, -0.4, 0.135);
+        f.pic(CELL.big(px < -24 ? 1 : 3), 2.3, 2.3, 0, 0, 0.105);
       });
       for (let i = 0; i < 11; i++) lamp(i % 2 ? 0xfff1d8 : 0xff6a4d, -30 + i * 1.2, 3.78, 7.5, 0.9);
       // やぐら（芝居の小屋の上の囲い。布に丸の模様だけ）
@@ -414,7 +548,6 @@
       }
 
       // ---------- 商店街：両側の店先・入口の門・頭の上の提灯 ----------
-      const ALLEY = ['tea', 'noodles', 'skewer', 'okonomiyaki', 'note', 'takoyaki'];
       [-1, 1].forEach((k) => {
         const wall = k < 0 ? -4.25 : 4.05;
         if (k < 0) block(0x857b77, 5, 9.6, 10.5, wall - 2.55, 4.8, 15.55);                     // 店の建物（西はお好み焼きの店の奥から）
@@ -422,17 +555,16 @@
         (k < 0 ? [12.1, 15.5, 18.9] : [10.6, 14.2, 17.8]).forEach((z, i) => {
           const f = face(wall, 0, z, -k * Math.PI / 2);
           const n = i + (k > 0 ? 3 : 0);
-          f.glow([0xffcf8a, 0xffdfae, 0xffc27a][i], 2.8, 2.2, 0, 1.2, 0.06);              // 明るい店の中
+          f.pic(CELL.inside(n + 1), 2.8, 2.2, 0, 1.2, 0.06);              // 明るい店の中
           f.solid(0x7a5236, 2.4, 0.8, 0.4, 0, 0.4, 0.28);                                     // 店先の台
           for (let g = 0; g < 4; g++) f.solid([0xe9c46a, 0xd1495b, 0x8cb369, 0xf4e3c1][(g + n) % 4], 0.4, 0.2, 0.28, -0.84 + g * 0.56, 0.9, 0.28);
           const cloth = [0xa8322a, 0x2f4f7f, 0x3a6b4a][n % 3];
           f.solid(cloth, 3.2, 0.12, 0.7, 0, 2.62, 0.34);
           for (let g = 0; g < 4; g++) f.flat(cloth, 0.62, 0.5, -1.02 + g * 0.68, 2.24, 0.32);
           f.flat(0x33303a, 3.1, 1.15, 0, 3.45, 0.11);                                   // 看板
-          f.glow(BOARD[n % BOARD.length], 2.94, 1.0, 0, 3.45, 0.145);
-          PICS[ALLEY[n]](face(wall, 3.45, z, -k * Math.PI / 2), 0.95, 0.18);
+          f.pic(CELL.board(n), 2.94, 1.0, 0, 3.45, 0.145);
           f.lightBox(NEON[n % NEON.length], 0.14, 1.9, 0.7, 1.5, 5.2, 0.5);                        // 小さな縦の看板
-          f.lightBox(0xfff6e0, 0.18, 1.6, 0.5, 1.5, 5.2, 0.5);
+          [-1, 1].forEach((s) => f.pic(CELL.tall((n + 4 + s) % 8), 0.64, 1.82, 1.5 + s * 0.085, 5.2, 0.5, s * Math.PI / 2));
           f.flat(0x2e3442, 2.4, 1.0, -0.3, 6.6, 0.06);
           f.glow(0xffd98f, 0.9, 0.85, -0.7, 6.6, 0.095);
         });
@@ -453,11 +585,26 @@
 
       // ---------- 川に映る看板の色（水面に置いた細い帯。光の計算なし） ----------
       const REF = [0x8a4a58, 0x8a7a48, 0x3f7f9c, 0x8a5a80, 0x4a8a74];
-      for (let i = 0; i < (low ? 20 : 48); i++) {
+      if (!model || low) for (let i = 0; i < (low ? 20 : 48); i++) {   // 第 9 期：映り込みが描けるときは要らない
         const north = i % 2 === 0;
         const wide = 1.6 + rand() * 3;
         const x = -42 + i * (low ? 4.2 : 1.75) + rand();
         floors.push([wide, 0.16 + rand() * 0.22, x, -0.87, north ? -12.6 + rand() * 3.6 : -3.4 - rand() * 3.6, REF[i % REF.length]]);
+      }
+
+      // 第 9 期：モデル（Blender）が枠だけ作った店の中・大きな看板に、絵をはる
+      if (model) {
+        (model.shops || []).forEach(([x, z, ry, w], i) => {
+          const f = face(x, 0, z, ry);
+          f.pic(CELL.inside(i * 5 + 2), w * 0.78, 2.3, 0, 1.25, 0.07);
+          if (!low) [-0.39, 0, 0.39].forEach((k) => f.flat(0x3a261c, 0.08, 2.3, k * w, 1.25, 0.1));
+          f.pic(CELL.board((i * 3) % 8), w * 0.8, 1.1, 0, 3.6, 0.17);
+        });
+        (model.boards || []).forEach(([x, y, z, w, h, ry], i) => {
+          const f = face(x, y + h / 2, z, ry), wide = w / h > 1.7;
+          if (h > w * 1.35) { const a = Math.min(w, h * 0.62); f.pic(CELL.big(i * 5), w, a, 0, h / 2 - a / 2, 0); f.pic(CELL.wide(i), w, h - a - 0.12, 0, -h / 2 + (h - a - 0.12) / 2, 0); }
+          else f.pic(wide ? CELL.wide(i) : CELL.big(i * 5), w, h, 0, 0, 0);
+        });
       }
 
       // ---------- 街灯・店先の提灯の柱 ----------
@@ -549,13 +696,14 @@
           : [p(-0.5, -0.5), p(0.5, -0.5), p(0.5, 0.5), p(-0.5, 0.5)];
         poly(zone(x, z, w), pts, hex, bright || 1);
       };
-      /** 提灯：6 角の筒と下の面 */
+      /** 提灯：ふくらんだ 10 角の筒（下ほど明るい）と上下の黒い輪 */
       const lantern = ([x, y, z, s, hex]) => {
-        const ring = (dy) => Array.from({ length: 6 }, (_, i) => [x + Math.sin(i * Math.PI / 3) * 0.24 * s, y + dy * s, z + Math.cos(i * Math.PI / 3) * 0.24 * s]);
-        const [a, b] = [ring(-0.28), ring(0.28)];
+        const N = low ? 6 : 10, t = 2 * Math.PI / N;
+        const ring = (dy, r) => Array.from({ length: N }, (_, i) => [x + Math.sin(i * t) * r * s, y + dy * s, z + Math.cos(i * t) * r * s]);
         const k = zone(x, z, 0);
-        for (let i = 0; i < 6; i++) { const j = (i + 1) % 6; poly(k, [a[i], a[j], b[j], b[i]], hex, i % 2 ? 0.9 : 1); }
-        poly(k, a.slice().reverse(), hex, 0.7);
+        const rows = [[ring(-0.31, 0.15), ring(-0.27, 0.15), 0x1c1614, 1], [ring(-0.27, 0.17), ring(-0.1, 0.245), hex, 1], [ring(-0.1, 0.245), ring(0.1, 0.245), hex, 0.92], [ring(0.1, 0.245), ring(0.27, 0.17), hex, 0.74], [ring(0.27, 0.15), ring(0.31, 0.15), 0x1c1614, 1]];
+        rows.forEach(([a, b, col, br]) => { for (let i = 0; i < N; i++) { const j = (i + 1) % N; poly(k, [a[i], a[j], b[j], b[i]], col, br); } });
+        poly(k, rows[1][0].slice().reverse(), hex, 0.8);
       };
       glow.forEach((b) => cube(b, true));
       lamps.forEach(lantern);
@@ -579,6 +727,45 @@
         m.renderOrder = k === 5 ? 6 : 2;
         add(m);
       });
+      // 絵の板：全部を 1 つの形にして 1 回で描く。自分で光る面なので、空の明るさを掛けない（noSky）
+      const atlas = new T.CanvasTexture(signAtlas(low ? 1024 : 2048, rng));
+      atlas.colorSpace = T.SRGBColorSpace;
+      atlas.anisotropy = low ? 1 : 8;
+      const lightMat = new T.MeshBasicMaterial({ map: atlas, vertexColors: true });
+      lightMat.userData.noSky = true;
+      if (ctx.own) { ctx.own(atlas); ctx.own(lightMat); }
+      const pg = { pos: [], uv: [], col: [], idx: [] };
+      panels.forEach(([[cx, cy, cw, ch], w, h, x, y, z, ry, k], i) => {
+        const cs = Math.cos(ry), sn = Math.sin(ry), e = 0.03;
+        [[-0.5, -0.5], [0.5, -0.5], [0.5, 0.5], [-0.5, 0.5]].forEach(([a, b]) => {
+          pg.pos.push(x + a * w * cs, y + b * h, z - a * w * sn);
+          pg.uv.push((a < 0 ? cx + e : cx + cw - e) / 16, 1 - (b < 0 ? cy + ch - e : cy + e) / 16);
+          pg.col.push(k, k, k);
+        });
+        pg.idx.push(i * 4, i * 4 + 1, i * 4 + 2, i * 4, i * 4 + 2, i * 4 + 3);
+      });
+      const pgeo = new T.BufferGeometry();
+      pgeo.setAttribute('position', new T.Float32BufferAttribute(pg.pos, 3));
+      pgeo.setAttribute('uv', new T.Float32BufferAttribute(pg.uv, 2));
+      pgeo.setAttribute('color', new T.Float32BufferAttribute(pg.col, 3));
+      pgeo.setIndex(pg.idx);
+      const pmesh = new T.Mesh(pgeo, lightMat);
+      pmesh.name = 'dotonbori:panels';
+      pmesh.renderOrder = 2;
+      add(pmesh);
+      if (moonSign) {                                          // 川の南の岸の大きな看板。下の Blender の形（枠・電球）の前に絵をはる
+        const [x0, x1, y0, mh, mz] = moonSign, art = new T.CanvasTexture(moonArt(rng));
+        art.colorSpace = T.SRGBColorSpace;
+        art.anisotropy = low ? 1 : 8;
+        const artMat = new T.MeshBasicMaterial({ map: art });
+        artMat.userData.noSky = true;
+        if (ctx.own) { ctx.own(art); ctx.own(artMat); }
+        const m = new T.Mesh(new T.PlaneGeometry(x1 - x0, mh), artMat);
+        m.position.set((x0 + x1) / 2, y0 + mh / 2, mz - 0.27);
+        m.rotation.y = Math.PI;
+        m.renderOrder = 2;
+        add(m);
+      }
       const ballMesh = inst(new T.SphereGeometry(1, 6, 4), mat(0xc98a3c), balls.length);
       balls.forEach(([x, y, z, r], i) => put(ballMesh, i, x, y, z, 0, r));
     }
@@ -607,7 +794,8 @@
     const hasModel = () => !!(window.IJC.FieldModels && window.IJC.FieldModels.dotonbori);
     const layout = {
       get spawn() { return hasModel() ? { x: 0, z: 36, yaw: 0 } : { x: 0, z: 16, yaw: 0 }; },
-      get fogFar() { return hasModel() ? 110 : 80; },
+      get fogFar() { return hasModel() ? 130 : 80; },
+      fogNear: 62,                           // 第 9 期：夜の街をくっきり（近くは霧なし、遠くだけ夜空になじむ）
       sky: 0x6d7099,
       map: { roads: [{ rect: [-60, 49, 60, 57.5] }] },   // 第 5 期：地図（Space）に描く車道
       get walk() { return hasModel() ? WALK_MODEL : WALK_BASE; },

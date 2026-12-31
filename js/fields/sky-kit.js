@@ -31,7 +31,7 @@
   const STAGES = {
     'fushimi-inari': { mode: 'sunset', set: { sunset: { zen: 0x4a6fa8, mid: 0xc9b3a4, hor: 0xf6d3a0, glow: 0xffc070, dir: [-0.80, 0.30, 0.52], amb: [0.78, 0.71, 0.66], sun: [0.56, 0.38, 0.18], cir: 0.5, cover: 0.32, star: 0, lamp: 0.4 } } },
     dotonbori: { mode: 'night', water: [-1.0, -0.8], mirror: -0.9, bright: { clear: 1.5, cloudy: 1.3, sunset: 1.25, night: 4.0 },
-      set: { night: { zen: 0x10143a, mid: 0x2b2a5c, hor: 0x6d6796, glow: 0xb9a4d8, dir: [-0.62, 0.50, -0.60], amb: [0.225, 0.22, 0.245], sun: [0.05, 0.05, 0.07], cover: 0.34, lit: 0x8f7fae, dark: 0x2a2850, star: 0.4 } } },
+      set: { night: { zen: 0x03050f, mid: 0x0a1024, hor: 0x1e2136, glow: 0x8fa0c8, dir: [-0.62, 0.50, -0.60], amb: [0.262, 0.255, 0.262], sun: [0.05, 0.05, 0.07], cover: 0.12, cir: 0, cum: 0, lit: 0x2c3047, dark: 0x0b0e1c, star: 0.5 } } },
     asakusa: { mode: 'clear', set: { clear: { zen: 0x2f74c4, mid: 0x86b8e4, hor: 0xe3ecf0, cover: 0.34, cum: 0.45, cir: 0.15 } } },
     'nara-park': { mode: 'clear', set: { clear: { zen: 0x4f8cc6, mid: 0xa5c9e2, hor: 0xecebdd, glow: 0xffefc4, cover: 0.30, cir: 0.9, cum: 0.15, amb: [0.84, 0.84, 0.82], haze: 0.16 } } },
     'himeji-castle': { mode: 'clear', water: [-2.6, -1.8], set: { clear: { zen: 0x1c5cb4, mid: 0x5f9fdc, hor: 0xc6dfef, cover: 0.24, cum: 0.25, cir: 0.6 } } },
@@ -82,44 +82,6 @@
     }
     noiseData = out;
     return out;
-  }
-
-  /** 葉の画像（2×2：広い葉・針の葉・花・もみじ）。白に近い灰色で描き、色は頂点の色を掛ける */
-  function leafCanvas() {
-    const S = 256, c = document.createElement('canvas');
-    c.width = c.height = S * 2;
-    const g = c.getContext('2d');
-    let s = 977;
-    const rnd = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
-    const at = (cx, cy, n, r0, fn) => {
-      for (let i = 0; i < n; i++) {
-        const a = rnd() * 6.283, r = Math.sqrt(rnd()) * r0, v = 150 + Math.floor(105 * ((i + 1) / n));
-        g.save();
-        g.translate(cx + Math.cos(a) * r, cy + Math.sin(a) * r);
-        g.rotate(a + 1.57 + (rnd() - 0.5) * 1.6);
-        g.fillStyle = g.strokeStyle = `rgb(${v},${v},${v})`;
-        fn(v);
-        g.restore();
-      }
-    };
-    at(S / 2, S / 2, 60, S * 0.38, (v) => { // 広い葉
-      g.beginPath(); g.moveTo(0, -23); g.quadraticCurveTo(15, -4, 0, 23); g.quadraticCurveTo(-15, -4, 0, -23); g.fill();
-      g.strokeStyle = `rgb(${v - 45},${v - 45},${v - 45})`; g.lineWidth = 1.6; g.beginPath(); g.moveTo(0, -18); g.lineTo(0, 20); g.stroke();
-    });
-    at(S * 1.5, S / 2, 34, S * 0.33, () => { // 針の葉（1 本の枝から）
-      g.lineWidth = 3.4; g.lineCap = 'round';
-      for (let k = -5; k <= 5; k++) { g.beginPath(); g.moveTo(0, 14); g.lineTo(k * 5.2, -26 + Math.abs(k) * 2.6); g.stroke(); }
-    });
-    at(S / 2, S * 1.5, 46, S * 0.38, (v) => { // 花（5 枚の花びら）
-      for (let k = 0; k < 5; k++) { g.rotate(1.2566); g.beginPath(); g.ellipse(0, -11, 7.6, 11, 0, 0, 7); g.fill(); }
-      g.fillStyle = `rgb(${v - 40},${v - 90},${v - 80})`; g.beginPath(); g.arc(0, 0, 4, 0, 7); g.fill();
-    });
-    at(S * 1.5, S * 1.5, 44, S * 0.38, () => { // もみじ
-      g.beginPath();
-      for (let k = 0; k < 14; k++) { const a = (k / 14) * 6.283, r = k % 2 ? 8 : 24 - Math.abs(7 - k) * 0.6; g.lineTo(Math.sin(a) * r, -Math.cos(a) * r); }
-      g.fill();
-    });
-    return c;
   }
 
   // ---------- 共通の GLSL ----------
@@ -189,12 +151,13 @@ void main() {
   }
   if (uCloud.z > 0.0 && d.y > -0.02) {                          // 地平線の入道雲
     float az = atan(d.x, -d.z) * 0.15915;
-    vec2 p = vec2(az * 3.0 + t * 0.00012, d.y * 1.15);
-    float top = (texture2D(uNoise, vec2(az * 2.0 + 0.13, 0.31)).r - 0.30) * 0.62 * uCloud.z;
-    float puff = texture2D(uNoise, p * 1.6).g * 0.55 + texture2D(uNoise, p * 4.3).g * 0.45;
+    // 横の倍率は 1 周で整数回（真南で模様がつながる）。atan の折り返しで粗い段が選ばれないよう、段は 0 に固定
+    vec2 p = vec2(az * 5.0 + t * 0.0002, d.y * 1.84), p2 = vec2(az * 13.0 + t * 0.0005, d.y * 4.945);
+    float top = (textureLod(uNoise, vec2(az * 2.0 + 0.13, 0.31), 0.0).r - 0.30) * 0.62 * uCloud.z;
+    float puff = textureLod(uNoise, p, 0.0).g * 0.55 + textureLod(uNoise, p2, 0.0).g * 0.45;
     float e = top + (puff - 0.55) * 0.20 - d.y;
     float a = smoothstep(0.0, 0.018, e) * smoothstep(-0.02, 0.05, d.y);
-    float sh = smoothstep(-0.02, 0.10, puff - texture2D(uNoise, p * 1.6 + vec2(0.02, 0.03)).g * 0.55 - texture2D(uNoise, p * 4.3 + vec2(0.02, 0.04)).g * 0.45 + 0.02);
+    float sh = smoothstep(-0.02, 0.10, puff - textureLod(uNoise, p + vec2(0.02, 0.03), 0.0).g * 0.55 - textureLod(uNoise, p2 + vec2(0.02, 0.04), 0.0).g * 0.45 + 0.02);
     vec3 k = mix(mix(dk, uHor, 0.35), lit, clamp(0.35 + 0.65 * sh + d.y * 0.8, 0.0, 1.0));
     c = mix(c, mix(uHor, k, smoothstep(0.0, 0.10, d.y) * 0.85 + 0.12), a * 0.95);
   }
@@ -263,11 +226,7 @@ vec3 ijcGrade(vec3 c, vec3 base) {
   vec3 res = c;
   bool wet = false;
   vec3 N = normalize(cross(dFdx(vIjc), dFdy(vIjc)));
-#ifdef IJC_LEAF
-  float nl = 0.55 + 0.35 * dot(N, uSunV) * sign(dot(N, uUpV) + 0.001);
-#else
   float nl = smoothstep(-0.10, 0.85, dot(N, uSunV));
-#endif
   float upN = dot(N, uUpV);
 #ifdef IJC_FULL
   vec3 w = (uCamW * vec4(vIjc, 1.0)).xyz;
@@ -278,9 +237,6 @@ vec3 ijcGrade(vec3 c, vec3 base) {
   float sh = 1.0;
 #endif
   vec3 L = uAmb * (0.90 + 0.10 * upN) + uSunC * nl * sh;
-#ifdef IJC_LEAF
-  L += uSunC * pow(max(dot(normalize(vIjc), uSunV), 0.0), 3.0) * 0.9 * sh;   // 葉を透ける光
-#endif
 #ifdef IJC_FAR
   res = mix(c * (uAmb + uSunC * 0.55), uHor2, uFx.w);
 #else
@@ -347,8 +303,8 @@ void main() { vec4 q = uInvP * vec4(position.xy, 0.5, 1.0); vDir = (uCamW * vec4
       if (!(m.isMeshBasicMaterial || m.isMeshLambertMaterial) || m.userData.noSky || (m.transparent && m.map && !m.alphaTest)) return;
       const far = m.isMeshBasicMaterial && m.fog === false && !m.depthTest;
       const prev = m.onBeforeCompile, key = m.customProgramCacheKey ? m.customProgramCacheKey.call(m) : '';
-      const surf = !!m.userData.surface, leaf = !!m.userData.leaf;
-      const flags = (far ? '#define IJC_FAR\nuniform vec3 uHor2;\n' : '') + (!low && !far ? '#define IJC_FULL\n' : '') + (surf ? '#define IJC_SURF\n' : '') + (leaf ? '#define IJC_LEAF\n' : '');
+      const surf = !!m.userData.surface;
+      const flags = (far ? '#define IJC_FAR\nuniform vec3 uHor2;\n' : '') + (!low && !far ? '#define IJC_FULL\n' : '') + (surf ? '#define IJC_SURF\n' : '');
       m.onBeforeCompile = function (sh, r) {
         if (prev) prev.call(this, sh, r);
         Object.assign(sh.uniforms, U);
@@ -357,7 +313,7 @@ void main() { vec4 q = uInvP * vec4(position.xy, 0.5, 1.0); vDir = (uCamW * vec4
         sh.fragmentShader = sh.fragmentShader.replace('void main() {', flags + GRADE_FRAG + '\nvoid main() {')
           .replace('#include <opaque_fragment>', 'outgoingLight = ijcGrade(outgoingLight, diffuseColor.rgb);\n#include <opaque_fragment>');
       };
-      m.customProgramCacheKey = () => key + ':sky1' + (far ? 'f' : low ? 'l' : 'h') + (surf ? 's' : '') + (leaf ? 'v' : '');
+      m.customProgramCacheKey = () => key + ':sky1' + (far ? 'f' : low ? 'l' : 'h') + (surf ? 's' : '');
       m.needsUpdate = true;
     }
     function scan() {
@@ -403,6 +359,7 @@ void main() { vec4 q = uInvP * vec4(position.xy, 0.5, 1.0); vDir = (uCamW * vec4
       cam.lookAt(p.x, p.y, p.z);
       cam.updateMatrixWorld();
       U.uShT.value = white;
+      if (scene.userData.trees) scene.userData.trees.update(camera, 'shadow');
       pass(shadow, cam, hiddenFor('shadow'));
       U.uShT.value = shadow.depthTexture;
       shadowM.set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1).multiply(cam.projectionMatrix).multiply(cam.matrixWorldInverse);
@@ -500,7 +457,10 @@ void main() { vec4 q = uInvP * vec4(position.xy, 0.5, 1.0); vDir = (uCamW * vec4
         if (o.reduceMotion) U.uLight.value.w = 40;
         camera.updateMatrixWorld();
         renderer.getDrawingBufferSize(U.uRes.value);
+        const trees = scene.userData.trees;                      // 木（tree-kit.js）：遠くの絵 → 影 → 見える木
+        if (trees) trees.bake(renderer);
         drawShadow();
+        if (trees) trees.update(camera);
         drawMirror();
         setView(camera);
       },
@@ -517,94 +477,5 @@ void main() { vec4 q = uInvP * vec4(position.xy, 0.5, 1.0); vDir = (uCamW * vec4
     return api;
   }
 
-  // ---------- 木の葉 ----------
-  const KIND = (name) => (/pine|cedar|larch|fir|matsu|sugi/.test(name) ? 1 : /sakura/.test(name) ? 2 : /maple/.test(name) ? 3 : 0);
-  const SKIP = /willow|grass|bamboo|fern|palm|hydrangea|pot|rock|stone|lantern/;
-
-  /** 木の型の葉の面に、葉の絵の板を散らした形を作る（型ごとに 1 回）。g：型の形、n：板の数 */
-  function leafCards(T, name, g, n) {
-    if (SKIP.test(name)) return null;
-    const p = g.attributes.position.array, c = g.attributes.color.array, ix = g.index.array, mt = g.attributes.mat && g.attributes.mat.array;
-    let lo = 1e9, hi = -1e9;
-    for (let i = 1; i < p.length; i += 3) { lo = Math.min(lo, p[i]); hi = Math.max(hi, p[i]); }
-    const tri = [];
-    let total = 0;
-    for (let i = 0; i < ix.length; i += 3) {
-      const a = ix[i] * 3, b = ix[i + 1] * 3, d = ix[i + 2] * 3;
-      const y = (p[a + 1] + p[b + 1] + p[d + 1]) / 3;
-      if (mt ? mt[ix[i]] !== 7 : y < lo + (hi - lo) * 0.36) continue;
-      const u = [p[b] - p[a], p[b + 1] - p[a + 1], p[b + 2] - p[a + 2]], w = [p[d] - p[a], p[d + 1] - p[a + 1], p[d + 2] - p[a + 2]];
-      const q = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]];
-      const area = Math.hypot(...q) / 2;
-      if (area < 1e-5) continue;
-      total += area;
-      tri.push([total, a, b, d, q.map((e) => e / (2 * area))]);
-    }
-    if (!tri.length) return null;
-    let s = 0;
-    for (const ch of name) s = (s * 31 + ch.charCodeAt(0)) >>> 0;
-    const rnd = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
-    const kind = KIND(name), size = Math.max(0.34, Math.min(1.15, Math.sqrt(total / n) * 1.5));
-    const pos = new Float32Array(n * 12), col = new Uint16Array(n * 12), uv = new Float32Array(n * 8), idx = new Uint16Array(n * 6);
-    for (let k = 0; k < n; k++) {
-      const r = rnd() * total;
-      let t = 0;
-      while (t < tri.length - 1 && tri[t][0] < r) t++;
-      const [, a, b, d, N] = tri[t];
-      let e = rnd(), f = rnd();
-      if (e + f > 1) { e = 1 - e; f = 1 - f; }
-      const at = (j) => p[a + j] * (1 - e - f) + p[b + j] * e + p[d + j] * f;
-      const out = size * (0.02 + 0.22 * rnd());
-      // 面の向きから少し傾けた板
-      const M = [N[0] + (rnd() - 0.5) * 1.5, N[1] + (rnd() - 0.5) * 1.5 + 0.25, N[2] + (rnd() - 0.5) * 1.5];
-      const l = Math.hypot(...M) || 1;
-      M.forEach((_, j) => { M[j] /= l; });
-      const ref = Math.abs(M[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0];
-      let X = [ref[1] * M[2] - ref[2] * M[1], ref[2] * M[0] - ref[0] * M[2], ref[0] * M[1] - ref[1] * M[0]];
-      const lx = Math.hypot(...X);
-      X = X.map((q) => q / lx);
-      const Y = [M[1] * X[2] - M[2] * X[1], M[2] * X[0] - M[0] * X[2], M[0] * X[1] - M[1] * X[0]];
-      const h = size * (0.75 + rnd() * 0.5) * 0.5, tone = 0.86 + rnd() * 0.5;
-      const u0 = (kind % 2) * 0.5 + 0.004, v0 = kind < 2 ? 0.504 : 0.004, w = 0.492;
-      [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([x, y], q) => {
-        for (let j = 0; j < 3; j++) {
-          pos[(k * 4 + q) * 3 + j] = at(j) + N[j] * out + X[j] * x * h + Y[j] * y * h;
-          col[(k * 4 + q) * 3 + j] = Math.min(65535, c[a + j] * tone * (j === 0 ? 1.04 : 1));
-        }
-        uv[(k * 4 + q) * 2] = u0 + (x + 1) / 2 * w;
-        uv[(k * 4 + q) * 2 + 1] = v0 + (y + 1) / 2 * w;
-      });
-      idx.set([k * 4, k * 4 + 1, k * 4 + 2, k * 4, k * 4 + 2, k * 4 + 3], k * 6);
-    }
-    const out = new T.BufferGeometry();
-    out.setAttribute('position', new T.BufferAttribute(pos, 3));
-    out.setAttribute('color', new T.BufferAttribute(col, 3, true));
-    out.setAttribute('uv', new T.BufferAttribute(uv, 2));
-    out.setIndex(new T.BufferAttribute(idx, 1));
-    return out;
-  }
-
-  /** 葉の材質（風でゆれる）。片付けは材質の dispose と一緒 */
-  function leafMaterial(T, ctx, time) {
-    const m = ctx.basic(0xfffff7);
-    if (m.map) return m;
-    const tex = new T.CanvasTexture(leafCanvas());
-    tex.colorSpace = T.SRGBColorSpace;
-    tex.anisotropy = 2;
-    m.map = tex;
-    m.alphaTest = 0.42;
-    m.vertexColors = true;
-    m.side = T.DoubleSide;
-    m.userData.leaf = true;
-    m.onBeforeCompile = (sh) => {
-      sh.uniforms.uWind = time;
-      sh.vertexShader = 'uniform float uWind;\n' + sh.vertexShader.replace('#include <begin_vertex>',
-        '#include <begin_vertex>\n  transformed.xz += vec2(sin(uWind * 1.3 + position.x * 0.6 + position.y), cos(uWind * 1.1 + position.z * 0.7)) * 0.035;');
-    };
-    m.customProgramCacheKey = () => 'ijc-leaf-1';
-    m.addEventListener('dispose', () => tex.dispose());
-    return m;
-  }
-
-  IJC.SkyKit = { MODES, PRESETS, STAGES, SKY_GLSL, attach, leafCards, leafMaterial };
+  IJC.SkyKit = { MODES, PRESETS, STAGES, SKY_GLSL, attach };
 })();

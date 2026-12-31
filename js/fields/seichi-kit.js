@@ -331,7 +331,8 @@
         people(T, ctx, sitters, heightAt);
         const C = L.crowd || {};
         const spots = (L.people || []).filter((p) => !p.sit).map((p) => ({ x: p.x, z: p.z, ry: p.face || 0, act: p.act || 'talk',
-          role: p.role || 'local', top: p.top, bottom: p.bottom }))
+          role: p.role || 'local', top: p.top, bottom: p.bottom, who: p.who, level: p.level,
+          y: p.level > 1 ? height(p.x, p.z, p.level) : undefined }))
           .concat(C.spots || []);
         const co = opts.crowd || {};
         // 人が多い所：目的地（作品の場面の場所・駅・社寺）のまわり 25 m
@@ -339,7 +340,8 @@
         townsfolk = co === false ? null : townCrowd(T, scene, ctx, {
           shapes: L.walk, solid: L.solid, busy, height, spots, roads: (L.map && L.map.roads) || [], walkers: co.walkers != null ? co.walkers : (C.walkers || 12),
           maxVisible: co.maxVisible || C.maxVisible || 22, seed: co.seed || 5, students: !!co.students,
-          focus: [[L.spawn.x, L.spawn.z]].concat(Object.values(L.points || {}).map((q) => [q.x, q.z])), radius: co.radius || 75
+          focus: [[L.spawn.x, L.spawn.z]].concat(Object.values(L.points || {}).map((q) => [q.x, q.z])), radius: co.radius || 75, hi: co.hi,
+          wear: co.wear, visible: co.visible ? (a, camera) => co.visible(a, camera, S, api) : undefined
         });
         api.crowd = townsfolk;
         // 車・信号・横断歩道と撮影の位置（town_prep.py のデータ）
@@ -738,13 +740,13 @@
         // 立つ姿（Claude 3 の第 5 期：pray・photo・phone・talk・shop。古い版は pray 以外をふつうの立ち方にする）
         x: s.x, z: s.z, ry: s.ry || 0, pose: { pray: 'pray', photo: 'photo', phone: 'phone', talk: 'talk', shop: 'shop' }[s.act],
         role: s.act === 'clerk' || s.role === 'clerk' || s.role === 'staff' ? 'staff' : s.role,
-        top: s.top, bottom: s.bottom, keep: !!s.keep
+        top: s.top, bottom: s.bottom, keep: !!s.keep, who: s.who, level: s.level, y: s.y
       }));
       // opts.height が使えない古い版のために、高さだけを持つ model も渡す（opts.height があればそちらが使われる）
       const model = { layout: { heights: true, walk: [] }, _height: hf };
       const r = FM.crowd(T, scene, ctx, model, {
         walk: lv1, solid: o.solid || [], stand, height: hf, seed: o.seed || 5, busy: o.busy || [],
-        spacing: o.spacing || 9, max: Math.round((o.maxVisible || 22) * 1.6), hi: 10, near: o.near || 55,
+        spacing: o.spacing || 9, max: Math.round((o.maxVisible || 22) * 1.6), hi: o.hi || 10, near: o.near || 55,
         // 車道には立ち止まらない・立ち話の輪を作らない（road）。closed(x, z)：歩く人がそこへ入り始めない（踏切が閉まっているなど）
         // 道の真ん中 6 割だけ（端は店先・歩く所。店の人を消さない）
         road: (o.roads || []).length ? (() => {
@@ -752,7 +754,8 @@
           const near = cellIndex(core);
           return (x, z) => near(x, z).some((sh) => inShape(sh, x, z));
         })() : undefined,
-        closed: o.blockedAt
+        closed: o.blockedAt,
+        wear: o.wear, visible: o.visible      // 着る物（豊郷の制服）・見える人だけ描く（階のちがう人を隠す）
       });
       if (r) {
         const api = { shared: true, update() {}, state: () => ({ shared: true, people: r.actors.length, routes: r.routes.length }) };
@@ -783,12 +786,44 @@
       g.setAttribute('color', new T.BufferAttribute(col, 3));
       parts.push(g);
     };
-    add(1.7, 0.62, 4.2, 0, 0.62, 0, 0xffffff);           // 車体（色は車ごと）
-    add(1.5, 0.5, 2.1, 0, 1.17, -0.25, 0xffffff);        // 屋根
-    add(1.52, 0.42, 2.0, 0, 1.15, -0.25, 0x2a3138);      // 窓
-    add(1.62, 0.1, 0.06, 0, 0.75, 2.11, 0xfff4d8);       // 前の灯
-    add(1.62, 0.1, 0.06, 0, 0.78, -2.11, 0x8a1a16);      // 後ろの灯
-    [[-0.78, 1.35], [0.78, 1.35], [-0.78, -1.35], [0.78, -1.35]].forEach(([x, z]) => add(0.22, 0.6, 0.6, x, 0.3, z, 0x1b1c1e));
+    // 前後と上下で幅の変わる六面体（下の面の z0..z1・幅 w0、上の面の z2..z3・幅 w1）
+    const hexa = (y0, z0, z1, w0, y1, z2, z3, w1, c) => {
+      const g = new T.BoxGeometry(1, 1, 1).toNonIndexed(), p = g.attributes.position;
+      for (let i = 0; i < p.count; i++) {
+        const up = p.getY(i) > 0, f = p.getZ(i) > 0, w = up ? w1 : w0;
+        p.setXYZ(i, Math.sign(p.getX(i)) * w / 2, up ? y1 : y0, up ? (f ? z3 : z2) : (f ? z1 : z0));
+      }
+      g.computeVertexNormals();
+      color.setHex(c);
+      const col = new Float32Array(p.count * 3);
+      for (let i = 0; i < p.count; i++) { col[i * 3] = color.r; col[i * 3 + 1] = color.g; col[i * 3 + 2] = color.b; }
+      g.setAttribute('color', new T.BufferAttribute(col, 3));
+      parts.push(g);
+    };
+    hexa(0.24, -2.08, 2.1, 1.62, 0.6, -2.14, 2.16, 1.72, 0xffffff);       // 車体の下（色は車ごと）
+    hexa(0.6, -2.14, 2.16, 1.72, 0.88, -2.06, 1.98, 1.6, 0xffffff);       // ボンネットとトランク
+    hexa(0.88, -1.72, 1.02, 1.54, 1.36, -1.08, 0.34, 1.26, 0x26303a);     // 窓
+    hexa(1.36, -1.12, 0.38, 1.3, 1.43, -0.98, 0.24, 1.18, 0xffffff);      // 屋根
+    [-1, 1].forEach((q) => {                                              // 窓の柱（前・中・後ろ）
+      add(0.05, 0.5, 0.07, q * 0.71, 1.12, -0.36, 0xffffff);
+      add(0.42, 0.13, 0.05, q * 0.58, 0.68, 2.13, 0xfff4d8);              // 前の灯
+      add(0.36, 0.14, 0.05, q * 0.62, 0.7, -2.1, 0x9a1c16);               // 後ろの灯
+      add(0.16, 0.12, 0.1, q * 0.88, 0.95, 0.72, 0x30343a);               // 鏡
+    });
+    add(0.8, 0.12, 0.05, 0, 0.5, 2.14, 0x23272c);                         // 前の口
+    add(0.36, 0.16, 0.03, 0, 0.42, -2.13, 0xe9ebe8);                      // 番号の板（文字なし）
+    [[-0.76, 1.32], [0.76, 1.32], [-0.76, -1.3], [0.76, -1.3]].forEach(([x, z]) => {
+      [[0.31, 0.2, 0x1b1c1e], [0.18, 0.22, 0xa9adb2]].forEach(([r, w, c]) => {
+        const g = new T.CylinderGeometry(r, r, w, 10).toNonIndexed();
+        g.rotateZ(Math.PI / 2);
+        g.translate(x, 0.31, z);
+        color.setHex(c);
+        const n = g.attributes.position.count, col = new Float32Array(n * 3);
+        for (let i = 0; i < n; i++) { col[i * 3] = color.r; col[i * 3 + 1] = color.g; col[i * 3 + 2] = color.b; }
+        g.setAttribute('color', new T.BufferAttribute(col, 3));
+        parts.push(g);
+      });
+    });
     let total = 0;
     parts.forEach((g) => { total += g.attributes.position.count; });
     const pos = new Float32Array(total * 3), nor = new Float32Array(total * 3), col = new Float32Array(total * 3);
