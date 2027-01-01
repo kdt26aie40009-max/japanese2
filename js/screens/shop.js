@@ -74,7 +74,7 @@
         </div>`;
       }
 
-      function draw() {
+      function draw(musicOpen=false) {
         const types = IJC.data.shop.types;
         const list = tab === 'owned' ? Shop.items().filter((x) => Shop.owns(x.id))
           : tab === 'all' ? Shop.items() : Shop.items(tab);
@@ -85,6 +85,7 @@
             <span class="small muted grow">${ui.esc(t('shop.balanceNote', { e: IJC.Coins.earned(), p: IJC.Coins.purchased() }))}</span>
             <a class="btn btn-secondary btn-small" href="#/plans">🗓️ ${ui.esc(t('plans.title'))}</a>
           </div>
+          <div data-bgm></div>
           <p class="small muted">${ui.esc(t('shop.lead'))}</p>
           ${tab === 'scene' ? sceneSettings() : ''}
           <div class="tabs tabs-scroll" role="group" aria-label="${ui.esc(t('shop.types'))}">
@@ -95,6 +96,7 @@
           ${list.length ? `<div class="grid shop-grid">${list.map(itemCard).join('')}</div>`
             : `<div class="card empty"><span class="empty-icon" aria-hidden="true">🎒</span>${ui.esc(t('shop.noOwned'))}</div>`}`;
 
+        IJC.BGM.mount(root.querySelector('[data-bgm]'),()=>draw(true),musicOpen);
         root.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => { tab = b.dataset.tab; draw(); }));
         root.querySelectorAll('[data-buy]').forEach((b) => b.addEventListener('click', () => {
           const item = Shop.item(b.dataset.buy);
@@ -137,6 +139,7 @@
         }));
       }
       draw();
+      return IJC.BGM.leave;
     }
   };
 })();

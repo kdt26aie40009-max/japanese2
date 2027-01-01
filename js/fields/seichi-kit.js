@@ -210,6 +210,7 @@
     }
     const mat = ctx.mat(colors.walk || 0x8f8d88);
     L.walk.forEach((sh) => {
+      if (sh.lawn) return;                                        // 芝生など：地形の板がそのまま見える
       let ax, az, bx, bz, wdt;
       if (sh.rect) {
         const [x0, z0, x1, z1] = sh.rect;
@@ -338,7 +339,7 @@
         // 人が多い所：目的地（作品の場面の場所・駅・社寺）のまわり 25 m
         const busy = ((L.map && L.map.dest) || []).map((d) => ({ rect: [d.x - 25, d.z - 25, d.x + 25, d.z + 25], k: d.kind === 'anime' ? 2.5 : 1.8 }));
         townsfolk = co === false ? null : townCrowd(T, scene, ctx, {
-          shapes: L.walk, solid: L.solid, busy, height, spots, roads: (L.map && L.map.roads) || [], walkers: co.walkers != null ? co.walkers : (C.walkers || 12),
+          shapes: L.walk.filter((sh) => !sh.lawn), solid: L.solid, busy, height, spots, roads: (L.map && L.map.roads) || [], walkers: co.walkers != null ? co.walkers : (C.walkers || 12),
           maxVisible: co.maxVisible || C.maxVisible || 22, seed: co.seed || 5, students: !!co.students,
           focus: [[L.spawn.x, L.spawn.z]].concat(Object.values(L.points || {}).map((q) => [q.x, q.z])), radius: co.radius || 75, hi: co.hi,
           wear: co.wear, visible: co.visible ? (a, camera) => co.visible(a, camera, S, api) : undefined

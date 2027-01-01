@@ -156,7 +156,7 @@ void main() { vUv2 = uv; vAlt = alt; vP = position; gl_Position = projectionMatr
     }
   }), { // Object.assign は getter を値にしてしまうので、ここで getter を付ける
     heightAt: { enumerable: true, get: () => F.footing(model()) || base.heightAt },   // 石の台などの面に足を合わせる
-    walk: { enumerable: true, get: () => (model() ? WALK_MODEL : base.walk) },
-    solid: { enumerable: true, get: () => (model() ? SOLID_MODEL : base.solid) }
+    walk: { enumerable: true, get: () => (model() ? F.withLawn(model(), 'walk', WALK_MODEL) : base.walk) },
+    solid: { enumerable: true, get: () => (model() ? F.withLawn(model(), 'solid', SOLID_MODEL) : base.solid) }
   }));
 })();

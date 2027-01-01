@@ -32,11 +32,11 @@
     },
 
     item(id) {
-      return IJC.data.shop.items.find((x) => x.id === id) || null;
+      return IJC.data.shop.items.find((x) => x.id === id) || IJC.music?.find(x=>x.id===id) || null;
     },
 
     owns(id) {
-      return S().shop.owned.includes(id);
+      return id==='bgm-morning' || S().shop.owned.includes(id);
     },
 
     /** 装備中か */
@@ -51,7 +51,7 @@
       const item = Shop.item(id);
       if (!item || Shop.owns(id)) return { ok: false, reason: 'owned' };
       const draft = IJC.Coins.draft();
-      if (!IJC.Coins.applySpend(draft, item.price, { type: 'shop', id }, false)) return { ok: false, reason: 'coins' };
+      if (!IJC.Coins.applySpend(draft, item.price, { type: 'shop', id }, item.type==='bgm')) return { ok: false, reason: 'coins' };
       // 画面の背景は交換だけ行い、設定する場所は利用者が選ぶ
       if (equipNow && item.type !== 'scene') Object.assign(draft, equipment(item.type, id));
       draft.shop = { ...(draft.shop || S().shop), owned: [...S().shop.owned, id] };

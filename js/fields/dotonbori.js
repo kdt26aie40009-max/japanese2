@@ -8,6 +8,7 @@
  * 守っていること（data/tourism.js の assets.avoid）
  * - 看板・のれん・提灯は、文字のない架空の形と色だけ。絵は食べ物などの一般的な形を円と箱で作ったもの
  * - 実在の看板・立体看板・ネオンの意匠・店名・ロゴ・キャラクター・劇場の外観は作らない
+ *   （例外：戎橋の南西のグリコサイン 1 枚。公開版で使う承諾は依頼者が確認。第 10 期）
  * - 川への飛び込みなどの危ない行動、道をふさぐ撮影は見せない
  * - 位置・大きさは学習用の例で、実際の地図ではない
  *
@@ -24,28 +25,147 @@
   // 置き場所は 16 × 16 のます。店の中 8、横の看板 8、縦の看板 8、大きな看板 6（正方形）と 2（横長）
   const CELL = { inside: (i) => [(i % 4) * 4, Math.floor((i % 8) / 4) * 2, 4, 2], board: (i) => [(i % 4) * 4, 4 + Math.floor((i % 8) / 4), 4, 1],
     tall: (i) => [i % 8, 6, 1, 4], big: (i) => (i % 6 < 2 ? [8 + (i % 6) * 4, 6, 4, 4] : [(i % 6 - 2) * 4, 10, 4, 4]), wide: (i) => [(i % 2) * 8, 14, 8, 2] };
-  /** 戎橋の南西の大きな看板「月の川」（独自の図案）：三日月、街の灯り、川に映る光 */
-  function moonArt(rng) {
-    const c = document.createElement('canvas'), W = 640, H = 1190, HOR = 800;
-    c.width = W; c.height = H;
-    const g = c.getContext('2d'), rnd = rng(77);
-    const lin = (y0, y1, ...cols) => { const q = g.createLinearGradient(0, y0, 0, y1); cols.forEach((k, i) => q.addColorStop(i / (cols.length - 1), k)); return q; };
-    g.fillStyle = lin(0, HOR, '#120a3c', '#33207a', '#8a3fa0', '#f07f8f'); g.fillRect(0, 0, W, HOR);
-    for (let i = 0; i < 110; i++) { g.globalAlpha = 0.35 + rnd() * 0.65; g.fillStyle = '#fff6d8'; g.beginPath(); g.arc(rnd() * W, rnd() * 560, 1 + rnd() * 2.4, 0, 7); g.fill(); }
-    g.globalAlpha = 1;
-    const mx = 350, my = 270, R = 165, halo = g.createRadialGradient(mx, my, 60, mx, my, 380);
-    halo.addColorStop(0, 'rgba(255,226,150,.65)'); halo.addColorStop(1, 'rgba(255,200,140,0)'); g.fillStyle = halo; g.fillRect(0, 0, W, 660);
-    g.fillStyle = lin(my - R, my + R, '#fffbe0', '#ffd45e'); g.beginPath(); g.arc(mx, my, R, -1.05, 2.65); g.arc(mx - 62, my - 36, R * 0.90, 2.25, -0.62, true); g.fill();
-    [['#5a2f8c', 150, 0], ['#321a66', 110, 1], ['#1a0d40', 74, 2]].forEach(([col, base, q]) => { for (let x = -20 + q * 13; x < W;) { const w = 34 + rnd() * 46, h = base * (0.7 + rnd() * 1.15); g.fillStyle = col; g.fillRect(x, HOR - h, w, h + 2); for (let yy = HOR - h + 9; yy < HOR - 8; yy += 15) for (let xx = x + 7; xx < x + w - 9; xx += 13) if (rnd() < 0.5) { g.fillStyle = ['#ffd98a', '#ffb87a', '#9fe4ff'][Math.floor(rnd() * 3)]; g.fillRect(xx, yy, 6, 8); } x += w + 3; } });
-    g.fillStyle = lin(HOR, H, '#f08a8f', '#5a3f9c', '#12306e', '#081a48'); g.fillRect(0, HOR, W, H);
-    for (let y = HOR + 8, k = 0; y < H; y += 9 + k * 0.5, k++) {
-      const f = (y - HOR) / (H - HOR), w = 46 + f * 120, x = mx + Math.sin(k * 1.7) * 16;
-      g.fillStyle = 'rgba(255,228,140,' + (0.95 - f * 0.35) + ')'; g.beginPath(); g.ellipse(x, y, w * (0.6 + rnd() * 0.5), 2 + f * 3.6, 0, 0, 7); g.fill();
-      for (let q = 0; q < 4; q++) { g.fillStyle = ['rgba(90,230,235,.6)', 'rgba(255,130,170,.6)', 'rgba(255,190,110,.55)'][Math.floor(rnd() * 3)]; g.beginPath(); g.ellipse(rnd() * W, y + rnd() * 6, 16 + rnd() * 46, 1.6 + f * 3, 0, 0, 7); g.fill(); }
+  /**
+   * 第 10 期：戎橋の南西の大きな看板（グリコサイン。2014 年からの 6 代目を、写真を見ながら曲線で描き直した絵）。
+   * 権利：図柄・文字は江崎グリコの商標・著作物。公開版で使うことの承諾は得ていると、依頼者が確認した（2027-01-01）。
+   * この看板だけの例外で、ほかの看板は今までどおり架空の図案にする。取り下げるときは signArt を別の絵に替える
+   */
+  const signArt = (() => {
+    const W = 1024, H = 1960;
+
+    /** 写真（右下がりの遠近のある撮影）の点 → 画面の点 */
+    const P = (px, py) => {
+      const u = (px - 565) / 350;
+      const top = 60 - 80 * u;
+      const v = (py - top) / (800 - top);
+      return [W * (0.5 + (u - 0.47) * 0.98), H * (0.2 + (v - 0.075) * 0.86)];
+    };
+    /** 点を通るなめらかな閉じた線（Catmull–Rom）。[x, y, 1] の点は角のまま */
+    function blob(c, pts, open) {
+      const n = pts.length, q = pts.map((p) => [...P(p[0], p[1]), p[2]]);
+      const at = (i) => (open ? q[Math.max(0, Math.min(n - 1, i))] : q[((i % n) + n) % n]);
+      c.beginPath();
+      c.moveTo(q[0][0], q[0][1]);
+      for (let i = 0; i < (open ? n - 1 : n); i++) {
+        const a = at(i - 1), b = at(i), d = at(i + 1), e = at(i + 2);
+        const k1 = b[2] ? 0 : 1 / 6, k2 = d[2] ? 0 : 1 / 6;
+        c.bezierCurveTo(b[0] + (d[0] - a[0]) * k1, b[1] + (d[1] - a[1]) * k1, d[0] - (e[0] - b[0]) * k2, d[1] - (e[1] - b[1]) * k2, d[0], d[1]);
+      }
+      if (!open) c.closePath();
     }
-    g.lineWidth = 16; g.strokeStyle = '#ffd76a'; g.strokeRect(8, 8, W - 16, H - 16);
-    return c;
-  }
+
+    const ARM_L = [[676, 338, 1], [655, 332], [628, 312], [606, 282], [590, 258], [577, 238], [578, 226], [584, 228], [584, 214], [590, 212], [593, 222],
+      [596, 213], [602, 216], [602, 232], [607, 246], [622, 264], [645, 280], [672, 290], [700, 292, 1]];
+    const ARM_R = [[735, 268, 1], [762, 246], [790, 212], [812, 172], [828, 132], [833, 104], [836, 88], [842, 92], [846, 70], [852, 68], [853, 80],
+      [858, 72], [863, 78], [861, 96], [857, 118], [848, 152], [830, 192], [806, 232], [782, 262], [767, 300, 1]];
+    const TORSO = [[684, 292, 1], [693, 296], [700, 306], [712, 312], [726, 306], [734, 294], [736, 280], [742, 266, 1], [752, 268], [757, 288], [766, 302, 1],
+      [761, 330], [753, 360], [752, 392], [760, 416], [767, 436, 1], [748, 432], [728, 446], [719, 474, 1], [690, 474], [664, 470, 1], [667, 440], [675, 412], [671, 380],
+      [668, 352], [674, 336, 1], [683, 320], [685, 304]];
+    const LEG_BACK = [[664, 470, 1], [690, 474], [718, 474, 1], [717, 500], [712, 528], [716, 560], [724, 600], [726, 640], [724, 672], [728, 702, 1], [718, 706], [708, 704, 1],
+      [702, 672], [692, 636], [690, 596], [692, 566], [680, 530], [669, 500]];
+    const SHOE_BACK = [[708, 702, 1], [718, 706], [728, 702, 1], [734, 724], [735, 748], [728, 766], [716, 764], [707, 744], [705, 722]];
+    const LEG_UP = [[719, 474, 1], [724, 452], [744, 432], [762, 434], [769, 452], [768, 476], [757, 500], [752, 522], [748, 532, 1], [738, 530], [728, 528, 1], [724, 510], [718, 494]];
+    const SHOE_UP = [[728, 526, 1], [738, 530], [748, 530, 1], [753, 548], [752, 568], [744, 581], [735, 576], [731, 560], [727, 544]];
+    const NECK = [[697, 250, 1], [696, 276], [688, 293, 1], [700, 308], [714, 312], [730, 304], [737, 272, 1], [727, 262], [725, 246, 1]];
+    const FACE = [[688, 214, 1], [686, 226], [684, 236], [689, 246], [696, 258], [706, 266], [716, 265], [726, 254], [732, 240], [737, 228], [735, 216], [733, 204, 1], [712, 200]];
+    const HAIR = [[687, 230, 1], [682, 216], [686, 202], [698, 194], [712, 190], [726, 192], [735, 202], [736, 218], [733, 226, 1], [729, 214], [727, 206], [712, 206], [698, 212], [692, 220]];
+
+    function draw(c) {
+      // 上：明るい面と赤い筆記体
+      let g = c.createLinearGradient(0, 0, 0, H * 0.24);
+      g.addColorStop(0, '#dfeaf6'); g.addColorStop(1, '#b9d2ec');
+      c.fillStyle = g;
+      c.fillRect(0, 0, W, H);
+      c.fillStyle = '#7f93a8';
+      c.font = '600 40px "Yu Gothic UI",sans-serif';
+      c.textAlign = 'left';
+      c.save();
+      c.translate(300, 96);
+      c.fillText('すこやかな毎日、', 0, 0);
+      c.fillText('ゆたかな人生', 40, 54);
+      c.restore();
+      c.save();                                   // Glico の筆記体（太い線で続けて書く）
+      c.translate(262, 178);
+      c.rotate(-0.06);
+      c.lineCap = 'round'; c.lineJoin = 'round';
+      const word = new Path2D('M150 36 C120 -6 40 6 18 84 C0 150 60 176 104 140 C128 120 138 96 140 84 C140 84 90 96 78 86 M140 84 C142 150 122 232 62 236 C20 236 26 196 80 172 C150 146 200 120 232 62 C252 20 226 -4 212 40 C196 92 200 150 222 152 C246 150 262 112 270 88 C262 128 264 152 282 152 C302 150 318 124 330 108 M392 100 C384 78 348 88 340 124 C336 156 372 162 402 128 C410 96 446 74 462 96 C474 130 440 164 416 150 C396 134 410 98 440 90 C462 92 482 96 512 78');
+      c.strokeStyle = '#ffffff'; c.lineWidth = 46; c.stroke(word);
+      c.strokeStyle = '#d5203a'; c.lineWidth = 30; c.stroke(word);
+      c.fillStyle = '#d5203a'; c.beginPath(); c.arc(286, 44, 17, 0, 7); c.fill();
+      c.restore();
+      // 空：上が濃い青、下が明るい青。雲・星・赤い日の丸
+      const y0 = H * 0.225;
+      g = c.createLinearGradient(0, y0, 0, H);
+      g.addColorStop(0, '#0d2f86'); g.addColorStop(0.3, '#1b57b4'); g.addColorStop(0.5, '#6db4ec'); g.addColorStop(0.56, '#2f7fd0'); g.addColorStop(1, '#0c3f9c');
+      c.fillStyle = g;
+      c.fillRect(0, y0, W, H - y0);
+      const hy = H * 0.575;                       // 地平線
+      for (const [x, y, r] of [[60, -60, 90], [150, -30, 70], [250, -14, 46], [960, -120, 110], [880, -60, 80], [780, -20, 50]]) {
+        const w = c.createRadialGradient(x, hy + y, 0, x, hy + y, r * 1.5);
+        w.addColorStop(0, 'rgba(255,255,255,.9)'); w.addColorStop(1, 'rgba(255,255,255,0)');
+        c.fillStyle = w;
+        c.fillRect(x - r * 2, hy + y - r * 2, r * 4, r * 4);
+      }
+      // 走路の線（奥の 1 点から広がる）
+      c.strokeStyle = 'rgba(240,250,255,.92)';
+      for (const [x, w] of [[-1500, 6], [-760, 7], [-300, 9], [90, 13], [935, 13], [1330, 9], [1800, 7], [2540, 6]]) {
+        c.lineWidth = w;
+        c.beginPath(); c.moveTo(W / 2 + (x - W / 2) * 0.1, hy + 10); c.lineTo(x, H + 10); c.stroke();
+      }
+      c.fillStyle = '#d0202f';
+      const sun = P(722, 356);
+      c.beginPath(); c.arc(sun[0], sun[1], W * 0.268, 0, 7); c.fill();
+      const s = [W * 0.69, H * 0.285];            // 光る星
+      const halo = c.createRadialGradient(s[0], s[1], 0, s[0], s[1], 95);
+      halo.addColorStop(0, 'rgba(255,255,255,.95)'); halo.addColorStop(0.25, 'rgba(180,220,255,.5)'); halo.addColorStop(1, 'rgba(120,180,255,0)');
+      c.fillStyle = halo; c.fillRect(s[0] - 100, s[1] - 100, 200, 200);
+      c.fillStyle = '#fff';
+      c.beginPath();
+      for (let i = 0; i < 16; i++) {
+        const a = (i * Math.PI) / 8, r = i % 2 ? 9 : i % 4 ? 44 : 92;
+        c.lineTo(s[0] + Math.sin(a) * r, s[1] - Math.cos(a) * r);
+      }
+      c.fill();
+
+      // 走る人：全体の白いふち → 黒い線と白い面
+      const skin = '#fdf6ee', ink = '#15181f';
+      const parts = [[LEG_BACK, skin], [SHOE_BACK, ink], [ARM_L, skin], [ARM_R, skin], [NECK, skin], [TORSO, '#ffffff'], [LEG_UP, skin], [SHOE_UP, ink], [FACE, skin], [HAIR, ink]];
+      c.lineJoin = 'round'; c.lineCap = 'round';
+      for (const [w, col] of [[46, '#ffffff'], [22, ink]]) {
+        c.strokeStyle = col; c.lineWidth = w;
+        parts.forEach(([p]) => { blob(c, p); c.stroke(); });
+      }
+      parts.forEach(([p, col]) => { blob(c, p); c.fillStyle = col; c.fill(); c.strokeStyle = ink; c.lineWidth = 9; c.stroke(); });
+      const line = (pts, w, col) => { blob(c, pts, true); c.lineWidth = w; c.strokeStyle = col || ink; c.stroke(); };
+      // 筋・指・ひざ・くつ
+      line([[606, 262], [616, 276], [628, 288]], 6); line([[668, 312], [672, 324], [676, 336]], 8);
+      line([[846, 100], [840, 130], [828, 160]], 6); line([[771, 262], [764, 282], [766, 300]], 8);
+      line([[588, 230], [592, 238], [596, 242]], 5); line([[848, 84], [848, 96], [845, 104]], 5);
+      line([[755, 446], [762, 462], [757, 480]], 7); line([[728, 520], [738, 512], [750, 516]], 6);
+      line([[696, 566], [706, 572], [712, 560]], 6); line([[712, 610], [716, 640], [716, 670]], 6);
+      line([[700, 326], [712, 332], [724, 326]], 5); line([[700, 276], [706, 288], [704, 298]], 6);
+      [[710, 716, 730, 714], [711, 726, 731, 724], [712, 736, 732, 734], [732, 544, 748, 542], [733, 553, 749, 551]].forEach((l) => line([[l[0], l[1]], [l[2], l[3]]], 6, '#ffffff'));
+      line([[706, 756], [718, 770], [734, 762]], 8, '#ffffff');
+      // 顔：まゆ・目・鼻・ほほえみ・耳
+      line([[690, 221], [696, 216], [704, 218]], 9); line([[714, 216], [722, 212], [730, 216]], 9);
+      [[698, 230], [722, 227]].forEach(([x, y]) => { const e = P(x, y); c.fillStyle = ink; c.beginPath(); c.ellipse(e[0], e[1], 11, 9, 0, 0, 7); c.fill(); });
+      line([[709, 226], [708, 236], [713, 240]], 6);
+      line([[699, 248], [710, 254], [723, 245]], 8); line([[703, 253], [710, 256], [718, 252]], 5);
+      // 胸の文字（縦書き）
+      c.fillStyle = '#d5203a';
+      c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.font = '900 118px "BIZ UDPGothic","Yu Gothic UI","Noto Sans JP",sans-serif';
+      [['グ', 709, 340], ['リ', 711, 378], ['コ', 711, 414]].forEach(([ch, x, y]) => { const p = P(x, y); c.fillText(ch, p[0], p[1]); });
+    }
+    return (small) => {
+      const cv = document.createElement('canvas'), k = small ? 0.5 : 1;
+      cv.width = W * k; cv.height = H * k;
+      const c = cv.getContext('2d');
+      c.scale(k, k);
+      draw(c);
+      return cv;
+    };
+  })();
   function signAtlas(size, rng) {
     const c = document.createElement('canvas');
     c.width = c.height = size;
@@ -113,8 +233,9 @@
         for (let x = 20; x < w - 36;) { const bw = 7 + rnd() * 13, bh = 12 + rnd() * 15; if (rnd() < 0.88) { const q = pick(['#c8372d', '#e9c46a', '#f3ecd8', '#3f7a52', '#2f5d8a', '#8a4a2a', '#d98aa0', '#5a3a26']); box(x, y - bh, bw, bh, q, 2); box(x + 1, y - bh + 2, 2, bh - 4, 'rgba(255,255,255,.4)'); } x += bw + 3; }
       }
       const seat = i % 3;
-      if (seat < 2) {                                             // カウンターと、働く人・客（後ろ姿の形だけ）
-        [[0.3, '#f2efe8'], [0.62, i % 2 ? '#2b2f3a' : '#f2efe8']].forEach(([f, col]) => { const x = w * f + rnd() * 30; oval(x, 112, 13, 15, '#d9a884'); g.fillStyle = '#2a211d'; g.beginPath(); g.arc(x, 108, 14, 3.1, 6.3); g.fill(); box(x - 22, 127, 44, 60, col, 12); });
+      if (seat < 2) {                                             // カウンターの向こう：調理台・なべ・湯気（人は描かない。店の人は立体で立つ）
+        box(0, 128, w, 44, '#8d9297'); box(0, 126, w, 4, '#d5dade');
+        [[0.2, '#3a3d42'], [0.48, '#b9bec3'], [0.78, '#3a3d42']].forEach(([f, col], q) => { const x = w * f + rnd() * 20; box(x - 24, 100, 48, 27, col, 4); box(x - 27, 97, 54, 5, '#5a5e64', 2); g.fillStyle = 'rgba(255,255,255,.16)'; [0, 1, 2].forEach((d) => { g.beginPath(); g.ellipse(x - 8 + d * 9, 84 - d * 12 - q * 2, 11 - d * 2, 12, 0, 0, 7); g.fill(); }); });
         box(0, 172, w, 84, grad(0, 172, 0, 256, '#a8703c', '#5a341c')); box(0, 168, w, 9, '#d9a868');
         for (let x = 24; x < w; x += 62) { oval(x, 166, 13, 5, '#f7f3ea'); if (rnd() < 0.7) oval(x, 162, 9, 5, pick(['#d9803a', '#c8452f', '#6fa04a'])); }
         for (let x = 40; x < w; x += 96) { oval(x, 218, 19, 6, '#7a2f22'); box(x - 3, 220, 6, 36, '#2a2422'); }
@@ -162,6 +283,115 @@
     return c;
   }
 
+  // ---------- 第 10 期：店の人の着る物（前掛け・はっぴ・はちまき・頭のバンダナなど。文字・紋・ロゴなし） ----------
+  // 共通の人物（約 1.72 m、正面 +z）に足す形。骨：0 腰・1 腹・2 胸・4 頭・7/12 もも
+  const linear = (hex) => [16, 8, 0].map((k) => { const c = ((hex >> k) & 255) / 255; return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); });
+  let WEAR = null;
+  function clerkWear() {
+    if (WEAR) return WEAR;
+    const parts = {}, ONE = [1, 1, 1], HEAD = () => [4, 0, 1, 0];
+    const part = (name, slot) => (parts[name] = { pos: [], index: [], skin: [], col: [], slot });
+    const quad = (p, pts, bone, c) => {
+      const o = p.pos.length / 3;
+      pts.forEach((q) => { p.pos.push(...q); p.skin.push(...bone(q)); p.col.push(...c); });
+      p.index.push(o, o + 1, o + 2, o, o + 2, o + 3);
+    };
+    const body = (q) => {                                  // 胴は腰・腹・胸、すそは左右のももについて動く
+      if (q[1] >= 1.2) return [2, 0, 1, 0];
+      if (q[1] >= 1.0) return [1, 0, 1, 0];
+      const w = 0.7 * Math.max(0, Math.min(1, (0.92 - q[1]) / 0.3)) * Math.min(1, Math.abs(q[0]) / 0.08);
+      return [0, q[0] > 0 ? 7 : 12, 1 - w, w];
+    };
+    /** 輪を重ねた筒：rows = [[y, rx, rz, cz, 角度の半分（なければ 1 周）]]（上から下。角度 0 が正面） */
+    const tube = (p, rows, n, bone, col, back) => {
+      const at = (r, k) => { const w = rows[r], h = w[4] || Math.PI, a = (back ? Math.PI : 0) - h + 2 * h * k / n; return [Math.sin(a) * w[1], w[0], (w[3] || 0) + Math.cos(a) * w[2]]; };
+      for (let r = 0; r + 1 < rows.length; r++) for (let k = 0; k < n; k++) quad(p, [at(r, k), at(r + 1, k), at(r + 1, k + 1), at(r, k + 1)], bone, typeof col === 'function' ? col(r, k) : col);
+    };
+    const tag = linear(0xf6f2e6), dark = [0.72, 0.72, 0.72];
+    // 胸当ての付いた前掛け：胸当て・腰の帯・すそ・ポケット・肩のひも
+    let p = part('apron', 'prop');
+    tube(p, [[1.33, 0.182, 0.128, 0, 0.62], [1.2, 0.178, 0.13, 0, 0.9], [1.06, 0.176, 0.131, 0, 1.25]], 8, body, ONE);
+    tube(p, [[1.07, 0.178, 0.134], [1.02, 0.18, 0.136]], 14, body, dark);
+    tube(p, [[1.04, 0.178, 0.137, 0, 1.55], [0.9, 0.194, 0.15, 0, 1.6], [0.74, 0.202, 0.162, 0.006, 1.6], [0.58, 0.204, 0.17, 0.012, 1.55]], 12, body, (r, k) => (k % 4 === 1 ? [0.9, 0.9, 0.9] : ONE));
+    quad(p, [[-0.085, 0.93, 0.15], [-0.085, 0.81, 0.163], [0.085, 0.81, 0.163], [0.085, 0.93, 0.15]], body, [0.82, 0.82, 0.82]);
+    for (const s of [-1, 1]) {
+      const st = [[s * 0.072, 1.465, 0.06], [s * 0.104, 1.325, 0.117], [s * 0.078, 1.325, 0.124], [s * 0.05, 1.47, 0.06]];
+      quad(p, s < 0 ? st : st.slice().reverse(), () => [2, 0, 1, 0], dark);
+    }
+    // 腰から下の長い前掛け（帆前掛け）：太い帯・前で結んだひも・すその線
+    p = part('maekake', 'prop');
+    tube(p, [[1.05, 0.18, 0.137], [0.985, 0.184, 0.14]], 14, body, [1.7, 1.55, 1.3]);
+    tube(p, [[1.0, 0.184, 0.143, 0, 1.45], [0.86, 0.2, 0.158, 0, 1.45], [0.68, 0.205, 0.17, 0.008, 1.4], [0.5, 0.205, 0.176, 0.016, 1.35], [0.46, 0.205, 0.177, 0.016, 1.35]], 10, body, (r) => (r === 3 ? [1.7, 1.55, 1.3] : ONE));
+    for (const s of [-1, 1]) { const q = [[s * 0.004, 1.02, 0.146], [s * 0.016, 0.87, 0.168], [s * 0.036, 0.875, 0.166], [s * 0.026, 1.03, 0.143]]; quad(p, s > 0 ? q : q.slice().reverse(), body, [1.9, 1.75, 1.45]); }
+    // はっぴ：前が少し開いた上着と、すそ・えりの色の線、帯
+    p = part('happi', 'top');
+    const gap = Math.PI - 0.2;
+    tube(p, [[1.4, 0.176, 0.118, 0, gap], [1.3, 0.186, 0.128, 0, gap], [1.06, 0.18, 0.131, 0, gap], [0.92, 0.196, 0.146, 0, gap], [0.8, 0.208, 0.16, 0, gap - 0.04]], 14, body, (r, k) => (r === 3 && k % 2 ? [1.5, 1.5, 1.5] : ONE), true);
+    p = part('eri', null);
+    const edge = linear(0xf2eee2), obi = linear(0x24262c);
+    for (const s of [-1, 1]) [[1.47, 0.066, 0.055, 1.3, 0.055, 0.126], [1.3, 0.055, 0.126, 1.06, 0.04, 0.136], [1.0, 0.04, 0.144, 0.8, 0.046, 0.164]].forEach(([y0, x0, z0, y1, x1, z1]) => {
+      const q = [[s * x0, y0, z0 + 0.003], [s * x1, y1, z1 + 0.003], [s * (x1 - 0.032), y1, z1 + 0.006], [s * (x0 - 0.03), y0 + 0.01, z0 + 0.004]];
+      quad(p, s < 0 ? q : q.slice().reverse(), body, edge);
+    });
+    tube(p, [[1.065, 0.186, 0.14], [1.0, 0.19, 0.145]], 14, body, obi);
+    // ねじりはちまき（前で結ぶ）
+    p = part('hachimaki', null);
+    const white = linear(0xf4f1e8), red = linear(0xb83a30);
+    tube(p, [[1.752, 0.13, 0.13, -0.006], [1.738, 0.141, 0.141, -0.006], [1.716, 0.141, 0.141, -0.006], [1.702, 0.132, 0.132, -0.006]], 20, HEAD, (r, k) => ((k + r) % 4 === 0 ? red : white));
+    for (const s of [-1, 1]) { const q = [[0.05, 1.728, 0.13], [0.05 + s * 0.05, 1.752 + s * 0.008, 0.136], [0.05 + s * 0.058, 1.72 + s * 0.008, 0.136], [0.05, 1.716, 0.13]]; quad(p, s > 0 ? q.slice().reverse() : q, HEAD, white); }
+    // 頭のバンダナ（三角巾）：前は生えぎわ、後ろで結ぶ
+    const dome = (q, n, c) => tube(q, [[1.835, 0.012, 0.012, -0.01], [1.815, 0.075, 0.075, -0.01], [1.775, 0.122, 0.122, -0.008], [1.735, 0.141, 0.14, -0.006], [1.708, 0.143, 0.142, -0.006]], n, HEAD, c);
+    p = part('bandana', 'prop');
+    dome(p, 16, (r, k) => (r === 3 ? [0.8, 0.8, 0.8] : (k + r) % 5 === 0 ? [1.35, 1.35, 1.35] : ONE));
+    for (const s of [-1, 1]) { const q = [[0, 1.712, -0.146], [s * 0.05, 1.66, -0.17], [s * 0.022, 1.61, -0.172], [0, 1.69, -0.148]]; quad(p, s > 0 ? q.slice().reverse() : q, HEAD, [0.85, 0.85, 0.85]); }
+    // 白い調理の帽子（平らな形）
+    p = part('cap', null);
+    const cap = linear(0xf7f5ee), cap2 = linear(0xdcd8cc);
+    tube(p, [[1.852, 0.01, 0.01, -0.008], [1.85, 0.118, 0.118, -0.008], [1.836, 0.136, 0.136, -0.008], [1.765, 0.142, 0.141, -0.006], [1.71, 0.142, 0.141, -0.006]], 16, HEAD, (r) => (r === 3 ? cap2 : cap));
+    // 後ろでまとめた髪
+    p = part('bun', 'hair');
+    tube(p, [[1.735, 0.01, 0.01, -0.165], [1.72, 0.045, 0.036, -0.165], [1.685, 0.058, 0.046, -0.168], [1.65, 0.044, 0.036, -0.165], [1.632, 0.008, 0.008, -0.16]], 9, HEAD, (r, k) => (k % 2 ? [0.9, 0.9, 0.9] : ONE));
+    // 名札（文字なし）と、首にかけた手ぬぐい
+    p = part('badge', null);
+    quad(p, [[0.066, 1.292, 0.1265], [0.066, 1.262, 0.1275], [0.122, 1.262, 0.116], [0.122, 1.292, 0.115]], body, tag);
+    quad(p, [[0.066, 1.299, 0.127], [0.066, 1.292, 0.1275], [0.122, 1.292, 0.116], [0.122, 1.299, 0.1155]], body, linear(0xc8372d));
+    p = part('towel', null);
+    const tw = linear(0xf3f5f4), stripe = linear(0x4a78a8), B2 = () => [2, 0, 1, 0];
+    tube(p, [[1.515, 0.066, 0.064, -0.012], [1.485, 0.088, 0.084, -0.012], [1.462, 0.086, 0.082, -0.01]], 12, B2, tw);
+    for (const s of [-1, 1]) [[1.48, 0.07, 0.066, 1.33, 0.085, 0.131, tw], [1.33, 0.085, 0.131, 1.305, 0.085, 0.133, stripe], [1.305, 0.085, 0.133, 1.28, 0.085, 0.134, tw]].forEach(([y0, x0, z0, y1, x1, z1, c]) => {
+      const q = [[s * (x0 + 0.02), y0, z0], [s * (x1 + 0.022), y1, z1 - 0.005], [s * (x1 - 0.028), y1, z1 + 0.004], [s * (x0 - 0.03), y0, z0 + 0.008]];
+      quad(p, s < 0 ? q : q.slice().reverse(), B2, c);
+    });
+
+    const pick = (a, r) => a[Math.floor(r() * a.length)], L = (a) => a.map(linear);
+    const SKIN = L([0xf7dcc2, 0xf3d1b0, 0xeac39d, 0xdfb28c]), HAIR = L([0x17120f, 0x211915, 0x33251c, 0x4a3426]), PANTS = L([0x25272d, 0x2c3550, 0x3c3a38]);
+    const SHIRT = L([0xf4f1e8, 0x2b2b30, 0xf4f1e8, 0x3b5f8a, 0x7a2f2c]), CLOTH = L([0x25406e, 0xa8322a, 0x2f5f46, 0x3a3a40, 0x8a5a24]), HAPPI = L([0x1f3f7f, 0xa82a26, 0x2c5f4a, 0x24262e]);
+    let no = 0;
+    WEAR = {
+      parts,
+      /** spec.work：'cook'（焼く）・'sell'（売る）・'call'（店の前で呼び込み）。隣どうしが同じ姿にならないよう順に変える */
+      dress(a, rand, spec) {
+        const work = (spec && spec.work) || 'sell', k = no++, woman = k % 2 === 1;
+        a.skin = pick(SKIN, rand); a.hair = pick(HAIR, rand); a.bottom = pick(PANTS, rand); a.prop = CLOTH[k % CLOTH.length];
+        a.sleeve = rand() < 0.5 ? 1 : 0;
+        a.has = [0, 0, 0, 0];
+        a.scale = woman ? 0.92 + rand() * 0.04 : 0.98 + rand() * 0.05;
+        if (work === 'call') {
+          a.top = HAPPI[k % HAPPI.length]; a.sleeve = 1;
+          a.wear = ['happi', 'eri'].concat(k % 3 === 2 ? [] : ['hachimaki']);
+          a.cycle = ['call', 'idle', 'call', 'serve', 'talk'];
+        } else {
+          a.top = work === 'cook' && k % 2 ? SHIRT[0] : SHIRT[k % SHIRT.length];
+          a.wear = work === 'cook' ? (k % 4 < 2 ? ['maekake', 'towel', 'hachimaki'] : ['apron', 'cap', 'towel']) : ['apron', 'badge'].concat(k % 3 === 0 ? ['bandana'] : []);
+          a.cycle = work === 'cook' ? ['cook', 'cook', 'serve', 'cook', 'idle'] : ['serve', 'idle', 'talk', 'serve'];
+        }
+        if (woman) a.wear.push('bun');
+        a.clip = a.prev = a.cycle[0];
+      }
+    };
+    return WEAR;
+  }
+
   function defineDotonbori({ COLORS, rng, makeKit }) {
     /**
      * 配置データ（造形と通れない場所 solid の両方で使う）。
@@ -202,6 +432,20 @@
       ]
     };
 
+    /** 商店街で店先に台を出す店 [{ x（壁の面）, z, ry, w（台の幅）, work }]：JS の 6 軒と、モデルの店を 1 軒おき */
+    let stallList = null, solidModel = null;
+    const at2 = (q, dx, dz) => [q.x + dx * Math.cos(q.ry) + dz * Math.sin(q.ry), q.z - dx * Math.sin(q.ry) + dz * Math.cos(q.ry)];
+    function stalls(model) {
+      if (stallList) return stallList;
+      stallList = [];
+      [[-4.25, [12.1, 15.5, 18.9]], [4.05, [10.6, 14.2, 17.8]]].forEach(([x, zs]) => zs.forEach((z) => stallList.push({ x, z, ry: x < 0 ? Math.PI / 2 : -Math.PI / 2, w: 2.5 })));
+      (model.shops || []).filter(([x]) => Math.abs(x) < 4.5).forEach(([x, z, ry, w], i) => {
+        if (i % 2 === 0 && z < 46.5 && z > -49) stallList.push({ x, z, ry, w: Math.min(3.4, w * 0.72) });
+      });
+      stallList.forEach((q, i) => { q.work = i % 3 === 1 ? 'cook' : 'sell'; });
+      return stallList;
+    }
+
     const solid = [
       ...FIELD.people.map((p) => ({ rect: [p.x - 0.4, p.z - 0.4, p.x + 0.4, p.z + 0.4] })),
       ...FIELD.signs.filter((s) => s.post !== false).map((s) => { // 板の幅まで（板を通り抜けない）
@@ -227,20 +471,20 @@
       // 第 4 期：街の人（歩く人・立ち止まる人。field-model.js の crowd）。道頓堀はいちばん賑やかに
       // 第 5 期：店の人（店先の入口に立ち、接客・品出しをする。人の数の設定でも消えない）。
       // 通りの南と北の岸の表の建物（model.fronts）は 1 軒おき、屋根のある商店街は両側に 9 m ごと
+      // 第 10 期：商店街は店先の台の後ろ（STALLS）、川沿いと北の岸は入口の脇で呼び込み。服・前掛け・動きは clerkWear
       const clerks = [];
-      if (model && model.fronts) {
-        const tops = [0xf2eee6, 0x2b2b30, 0xa8322a, 0x2f4f7f];
-        model.fronts.s.forEach(([x, w], i) => { if (i % 2 === 0 && w > 3.5 && Math.abs(x) < 56) clerks.push({ x: x + w * 0.22, z: 8.15, ry: Math.PI }); });
-        model.fronts.n.forEach(([x, w], i) => { if (i % 2 === 1 && w > 3.5 && Math.abs(x) < 50) clerks.push({ x: x - w * 0.22, z: -16.55, ry: 0 }); });
-        for (let z = 12; z < 47; z += 9) clerks.push({ x: -3.8, z, ry: Math.PI / 2 }, { x: 3.6, z: z + 4.5, ry: -Math.PI / 2 });
-        for (let z = -20; z > -50; z -= 9) clerks.push({ x: -3.8, z, ry: Math.PI / 2 }, { x: 3.8, z: z - 4.5, ry: -Math.PI / 2 });
-        clerks.forEach((c, i) => Object.assign(c, { role: 'clerk', top: tops[i % tops.length], bottom: 0x2a2c30 }));
+      if (model) {
+        stalls(model).forEach((q) => clerks.push({ x: q.x + Math.sin(q.ry) * 0.43, z: q.z + Math.cos(q.ry) * 0.43, ry: q.ry, work: q.work }));
+        (model.fronts ? model.fronts.s : []).forEach(([x, w], i) => { if (i % 2 === 0 && w > 3.5 && Math.abs(x) < 56) clerks.push({ x: x + w * 0.22, z: 8.12, ry: Math.PI - 0.35, work: 'call' }); });
+        (model.fronts ? model.fronts.n : []).forEach(([x, w], i) => { if (i % 2 === 1 && w > 3.5 && Math.abs(x) < 50) clerks.push({ x: x - w * 0.22, z: -16.5, ry: 0.35, work: 'call' }); });
+        FIELD.people.forEach((p) => { if (p.role === 'staff' || p.role === 'vendor') clerks.push({ x: p.x, z: p.z - 0.05, ry: p.ry, work: 'cook' }); });
+        clerks.forEach((c) => { c.role = 'clerk'; });
       }
       // 第 7 期：配置で決まっている人（道を教える人・店員さん・行列など）も、街の人と同じ形と動きで描く
-      const placed = !model || !F.crowd ? [] : FIELD.people.map((p) => ({ ...p, keep: p.role !== 'visitor' && p.role !== 'tourist',
-        role: p.role === 'staff' || p.role === 'vendor' ? 'clerk' : p.role,
+      const placed = !model || !F.crowd ? [] : FIELD.people.filter((p) => p.role !== 'staff' && p.role !== 'vendor').map((p) => ({ ...p, keep: p.role !== 'visitor' && p.role !== 'tourist',
         pose: p.role === 'tourist' ? 'photo' : p.role === 'local' || p.role === 'guide' ? 'talk' : undefined }));
-      if (model && F.crowd) F.crowd(T, scene, ctx, model, { walk: WALK_MODEL, solid, stand: clerks.concat(placed), spacing: 3.0, max: 44, hi: 10, busy: [{ rect: [-4, -51, 4, 48], k: 2.2 }, { rect: [-57, 1, 57, 9], k: 1.6 }], seed: 16 });
+      if (model && F.crowd) F.crowd(T, scene, ctx, model, { walk: WALK_MODEL, solid: layout.solid, stand: placed, spacing: 3.0, max: 44, hi: 10, busy: [{ rect: [-4, -51, 4, 48], k: 2.2 }, { rect: [-57, 1, 57, 9], k: 1.6 }], seed: 16 });
+      if (clerks.length && F.crowd) F.crowd(T, scene, ctx, model, { walk: [], stand: clerks, wear: clerkWear(), tone: [1.75, 1.6, 1.42], max: 12, hi: 6, budget: 26000, near: 34, seed: 29 });
       // 第 5 期：戎橋筋の南の端の先の通り（千日前の方）を走る車（タクシーの色もまじる）と、横断歩道の信号
       if (model && F.traffic) F.traffic(T, scene, ctx, {
         lanes: [F.road(-100, 100, 51.3, { stop: -5.4, cars: 4, speed: 8, bus: 0.12 }), F.road(100, -100, 55.3, { stop: 5.4, cars: 4, speed: 8, bus: 0.12 })],
@@ -556,11 +800,10 @@
           const f = face(wall, 0, z, -k * Math.PI / 2);
           const n = i + (k > 0 ? 3 : 0);
           f.pic(CELL.inside(n + 1), 2.8, 2.2, 0, 1.2, 0.06);              // 明るい店の中
-          f.solid(0x7a5236, 2.4, 0.8, 0.4, 0, 0.4, 0.28);                                     // 店先の台
-          for (let g = 0; g < 4; g++) f.solid([0xe9c46a, 0xd1495b, 0x8cb369, 0xf4e3c1][(g + n) % 4], 0.4, 0.2, 0.28, -0.84 + g * 0.56, 0.9, 0.28);
+          if (!model) { f.solid(0x7a5236, 2.4, 0.8, 0.4, 0, 0.4, 0.28); for (let g = 0; g < 4; g++) f.solid([0xe9c46a, 0xd1495b, 0x8cb369, 0xf4e3c1][(g + n) % 4], 0.4, 0.2, 0.28, -0.84 + g * 0.56, 0.9, 0.28); }
           const cloth = [0xa8322a, 0x2f4f7f, 0x3a6b4a][n % 3];
-          f.solid(cloth, 3.2, 0.12, 0.7, 0, 2.62, 0.34);
-          for (let g = 0; g < 4; g++) f.flat(cloth, 0.62, 0.5, -1.02 + g * 0.68, 2.24, 0.32);
+          if (!model) f.solid(cloth, 3.2, 0.12, 0.7, 0, 2.62, 0.34);   // モデルがあるときは、店先の台（stalls）のひさし・のれん
+          if (!model) for (let g = 0; g < 4; g++) f.flat(cloth, 0.62, 0.5, -1.02 + g * 0.68, 2.24, 0.32);
           f.flat(0x33303a, 3.1, 1.15, 0, 3.45, 0.11);                                   // 看板
           f.pic(CELL.board(n), 2.94, 1.0, 0, 3.45, 0.145);
           f.lightBox(NEON[n % NEON.length], 0.14, 1.9, 0.7, 1.5, 5.2, 0.5);                        // 小さな縦の看板
@@ -591,6 +834,36 @@
         const x = -42 + i * (low ? 4.2 : 1.75) + rand();
         floors.push([wide, 0.16 + rand() * 0.22, x, -0.87, north ? -12.6 + rand() * 3.6 : -3.4 - rand() * 3.6, REF[i % REF.length]]);
       }
+
+      // 第 10 期：商店街の店先。壁から 0.8 m あけて台を出し、そのあいだに店の人が立つ（前は台が壁についていて、人が台に埋まっていた）
+      if (model) stalls(model).forEach((q, n) => {
+        const f = face(q.x, 0, q.z, q.ry), w = q.w, hw = w / 2;
+        const cloth = [0xa8322a, 0x2f4f7f, 0x3a6b4a, 0x8a5a24, 0x5a3a6a][n % 5], wood = [0x7a5236, 0x8a6644, 0x5f4330][n % 3];
+        f.solid(wood, w - 0.1, 0.8, 0.06, 0, 0.4, 1.2);                                    // 台の前板・天板・脚もと
+        f.solid(0xc9a274, w, 0.05, 0.5, 0, 0.825, 1.0);
+        f.flat(cloth, w - 0.3, 0.34, 0, 0.6, 1.236);
+        [-hw, hw].forEach((k) => f.solid(0x4a3628, 0.09, 2.62, 0.09, k, 1.31, 1.2));       // 柱と、ひさし・のれん
+        f.solid(cloth, w + 0.24, 0.08, 1.36, 0, 2.64, 0.64);
+        for (let g = 0; g < 5; g++) f.flat(cloth, w / 5 - 0.05, 0.3, -hw + w * (g + 0.5) / 5, 2.45, 1.28);
+        f.lightBox(0xfff1cf, w * 0.6, 0.05, 0.1, 0, 2.55, 0.7);                            // 台を照らす明かり
+        if (q.work === 'cook') {                                                            // 焼き台：鉄板・串や丸い焼き物・入れ物
+          f.solid(0x2a2a2e, w * 0.5, 0.1, 0.4, 0, 0.9, 1.0);
+          for (let g = 0; g < 12; g++) balls.push([...((p) => [p[0], 0.98, p[1]])(at2(q, -w * 0.19 + (g % 6) * w * 0.076, 0.92 + Math.floor(g / 6) * 0.17)), 0.055]);
+          [0.36, 0.43].forEach((k, e) => f.solid(e ? 0xc8372d : 0xf2e3b6, 0.09, 0.22, 0.09, k * w, 0.96, 0.95));
+          f.solid(0xd9b27a, 0.34, 0.05, 0.22, -w * 0.38, 0.875, 1.05);
+        } else {                                                                            // 品物：かごと箱を、手前へ低く 2 列
+          const C5 = [0xe9c46a, 0xd1495b, 0x8cb369, 0xf4e3c1, 0xd98aa0, 0x6a8caf];
+          const m = Math.max(4, Math.round(w / 0.52));
+          for (let g = 0; g < m; g++) {
+            const dx = -hw + w * (g + 0.5) / m, c1 = C5[(g + n) % 6];
+            f.solid(0xb98a55, w / m - 0.06, 0.07, 0.42, dx, 0.885, 1.0);
+            if (!low) [-0.1, 0.1].forEach((e) => [0.9, 1.08].forEach((d, r2) => f.solid(c1, 0.13, r2 ? 0.1 : 0.16, 0.13, dx + e * (w / m / 0.52), r2 ? 0.96 : 0.99, d)));
+            if (!low) [-0.1, 0.1].forEach((e) => f.flat(0xfff6e0, 0.1, 0.045, dx + e * (w / m / 0.52), 0.96, 1.147));   // 箱の帯（文字なし）
+            else f.solid(c1, w / m - 0.14, 0.13, 0.32, dx, 0.97, 1.0);
+          }
+          f.solid(0xfff6e0, 0.2, 0.14, 0.02, hw - 0.28, 1.1, 1.18);                         // 値札の板（文字なし）
+        }
+      });
 
       // 第 9 期：モデル（Blender）が枠だけ作った店の中・大きな看板に、絵をはる
       if (model) {
@@ -754,7 +1027,7 @@
       pmesh.renderOrder = 2;
       add(pmesh);
       if (moonSign) {                                          // 川の南の岸の大きな看板。下の Blender の形（枠・電球）の前に絵をはる
-        const [x0, x1, y0, mh, mz] = moonSign, art = new T.CanvasTexture(moonArt(rng));
+        const [x0, x1, y0, mh, mz] = moonSign, art = new T.CanvasTexture(signArt(low));
         art.colorSpace = T.SRGBColorSpace;
         art.anisotropy = low ? 1 : 8;
         const artMat = new T.MeshBasicMaterial({ map: art });
@@ -799,7 +1072,14 @@
       sky: 0x6d7099,
       map: { roads: [{ rect: [-60, 49, 60, 57.5] }] },   // 第 5 期：地図（Space）に描く車道
       get walk() { return hasModel() ? WALK_MODEL : WALK_BASE; },
-      solid,
+      get solid() {
+        if (!hasModel()) return solid;
+        if (!solidModel) solidModel = solid.concat(stalls(window.IJC.FieldModels.dotonbori).map((q) => {   // 第 10 期：商店街の店先の台
+          const s = Math.sign(q.x), a = Math.abs(q.x);
+          return { rect: [s < 0 ? -a : a - 1.3, q.z - q.w / 2 - 0.1, s < 0 ? 1.3 - a : a, q.z + q.w / 2 + 0.1] };
+        }));
+        return solidModel;
+      },
       preload: () => (window.IJC.FieldModel ? Promise.all([window.IJC.FieldModel.load('dotonbori'), window.IJC.FieldModel.load('traffic')]).then((r) => r[0]) : Promise.resolve(null)),
       points: {
         ebisubashi: { x: 0, z: -8, view: { yaw: Math.PI / 2, back: 1.6, pitch: -0.05 } },

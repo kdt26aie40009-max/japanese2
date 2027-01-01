@@ -175,6 +175,57 @@
       }
       return mix(k, m < 1.5 ? 0.72 : m < 2.5 ? 0.98 : m < 3.5 ? 0.80 : m < 4.5 ? 0.74 : m < 5.5 ? 0.77 : m < 7.5 ? 0.95 : m < 8.5 ? 0.78 : m < 10.5 ? 0.97 : 0.84, clamp(fw * 1.2 - 0.15, 0.0, 1.0));   // 遠くは模様の平均
     }`;
+  /** 第 10 期：地面の材質（12 土・13 砂利・14 アスファルト・15 コンクリート・16 石の板・17 芝）。明るさだけでなく色も変える。
+   *  近くでは粒・葉・小石が見え、遠くでは平均の色になる（ちらつき防止）。9（芝・土の共通のむら）は今までどおり */
+  const GROUND_FRAG = `
+    vec3 ground(float m) {
+      vec3 res = vec3(1.0);
+      vec2 p = vWp.xz;
+      float fw = length(fwidth(p));
+      float a = clamp(1.25 - fw * 14.0, 0.0, 1.0), b = clamp(1.2 - fw * 3.0, 0.0, 1.0);      // 細かい粒・中くらいの模様の濃さ
+      float big = vnoise(p * 0.23 + 7.0), mid = mix(0.5, vnoise(p * 1.9), b);
+      if (m > 16.5) {                      // 17 芝：日当たりのむら、株、葉
+        vec2 q = vec2(p.x * 0.8 + p.y * 0.6, p.y * 0.8 - p.x * 0.6);
+        float tuft = mix(0.5, vnoise(p * 7.0), b), blade = mix(0.5, vnoise(vec2(q.x * 62.0, q.y * 15.0)) * 0.6 + vnoise(vec2(p.x * 17.0, p.y * 70.0)) * 0.4, a);
+        vec3 c = mix(vec3(0.84, 0.97, 0.76), vec3(1.14, 1.06, 0.84), clamp(big * 0.7 + mid * 0.3, 0.0, 1.0));
+        res = c * (0.70 + 0.22 * tuft + 0.38 * blade);
+      }
+      else if (m > 15.5) {                      // 16 石の板：石の粒と、水のしみ
+        res = vec3(0.92 + 0.10 * (big - 0.5) + 0.10 * (mid - 0.5) + 0.14 * (mix(0.5, h21(floor(p * 90.0)), a) - 0.5));
+      }
+      else if (m > 14.5) {                      // 15 コンクリート：2 m の目地、ざらつき、しみ
+        vec2 s = p * 0.5;
+        float j = max(line(s.x, 0.494, fw * 0.5), line(s.y, 0.494, fw * 0.5)) * b;
+        res = vec3(0.97, 0.98, 1.0) * (0.95 + 0.14 * (big - 0.5) + 0.07 * (mid - 0.5) + 0.06 * (mix(0.5, h21(floor(p * 120.0)), a) - 0.5) - 0.28 * j);
+      }
+      else if (m > 13.5) {                      // 14 アスファルト：黒い中に白っぽい骨材の粒、補修のむら
+        // 粒の格子を斜めに回し、行ごとにずらす（斜めから見て点線の列に見えないように）。原点から遠い所でも乱数が偏らないよう、ますの番号は 256 で折り返す
+        vec2 q = vec2(p.x * 0.8 + p.y * 0.6, p.y * 0.8 - p.x * 0.6) * 75.0;
+        q.x += 7.0 * h21(vec2(mod(floor(q.y), 256.0), 3.0));
+        float g = h21(mod(floor(q), 256.0));
+        a = clamp(1.15 - fw * 30.0, 0.0, 1.0);
+        res = vec3(0.96, 0.98, 1.02) * (0.90 + 0.16 * (big - 0.5) + 0.10 * (mid - 0.5) + mix(0.06, 0.55 * smoothstep(0.80, 1.0, g) - 0.10 * g, a));
+      }
+      else if (m > 12.5) {                      // 13 砂利：3〜5 cm の丸い小石が敷きつめられ、間が暗い
+        vec2 q = p * 17.0, i0 = floor(q - 0.5);      // 近くの 4 つの石から、いちばん近い石を選ぶ（並びが規則的に見えないよう、位置と大きさをばらす）
+        float d1 = 9.0, id = 0.0, up = 0.0;
+        for (int k = 0; k < 4; k++) {
+          vec2 c = i0 + vec2(mod(float(k), 2.0), floor(float(k) * 0.5));
+          float h1 = h21(c), h2 = h21(c + 47.3);
+          vec2 d = q - c - 0.5 - 0.62 * (vec2(h1, h2) - 0.5);
+          float r = dot(d, d) * (1.0 + 1.3 * h21(c + 11.9));
+          if (r < d1) { d1 = r; id = h2; up = d.y; }
+        }
+        a = clamp(1.15 - fw * 24.0, 0.0, 1.0);       // 石の粒は、遠くでは早めに平均の色へ（しま模様を出さない）
+        vec3 near = mix(vec3(0.56, 0.54, 0.51), mix(vec3(0.84, 0.86, 0.90), vec3(1.14, 1.08, 0.98), id) * (0.97 - 0.26 * up), 1.0 - smoothstep(0.10, 0.42, d1));
+        res = mix(vec3(0.90, 0.89, 0.86), near, a) * (0.95 + 0.14 * (big - 0.5) + 0.16 * (mid - 0.5));
+      }
+      else {                               // 12 土：湿った所と乾いた所、小さな粒と、まばらな小石
+      float crumb = mix(0.5, vnoise(p * 26.0), a), peb = smoothstep(0.93, 0.97, h21(floor(p * 15.0))) * a;
+      res = mix(vec3(0.84, 0.78, 0.72), vec3(1.10, 1.05, 0.98), clamp(big * 0.6 + mid * 0.4, 0.0, 1.0)) * (0.78 + 0.36 * crumb) + 0.22 * peb;
+      }
+      return res;
+    }`;
   const time = { value: 0 };
   function surfaced(material) {
     if (material.userData.surface) return material;
@@ -183,10 +234,10 @@
       shader.uniforms.uTime = time;
       shader.vertexShader = SURFACE_VERT + '\n' + shader.vertexShader.replace('#include <project_vertex>',
         '#include <project_vertex>\n  vMat = mat;\n  vWp = (modelMatrix * vec4(transformed, 1.0)).xyz;');
-      shader.fragmentShader = SURFACE_FRAG + '\n' + shader.fragmentShader.replace('#include <color_fragment>',
-        '#include <color_fragment>\n  if (vMat > 0.5) diffuseColor.rgb *= surface(floor(vMat + 0.5), normalize(cross(dFdx(vWp), dFdy(vWp))));');
+      shader.fragmentShader = SURFACE_FRAG + '\n' + GROUND_FRAG + '\n' + shader.fragmentShader.replace('#include <color_fragment>',
+        '#include <color_fragment>\n  if (vMat > 11.5) diffuseColor.rgb *= ground(floor(vMat + 0.5));\n  else if (vMat > 0.5) diffuseColor.rgb *= surface(floor(vMat + 0.5), normalize(cross(dFdx(vWp), dFdy(vWp))));');
     };
-    material.customProgramCacheKey = () => 'ijc-surface-2';
+    material.customProgramCacheKey = () => 'ijc-surface-3';
     material.needsUpdate = true;
     return material;
   }
@@ -319,10 +370,13 @@
     return Math.hypot(x - (x0 + dx * t), z - (z0 + dz * t)) <= sh.r;
   }
   function heightOf(model) {
-    if (!model || !model.layout || !model.layout.heights) return null;
+    const lawn = lawnHeights(model);
+    if (!model || !(lawn || (model.layout && model.layout.heights))) return null;
     if (!model._height) {
-      const zones = model.layout.walk.filter((sh) => sh.h !== undefined);
+      const zones = model.layout && model.layout.heights ? model.layout.walk.filter((sh) => sh.h !== undefined) : [];
       model._height = (x, z) => {
+        const g = lawn ? lawn.get(Math.floor(x) * 65536 + Math.floor(z)) : undefined;
+        if (g !== undefined && !(zones.length ? zones : model.walkBase || (model.layout && model.layout.walk) || []).some((sh) => inside(sh, x, z))) return g;
         for (const sh of zones) {
           if (!inside(sh, x, z)) continue;
           if (!Array.isArray(sh.h)) return sh.h;
@@ -336,6 +390,26 @@
       };
     }
     return model._height;
+  }
+  /** 第 10 期：歩ける芝生（model.lawn：ground_kit.py の open_lawn）。1 m のマス → 地面の高さ */
+  function lawnHeights(model) {
+    if (!model || !model.lawn || !model.lawn.walk.length) return null;
+    if (!model._lawn) {
+      model._lawn = new Map();
+      model.lawn.walk.forEach(({ rect: [x0, z0, x1, z1], h }) => {
+        for (let i = x0; i < x1; i++) for (let j = z0; j < z1; j++) model._lawn.set(i * 65536 + j, h);
+      });
+    }
+    return model._lawn;
+  }
+  /** 歩ける場所・通れない場所に、芝生の分（model.lawn）を足した一覧（同じ一覧には同じ配列を返す） */
+  function withLawn(model, key, list) {
+    const more = model && model.lawn && model.lawn[key];
+    if (!more || !more.length || !list) return list;
+    const memo = (model._open = model._open || {});
+    if (!memo[key] || memo[key].from !== list) memo[key] = { from: list, all: list.concat(more) };
+    if (key === 'walk') model.walkBase = list;
+    return memo[key].all;
   }
   /**
    * 足の置ける面の高さ：地図の高さ h（坂・段の計算値。なければ 0）の近くにある、モデルの上向きの面（石の台・石段・橋・歩道）に合わせる。
@@ -413,7 +487,8 @@
       configurable: true,
       get() {
         const m = IJC.FieldModels[id];
-        return m && m.layout && m.layout[k] !== undefined ? m.layout[k] : base[k];
+        const v = m && m.layout && m.layout[k] !== undefined ? m.layout[k] : base[k];
+        return k === 'walk' || k === 'solid' ? withLawn(m, k, v) : v;
       }
     }));
     return L;
@@ -588,7 +663,7 @@ else if (sl < 5.5) vPart = (aExt.y > 0.5 ? unpackC(aCol.z) : unpackC(aCol.x)) * 
 else if (sl > 99.0) {                    // 着る物（opts.wear）：100 + 番号 × 10 + 色の決め方
   float n = floor((sl - 100.0) / 10.0 + 0.01), c = sl - 100.0 - n * 10.0;
   if (bit(aExt.z, floor(exp2(n + 4.0) + 0.5)) < 0.5) transformed = vec3(0.0, -60.0, 0.0);
-  vPart = base * (c < 0.5 ? vec3(1.0) : unpackC(c < 1.5 ? aCol.x : c < 2.5 ? aCol.y : c < 3.5 ? aCol.z : aCol.w));
+  vPart = base * (c < 0.5 ? vec3(1.0) : unpackC(c < 1.5 ? aCol.x : c < 2.5 ? aCol.y : c < 3.5 ? aCol.z : c < 4.5 ? aCol.w : aExt.x));
 } else {
   float k = mod(sl, 10.0);
   if (bit(aExt.z, k < 0.5 ? 1.0 : k < 1.5 ? 2.0 : k < 2.5 ? 4.0 : 8.0) < 0.5) transformed = vec3(0.0, -60.0, 0.0);
@@ -653,7 +728,7 @@ else if (sl > 99.0) {                    // 着る物（opts.wear）：100 + 番
   };
   const PROP_KEYS = ['camera', 'phone', 'bag', 'backpack'];
   let CROWD_KIT = null;
-  const WEAR_TINT = { skin: 1, hair: 2, top: 3, bottom: 4 };
+  const WEAR_TINT = { skin: 1, hair: 2, top: 3, bottom: 4, prop: 5 };
   /** wear：着る物を足した形（opts.wear。同じ wear は 1 回だけ作る）。なければ共通の形 */
   function crowdKit(T, wear) {
     const D = window.IJC.NpcModelData;
@@ -708,7 +783,7 @@ else if (sl > 99.0) {                    // 着る物（opts.wear）：100 + 番
    *   walk・solid（地図の形）、stand（立っている人 [{ x, z, ry, pose, role, top, bottom }]：店の人は接客・品出し、
    *   pose 'pray' は参拝、'photo'・'phone'・'talk'・'shop' はその動きを主に、ほかは立ち話・スマホ）、spacing（道すじの何 m に 1 人：PC）、busy（[{ rect, k }]：その中は k 倍）、
    *   max（一度に描く人の上限）、hi（そのうち細かい形で描く人の上限）、budget（人の三角形の上限）、near（描く距離 m）、seed、
-   *   height（(x, z) → 地面の高さ。あれば model より優先。model は null でもよい）、
+   *   tone（[赤, 緑, 青] の倍率。明かりの下の人を明るくする）、height（(x, z) → 地面の高さ。あれば model より優先。model は null でもよい）、
    *   closed（(x, z) → 今は入れない所か。赤信号の横断歩道など。歩く人はその手前で待つ）、
    *   road（(x, z) → 車道の上か。立ち話・立ち止まりをしない）
    * 人の数の設定（IJC.Tourism3D.peopleLevel：多い・少ない・なし）を毎回見て、すぐに減らす・戻す。
@@ -716,7 +791,7 @@ else if (sl > 99.0) {                    // 着る物（opts.wear）：100 + 番
    * 歩く人は道すじを行き来し、ときどき立ち止まる：観光客は写真を撮り、買い物客は店先の品を手に取り、スマホを見る人もいる。
    *   stand の y（数値）は足の高さ（2・3 階の人）。visible（(a, camera) → false なら描かず、話しかけの相手にもしない。a.spec は stand の 1 件）、
    *   wear（{ parts: { 名前: { pos, index, skin, col, slot, lo } }, dress(a, rand, spec) }：着る物を足す。dress で a.wear = [名前…] と色を決める。
-   *   slot は 'top'・'bottom'・'hair'・'skin'（人ごとの色 × col）か null（col のまま）、10 個まで）
+   *   slot は 'top'・'bottom'・'hair'・'skin'・'prop'（人ごとの色 × col）か null（col のまま）、10 個まで）
    * 広い所には立ち話の人の輪。動きを止める設定（prefers-reduced-motion）のときは歩かず、立ったまま
    */
   const HOLD = { photo: ['photo', 'photo', 'idle'], phone: ['phone', 'phone', 'idle'], talk: ['talk', 'talk', 'idle'], shop: ['shop', 'shop', 'idle'] };
@@ -730,7 +805,7 @@ else if (sl > 99.0) {                    // 着る物（opts.wear）：100 + 番
     const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     const height = o.height || footing(model) || (() => 0);
     const logical = heightOf(model) || (() => 0);
-    const walk = o.walk || [], solid = o.solid || [];
+    const walk = (o.walk || []).filter((sh) => !sh.lawn), solid = o.solid || [];   // 芝生の奥は歩く人の道すじにしない
     const rand = rng(o.seed || 101);
     const share = () => (IJC.Tourism3D && IJC.Tourism3D.peopleShare ? IJC.Tourism3D.peopleShare() : 1);
     const pick = (a) => a[Math.floor(rand() * a.length)];
@@ -899,6 +974,7 @@ else if (sl > 99.0) {                    // 着る物（opts.wear）：100 + 番
     const hiNear = low ? 8 : touch ? 11 : 15;
     const budget = (o.budget || 40000) * (low ? 0.5 : 1);   // 一度に描く人の三角形の上限
     const matHi = vatMaterial(T, K.hi), matLo = vatMaterial(T, K.lo);
+    if (o.tone) [matHi, matLo].forEach((m) => m.color.setRGB(...o.tone));   // 店の明かりの下にいる人など、明るさと色みを足す
     const meshHi = vatMesh(T, K.hi, matHi, Math.max(1, hiMax));
     const meshLo = vatMesh(T, K.lo, matLo, Math.max(1, maxDraw));
     meshHi.name = 'crowd'; meshLo.name = 'crowd-far';
@@ -971,7 +1047,7 @@ else if (sl > 99.0) {                    // 着る物（opts.wear）：100 + 番
               const pr = a.clip;
               setClip(a, c, c !== 'idle' && c !== 'talk');
               if (pr !== a.clip) a.has[1] = c === 'phone' ? 1 : 0;
-              a.next = c === 'serve' || c === 'stock' ? C[c].dur * (1 + Math.floor(rand() * 2)) : 4 + rand() * 8;
+              a.next = c === 'serve' || c === 'stock' || c === 'cook' || c === 'call' ? C[c].dur * (1 + Math.floor(rand() * 2)) : 4 + rand() * 8;
             }
             continue;
           }
@@ -1448,5 +1524,5 @@ else if (sl > 99.0) {                    // 着る物（opts.wear）：100 + 番
     return { deer, meshes: [meshHi, meshLo] };
   }
 
-  IJC.FieldModel = { snap, footing, load, geometry, merge, draw, backdrop, withLayout, people, crowd, herd, traffic, road, bakeVat, vatMaterial, vatMesh, vatRows };
+  IJC.FieldModel = { snap, footing, withLawn, load, geometry, merge, draw, backdrop, withLayout, people, crowd, herd, traffic, road, bakeVat, vatMaterial, vatMesh, vatRows };
 })();

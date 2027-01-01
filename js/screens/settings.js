@@ -82,6 +82,7 @@
         const langName = lang ? lang.name : '';
         root.innerHTML = `
           ${ui.head(t('settings.title'), '#/me')}
+          <div data-bgm></div>
           <div class="card">
             <h2>👀 ${ui.esc(t('settings.display'))}</h2>
             ${fontRow()}
@@ -165,6 +166,7 @@
             <ul class="small muted">${IJC.data.features.filter((f) => !f.enabled).map((f) => `<li>${ui.esc(t('feature.' + f.id))}</li>`).join('')}</ul>
           </div>`;
 
+        IJC.BGM.mount(root.querySelector('[data-bgm]'));
         root.querySelector('[data-pet-form]').addEventListener('submit', event => {
           event.preventDefault();
           const input = event.currentTarget.elements.petName;
@@ -194,6 +196,7 @@
         });
       }
       draw();
+      return IJC.BGM.leave;
     }
   };
 })();

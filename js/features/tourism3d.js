@@ -1681,10 +1681,11 @@
       const nx = Math.ceil((x1 - x0) / cs), nz = Math.ceil((z1 - z0) / cs);
       const ok = new Uint8Array(nx * nz);
       const shapes = layout.walk || [], sol = layout.solid || [];
+      const paths = shapes.filter((sh) => !sh.lawn), lawns = paths.length < shapes.length;   // 芝生（値 3）は 3 倍遠いとみなし、道を優先して案内する
       for (let j = 0; j < nz; j++) {
         for (let i = 0; i < nx; i++) {
           const x = x0 + (i + 0.5) * cs, z = z0 + (j + 0.5) * cs;
-          ok[j * nx + i] = walkable(shapes, x, z) && !walkable(sol, x, z) ? 1 : 0;
+          ok[j * nx + i] = !walkable(sol, x, z) && walkable(shapes, x, z) ? (lawns && !walkable(paths, x, z) ? 3 : 1) : 0;
         }
       }
       return { x0, z0, cs, nx, nz, ok };
@@ -1719,12 +1720,12 @@
       let dist = null;
       if (t0 >= 0) {
         dist = new Int32Array(g.nx * g.nz).fill(1e9);
-        const rings = Array.from({ length: 8 }, () => []);
+        const rings = Array.from({ length: 32 }, () => []);
         dist[t0] = 0;
         rings[0].push(t0);
         let left = 1;
         for (let d = 0; left > 0; d++) {
-          const ring = rings[d & 7];
+          const ring = rings[d & 31];
           for (let q2 = 0; q2 < ring.length; q2++) {
             const c = ring[q2];
             left--;
@@ -1736,8 +1737,8 @@
               const k = b * g.nx + a;
               if (!g.ok[k]) continue;
               if (n > 3 && (!g.ok[cj * g.nx + a] || !g.ok[b * g.nx + ci])) continue;   // 角をすり抜けない
-              const nd = d + (n > 3 ? 7 : 5);
-              if (nd < dist[k]) { dist[k] = nd; rings[nd & 7].push(k); left++; }
+              const nd = d + (n > 3 ? 7 : 5) * Math.max(g.ok[k], g.ok[c]);
+              if (nd < dist[k]) { dist[k] = nd; rings[nd & 31].push(k); left++; }
             }
           }
           ring.length = 0;
@@ -1763,7 +1764,7 @@
           if (a < 0 || b < 0 || a >= g.nx || b >= g.nz) continue;
           const k = b * g.nx + a;
           if (n > 3 && (!g.ok[cj * g.nx + a] || !g.ok[b * g.nx + ci])) continue;
-          if (g.ok[k] && dist[k] === dist[c] - (n > 3 ? 7 : 5)) { next = k; break; }
+          if (g.ok[k] && dist[k] === dist[c] - (n > 3 ? 7 : 5) * Math.max(g.ok[k], g.ok[c])) { next = k; break; }
         }
         if (next < 0) return null;
         c = next;
@@ -1774,10 +1775,11 @@
       const clear = (a, b) => {
         const L = Math.hypot(b[0] - a[0], b[1] - a[1]);
         const k = Math.max(1, Math.ceil(L / (g.cs * 0.5)));
+        const at = (p) => g.ok[Math.floor((p[1] - g.z0) / g.cs) * g.nx + Math.floor((p[0] - g.x0) / g.cs)], most = Math.max(at(a) || 1, at(b) || 1);
         for (let q2 = 1; q2 < k; q2++) {
           const x = a[0] + ((b[0] - a[0]) * q2) / k, z = a[1] + ((b[1] - a[1]) * q2) / k;
           const i = Math.floor((x - g.x0) / g.cs), j = Math.floor((z - g.z0) / g.cs);
-          if (i < 0 || j < 0 || i >= g.nx || j >= g.nz || !g.ok[j * g.nx + i]) return false;
+          if (i < 0 || j < 0 || i >= g.nx || j >= g.nz || !g.ok[j * g.nx + i] || g.ok[j * g.nx + i] > most) return false;
         }
         return true;
       };
@@ -1834,7 +1836,8 @@
       };
       if (fresh) {
         (extra.roads || []).forEach((sh) => shape(sh, '#5d6066'));
-        (layout.walk || []).forEach((sh) => shape(sh, '#e9e1cc'));
+        (layout.walk || []).forEach((sh) => { if (sh.lawn) shape(sh, '#a9c48a'); });      // 芝生は緑、道は明るい色
+        (layout.walk || []).forEach((sh) => { if (!sh.lawn) shape(sh, '#e9e1cc'); });
         (layout.solid || []).forEach((sh) => shape(sh, '#8b7b66'));
       }
       c = screen;

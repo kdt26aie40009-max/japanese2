@@ -105,6 +105,7 @@
     const st = IJC.Store.state;
     const s = st.settings;
     IJC.i18n.setLang(s.lang || 'ja');
+    IJC.BGM?.sync();
     document.documentElement.dataset.font = s.textSize;
     document.body.classList.toggle('no-furigana', !s.furigana);
     document.body.classList.toggle('no-meaning', !s.meaning);
