@@ -12,6 +12,7 @@
   };
   const tracks=IJC.music;
   const settings=()=>IJC.Store.state.settings;
+  const enabled=()=>settings().bgmOn!==false;
   const volume=()=>Number.isFinite(settings().bgmVolume)?Math.max(0,Math.min(100,settings().bgmVolume)):35;
   const current=()=>tracks.find(t=>IJC.Shop.isEquipped(t)&&IJC.Shop.owns(t.id))||tracks[0];
   const save=patch=>IJC.Store.saveChanges({settings:{...settings(),...patch}});
@@ -32,9 +33,9 @@
     source.stop(ctx.currentTime+.15);
   }
   function sync(){
-    if(!ctx)return;
-    const track=preview||(settings().bgmOn===true&&current());
+    const track=preview||(enabled()&&current());
     if(!track||document.hidden)return stop();
+    if(!ctx&&!unlock())return;
     if(playing?.track===track)return level();
     stop();
     const request=playing={track};
@@ -68,7 +69,7 @@
     if(!ctx){
       const Audio=window.AudioContext||window.webkitAudioContext;
       if(!Audio)return false;
-      ctx=new Audio();
+      try{ctx=new Audio();}catch{return false;}
       master=ctx.createGain();
       master.connect(ctx.destination);
     }
@@ -82,9 +83,10 @@
     refresh();
   }
   function resume(){
-    if(settings()?.bgmOn===true && (!ctx||ctx.state!=='running') && unlock())sync();
+    if((preview||enabled()) && (!ctx||ctx.state!=='running') && unlock())sync();
   }
   document.addEventListener('click',resume,true);
+  document.addEventListener('touchend',resume,{capture:true,passive:true});
   document.addEventListener('visibilitychange',endPreview);
   window.addEventListener('pagehide',()=>{clearTimeout(timer);preview=null;stop();});
   window.addEventListener('pageshow',sync);
@@ -107,7 +109,7 @@
     };
     function update(){
       if(!host.isConnected)return;
-      host.querySelector('[data-toggle]').innerHTML=button('toggle',preview?'■ '+stopLabel:settings().bgmOn?'🔇 '+mute:'▶ '+play,true);
+      host.querySelector('[data-toggle]').innerHTML=button('toggle',preview?'■ '+stopLabel:enabled()?'🔇 '+mute:'▶ '+play,true);
       if(!redraw)return;
       host.querySelector('[data-songs]').innerHTML=tracks.map((track,i)=>{
         const owned=IJC.Shop.owns(track.id),active=selected===track;
@@ -128,7 +130,7 @@
       const i=Number(action.slice(-1)),track=tracks[i];
       if(action==='toggle'){
         if(preview)return endPreview();
-        if(unlock()&&save({bgmOn:!settings().bgmOn}))endPreview();
+        if((enabled()||unlock())&&save({bgmOn:!enabled()}))endPreview();
       }else if(action.startsWith('sample')){
         if(preview===track)return endPreview();
         if(!unlock())return;
